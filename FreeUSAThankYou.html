@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - Your Transformation Journey Has Begun | Unlimitr</title>
+    <meta name="description" content="Congratulations! Your free consultation has been booked. Our health counsellor will connect with you soon to discuss your transformation goals.">
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="https://unlimitr.com/favicon.ico?v=3">
+    <link rel="shortcut icon" type="image/x-icon" href="https://unlimitr.com/favicon.ico?v=3">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://unlimitr.com/img/favicon-192x192.png?v=3">
+    <link rel="icon" type="image/png" sizes="96x96" href="https://unlimitr.com/img/favicon-96X96.png?v=3">
+    <link rel="icon" type="image/png" sizes="48x48" href="https://unlimitr.com/img/favicon-48X48.png?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://unlimitr.com/img/favicon-32X32.png?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://unlimitr.com/img/favicon-16X16.png?v=3">
+    <link rel="icon" type="image/svg+xml" href="https://unlimitr.com/img/favicon.svg?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://unlimitr.com/img/apple-touch-icon.png?v=3">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://unlimitr.com/assets/yoga-wellness/css/stylesheet.css" rel="stylesheet"/>
+    <link href="https://unlimitr.com/assets/yoga-wellness/css/common.css" rel="stylesheet" />
+    <link href="https://unlimitr.com/assets/yoga-wellness/css/index.css" rel="stylesheet"/>
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/map.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/geodata/worldLow.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+
+    <!-- Google Tag Manager -->
+    <script>
+        (function(w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+            });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-PCWCPZJS');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Saving utm parameters -->
+    <script>
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            const allowedKeys = ["gclid", "fbclid"];
+
+            let obj = {};
+            params.forEach((value, key) => {
+                const k = key.toLowerCase();
+                if (k.startsWith("utm_") || allowedKeys.includes(k)) {
+                    obj[key] = value;
+                }
+            });
+
+            // First page of session?
+            const isFirstPage = !sessionStorage.getItem("visited");
+
+            if (Object.keys(obj).length > 0) {
+                // Save/replace UTMs if present
+                localStorage.setItem("tracking_params", JSON.stringify(obj));
+            } else if (isFirstPage) {
+                // Clear storage only if this is first page in session and no UTMs
+                localStorage.removeItem("tracking_params");
+            }
+
+            // Mark session
+            sessionStorage.setItem("visited", "1");
+
+            // Sustain UTMs in the URL itself 
+            const tracking = localStorage.getItem("tracking_params");
+            if (tracking) {
+                const utmObj = JSON.parse(tracking);
+                let url = new URL(window.location.href);
+
+                let changed = false;
+                Object.entries(utmObj).forEach(([key, value]) => {
+                    if (!url.searchParams.has(key)) {
+                        url.searchParams.set(key, value);
+                        changed = true;
+                    }
+                });
+
+                // Reload with UTMs if not already present
+                if (changed) {
+                    window.history.replaceState({}, "", url.toString());
+                }
+            }
+        })();
+    </script>
+    <!-- Ending Saving utm parameters -->
+
+    <!-- Clarity Start -->
+    <script>
+        window.addEventListener('load', function() {
+            (function(c, l, a, r, i, t, y) {
+                c[a] = c[a] || function() {
+                    (c[a].q = c[a].q || []).push(arguments)
+                };
+                t = l.createElement(r);
+                t.async = 1;
+                t.src = "https://www.clarity.ms/tag/" + i;
+                y = l.getElementsByTagName(r)[0];
+                y.parentNode.insertBefore(t, y);
+            })(window, document, "clarity", "script", "su0mrtxrtc");
+        });
+    </script>
+    <!-- Clarity End -->
+
+    <style>
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        .hero .topbox .titles h1 {
+            font-size: clamp(1.5rem, calc(5.55vw + 0.1rem), 2.5rem);
+            font-family: "Outfit", sans-serif;
+            font-weight: 400;
+            color: #000000;
+            line-height: 1.3;
+            margin: 0;
+        }
+        .hero .topbox .titles h1 .orange-txt,
+        .hero .topbox .titles h1 .green-txt {
+            color: #000000 !important;
+            font-weight: 400;
+        }
+        .hero .topbox .titles p {
+            font-size: 1.25rem;
+            font-family: "Outfit", sans-serif;
+        }
+        .hero .topbox .titles p .green-txt {
+            color: #000000 !important;
+            font-weight: 500;
+        }
+        .tr_gr .col-6,
+        .tr_gr .col-5 {
+            max-width: inherit;
+            padding: 0;
+        }
+        .hero .topbox .titles {
+            text-align: center;
+            gap: 24px;
+            width: 100%;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero .topbox .titles h1 {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        .hero .topbox .titles p {
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero .topbox .titles h1,
+            .hero .topbox .titles p {
+                animation: none;
+                opacity: 1;
+                font-weight: 600;
+            }
+        }
+        .hero .topbox .titles h1,
+        .hero .topbox .titles h1 *,
+        .hero .topbox .titles h1 span,
+        .hero .topbox .titles h1 .orange-txt,
+        .hero .topbox .titles h1 .green-txt,
+        .hero .topbox .titles p,
+        .hero .topbox .titles p *,
+        .hero .topbox .titles p span,
+        .hero .topbox .titles p .green-txt {
+            color: #000000 !important;
+        }
+        .trust,
+        .trust .headingsbox .toptitle,
+        .trust .headingsbox .toptitle span,
+        .trust .headingsbox .maintitle,
+        .trust .headingsbox .maintitle span,
+        .trust .recog p,
+        .trust .bento .grp .top p,
+        .trust .bento .grp .btm p,
+        .trust .bento .grp .lft .top p,
+        .trust .bento .grp .lft .btm p,
+        .trust .bento .grp .rgt .top p,
+        .trust .bento .grp .rgt .btm p {
+            color: #000000 !important;
+        }
+        .congratulations-content-wrapper {
+            padding-bottom: 0px !important;
+            padding-top: 1rem !important;
+        }
+        #mainHeader {
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+        }
+        .hero {
+            padding-top: 1rem !important;
+        }
+        .hero .topbox {
+            padding-top: 0 !important;
+            margin-top: 0 !important;
+        }
+        .next-steps-section {
+            padding: 0 0 48px 0;
+            background: #ffffff;
+        }
+        .next-steps-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .next-steps-heading {
+            font-size: 32px;
+            font-weight: 700;
+            color: #008944;
+            margin: 0 0 32px 0;
+            text-align: center;
+            font-family: "Outfit", sans-serif;
+        }
+        .next-steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding: 20px 0;
+        }
+        .next-step-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 28px;
+            background: #ffffff;
+            border-radius: 12px;
+            border-left: 4px solid #008944;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            position: relative;
+            margin-bottom: 16px;
+            margin-left: 0;
+            width: calc(100% - 0px);
+        }
+        .next-step-card:nth-child(1) {
+            margin-left: 0px;
+            z-index: 8;
+        }
+        .next-step-card:nth-child(2) {
+            margin-left: 30px;
+            z-index: 7;
+        }
+        .next-step-card:nth-child(3) {
+            margin-left: 60px;
+            z-index: 6;
+        }
+        .next-step-card:nth-child(4) {
+            margin-left: 90px;
+            z-index: 5;
+        }
+        .next-step-card:nth-child(5) {
+            margin-left: 120px;
+            z-index: 4;
+        }
+        .next-step-card:nth-child(6) {
+            margin-left: 150px;
+            z-index: 3;
+        }
+        .next-step-card:nth-child(7) {
+            margin-left: 180px;
+            z-index: 2;
+        }
+        .next-step-card:nth-child(8) {
+            margin-left: 210px;
+            z-index: 1;
+        }
+        .next-step-card:last-child {
+            margin-bottom: 0;
+        }
+        .next-step-card:hover {
+            transform: translateX(8px) translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,137,68,0.15);
+            border-left-width: 5px;
+        }
+        .next-step-number-wrapper {
+            position: relative;
+            flex-shrink: 0;
+        }
+        .next-step-number {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #008944 0%, #00a859 100%);
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Outfit", sans-serif;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(0,137,68,0.3);
+        }
+        .next-step-content {
+            flex: 1;
+            position: relative;
+        }
+        .next-step-text {
+            font-size: 16px;
+            font-weight: 400;
+            color: #2D3436;
+            line-height: 1.7;
+            margin: 0;
+            font-family: "Outfit", sans-serif;
+        }
+        @media (max-width: 992px) {
+            .imgBox_wt_loss_thank_you {
+                flex-direction: row !important;
+            }
+        }
+        @media (max-width: 768px) {
+            .next-steps-section {
+                padding: 32px 0;
+            }
+            .next-steps-heading {
+                font-size: 24px;
+                margin-bottom: 24px;
+            }
+            .next-steps-list {
+                max-width: 100%;
+                padding: 10px;
+            }
+            .next-step-card {
+                padding: 16px 20px;
+                gap: 16px;
+                margin-bottom: 12px;
+                margin-left: 0 !important;
+                width: 100%;
+                border-left-width: 3px;
+            }
+            .next-step-number {
+                width: 44px;
+                height: 44px;
+                font-size: 16px;
+            }
+            .next-step-text {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+        }
+        @media (max-width: 992px) and (min-width: 769px) {
+            .next-step-card:nth-child(1) { margin-left: 0px; }
+            .next-step-card:nth-child(2) { margin-left: 20px; }
+            .next-step-card:nth-child(3) { margin-left: 40px; }
+            .next-step-card:nth-child(4) { margin-left: 60px; }
+            .next-step-card:nth-child(5) { margin-left: 80px; }
+            .next-step-card:nth-child(6) { margin-left: 100px; }
+            .next-step-card:nth-child(7) { margin-left: 120px; }
+            .next-step-card:nth-child(8) { margin-left: 140px; }
+        }
+        .primary-btn {
+            display: flex;
+            display: -webkit-flex;
+            display: -moz-flex;
+            display: -ms-flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #0d3256;
+            border-radius: 30px;
+            transition: all .3s linear;
+            font-family: "Outfit", sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 22px;
+            background: #ffffff;
+            cursor: pointer;
+            width: max-content;
+            height: 48px;
+            padding: 0 50px;
+            white-space: nowrap;
+            color: #0d3256;
+            text-transform: capitalize;
+        }
+        .button-a {
+            background-color: #0d3256;
+            color: #fff;
+            border: 1px solid #0d3256;
+            border-radius: 10px;
+            height: 60px;
+            margin: 30px 0px 0px 0px;
+            position: relative;
+            box-shadow: 0 4px 16px rgba(13,50,86,0.2);
+            transform: translateZ(0);
+            transition: transform 0.22s ease-in-out, box-shadow 0.22s ease-in-out;
+            cursor: pointer;
+            display: inline-block;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .bttm {
+            text-align: center !important;
+            display: block !important;
+            width: 100% !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            box-sizing: border-box !important;
+        }
+        .bttm .button-a {
+            display: inline-block !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            margin-top: 30px !important;
+            margin-bottom: 0 !important;
+            text-align: center !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            float: none !important;
+            position: relative !important;
+            left: auto !important;
+            right: auto !important;
+        }
+        .button-a:not(:hover):not(:active):not(:focus) {
+            animation: ctaPremiumPulse 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        @keyframes ctaPremiumPulse {
+            0% {
+                transform: scale(1) translateZ(0);
+                box-shadow: 0 4px 16px rgba(13,50,86,0.2);
+            }
+            7% {
+                transform: scale(1.04) translateZ(0);
+                box-shadow: 0 8px 24px rgba(13,50,86,0.35);
+            }
+            14% {
+                transform: scale(1) translateZ(0);
+                box-shadow: 0 4px 16px rgba(13,50,86,0.2);
+            }
+            100% {
+                transform: scale(1) translateZ(0);
+                box-shadow: 0 4px 16px rgba(13,50,86,0.2);
+            }
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .button-a:hover {
+                transform: translateY(-2px) translateZ(0);
+                box-shadow: 0 8px 24px rgba(13,50,86,0.35);
+                animation: none;
+            }
+        }
+        .button-a:active {
+            transform: scale(0.97) translateZ(0);
+            box-shadow: 0 2px 8px rgba(13,50,86,0.25);
+            animation: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .button-a,
+            .button-a:not(:hover):not(:active) {
+                animation: none;
+            }
+            .button-a:hover {
+                transform: translateY(0);
+            }
+            .button-a:active {
+                transform: scale(1);
+            }
+        }
+        .button-a-p1 {
+            font-size: 20px;
+            padding: 0 32px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            line-height: 1;
+            box-sizing: border-box;
+            color: #ffffff;
+        }
+        .shake-continuous {
+            animation: reveal 1s infinite;
+        }
+        .shake-continuous::before {
+            animation: shine 2s ease-in-out infinite;
+        }
+        @keyframes reveal {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-2px);
+            }
+            75% {
+                transform: translateX(2px);
+            }
+        }
+        @keyframes shine {
+            0% {
+                left: -50%;
+                transition-property: left;
+            }
+            50%, 100% {
+                left: 50%;
+                transition-property: left;
+            }
+        }
+        .shiny-button {
+            background: #0d3256;
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(121,157,204,0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .shiny-button::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: shineMove 2s infinite;
+        }
+        @keyframes shineMove {
+            0% {
+                left: -75%;
+            }
+            100% {
+                left: 125%;
+            }
+        }
+        @media (max-width: 768px) {
+            .primary-btn.md-btn,
+            .secondary-btn.md-btn {
+                width: 90%;
+            }
+            .button-a {
+                width: 95%;
+                padding: 0;
+                margin: 30px auto 20px;
+                height: 50px;
+                box-sizing: border-box;
+            }
+            .button-a-p1 {
+                font-size: 16px;
+                padding-left: 10px;
+                padding-right: 10px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+        }
+        .hero .topbox .titles h1 .orange-txt,
+        .hero .topbox .titles h1 .green-txt,
+        .hero .topbox .titles p .green-txt,
+        .hero .topbox .titles h1 span.orange-txt,
+        .hero .topbox .titles h1 span.green-txt,
+        .hero .topbox .titles p span.green-txt {
+            color: #000000 !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PCWCPZJS" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <header id="mainHeader">
+        <div class="lr-pad">
+            <div class="header_flx">
+                <div class="logo">
+                    <a href="https://unlimitr.com/" title="Home">
+                        <img src="https://unlimitr.com/img/hca_logo.svg" width="200" height="40" alt="Unlimitr Logo" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="lr-pad tb-pad congratulations-content-wrapper">
+                <div class="topbox">
+                    <div class="titles">
+                        <h1>
+                            <span class="block">
+                                <span data-animation="snap-up" style="font-weight: 700;">Congratulations your transformation journey has begun!</span>
+                            </span>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="next-steps-section">
+            <div class="next-steps-container">
+                <h2 class="next-steps-heading">Next Steps</h2>
+                <div class="next-steps-list">
+                    <div class="next-step-card">
+                        <div class="next-step-number-wrapper">
+                            <div class="next-step-number">01</div>
+                        </div>
+                        <div class="next-step-content">
+                            <p class="next-step-text">Our Health Counsellor will connect with you at a time of your convenience.</p>
+                        </div>
+                    </div>
+                    <div class="next-step-card">
+                        <div class="next-step-number-wrapper">
+                            <div class="next-step-number">02</div>
+                        </div>
+                        <div class="next-step-content">
+                            <p class="next-step-text">Together we will discuss your transformation goals.</p>
+                        </div>
+                    </div>
+                    <div class="next-step-card">
+                        <div class="next-step-number-wrapper">
+                            <div class="next-step-number">03</div>
+                        </div>
+                        <div class="next-step-content">
+                            <p class="next-step-text">Based on them, we will assign you one or more health coaches to help you go limitless.</p>
+                        </div>
+                    </div>
+                    <div class="next-step-card">
+                        <div class="next-step-number-wrapper">
+                            <div class="next-step-number">04</div>
+                        </div>
+                        <div class="next-step-content">
+                            <p class="next-step-text">If you're not satisfied, don't worry, you can request a refund by mailing us at support@healthclickaway.com</p>
+                        </div>
+                    </div>
+                    <div class="next-step-card">
+                        <div class="next-step-number-wrapper">
+                            <div class="next-step-number">05</div>
+                        </div>
+                        <div class="next-step-content">
+                            <p class="next-step-text">You will take Trial Session to understand your journey ahead.</p>
+                        </div>
+                    </div>
+                    <div class="next-step-card">
+                        <div class="next-step-number-wrapper">
+                            <div class="next-step-number">06</div>
+                        </div>
+                        <div class="next-step-content">
+                            <p class="next-step-text">If you're satisfied, your trial amount will be adjusted against your plan.</p>
+                        </div>
+                    </div>
+                    <div class="next-step-card">
+                        <div class="next-step-number-wrapper">
+                            <div class="next-step-number">07</div>
+                        </div>
+                        <div class="next-step-content">
+                            <p class="next-step-text">Now that you're ready, feel free to Download our App to track your daily progress towards your goals.</p>
+                        </div>
+                    </div>
+                    <div class="next-step-card">
+                        <div class="next-step-number-wrapper">
+                            <div class="next-step-number">08</div>
+                        </div>
+                        <div class="next-step-content">
+                            <p class="next-step-text">Visit our website to discover more about Unlimitr.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="trust">
+            <div class="lr-pad tb-pad">
+                <div class="headingsbox">
+                    <p class="toptitle">
+                        <span data-animation="snap-up">
+                            Global credibility
+                        </span>
+                    </p>
+                    <p class="maintitle">
+                        <span data-animation="snap-up" data-delay="100">
+                            Trusted in 40+ countries
+                        </span>
+                    </p>
+                </div>
+                <div class="tr_gr t-pad">
+                    <div class="col-6 leftside">
+                        <div class="recog" data-animation="opacity-up" data-delay="100">
+                            <p>Recognised by leading organisations like </p>
+                            <div class="imagebx imgBox_wt_loss_thank_you">
+                                <a href="#" title="">
+                                    <img src="https://unlimitr.com/assets/yoga-wellness/img/google-str.svg" alt="Play Store"/>
+                                </a>
+                                <a href="#" title="">
+                                    <img src="https://unlimitr.com/assets/yoga-wellness/img/aws.svg" alt="App Store"/>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="bento">
+                            <div class="grp1 grp fgrp" data-animation="opacity-up">
+                                <div class="top">
+                                    <p>
+                                        Users Worldwide
+                                    </p>
+                                    <img src="https://unlimitr.com/assets/yoga-wellness/img/users.png" alt="" />
+                                </div>
+                                <div class="btm">
+                                    <p>
+                                        103,000+
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="grp2 grp fgrp" data-animation="opacity-up" data-delay="100">
+                                <div class="top">
+                                    <p>Expert Coaches</p>
+                                </div>
+                                <div class="btm">
+                                    <p>
+                                        7,300+
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="grp3 grp" data-animation="opacity-up" data-delay="200">
+                                <div class="lft">
+                                    <div class="top">
+                                        <p>4.8</p>
+                                        <span style="font-size: 16px;">⭐⭐⭐⭐⭐</span>
+                                    </div>
+                                    <div class="btm">
+                                        <p>
+                                            App Rating
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="rgt">
+                                    <div class="top">
+                                        <p>Download the app to get started</p>
+                                    </div>
+                                    <div class="btm">
+                                        <a href="#" title="">
+                                            <img src="https://unlimitr.com/assets/yoga-wellness/img/play-store.svg" alt="Play Store"/>
+                                        </a>
+                                        <a href="#" title="">
+                                            <img src="https://unlimitr.com/assets/yoga-wellness/img/app-store.svg" alt="App Store"/>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-5 rightside" data-animation="opacity">
+                        <div id="chartdiv"></div>
+                    </div>
+                </div>
+                <div class="bttm" style="text-align: center;">
+                    <a href="https://unlimitr.com/" title="Visit Website" class="primary-btn md-btn button-a shake-continuous shiny-button" data-animation="opacity-up" data-delay="250">
+                        <p class="button-a-p1">Visit Website</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="https://unlimitr.com/assets/yoga-wellness/js/animations.js" defer></script>
+    <script src="https://unlimitr.com/assets/yoga-wellness/js/common.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        window.addEventListener("load", function () {
+            if (typeof am5 === "undefined") {
+                console.error("amCharts 5 failed to load.");
+                document.getElementById("chartdiv").innerHTML =
+                    "<p style='text-align:center; color:#666; padding:50px;'>Failed to load chart library. Please refresh the page.</p>";
+                return;
+            }
+
+            am5.ready(function () {
+                const root = am5.Root.new("chartdiv");
+                root.setThemes([am5themes_Animated.new(root)]);
+
+                const chart = root.container.children.push(
+                    am5map.MapChart.new(root, {
+                        projection: am5map.geoOrthographic(),
+                        panX: "rotateX",
+                        panY: "rotateY",
+                        wheelY: "none",
+                        padding: 20
+                    })
+                );
+
+                // Background water
+                const bgSeries = chart.series.push(am5map.MapPolygonSeries.new(root, {}));
+                bgSeries.mapPolygons.template.setAll({
+                    fill: root.interfaceColors.get("alternativeBackground"),
+                    fillOpacity: 0.05,
+                    strokeOpacity: 0
+                });
+                bgSeries.data.setAll([
+                    { geometry: am5map.getGeoRectangle(90, 180, -90, -180) }
+                ]);
+
+                // Highlighted countries
+                const highlighted = {
+                    "AU": "Australia",
+                    "IN": "India",
+                    "DE": "Germany",
+                    "US": "United States",
+                    "GB": "United Kingdom",
+                    "IT": "Italy",
+                    "VN": "Vietnam",
+                    "AE": "United Arab Emirates"
+                };
+
+                // World polygons
+                const worldSeries = chart.series.push(
+                    am5map.MapPolygonSeries.new(root, {
+                        geoJSON: am5geodata_worldLow
+                    })
+                );
+
+                worldSeries.mapPolygons.template.setAll({
+                    stroke: am5.color(0xffffff),
+                    strokeWidth: 0.5
+                });
+
+                // Highlight styling
+                worldSeries.mapPolygons.template.adapters.add("fill", (fill, target) => {
+                    const id = target.dataItem?.dataContext?.id;
+                    return highlighted[id] ? am5.color(0x33795F) : am5.color(0xcccccc);
+                });
+
+                worldSeries.mapPolygons.template.adapters.add("tooltipText", (text, target) => {
+                    const id = target.dataItem?.dataContext?.id;
+                    return highlighted[id] || "";
+                });
+
+                worldSeries.mapPolygons.template.adapters.add("interactive", (interactive, target) => {
+                    const id = target.dataItem?.dataContext?.id;
+                    return !!highlighted[id];
+                });
+
+                // Auto-rotation control
+                let rotateAnimation;
+                const startAutoRotate = () => {
+                    rotateAnimation = chart.animate({
+                        key: "rotationX",
+                        from: chart.get("rotationX"),
+                        to: chart.get("rotationX") + 360,
+                        duration: 60000,
+                        loops: Infinity
+                    });
+                };
+
+                const stopAutoRotate = () => {
+                    if (rotateAnimation) {
+                        rotateAnimation.stop();
+                        rotateAnimation = null;
+                    }
+                };
+
+                startAutoRotate(); // Start rotation initially
+
+                // Pause on interaction, resume after 1s idle
+                let resumeTimeout;
+                chart.chartContainer.events.on("pointerdown", () => {
+                    stopAutoRotate();
+                    if (resumeTimeout) {
+                        clearTimeout(resumeTimeout);
+                    }
+                });
+
+                chart.chartContainer.events.on("pointerup", () => {
+                    if (resumeTimeout) clearTimeout(resumeTimeout);
+                    resumeTimeout = setTimeout(() => {
+                        startAutoRotate();
+                    }, 1000);
+                });
+
+                chart.appear(1000, 100);
+            });
+        });
+    </script>
+    <script>
+        const modalOpener = document.getElementById('modal_opener');
+        const modalForm = document.getElementById('form_modal');
+        const modalCloae = document.getElementById('modal_close');
+        if (modalOpener && modalForm && modalCloae) {
+            modalOpener.addEventListener('click', function(){
+                modalForm.style.display = 'block';
+                document.body.classList.add('scrollBlock');
+            });
+            modalCloae.addEventListener('click', function(){
+                modalForm.style.display = 'none';
+                document.body.classList.remove('scrollBlock');
+            });
+        }
+    </script>
+</body>
+</html>

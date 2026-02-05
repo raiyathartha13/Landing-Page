@@ -1,0 +1,2669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlimitr - Weight Loss Platform</title>
+    <meta name="description" content="Stop guessing why you aren't losing weight. Book your 360° health assessment at $49. India's #1 Weight Loss Platform.">
+    <!-- Favicons - Optimized for Google Search -->
+    <!-- CRITICAL: favicon.ico MUST be at root for Google Search -->
+    <!-- Google requires favicon.ico at root (/) for brand icon in search results -->
+    <link rel="icon" type="image/x-icon" href="https://unlimitr.com/favicon.ico?v=3">
+    <link rel="shortcut icon" type="image/x-icon" href="https://unlimitr.com/favicon.ico?v=3">
+    
+    <!-- PNG formats for Google Search - Fixed case sensitivity (X vs x) -->
+    <!-- Google uses 192x192 for brand icons in search results (minimum 112x112 required) -->
+    <link rel="icon" type="image/png" sizes="192x192" href="https://unlimitr.com/img/favicon-192x192.png?v=3">
+    <link rel="icon" type="image/png" sizes="96x96" href="https://unlimitr.com/img/favicon-96X96.png?v=3">
+    <link rel="icon" type="image/png" sizes="48x48" href="https://unlimitr.com/img/favicon-48X48.png?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://unlimitr.com/img/favicon-32X32.png?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://unlimitr.com/img/favicon-16X16.png?v=3">
+    
+    <!-- SVG for modern browsers (fallback) -->
+    <link rel="icon" type="image/svg+xml" href="https://unlimitr.com/img/favicon.svg?v=3">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="https://unlimitr.com/img/apple-touch-icon.png?v=3">
+
+    <!-- Performance: early hints for LCP and key origins -->
+    <link rel="dns-prefetch" href="https://healthclickaway.com">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://healthclickaway.com" crossorigin>
+    <link rel="preload" as="image" href="https://healthclickaway.com/new_cms/uploads/media_files/1767700293_695cf745a97af.jpeg" fetchpriority="high">
+
+    <!-- UTM / session: runs early, no third-party, keep inline -->
+    <script>
+        (function() {
+            var params = new URLSearchParams(window.location.search);
+            var allowedKeys = ["gclid", "fbclid"];
+            var obj = {};
+            params.forEach(function(value, key) {
+                var k = key.toLowerCase();
+                if (k.indexOf("utm_") === 0 || allowedKeys.indexOf(k) !== -1) obj[key] = value;
+            });
+            var isFirstPage = !sessionStorage.getItem("visited");
+            if (Object.keys(obj).length > 0) localStorage.setItem("tracking_params", JSON.stringify(obj));
+            else if (isFirstPage) localStorage.removeItem("tracking_params");
+            sessionStorage.setItem("visited", "1");
+            var tracking = localStorage.getItem("tracking_params");
+            if (tracking) {
+                var utmObj = JSON.parse(tracking);
+                var url = new URL(window.location.href);
+                var changed = false;
+                Object.keys(utmObj).forEach(function(key) {
+                    if (!url.searchParams.has(key)) { url.searchParams.set(key, utmObj[key]); changed = true; }
+                });
+                if (changed) window.history.replaceState({}, "", url.toString());
+            }
+        })();
+    </script>
+
+    <!-- GTM, Clarity, Meta Pixel: load AFTER page load to avoid blocking LCP and reduce TBT -->
+    <script>
+        function loadThirdPartyAfterLoad() {
+            var w = window, d = document;
+            // Google Tag Manager
+            w.dataLayer = w.dataLayer || [];
+            w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var g = d.createElement('script'); g.async = true;
+            g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PCWCPZJS';
+            d.body.appendChild(g);
+            // Clarity
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(w,d,"clarity","script","su0mrtxrtc");
+            // Meta Pixel
+            !function(f,b,e,v,n,t,s){
+                if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+                if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];
+                t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);
+            }(w,d,"script","https://connect.facebook.net/en_US/fbevents.js");
+            fbq("init","343772743533423");fbq("track","PageView");
+        }
+        function scheduleThirdParty() {
+            if (window.requestIdleCallback) {
+                requestIdleCallback(loadThirdPartyAfterLoad, { timeout: 2000 });
+            } else {
+                setTimeout(loadThirdPartyAfterLoad, 500);
+            }
+        }
+        if (document.readyState === 'complete') scheduleThirdParty();
+        else window.addEventListener('load', scheduleThirdParty);
+    </script>
+    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=343772743533423&amp;ev=PageView&amp;noscript=1" /></noscript>
+
+    
+    <!-- Bootstrap CSS - keep render-blocking for stable LCP (async caused layout delay) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Swiper CSS - load async to reduce render-blocking (video section below fold) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"></noscript>
+    <!-- Bootstrap Icons - load async (icons below fold) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"></noscript>
+    <!-- Google Fonts - load async to avoid render-blocking (font-display=swap in URL) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"></noscript>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #fafafa;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Custom Colors */
+        .bg-neutral-50 { background-color: #fafafa; }
+        .bg-neutral-900 { background-color: #171717; }
+        .text-blue-400 { color: #0D3256; }
+        .text-neutral-400 { color: #a3a3a3; }
+        .text-neutral-500 { color: #737373; }
+        .text-neutral-600 { color: #525252; }
+        .text-neutral-700 { color: #404040; }
+        .text-neutral-900 { color: #171717; }
+        .border-neutral-200 { border-color: #e5e5e5; }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(16, 185, 129, 0.6);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.04); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.06); }
+            56% { transform: scale(1); }
+            70%, 100% { transform: scale(1); }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: transform;
+        }
+
+        .scale-in {
+            animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: transform;
+        }
+
+        .float {
+            animation: float 4s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* FOMO offer popup */
+        .fomo-offer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1.5rem;
+        }
+
+        .fomo-offer-card {
+            width: 100%;
+            max-width: 520px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+            animation: fomo-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fomo-offer-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #f5f5f5;
+            color: #1f2937;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .fomo-offer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .fomo-offer-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #059669;
+            line-height: 1.1;
+        }
+
+        .fomo-offer-subtext {
+            color: #4b5563;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fomo-pop {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #059669 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        /* Hero offer: gradient on both prices; strikethrough via pseudo-element (same gradient) */
+        .hero-price-cut {
+            position: relative;
+            display: inline-block;
+        }
+        .hero-price-cut::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 7px;
+            background: linear-gradient(135deg, #059669 0%, #f59e0b 100%);
+            transform: translateY(-50%);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Glass Effect */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        #unlimitr-logo{
+            width: 20%;
+        }
+
+        /* Card Hover */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Button Primary */
+        .btn-primary-custom {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            background: linear-gradient(to right, #10b981, #0b920b);
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary-custom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary-custom:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary-custom:hover {
+            animation-play-state: paused;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.4);
+            color: white;
+        }
+
+        .btn-primary-custom {
+            animation: heartbeat 1.5s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* Background Blobs */
+        .bg-blob {
+            position: absolute;
+            width: 384px;
+            height: 384px;
+            border-radius: 50%;
+            mix-blend-mode: multiply;
+            filter: blur(64px);
+            opacity: 0.3;
+        }
+
+        .bg-blob-emerald {
+            background-color: #a7f3d0;
+            top: 0;
+            right: 0;
+        }
+
+        .bg-blob-orange {
+            background-color: #fed7aa;
+            bottom: 0;
+            left: 0;
+            animation-delay: 2s;
+        }
+
+        /* Custom Rounded */
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+
+        /* Gradient Backgrounds */
+        .bg-gradient-emerald {
+            background: linear-gradient(to bottom right, #d1fae5, #a7f3d0);
+        }
+
+        .bg-gradient-orange {
+            background: linear-gradient(to bottom right, #ffedd5, #fecaca);
+        }
+        .bg-gradient-green {
+            background: linear-gradient(to bottom right, #ffedd5, #43a0474f);
+        }
+
+        .bg-gradient-emerald-solid {
+            background: linear-gradient(to right, #059669, #10b981);
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1050;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding-top: 8rem;
+            padding-bottom: 4rem;
+            position: relative;
+        }
+
+        /* Offer timer - full width on all devices */
+        #offerTimerWrap.offer-timer-wrap,
+        .offer-timer-wrap {
+            width: 100%;
+            max-width: 100%;
+        }
+        .offer-timer-inner {
+            width: 100%;
+            min-width: 0;
+        }
+
+        /* Stats Icons */
+        .stat-icon {
+            width: 4rem;
+            height: 3rem;
+            /* background: linear-gradient(to bottom right, #10b981, #059669); */
+            background-color: #0b920b;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Mobile Sticky CTA (reference: consultation-99.php) */
+        .mobile-sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1040;
+            box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .mobile-sticky-cta.sticky-cta-bar {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 12px 16px;
+            padding-bottom: max(12px, env(safe-area-inset-bottom, 0));
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.1);
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+        }
+        .sticky-cta-content {
+            max-width: 100%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .sticky-cta-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+        }
+        .sticky-cta-icon {
+            flex-shrink: 0;
+            color: #171717;
+            width: 20px;
+            height: 20px;
+        }
+        .sticky-cta-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+        .sticky-cta-main-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: #171717;
+            margin: 0;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sticky-cta-sub-text {
+            font-size: 12px;
+            color: #737373;
+            margin: 0;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sticky-cta-right {
+            flex-shrink: 0;
+        }
+        .sticky-cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, #10b981, #0b920b);
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            min-width: 140px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.3;
+            font-family: 'Outfit', sans-serif;
+        }
+        .sticky-cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+            color: #ffffff;
+        }
+        .sticky-cta-button:active {
+            transform: translateY(0);
+        }
+        @media (max-width: 480px) {
+            .sticky-cta-content { flex-wrap: wrap; gap: 10px; }
+            .sticky-cta-left { flex: 1 1 100%; order: 1; }
+            .sticky-cta-right { flex: 1 1 100%; order: 2; }
+            .sticky-cta-button { width: 100%; min-width: auto; }
+            .sticky-cta-main-text { font-size: 12px; white-space: normal; }
+            .sticky-cta-sub-text { font-size: 10px; white-space: normal; }
+        }
+
+        /* FAQ Accordion */
+        .faq-btn {
+            width: 100%;
+            text-align: left;
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 0.5rem;
+            transition: box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .faq-btn:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-icon {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background-color: #d1fae5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #059669;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .faq-icon.active {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 1.5rem;
+        }
+
+        .faq-answer.show {
+            max-height: 500px;
+            padding: 0 1.5rem 1.5rem 1.5rem;
+        }
+
+        /* Form Focus */
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25);
+        }
+        /* Mobile row: match height of other form-control-lg inputs */
+        .booking-mobile-input-wrap {
+            min-height: 3rem;
+        }
+        .booking-mobile-input-wrap .form-control-lg,
+        .booking-mobile-input-wrap .form-select-lg {
+            min-height: 100%;
+            height: auto;
+        }
+
+        /* Form errors – hidden when empty, forced visible when .show */
+        .booking-field-error {
+            display: none;
+            min-height: 1.25em;
+            font-size: 0.875rem;
+            color: #dc2626;
+            margin-top: 0.25rem;
+        }
+        .booking-field-error.show {
+            display: block !important;
+            visibility: visible !important;
+        }
+        .form-error:not(:empty) { display: block !important; }
+        .booking-form-summary-error {
+            display: none;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0.75rem;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .booking-form-summary-error.show {
+            display: block !important;
+        }
+        /* Red border on invalid fields */
+        .form-group.has-error .form-control,
+        .form-group.has-error .form-select,
+        .form-group.has-error .booking-mobile-input-wrap {
+            border-color: #dc2626 !important;
+            box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.15);
+        }
+        body.scrollBlock { overflow: hidden; }
+
+        /* OTP Modal */
+        .booking-otp-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .booking-otp-modal {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            max-width: 360px;
+            width: 100%;
+        }
+        .booking-pinview {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .booking-pinview input {
+            width: 52px;
+            height: 52px;
+            text-align: center;
+            font-size: 1.25rem;
+            border: 2px solid #e5e5e5;
+            border-radius: 0.5rem;
+            -moz-appearance: textfield;
+            appearance: none;
+        }
+        .booking-pinview input::-webkit-outer-spin-button,
+        .booking-pinview input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            appearance: none;
+            margin: 0;
+        }
+
+        /* Calculator section (ref: consultation-499_v2) */
+        .calculator-section { padding: 0 16px; }
+        .calculator-header { text-align: center; margin-bottom: 24px; }
+        .calculator-heading { font-size: 28px; font-weight: 600; margin: 0 0 8px 0; }
+        .calculator-heading-part2 { color: #059669; }
+        .calculator-subheading { font-size: 14px; color: #666; margin: 0 0 20px 0; }
+        .calculator-card {
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #e5e5e5;
+            background: linear-gradient(to bottom right, #d1fae5, #a7f3d0);
+            border-color: rgba(var(--bs-success-rgb),var(--bs-border-opacity))!important;
+        }
+        .slider-group { margin-bottom: 24px; }
+        .slider-group .slider-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #171717;
+            margin-bottom: 6px;
+        }
+        .slider-row { display: flex; flex-direction: column; gap: 6px; }
+        .calculator-section .input-inline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .slider-value-block {
+            width: 88px;
+            text-align: right;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .slider-value-block .slider-value-main {
+            font-size: 15px;
+            font-weight: 600;
+            color: #171717;
+            display: block;
+        }
+        .slider-value-block .slider-value-sub,
+        .calculator-section .calc-muted { font-size: 13px; color: #666; display: block; }
+        .calculator-section .range,
+        .calculator-section .slider-input {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: #efefef;
+            outline: none;
+            border: 1px solid #0D3256;
+        }
+        .calculator-section .range::-webkit-slider-thumb,
+        .calculator-section .slider-input::-webkit-slider-thumb {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            background: #059669;
+            border: 3px solid #ffffff;
+            box-shadow: 0 4px 18px rgba(5, 150, 105, 0.35);
+            cursor: pointer;
+        }
+        .calculator-section .range::-moz-range-thumb,
+        .calculator-section .slider-input::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            background: #059669;
+            border: 3px solid #ffffff;
+            box-shadow: 0 4px 18px rgba(5, 150, 105, 0.35);
+            cursor: pointer;
+        }
+        .calculator-section .form-group { margin-bottom: 24px; }
+        .calculator-section .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #171717;
+            margin-bottom: 8px;
+        }
+        .calculator-section .form-input {
+            width: 100%;
+            height: 48px;
+            padding: 12px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 15px;
+            color: #374151;
+            background: #fff;
+            box-sizing: border-box;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+        .calculator-section select.form-input {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+        .gender-selection { display: flex; gap: 8px; margin-bottom: 24px; }
+        .gender-btn {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            color: #171717;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .gender-btn.active {
+            background: #ecfdf5;
+            border-color: #059669;
+            color: #059669;
+        }
+        .calculate-button {
+            width: 100%;
+            padding: 16px 24px;
+            background: linear-gradient(to right, #10b981, #059669);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+            transition: all 0.3s ease;
+        }
+        .calculate-button:active { transform: scale(0.98); }
+        /* Transformation timeline (ref: consultation-499_v2) */
+        .transformation-timeline-section {
+            margin-top: 32px;
+            padding: 0;
+            background: transparent;
+            display: none;
+        }
+        .transformation-timeline-section.active { display: block; }
+        .timeline-header { text-align: center; margin-bottom: 24px; }
+        .timeline-heading { font-size: 24px; font-weight: 700; color: #059669; margin: 0; line-height: 1.2; }
+        .timeline-key-goals {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 24px;
+            padding: 20px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .timeline-goal-item { text-align: center; flex: 1; }
+        .timeline-goal-value { font-size: 36px; font-weight: 700; color: #059669; display: block; margin-bottom: 6px; line-height: 1; }
+        .timeline-goal-label { font-size: 13px; color: #171717; font-weight: 600; }
+        .timeline-divider { width: 1px; height: 50px; background: #d1d5db; margin: 0 16px; }
+        .timeline-metrics { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+        .timeline-metric-card {
+            flex: 1;
+            min-width: 100px;
+            background: #fff;
+            border: 1px solid #059669;
+            border-radius: 8px;
+            padding: 16px 12px;
+            text-align: center;
+        }
+        .timeline-metric-label { font-size: 13px; color: #171717; margin-bottom: 10px; font-weight: 600; }
+        .timeline-metric-value { font-size: 24px; font-weight: 700; color: #059669; display: block; margin-bottom: 4px; line-height: 1.2; }
+        .timeline-metric-sub { font-size: 12px; color: #525252; font-weight: 500; display: block; }
+
+        /* Result card UI (image style) */
+        .result-card-ui.active { display: block !important; }
+        .result-card-ui {
+            margin-top: 32px;
+            background: #fff;
+            border-radius: 1.5rem;
+            border: 2px solid #a7f3d0;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+        .result-card-inner { padding: 0; }
+        .result-metric-card {
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+        }
+        .result-metric-card-green {
+            background: #d1fae5;
+            color: #15803d;
+        }
+        .result-metric-card-green .result-metric-value,
+        .result-metric-card-green .result-metric-label { color: #15803d; }
+        .result-metric-card-orange {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+        .result-metric-card-orange .result-metric-value,
+        .result-metric-card-orange .result-metric-label { color: #c2410c; }
+        .result-metric-value { display: block; margin-bottom: 0.25rem; }
+        .result-metric-label { font-weight: 500; }
+
+        /* Pattern Background */
+        .pattern-bg {
+            background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0);
+            background-size: 30px 30px;
+        }
+
+        /* Image filter: render as white (for icons on dark/green backgrounds) */
+        .img-white {
+            filter: brightness(0) invert(1);
+        }
+
+        /* YouTube Video Section (reference: consultation-499_v2.php) */
+        .video-section .coaches-slider-wrap {
+            position: relative;
+            margin: 0;
+            padding: 0 0.5rem;
+            overflow: hidden;
+        }
+        .video-section .coaches-swiper {
+            overflow: visible;
+        }
+        .video-section .coaches-swiper .swiper-slide {
+            height: auto;
+        }
+        @media (max-width: 991px) {
+            .video-section .coaches-swiper .swiper-slide {
+                width: calc(50% - 6px) !important;
+            }
+        }
+        .video-section .coaches-swiper .swiper-wrapper {
+            display: flex;
+        }
+        .video-section .coach-card {
+            width: 100%;
+            background: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+        .video-section .video-card {
+            padding: 0;
+        }
+        .video-section .video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            overflow: hidden;
+            border-radius: 1rem;
+            background: #000;
+        }
+        .video-section .video-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 1rem;
+        }
+        .video-section .coaches-pagination {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 1rem;
+            position: relative;
+            z-index: 3;
+        }
+        .video-section .coaches-pagination .swiper-pagination-bullet {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ccc;
+            opacity: 1;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .video-section .coaches-pagination .swiper-pagination-bullet-active {
+            background: #059669;
+            width: 20px;
+            border-radius: 3px;
+        }
+
+        /* Footer spacing when mobile sticky CTA is visible */
+        @media (max-width: 768px) {
+            footer.footer-with-sticky-cta {
+                padding-bottom: 6.5rem !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            html {
+                font-size: 14px;
+            }
+            
+            .mobile-sticky-cta {
+                display: block !important;
+            }
+            .hero-price-cut::after {
+                height: 3px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-sticky-cta {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 577px) {
+            #unlimitr-logo{
+                width: 30%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-custom glass-effect">
+        <div class="container">
+                <img src="https://healthclickaway.com/new_cms/uploads/media_files/1767703992_695d05b8088f2.png" alt="Unlimitr Logo" id="unlimitr-logo" width="50" decoding="async">
+            <button class="btn btn-primary-custom btn-sm" onclick="scrollToBooking()">
+                Book Now
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section position-relative">
+        <!-- Background Blobs -->
+        <div class="position-absolute w-100 h-100" style="z-index: -10; overflow: hidden;">
+            <div class="bg-blob bg-blob-emerald float"></div>
+            <div class="bg-blob bg-blob-orange float"></div>
+        </div>
+
+        <div class="container">
+            <!-- 5-min offer timer: full width on all devices (above hero row) -->
+            <div id="offerTimerWrap" class="mb-3 offer-timer-wrap" style="display: none;">
+                <div class="offer-timer-inner d-flex align-items-center justify-content-center gap-2 bg-opacity-25 border px-5 py-4 rounded" style="border-color: #0b920b !important; background: linear-gradient(to bottom right, #d1fae5, #a7f3d0) !important;">
+                    <i class="bi bi-clock-fill text-warning"></i>
+                    <span class="fs-5 fw-bold text-dark text-center">Hurry! Your exclusive offer expires in <span id="offerTimerDisplay">05:00</span> minutes</span>
+                </div>
+            </div>
+
+            <div class="row g-5 align-items-center">
+                <!-- Left Column -->
+                <div class="col-lg-6 animate-in">
+                    <!-- Badge -->
+                    <div class="d-inline-flex align-items-center gap-2 bg-white border border-success px-3 py-2 rounded-pill shadow-sm mb-4">
+                        <i class="bi bi-award text-success"></i>
+                        <span class="small fw-semibold text-neutral-700">India's #1 360° Health Assessment</span>
+                    </div>
+
+                    <!-- Headline -->
+                    <h1 class="font-display fw-bold display-4 text-neutral-900 mb-3">
+                        Stop Guessing Why You
+                        <span class="d-block gradient-text mt-2">Aren't Losing Weight</span>
+                    </h1>
+                    <p class="fs-5 text-neutral-600 mb-4">
+                         Start Your Transformation With a Science Backed 360° Health Assessment
+                    </p>
+
+                    <!-- Value Proposition Box -->
+                    <div class="bg-gradient-green rounded-3xl p-4 mb-4" style="border: 1px solid #0b920b;">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <div class="small fw-medium text-neutral-600 mb-1">Complete Package Worth</div>
+                                <div class="display-6 font-display fw-bold text-blue-400 text-decoration-line-through">$150</div>
+                            </div>
+                            <div class="bg-gradient-to-r from-orange-500 to-red-500 text-white px-3 py-2 rounded-pill" style="background: linear-gradient(to right, #10b981, #0b920b);">
+                                <div class="small fw-bold" id="heroDiscountPercent">70% OFF</div>
+                            </div>
+                        </div>
+                        <div class="pt-3" style="border-top: 1px solid #0b920b;">
+                            <div class="small fw-medium text-neutral-600 mb-2">Special Offer - Pay Only</div>
+                            <div class="d-flex align-items-baseline gap-2 mb-3">
+                                <span id="heroPayPrice" class="display-3 font-display fw-bold gradient-text">$99</span>
+                                <span class="small text-neutral-500">*Refundable</span>
+                            </div>
+                            <div class="small fw-semibold" style="color: #0D3256;" id="heroSaveText">
+                                💰 Save $51 • Limited Time Offer
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <button class="btn btn-primary-custom d-inline-flex align-items-center gap-2 mb-3" onclick="scrollToBooking()">
+                        Book Your Assessment Now
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                    <!-- Social Proof (dynamic count) -->
+                    <div class="d-flex align-items-center gap-2 small text-neutral-600">
+                        <div class="d-flex">
+                            <img src="https://unlimitr.com/img/users.png" alt="Users Worldwide" width="60" loading="lazy" decoding="async">
+                        </div>
+                        <span class="fw-medium"><span id="bookingCountNumber">247</span> people booked today</span>
+                    </div>
+                </div>
+
+                <!-- Right Column - Image -->
+                <div class="col-lg-6 scale-in" style="animation-delay: 0.2s;">
+                    <div class="position-relative">
+                        <div class="rounded-3xl overflow-hidden shadow-lg" style="aspect-ratio: 4/5;">
+                            <img src="https://healthclickaway.com/new_cms/uploads/media_files/1767700293_695cf745a97af.jpeg" 
+                                 alt="Weight Loss Success" 
+                                 width="600" height="750"
+                                 fetchpriority="high" decoding="async"
+                                 class="w-100 h-100" 
+                                 style="object-fit: cover;">
+                        </div>
+
+                        <!-- Floating Stat Card 1 -->
+                        <div class="position-absolute bg-white rounded-2xl p-3 shadow float" style="bottom: -1.5rem; left: -1.5rem;">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="stat-icon">
+                                    <i class="bi bi-people-fill"></i>
+                                </div>
+                                <div>
+                                    <div class="fs-4 fw-bold text-neutral-900">102K+</div>
+                                    <div class="small text-neutral-600">Happy Users</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Stat Card 2 (dynamic rating) -->
+                        <div class="position-absolute bg-white rounded-2xl p-3 shadow float" style="top: -1.5rem; right: -1.5rem; animation-delay: 1s;">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="stat-icon" style="background: linear-gradient(to bottom right, #f97316, #ef4444);">
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <div>
+                                    <div class="fs-4 fw-bold text-neutral-900 dynamic-rating">4.8/5</div>
+                                    <div class="small text-neutral-600">Rating</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="row mt-5 animate-in" style="animation-delay: 0.4s;">
+                <div class="col-12 text-center mb-4">
+                    <p class="small fw-medium text-neutral-500 text-uppercase">Trusted by</p>
+                    <div class="text-center">
+                        <div class="fs-4 fw-bold text-neutral-900">40+</div>
+                        <div class="small text-neutral-600">Countries</div>
+                    </div>
+                </div>
+                <div class="col-12 d-flex flex-wrap justify-content-center align-items-center gap-4">
+                    <a href="#" title="">
+                        <img src="https://unlimitr.com/img/google-str.svg" alt="Google Play" width="120" height="40" loading="lazy" decoding="async" style="height:auto;">
+                    </a>
+                    <a href="#" title="">
+                        <img src="https://healthclickaway.com/new_cms/uploads/media_files/1769689661_697b523dd5bfa.png" alt="AWS" width="100" height="40" loading="lazy" decoding="async" style="height:auto;">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Package Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="d-inline-block bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill small fw-semibold mb-3">
+                    Package Details
+                </div>
+                <h2 class="font-display fw-bold display-5 text-neutral-900 mb-3">
+                    What's Included in Your
+                    <span class="d-block gradient-text">$150 Package</span>
+                </h2>
+                <p class="fs-5 text-neutral-600 mx-auto" style="max-width: 42rem;">
+                    Everything you need to kickstart your transformation journey
+                </p>
+            </div>
+
+            <!-- Package Cards (services-grid: same content as consultation-499_v2.php) -->
+            <div class="row g-4 mb-5 services-grid" style="max-width: 80rem; margin: 0 auto;">
+                <div class="col-12 col-md-4">
+                    <div class="card-hover bg-white border border-neutral-200 rounded-3xl p-4 text-center h-100">
+                        <div class="mx-auto mb-4 d-flex align-items-center justify-content-center bg-transparent">
+                            <img style="background-color: #0b920b; border-radius: 0.75rem;" src="https://dev.unlimitr.com/img/detailed_lifestyle_audit.svg" alt="Detailed Lifestyle Audit" width="64" height="64" loading="lazy" decoding="async">
+                        </div>
+                        <h3 class="fw-bold fs-5 text-neutral-900 mb-2">Detailed Lifestyle Audit</h3>
+                        <div class="pt-3 border-top border-neutral-200">
+                            <span class="fs-4 fw-bold gradient-text">$20</span>
+                            <span class="small text-neutral-500 ms-1">value</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="card-hover bg-white border border-neutral-200 rounded-3xl p-4 text-center h-100">
+                        <div class="mx-auto mb-4 d-flex align-items-center justify-content-center bg-transparent">
+                            <img style="background-color: #0b920b; border-radius: 0.75rem;" src="https://dev.unlimitr.com/img/medical_history_assessment.svg" alt="Medical History Assessment" width="64" height="64" loading="lazy" decoding="async">
+                        </div>
+                        <h3 class="fw-bold fs-5 text-neutral-900 mb-2">Medical History Assessment</h3>
+                        <div class="pt-3 border-top border-neutral-200">
+                            <span class="fs-4 fw-bold gradient-text">$20</span>
+                            <span class="small text-neutral-500 ms-1">value</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="card-hover bg-white border border-neutral-200 rounded-3xl p-4 text-center h-100">
+                        <div class="mx-auto mb-4 d-flex align-items-center justify-content-center bg-transparent">
+                            <img style="background-color: #0b920b; border-radius: 0.75rem;" src="https://dev.unlimitr.com/img/injury_mobility_screening.svg" alt="Injury & mobility screening" width="64" height="64" loading="lazy" decoding="async">
+                        </div>
+                        <h3 class="fw-bold fs-5 text-neutral-900 mb-2">Injury & Mobility Screening</h3>
+                        <div class="pt-3 border-top border-neutral-200">
+                            <span class="fs-4 fw-bold gradient-text">$20</span>
+                            <span class="small text-neutral-500 ms-1">value</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="card-hover bg-white border border-neutral-200 rounded-3xl p-4 text-center h-100">
+                        <div class="mx-auto mb-4 d-flex align-items-center justify-content-center bg-transparent">
+                            <img style="background-color: #0b920b; border-radius: 0.75rem;" src="https://dev.unlimitr.com/img/1-on-1_expert_strategy_call.svg" alt="1-on-1 Expert Strategy Call" width="64" height="64" loading="lazy" decoding="async">
+                        </div>
+                        <h3 class="fw-bold fs-5 text-neutral-900 mb-2">1-on-1 Expert Strategy Call</h3>
+                        <div class="pt-3 border-top border-neutral-200">
+                            <span class="fs-4 fw-bold gradient-text">$50</span>
+                            <span class="small text-neutral-500 ms-1">value</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="card-hover bg-white border border-neutral-200 rounded-3xl p-4 text-center h-100">
+                        <div class="mx-auto mb-4 d-flex align-items-center justify-content-center bg-transparent">
+                            <img style="background-color: #0b920b; border-radius: 0.75rem;" src="https://dev.unlimitr.com/img/realistic_milestone_mapping.svg" alt="Realistic Milestone Mapping" width="64" height="64" loading="lazy" decoding="async">
+                        </div>
+                        <h3 class="fw-bold fs-5 text-neutral-900 mb-2">Realistic Milestone Mapping</h3>
+                        <div class="pt-3 border-top border-neutral-200">
+                            <span class="fs-4 fw-bold gradient-text">$20</span>
+                            <span class="small text-neutral-500 ms-1">value</span>
+                        </div>
+                    </div>
+                </div>
+                    <div class="col-12 col-md-4">
+                    <div class="card-hover bg-white border border-neutral-200 rounded-3xl p-4 text-center h-100">
+                        <div class="mx-auto mb-4 d-flex align-items-center justify-content-center bg-transparent">
+                            <img style="background-color: #0b920b; border-radius: 0.75rem;" src="https://dev.unlimitr.com/img/action_plan.svg" alt="An Action Plan Designed For Your Lifestyle" width="64" height="64" loading="lazy" decoding="async">
+                        </div>
+                        <h3 class="fw-bold fs-5 text-neutral-900 mb-2">An Action Plan Designed For Your Lifestyle</h3>
+                        <div class="pt-3 border-top border-neutral-200">
+                            <span class="fs-4 fw-bold gradient-text">$20</span>
+                            <span class="small text-neutral-500 ms-1">value</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Calculation -->
+            <div class="bg-gradient-emerald-solid rounded-3xl p-5 text-white text-center mx-auto shadow-lg" style="max-width: 42rem;">
+                <div class="d-flex justify-content-center align-items-center gap-4 flex-wrap mb-4">
+                    <div>
+                        <div class="small opacity-75 mb-1">Total Value</div>
+                        <div class="display-5 font-display fw-bold">$150</div>
+                    </div>
+                    <div class="display-6">→</div>
+                    <div>
+                        <div class="small opacity-75 mb-1">You Pay</div>
+                        <div id="packageTotalPrice" class="display-4 font-display fw-bold">$99</div>
+                    </div>
+                </div>
+                <div class="d-inline-block bg-white bg-opacity-25 rounded-2xl px-4 py-2" style="backdrop-filter: blur(10px);">
+                    <div class="fs-5 fw-bold" id="packageSaveText">Save $51 (70% OFF)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- YouTube Video Section (reference: consultation-499_v2.php) -->
+    <section class="py-5 bg-neutral-50 video-section">
+        <div class="container">
+            <div class="text-center mb-4">
+                <!-- <div class="d-inline-block bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill small fw-semibold mb-3">
+                    Success Stories
+                </div> -->
+                <!-- <h2 class="font-display fw-bold display-5 text-neutral-900 mb-2">
+                    Real <span class="gradient-text">Transformations</span>
+                </h2>
+                <p class="fs-5 text-neutral-600 mx-auto" style="max-width: 42rem;">
+                    Watch how others achieved their goals with Unlimitr
+                </p> -->
+            </div>
+            <div class="coaches-slider-wrap">
+                <div class="swiper coaches-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="coach-card video-card">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/GZt0e166TC0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="video-iframe" title="Transformation video 1"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="coach-card video-card">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/_Ly9BZS5FWA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="video-iframe" title="Transformation video 2"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="coach-card video-card">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/aqARAXdytyA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="video-iframe" title="Transformation video 3"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="coach-card video-card">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/miOZsRkpcB4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="video-iframe" title="Transformation video 4"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="coach-card video-card">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/ASP_SWzkOyI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="video-iframe" title="Transformation video 5"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="coach-card video-card">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/hYBHbXQUL6M" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="video-iframe" title="Transformation video 6"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="coach-card video-card">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/OaFr5kGHbwY" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="video-iframe" title="Transformation video 7"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="coaches-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section (dynamic users, rating, coaches) -->
+    <section class="py-5 bg-neutral-50">
+        <div class="container">
+            <div class="row g-4 text-center" style="max-width: 80rem; margin: 0 auto;">
+                <div class="col-6 col-lg-3">
+                    <div class="stat-icon mx-auto mb-3">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <div class="display-6 font-display fw-bold text-neutral-900 mb-1"><span class="dynamic-users">102,400+</span></div>
+                    <div class="small text-neutral-600">Users Worldwide</div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-icon mx-auto mb-3">
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <div class="display-6 font-display fw-bold text-neutral-900 mb-1"><span class="dynamic-rating">4.8/5</span></div>
+                    <div class="small text-neutral-600">App Rating</div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-icon mx-auto mb-3">
+                        <i class="bi bi-award-fill"></i>
+                    </div>
+                    <div class="display-6 font-display fw-bold text-neutral-900 mb-1"><span class="dynamic-coaches">7,100+</span></div>
+                    <div class="small text-neutral-600">Expert Coaches</div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-icon mx-auto mb-3">
+                        <i class="bi bi-stars"></i>
+                    </div>
+                    <div class="display-6 font-display fw-bold text-neutral-900 mb-1">40+</div>
+                    <div class="small text-neutral-600">Countries</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="font-display fw-bold display-5 text-neutral-900 mb-3">
+                    Why Choose <span class="">Unlimitr</span>
+                </h2>
+                <p class="fs-5 text-neutral-600 mx-auto" style="max-width: 42rem;">
+                    A lifestyle-first approach designed for sustainable results
+                </p>
+            </div>
+
+            <div class="row g-4" style="max-width: 80rem; margin: 0 auto;">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-hover bg-neutral-50 border border-neutral-200 rounded-2xl p-4">
+                        <div class="stat-icon mb-3" style="width: 3rem; height: 3rem;">
+                            <i class="bi bi-check-lg"></i>
+                        </div>
+                        <h3 class="fw-bold fs-6 text-neutral-900 mb-2">Culture-Based Diet Plans</h3>
+                        <p class="text-neutral-600 small">Tailored to Indian food habits</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-hover bg-neutral-50 border border-neutral-200 rounded-2xl p-4">
+                        <div class="stat-icon mb-3" style="width: 3rem; height: 3rem;">
+                            <i class="bi bi-stars"></i>
+                        </div>
+                        <h3 class="fw-bold fs-6 text-neutral-900 mb-2">Up to 16 Live Sessions</h3>
+                        <p class="text-neutral-600 small">Personal guidance from experts</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-hover bg-neutral-50 border border-neutral-200 rounded-2xl p-4">
+                        <div class="stat-icon mb-3" style="width: 3rem; height: 3rem;">
+                            <i class="bi bi-chat-dots-fill"></i>
+                        </div>
+                        <h3 class="fw-bold fs-6 text-neutral-900 mb-2">24/7 Support</h3>
+                        <p class="text-neutral-600 small">Always there when you need us</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-hover bg-neutral-50 border border-neutral-200 rounded-2xl p-4">
+                        <div class="stat-icon mb-3" style="width: 3rem; height: 3rem;">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                        </div>
+                        <h3 class="fw-bold fs-6 text-neutral-900 mb-2">Dual-Coach Support</h3>
+                        <p class="text-neutral-600 small">Nutritionist + Fitness Coach</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (7 FAQs from consultation-499_v2) -->
+    <section class="py-5 bg-neutral-50">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="font-display fw-bold display-5 text-neutral-900 mb-3">
+                    Common <span class="gradient-text">Questions</span>
+                </h2>
+            </div>
+
+            <div class="mx-auto" style="max-width: 48rem;">
+                <div class="mb-3">
+                    <button class="faq-btn d-flex justify-content-between align-items-center" onclick="toggleFaq(0)">
+                        <span class="fw-bold text-neutral-900">Will my money be refundable or adjustable?</span>
+                        <div class="faq-icon" id="faq-icon-0">+</div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-0">
+                        <p class="text-neutral-600 mb-0">Either. If you wish to continue with the plan, your initial payment will be adjusted against the price of the plan. If, however, you wish for it to be refunded, kindly write a mail to support@healthclickaway.com and we will refund your money 100%, no questions asked.</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <button class="faq-btn d-flex justify-content-between align-items-center" onclick="toggleFaq(1)">
+                        <span class="fw-bold text-neutral-900">I have a busy schedule. Will this actually work?</span>
+                        <div class="faq-icon" id="faq-icon-1">+</div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-1">
+                        <p class="text-neutral-600 mb-0">Yes. We create diet and fitness routines that take as little as 15-30 minutes a day. You won't need a gym or fancy setup.</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <button class="faq-btn d-flex justify-content-between align-items-center" onclick="toggleFaq(2)">
+                        <span class="fw-bold text-neutral-900">I've tried everything. What makes this different?</span>
+                        <div class="faq-icon" id="faq-icon-2">+</div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-2">
+                        <p class="text-neutral-600 mb-0">We don't just give a diet — we offer daily support, expert guidance, and a system that works long-term.</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <button class="faq-btn d-flex justify-content-between align-items-center" onclick="toggleFaq(3)">
+                        <span class="fw-bold text-neutral-900">Will I have to give up all my favorite foods?</span>
+                        <div class="faq-icon" id="faq-icon-3">+</div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-3">
+                        <p class="text-neutral-600 mb-0">Nope! We believe in a balanced diet, you can still enjoy Paranthas, Chaats and all other delicacies, as long as it is in moderation.</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <button class="faq-btn d-flex justify-content-between align-items-center" onclick="toggleFaq(4)">
+                        <span class="fw-bold text-neutral-900">Is this only for people with major weight issues?</span>
+                        <div class="faq-icon" id="faq-icon-4">+</div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-4">
+                        <p class="text-neutral-600 mb-0">No. Whether you want to lose 5kg or 25kg, get fitter, or manage a health condition, we personalize it for you.</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <button class="faq-btn d-flex justify-content-between align-items-center" onclick="toggleFaq(5)">
+                        <span class="fw-bold text-neutral-900">Do I need to join a gym or buy supplements?</span>
+                        <div class="faq-icon" id="faq-icon-5">+</div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-5">
+                        <p class="text-neutral-600 mb-0">Not at all. Our workouts are home-based, and we don't promote pills or powders.</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <button class="faq-btn d-flex justify-content-between align-items-center" onclick="toggleFaq(6)">
+                        <span class="fw-bold text-neutral-900">What if I fall off track?</span>
+                        <div class="faq-icon" id="faq-icon-6">+</div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-6">
+                        <p class="text-neutral-600 mb-0">That's why we have coaches. They'll help you bounce back, guilt-free.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transformation Calculator (enhanced: sliders, age, gender, validation) -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="font-display fw-bold display-5 text-neutral-900 mb-3">
+                    How Long Will <span class="gradient-text">Your Transformation</span> Take?
+                </h2>
+                <p class="fs-5 text-neutral-600 mx-auto" style="max-width: 42rem;">
+                    Calculate your personalized timeline
+                </p>
+            </div>
+
+            <div class="mx-auto calculator-section" style="max-width: 42rem;">
+                <div class="row g-3 mb-4">
+                    <div class="col-4">
+                        <div class="bg-gradient-emerald border border-success rounded-2xl p-3 text-center">
+                            <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
+                                <i class="bi bi-graph-down-arrow text-success"></i>
+                                <div class="fs-5 fw-bold text-neutral-900">-18kg</div>
+                            </div>
+                            <div class="small text-neutral-600">Avg. Weight Loss</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border border-warning rounded-2xl p-3 text-center" style="background:linear-gradient(to bottom right, #ffedd5, #ffc305);">
+                            <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
+                                <i class="bi bi-star-fill" style="color: #f97316;"></i>
+                                <div class="fs-5 fw-bold text-neutral-900 dynamic-rating">4.8/5</div>
+                            </div>
+                            <div class="small text-neutral-600"><span class="dynamic-reviews">12,400+</span> reviews</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="rounded-2xl p-3 text-center border" style="background: linear-gradient(to bottom right, #fae8ff, #ffa1e6);">
+                            <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
+                                <i class="bi bi-award-fill" style="color: #a855f7;"></i>
+                                <div class="fs-5 fw-bold text-neutral-900">#1</div>
+                            </div>
+                            <div class="small text-neutral-600">In India</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <p class="calculator-subheading">Tell us a bit about yourself</p>
+                    <!-- Height -->
+                    <div class="slider-group">
+                        <label class="slider-label">Height</label>
+                        <div class="slider-row">
+                            <div class="input-inline">
+                                <div style="flex: 1;">
+                                    <input type="range" class="range slider-input" id="heightSlider" min="100" max="220" value="165" step="1" />
+                                </div>
+                                <div class="slider-value-block">
+                                    <span class="slider-value-main" id="heightValue">165 cm</span>
+                                    <span class="slider-value-sub calc-muted" id="heightValueInches">65.0 in</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Current Weight -->
+                    <div class="slider-group">
+                        <label class="slider-label">Weight</label>
+                        <div class="slider-row">
+                            <div class="input-inline">
+                                <div style="flex: 1;">
+                                    <input type="range" class="range slider-input" id="weightSlider" min="30" max="200" value="75" step="0.5" />
+                                </div>
+                                <div class="slider-value-block">
+                                    <span class="slider-value-main" id="weightValue">75 kg</span>
+                                    <span class="slider-value-sub calc-muted" id="weightValueLbs">165.3 lb</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Target Weight -->
+                    <div class="slider-group">
+                        <label class="slider-label">Target Weight</label>
+                        <div class="slider-row">
+                            <div class="input-inline">
+                                <div style="flex: 1;">
+                                    <input type="range" class="range slider-input" id="targetWeightSlider" min="30" max="200" value="65" step="0.5" />
+                                </div>
+                                <div class="slider-value-block">
+                                    <span class="slider-value-main" id="targetWeightValue">65 kg</span>
+                                    <span class="slider-value-sub calc-muted" id="targetWeightValueLbs">143.3 lb</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Age -->
+                    <div class="form-group">
+                        <label class="form-label" for="calcAge">Age</label>
+                        <select id="calcAge" class="form-input" required aria-required="true">
+                            <option value="">Select age</option>
+                        </select>
+                    </div>
+                    <!-- Gender -->
+                    <div class="form-group">
+                        <label class="form-label">Gender</label>
+                        <div class="gender-selection">
+                            <button type="button" class="gender-btn active" data-gender="Male">Male</button>
+                            <button type="button" class="gender-btn" data-gender="Female">Female</button>
+                        </div>
+                    </div>
+                    <div class="small text-danger mb-2" id="calculatorError"></div>
+                    <button type="button" class="calculate-button" id="calculateButton" onclick="calculateTransformation()">Calculate My Journey</button>
+
+                    <!-- Transformation Timeline – UI like image, fields as-is -->
+                    <div id="calculatorResult" class="transformation-timeline-section result-card-ui" style="display: none;">
+                        <div class="result-card-inner">
+                            <div class="small fw-semibold text-neutral-600 text-center mb-2">Your Transformation Timeline</div>
+                            <div class="display-4 font-display fw-bold gradient-text text-center mb-2" id="resultMonths">2 Months</div>
+                            <div class="small text-neutral-600 text-center mb-4" id="resultWeeks">(14 weeks to lose 10kg)</div>
+                            <div class="row g-3 mb-4">
+                                <div class="col-6">
+                                    <div class="result-metric-card result-metric-card-green">
+                                        <div class="fs-4 fw-bold result-metric-value" id="resultWeightLoss">-10kg</div>
+                                        <div class="small result-metric-label">Weight to Lose</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="result-metric-card result-metric-card-orange">
+                                        <div class="fs-4 fw-bold result-metric-value" id="resultPerWeek">~0.75kg</div>
+                                        <div class="small result-metric-label">Per Week</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary-custom w-100 d-flex align-items-center justify-content-center gap-2" onclick="scrollToBooking()">
+                                Start Your Journey Now
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <p class="small text-neutral-600 mb-0">* Based on healthy weight loss of 0.5-1kg per week</p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-emerald-solid text-white p-3 rounded-2xl text-center mt-4">
+                    <div class="d-flex justify-content-center gap-2">
+                        <img src="https://dev.unlimitr.com/img/people_booked_in_24hrs.png" alt="Booking people" width="25" height="25" loading="lazy" decoding="async" class="img-white">
+                        <span class="fw-semibold"><span id="bookingCountNumber24h">247</span> people booked their assessment in the last 24 hours</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form (full: OTP, date/time, validation, API submit) -->
+    <section id="booking-form" class="py-5 position-relative overflow-hidden" style="background: linear-gradient(to bottom right, #059669, #10b981);">
+        <div class="position-absolute w-100 h-100 opacity-10 pattern-bg" style="top: 0; left: 0;"></div>
+
+        <div class="container position-relative pb-5 mb-3">
+            <div class="mx-auto" style="max-width: 42rem;">
+                <div class="text-center mb-5">
+                    <div class="d-inline-block px-4 py-2 rounded-pill fw-bold small mb-4 pulse-glow" style="    border: 1px solid #0D3256;
+                    color: black !important;
+                    background-color: white !important;
+                ">
+                        <span id="bookingOfferBadgeText">🔥 Limited Time: 70% OFF</span>
+                    </div>
+                    <h2 class="font-display fw-bold display-5 text-white mb-4">
+                        Ready to Transform?
+                    </h2>
+                    <div class="bg-white bg-opacity-10 border border-white border-opacity-25 rounded-2xl p-4 mb-5" style="backdrop-filter: blur(10px);">
+                        <div class="d-flex justify-content-center align-items-center gap-4 flex-wrap">
+                            <div>
+                                <div class="text-white opacity-75 small mb-1">Worth</div>
+                                <div class="display-6 fw-bold text-white text-decoration-line-through">$150</div>
+                            </div>
+                            <div class="display-6 fw-bold text-white">→</div>
+                            <div>
+                                <div class="text-white opacity-75 small mb-1">Pay Only</div>
+                                <div id="bookingFormPrice" class="display-4 font-display fw-bold text-white">$99</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-lg p-4 p-md-5">
+                    <form id="bookingForm">
+                        <!-- Form-level error summary (shown when validation fails) -->
+                        <div id="bookingFormSummaryError" class="booking-form-summary-error" role="alert" aria-live="polite"></div>
+                        <!-- Hidden UTM / tracking fields (populated from URL or localStorage) -->
+                        <input type="hidden" id="hiddenUTM_source" name="utm_source">
+                        <input type="hidden" id="hiddenUTM_medium" name="utm_medium">
+                        <input type="hidden" id="hiddenUTM_campaign" name="utm_campaign">
+                        <input type="hidden" id="hiddenLandingPage" name="landing_page">
+                        <input type="hidden" id="hiddenReferrer" name="referrer">
+                        <input type="hidden" id="hiddenDevice" name="device_type">
+                        <input type="hidden" id="hiddenFormVersion" name="form_version" value="Weight Loss Form 499">
+                        <div class="mb-4 form-group" data-field="name">
+                            <label class="form-label fw-semibold text-neutral-700" for="bookingName">Full Name *</label>
+                            <input type="text" id="bookingName" name="name" class="form-control form-control-lg rounded-xl border-2" placeholder="Enter your name" aria-required="true">
+                            <div class="small text-danger mt-1 booking-field-error form-error" id="bookingNameError" role="alert"></div>
+                        </div>
+
+                        <div class="mb-4 form-group" data-field="mobile">
+                            <label class="form-label fw-semibold text-neutral-700" for="bookingMobileInput">Mobile Number *</label>
+                            <div class="d-flex gap-2 align-items-stretch">
+                                <div class="d-flex align-items-center rounded-xl border flex-fill border-2 booking-mobile-input-wrap">
+                                    <select id="bookingCountryCode" class="form-select form-select-lg border-0 bg-transparent px-2 text-neutral-700" style="max-width: 5rem;" aria-label="Country code">
+                                        <option value="+91">+91</option>
+                                        <option value="+1">+1</option>
+                                    </select>
+                                    <input type="tel" id="bookingMobileInput" name="mobile_number" class="form-control form-control-lg border-0" placeholder="XXXXXXXXXX" maxlength="10" aria-required="true">
+                                </div>
+                                <button type="button" id="bookingNumVerifyBtn" class="btn btn-success btn-lg px-4 rounded-xl">Verify</button>
+                            </div>
+                            <div class="small text-danger mt-1" id="bookingMobileError"></div>
+                        </div>
+
+                        <div class="mb-4 form-group" data-field="email">
+                            <label class="form-label fw-semibold text-neutral-700" for="bookingEmail">Email (Optional)</label>
+                            <input type="email" id="bookingEmail" class="form-control form-control-lg rounded-xl border-2" placeholder="your.email@example.com">
+                            <div class="small text-danger mt-1 booking-field-error form-error" id="bookingEmailError" role="alert"></div>
+                        </div>
+
+                        <div class="mb-4 form-group" data-field="language">
+                            <label class="form-label fw-semibold text-neutral-700" for="bookingLanguage">Preferred Language *</label>
+                            <select id="bookingLanguage" class="form-select form-select-lg rounded-xl border-2" aria-required="true">
+                                <option value="">Select Language</option>
+                                <option value="en">English</option>
+                                <option value="hi">Hindi</option>
+                                <option value="bn">Bengali</option>
+                                <option value="te">Telugu</option>
+                                <option value="mr">Marathi</option>
+                                <option value="ta">Tamil</option>
+                                <option value="gu">Gujarati</option>
+                                <option value="kn">Kannada</option>
+                                <option value="ml">Malayalam</option>
+                                <option value="pa">Punjabi</option>
+                                <option value="or">Odia</option>
+                                <option value="ur">Urdu</option>
+                            </select>
+                            <div class="small text-danger mt-1 booking-field-error form-error" id="bookingLanguageError" role="alert"></div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6 form-group" data-field="date">
+                                <label class="form-label fw-semibold text-neutral-700">Select Date *</label>
+                                <input type="date" id="bookingDate" class="form-control form-control-lg rounded-xl border-2" min="">
+                                <div class="small text-danger mt-1 booking-field-error form-error" id="bookingDateError" role="alert"></div>
+                            </div>
+                            <div class="col-md-6 form-group" data-field="time">
+                                <label class="form-label fw-semibold text-neutral-700" for="bookingTime">Select Time *</label>
+                                <input type="time" id="bookingTime" class="form-control form-control-lg rounded-xl border-2" aria-required="true">
+                                <div class="small text-danger mt-1 booking-field-error form-error" id="bookingTimeError" role="alert"></div>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="bookingSubmitBtn" class="btn btn-primary-custom w-100 py-3">Book Assessment at $99</button>
+
+                        <div class="bg-success bg-opacity-10 border border-2 border-success rounded-xl p-3 text-center mt-4">
+                            <p class="small fw-semibold mb-0" style="color: #15803d;">
+                                💰 Save $51 • 100% Refundable or Adjustable
+                            </p>
+                        </div>
+
+                        <p class="text-center small text-neutral-500 mt-3 mb-0">
+                            By submitting, you agree to our <a href="https://unlimitr.com/privacy-policy" class="text-neutral-400">Privacy Policy</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- OTP Modal -->
+        <div id="bookingOtpContainer" class="booking-otp-overlay" style="display: none;">
+            <div class="booking-otp-modal">
+                <h3 class="mb-3 text-neutral-900">OTP Verification</h3>
+                <p class="small text-secondary">Enter the OTP sent to – <strong id="bookingShowNum"></strong></p>
+                <div class="booking-pinview">
+                    <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 1">
+                    <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 2">
+                    <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 3">
+                    <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 4">
+                </div>
+                <p class="small text-center mb-2">
+                    <span id="bookingOtpTimer">00:30 Sec</span>
+                    <span id="bookingOtpResend" style="display: none;">Didn't receive? <button type="button" class="btn btn-link p-0 booking-otp-resend-btn">Re-send</button></span>
+                </p>
+                <div class="d-flex gap-2 justify-content-center">
+                    <button type="button" class="btn btn-success booking-otp-verify-btn">Verify</button>
+                    <button type="button" class="btn btn-outline-secondary booking-otp-cancel-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <!-- <footer class="bg-neutral-900 text-white py-5 footer-with-sticky-cta">
+        <div class="container">
+            <div class="d-flex flex-column align-items-center text-center">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <div class="stat-icon" style="width: 2.5rem; height: 2.5rem;">
+                        <span class="fw-bold fs-5">U</span>
+                    </div>
+                    <span class="font-display fw-bold fs-4">Unlimitr</span>
+                </div>
+                <p class="text-neutral-400 mb-4" style="max-width: 28rem;">
+                    India's #1 Weight Loss Platform - Trusted by 100,000+ users worldwide
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-4 small text-neutral-400 mb-4">
+                    <a href="https://unlimitr.com/privacy-policy" class="text-neutral-400 ">Privacy Policy</a>
+                    <a href="https://unlimitr.com/terms-conditions" class="text-neutral-400 ">Terms of Service</a>
+                    <a href="https://unlimitr.com/contact-us" class="text-neutral-400 ">Contact Us</a>
+                </div>
+                <div class="small text-neutral-500">
+                    © 2026 Unlimitr. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer> -->
+
+    <!-- Mobile Sticky CTA (reference: consultation-99.php sticky-cta-bar) -->
+    <div class="mobile-sticky-cta sticky-cta-bar glass-effect" id="stickyCtaBar">
+        <div class="sticky-cta-content">
+            <div class="sticky-cta-left">
+                <svg class="sticky-cta-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M10 5V10L13.5 13.5M18 10C18 14.4183 14.4183 18 10 18C5.58172 18 2 14.4183 2 10C2 5.58172 5.58172 2 10 2C14.4183 2 18 5.58172 18 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <div class="sticky-cta-text">
+                    <p class="sticky-cta-main-text">Book Your 360° Health Assessment</p>
+                    <p class="sticky-cta-sub-text">*100% Refundable or Adjustable</p>
+                </div>
+            </div>
+            <div class="sticky-cta-right">
+                <button type="button" class="sticky-cta-button btn border-0" onclick="scrollToBooking()">
+                    <span id="stickyCtaPrice">Book Now At $99*</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS - defer to reduce main-thread blocking -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <!-- Swiper: loaded lazily when video section is in view (saves ~200KB initial JS) -->
+
+    <script>
+        // Must be available immediately for onclick handlers (no main-thread cost)
+        window.scrollToBooking = function() {
+            var el = document.getElementById('booking-form');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        // FAQ toggle must be global for inline onclick handlers
+        window.toggleFaq = function(index) {
+            var answer = document.getElementById('faq-answer-' + index);
+            var icon = document.getElementById('faq-icon-' + index);
+            document.querySelectorAll('.faq-answer').forEach(function(item, idx) {
+                if (idx !== index) {
+                    item.classList.remove('show');
+                    var i = document.getElementById('faq-icon-' + idx);
+                    if (i) { i.classList.remove('active'); i.textContent = '+'; }
+                }
+            });
+            if (answer && answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                if (icon) { icon.classList.remove('active'); icon.textContent = '+'; }
+            } else if (answer) {
+                answer.classList.add('show');
+                if (icon) { icon.classList.add('active'); icon.textContent = '−'; }
+            }
+        };
+
+        // Run all app logic after load to keep main thread free during LCP/TBT
+        function unlimitrOnLoad() {
+        // Dynamic booking count (today)
+        (function() {
+            function updateBookingCount() {
+                var start = new Date();
+                start.setHours(0, 0, 0, 0);
+                var hours = (Date.now() - start.getTime()) / (1000 * 60 * 60);
+                var seed = 33 + Math.floor(hours) * 35;
+                var el = document.getElementById('bookingCountNumber');
+                var el24 = document.getElementById('bookingCountNumber24h');
+                if (el) el.textContent = seed;
+                if (el24) el24.textContent = seed;
+            }
+            updateBookingCount();
+            setInterval(updateBookingCount, 60000);
+        })();
+
+        // Analytics API: defer until after load to avoid competing with LCP
+        (function() {
+            function runAnalytics() {
+                var API = 'https://healthclickaway.com/user-web-service/V6/utilities/get_analytics';
+                function applyAnalytics(data) {
+                    if (!data || !data.data) return;
+                    var d = data.data;
+                    var rating = (d.totalRating != null) ? (Math.round(parseFloat(d.totalRating) * 10) / 10) + '/5' : '4.8/5';
+                    document.querySelectorAll('.dynamic-rating').forEach(function(el) { el.textContent = rating; });
+                    if (d.totalUserRecord != null) {
+                        var u = parseInt(d.totalUserRecord, 10);
+                        document.querySelectorAll('.dynamic-users').forEach(function(el) { el.textContent = u.toLocaleString() + '+'; });
+                        document.querySelectorAll('.dynamic-reviews').forEach(function(el) { el.textContent = Math.floor(u / 8).toLocaleString() + '+'; });
+                    }
+                    if (d.totalTrainerRecord != null)
+                        document.querySelectorAll('.dynamic-coaches').forEach(function(el) { el.textContent = parseInt(d.totalTrainerRecord, 10).toLocaleString() + '+'; });
+                }
+                fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'is_freshwork_acct_from_script=0' })
+                    .then(function(r) { return r.json(); })
+                    .then(applyAnalytics)
+                    .catch(function() {});
+            }
+            if (document.readyState === 'complete') setTimeout(runAnalytics, 100);
+            else window.addEventListener('load', function() { setTimeout(runAnalytics, 100); });
+        })();
+
+        function scrollToBooking() {
+            document.getElementById('booking-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 5-min offer timer: first visit sets start in localStorage; 2nd/3rd visit use same start; show $49 until expiry then $99
+        (function() {
+            var STORAGE_KEY = 'unlimitr_campaign_timer_start';
+            var DURATION_MS = 5 * 60 * 1000;
+            var timerWrap = null;
+            var timerDisplay = null;
+            var popupTimerDisplay = null;
+            var tickInterval = null;
+
+            window.UNLIMITR_OFFER_STORAGE_KEY = STORAGE_KEY;
+            window.UNLIMITR_OFFER_DURATION_MS = DURATION_MS;
+
+            function getStartTime() {
+                var stored = localStorage.getItem(STORAGE_KEY);
+                if (!stored) {
+                    var now = new Date().toISOString();
+                    localStorage.setItem(STORAGE_KEY, now);
+                    return new Date(now).getTime();
+                }
+                return new Date(stored).getTime();
+            }
+
+            function updateOfferCopy(saveAmount, percent) {
+                var heroDiscount = document.getElementById('heroDiscountPercent');
+                var heroSave = document.getElementById('heroSaveText');
+                var packageSave = document.getElementById('packageSaveText');
+                var bookingBadge = document.getElementById('bookingOfferBadgeText');
+                if (heroDiscount) heroDiscount.textContent = percent + '% OFF';
+                if (heroSave) heroSave.textContent = '💰 Save $' + saveAmount + ' • Limited Time Offer';
+                if (packageSave) packageSave.textContent = 'Save $' + saveAmount + ' (' + percent + '% OFF)';
+                if (bookingBadge) bookingBadge.textContent = '🔥 Limited Time: ' + percent + '% OFF';
+            }
+
+            function showPrice299() {
+                window.UNLIMITR_OFFER_ACTIVE = true;
+                var hero = document.getElementById('heroPayPrice');
+                if (hero) {
+                    hero.className = 'd-flex align-items-baseline gap-2';
+                    hero.innerHTML = '<span class="display-3 font-display fw-bold gradient-text hero-price-cut me-2">$99</span><span class="display-3 font-display fw-bold gradient-text">$49</span>';
+                }
+                var pkg = document.getElementById('packageTotalPrice');
+                if (pkg) pkg.innerHTML = '<span class="text-decoration-line-through opacity-75 me-1">$99</span> <span>$49</span>';
+                var bf = document.getElementById('bookingFormPrice');
+                if (bf) bf.innerHTML = '<span class="text-decoration-line-through opacity-75 me-1">$99</span> <span>$49</span>';
+                var btn = document.getElementById('bookingSubmitBtn');
+                if (btn) btn.innerHTML = 'Book Assessment at <span class="text-decoration-line-through opacity-75">$99</span> $49';
+                var sticky = document.getElementById('stickyCtaPrice');
+                if (sticky) sticky.innerHTML = 'Book Now At <span class="text-decoration-line-through opacity-75">$99</span> $49*';
+                updateOfferCopy(101, 67);
+            }
+
+            function showPrice499() {
+                window.UNLIMITR_OFFER_ACTIVE = false;
+                var hero = document.getElementById('heroPayPrice');
+                if (hero) { hero.innerHTML = '$99'; hero.className = 'display-3 font-display fw-bold gradient-text'; }
+                var pkg = document.getElementById('packageTotalPrice');
+                if (pkg) { pkg.innerHTML = '$99'; pkg.className = 'display-4 font-display fw-bold'; }
+                var bf = document.getElementById('bookingFormPrice');
+                if (bf) { bf.innerHTML = '$99'; bf.className = 'display-4 font-display fw-bold text-white'; }
+                var btn = document.getElementById('bookingSubmitBtn');
+                if (btn) btn.textContent = 'Book Assessment at $99';
+                var sticky = document.getElementById('stickyCtaPrice');
+                if (sticky) sticky.textContent = 'Book Now At $99*';
+                updateOfferCopy(51, 34);
+            }
+
+            function tick() {
+                timerWrap = document.getElementById('offerTimerWrap');
+                timerDisplay = document.getElementById('offerTimerDisplay');
+                popupTimerDisplay = document.getElementById('fomoOfferTimerDisplay');
+                var start = getStartTime();
+                var end = start + DURATION_MS;
+                var remaining = end - Date.now();
+
+                if (remaining <= 0) {
+                    if (tickInterval) clearInterval(tickInterval);
+                    tickInterval = null;
+                    if (timerWrap) timerWrap.style.display = 'none';
+                    if (timerDisplay) timerDisplay.textContent = '00:00';
+                    if (popupTimerDisplay) popupTimerDisplay.textContent = '00:00';
+                    window.UNLIMITR_OFFER_REMAINING = 0;
+                    window.UNLIMITR_OFFER_EXPIRED = true;
+                    showPrice499();
+                    return;
+                }
+
+                if (timerWrap) timerWrap.style.display = 'block';
+                showPrice299();
+                var m = Math.floor(remaining / 60000);
+                var s = Math.floor((remaining % 60000) / 1000);
+                window.UNLIMITR_OFFER_REMAINING = remaining;
+                window.UNLIMITR_OFFER_EXPIRED = false;
+                var display = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+                if (timerDisplay) timerDisplay.textContent = display;
+                if (popupTimerDisplay) popupTimerDisplay.textContent = display;
+            }
+
+            function initTimer() {
+                tick();
+                if (tickInterval) clearInterval(tickInterval);
+                var start = getStartTime();
+                var end = start + DURATION_MS;
+                if (end - Date.now() > 0) tickInterval = setInterval(tick, 1000);
+            }
+
+            initTimer();
+        })();
+
+        // FOMO popup: show immediately on page load (once per session)
+        (function() {
+            var POPUP_KEY = 'unlimitr_fomo_popup_shown';
+            var overlay = document.getElementById('fomoOfferOverlay');
+            var closeBtn = document.getElementById('fomoOfferClose');
+            var availBtn = document.getElementById('fomoAvailBtn');
+
+            function getRemainingMs() {
+                if (typeof window.UNLIMITR_OFFER_REMAINING === 'number') return window.UNLIMITR_OFFER_REMAINING;
+                var key = window.UNLIMITR_OFFER_STORAGE_KEY || 'unlimitr_campaign_timer_start';
+                var duration = window.UNLIMITR_OFFER_DURATION_MS || (5 * 60 * 1000);
+                var stored = localStorage.getItem(key);
+                if (!stored) return duration;
+                var start = new Date(stored).getTime();
+                return (start + duration) - Date.now();
+            }
+
+            function showPopup() {
+                if (!overlay) return;
+                var remaining = getRemainingMs();
+                if (remaining <= 0 || window.UNLIMITR_OFFER_EXPIRED) return;
+                overlay.style.display = 'flex';
+            }
+
+            function hidePopup() {
+                if (!overlay) return;
+                overlay.style.display = 'none';
+            }
+
+            if (!sessionStorage.getItem(POPUP_KEY)) {
+                sessionStorage.setItem(POPUP_KEY, '1');
+                showPopup();
+            }
+
+            if (overlay) {
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === overlay) hidePopup();
+                });
+            }
+            if (closeBtn) closeBtn.addEventListener('click', hidePopup);
+            if (availBtn) {
+                availBtn.addEventListener('click', function() {
+                    hidePopup();
+                    if (typeof scrollToBooking === 'function') scrollToBooking();
+                });
+            }
+        })();
+
+        // Coaches / Video Swiper: lazy-load script only when video section is in view
+        (function() {
+            var swiperLoaded = false;
+            var swiperInited = false;
+            function initCoachesSwiper() {
+                if (typeof Swiper === 'undefined') return;
+                var el = document.querySelector('.coaches-swiper');
+                if (!el || el.swiper) return;
+                swiperInited = true;
+                new Swiper('.coaches-swiper', {
+                    loop: false,
+                    speed: 600,
+                    slidesPerView: 2,
+                    spaceBetween: 12,
+                    allowTouchMove: true,
+                    grabCursor: true,
+                    pagination: {
+                        el: '.coaches-pagination',
+                        clickable: true,
+                        bulletClass: 'swiper-pagination-bullet',
+                        bulletActiveClass: 'swiper-pagination-bullet-active'
+                    },
+                    breakpoints: {
+                        0: { slidesPerView: 2, spaceBetween: 12 },
+                        480: { slidesPerView: 2, spaceBetween: 12 },
+                        768: { slidesPerView: 2, spaceBetween: 16 },
+                        992: { slidesPerView: 4, spaceBetween: 20 }
+                    }
+                });
+            }
+            function loadSwiperAndInit() {
+                if (swiperInited) return;
+                if (typeof Swiper !== 'undefined') { initCoachesSwiper(); return; }
+                if (!swiperLoaded) {
+                    swiperLoaded = true;
+                    var s = document.createElement('script');
+                    s.src = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js';
+                    s.async = true;
+                    s.onload = function() { initCoachesSwiper(); };
+                    document.body.appendChild(s);
+                } else {
+                    setTimeout(loadSwiperAndInit, 50);
+                }
+            }
+            var section = document.querySelector('.video-section');
+            if (section && 'IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function(entries) {
+                    if (entries[0].isIntersecting) { loadSwiperAndInit(); io.disconnect(); }
+                }, { rootMargin: '100px' });
+                io.observe(section);
+            } else {
+                loadSwiperAndInit();
+            }
+        })();
+
+        function toggleFaq(index) {
+            var answer = document.getElementById('faq-answer-' + index);
+            var icon = document.getElementById('faq-icon-' + index);
+            document.querySelectorAll('.faq-answer').forEach(function(item, idx) {
+                if (idx !== index) {
+                    item.classList.remove('show');
+                    var i = document.getElementById('faq-icon-' + idx);
+                    if (i) { i.classList.remove('active'); i.textContent = '+'; }
+                }
+            });
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                icon.classList.remove('active');
+                icon.textContent = '+';
+            } else {
+                answer.classList.add('show');
+                icon.classList.add('active');
+                icon.textContent = '−';
+            }
+        }
+
+        // Slider live updates (cm/in, kg/lb) – ref consultation-499_v2
+        (function() {
+            function cmToInches(cm) { return (cm / 2.54).toFixed(1); }
+            function kgToLbs(kg) { return (kg * 2.205).toFixed(1); }
+            var heightSlider = document.getElementById('heightSlider');
+            var heightValue = document.getElementById('heightValue');
+            var heightValueInches = document.getElementById('heightValueInches');
+            if (heightSlider && heightValue && heightValueInches) {
+                heightSlider.addEventListener('input', function() {
+                    var cm = parseFloat(this.value);
+                    heightValue.textContent = cm + ' cm';
+                    heightValueInches.textContent = cmToInches(cm) + ' in';
+                });
+            }
+            var weightSlider = document.getElementById('weightSlider');
+            var weightValue = document.getElementById('weightValue');
+            var weightValueLbs = document.getElementById('weightValueLbs');
+            if (weightSlider && weightValue && weightValueLbs) {
+                weightSlider.addEventListener('input', function() {
+                    var kg = parseFloat(this.value);
+                    weightValue.textContent = kg + ' kg';
+                    weightValueLbs.textContent = kgToLbs(kg) + ' lb';
+                });
+            }
+            var targetWeightSlider = document.getElementById('targetWeightSlider');
+            var targetWeightValue = document.getElementById('targetWeightValue');
+            var targetWeightValueLbs = document.getElementById('targetWeightValueLbs');
+            if (targetWeightSlider && targetWeightValue && targetWeightValueLbs) {
+                targetWeightSlider.addEventListener('input', function() {
+                    var kg = parseFloat(this.value);
+                    targetWeightValue.textContent = kg + ' kg';
+                    targetWeightValueLbs.textContent = kgToLbs(kg) + ' lb';
+                });
+            }
+        })();
+
+        // Age dropdown 18-60
+        (function() {
+            var sel = document.getElementById('calcAge');
+            if (!sel) return;
+            for (var i = 18; i <= 60; i++) {
+                var opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = i + ' years';
+                sel.appendChild(opt);
+            }
+        })();
+
+        // Gender buttons
+        document.querySelectorAll('.gender-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.gender-btn').forEach(function(b) { b.classList.remove('active'); });
+                this.classList.add('active');
+            });
+        });
+
+        function calculateTransformation() {
+            var heightSlider = document.getElementById('heightSlider');
+            var weightSlider = document.getElementById('weightSlider');
+            var targetWeightSlider = document.getElementById('targetWeightSlider');
+            var height = heightSlider ? parseFloat(heightSlider.value) || 0 : 0;
+            var current = weightSlider ? parseFloat(weightSlider.value) || 0 : 0;
+            var target = targetWeightSlider ? parseFloat(targetWeightSlider.value) || 0 : 0;
+            var ageSel = document.getElementById('calcAge');
+            var age = ageSel && ageSel.value ? parseInt(ageSel.value, 10) : 0;
+            var errEl = document.getElementById('calculatorError');
+            var resEl = document.getElementById('calculatorResult');
+            if (errEl) errEl.textContent = '';
+            if (resEl) {
+                resEl.classList.remove('active');
+                resEl.style.display = 'none';
+            }
+            if (!age || age < 18 || age > 60) {
+                if (errEl) errEl.textContent = 'Please select your age.';
+                return;
+            }
+            if (current <= target) {
+                if (errEl) errEl.textContent = 'Target weight must be less than current weight.';
+                return;
+            }
+            if (height < 100 || height > 220 || current < 30 || current > 200 || target < 30 || target > 200) {
+                if (errEl) errEl.textContent = 'Please enter valid height and weight ranges.';
+                return;
+            }
+            var weightToLose = current - target;
+            var weeksNeeded = Math.max(1, Math.ceil(weightToLose / 0.75));
+            var monthsNeeded = Math.ceil(weeksNeeded / 4);
+            var perWeek = (weightToLose / weeksNeeded).toFixed(2);
+            var heightM = height / 100;
+            var currentBmi = (current / (heightM * heightM)).toFixed(1);
+            var targetBmi = (target / (heightM * heightM)).toFixed(1);
+            var bmr = 10 * current + 6.25 * height - 5 * age;
+            var dailyCal = Math.round(bmr * 1.2 - 500);
+            var rMonths = document.getElementById('resultMonths');
+            var rWeeks = document.getElementById('resultWeeks');
+            var rWeight = document.getElementById('resultWeightLoss');
+            var rPerWeek = document.getElementById('resultPerWeek');
+            if (rMonths) rMonths.textContent = monthsNeeded + ' Month' + (monthsNeeded === 1 ? '' : 's');
+            if (rWeeks) rWeeks.textContent = '(' + weeksNeeded + ' weeks to lose ' + weightToLose + 'kg)';
+            if (rWeight) rWeight.textContent = '-' + weightToLose + 'kg';
+            if (rPerWeek) rPerWeek.textContent = '~' + perWeek + 'kg';
+            if (resEl) {
+                resEl.classList.add('active');
+                resEl.style.display = 'block';
+                resEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Booking form: OTP, validation, API submit (run after DOM ready so errors show)
+        function initBookingForm() {
+            var DOMAIN_URL = 'https://healthclickaway.com';
+            var API_ENDPOINT = DOMAIN_URL + '/user-web-service/V6/utilities/save_campaign_form_data';
+            var PAYMENT_LINK_499 = 'https://rzp.io/rzp/unlimitr499';
+            var PAYMENT_LINK_299 = 'https://rzp.io/rzp/unlimitr299';
+            function getPaymentLink() { return (window.UNLIMITR_OFFER_ACTIVE === true) ? PAYMENT_LINK_299 : PAYMENT_LINK_499; }
+            function getCountryCode() { var el = document.getElementById('bookingCountryCode'); return (el && el.value) ? el.value : '+91'; }
+            var is_mobileNumber_verify = false;
+            var otpTimer = 30;
+            var otpInterval;
+
+            var bookingForm = document.getElementById('bookingForm');
+            if (!bookingForm) return;
+
+            var dateInputEl = document.getElementById('bookingDate');
+            if (dateInputEl) {
+                var today = new Date();
+                dateInputEl.setAttribute('min', today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0'));
+            }
+
+            var mobileInput = document.getElementById('bookingMobileInput');
+            var verifyBtn = document.getElementById('bookingNumVerifyBtn');
+            var otpContainer = document.getElementById('bookingOtpContainer');
+            var showNum = document.getElementById('bookingShowNum');
+            var timerEl = document.getElementById('bookingOtpTimer');
+            var resendWrap = document.getElementById('bookingOtpResend');
+            var pinviewInputs = document.querySelectorAll('.booking-pinview input');
+
+            function startOtpTimer() {
+                otpTimer = 30;
+                if (timerEl) { timerEl.textContent = '00:30 Sec'; timerEl.style.display = 'inline'; }
+                if (resendWrap) resendWrap.style.display = 'none';
+                clearInterval(otpInterval);
+                otpInterval = setInterval(function() {
+                    otpTimer--;
+                    if (timerEl) timerEl.textContent = '00:' + (otpTimer < 10 ? '0' : '') + otpTimer + ' Sec';
+                    if (otpTimer <= 0) {
+                        clearInterval(otpInterval);
+                        if (timerEl) timerEl.style.display = 'none';
+                        if (resendWrap) resendWrap.style.display = 'inline';
+                    }
+                }, 1000);
+            }
+
+            function sendOtp(n) {
+                var fd = new FormData();
+                fd.append('phone_number', n);
+                return fetch(DOMAIN_URL + '/user-web-service/V6/users/send_otp', { method: 'POST', body: fd }).then(function(r) { return r.json(); });
+            }
+            function verifyOtp(phone, otp) {
+                var fd = new FormData();
+                fd.append('phone_number', phone);
+                fd.append('otp', otp);
+                return fetch(DOMAIN_URL + '/user-web-service/V6/users/verify_otp', { method: 'POST', body: fd }).then(function(r) { return r.json(); });
+            }
+
+            if (verifyBtn) verifyBtn.addEventListener('click', function() {
+                var val = (mobileInput && mobileInput.value) ? mobileInput.value.trim() : '';
+                if (!validatePhone(val)) {
+                    showError('bookingMobileError', 'Enter a valid 10-digit mobile number (numbers only).');
+                    return;
+                }
+                document.body.classList.add('scrollBlock');
+                sendOtp(getCountryCode() + val).then(function(res) {
+                    if (res && res.code === 200) {
+                        hideError('bookingMobileError');
+                        if (showNum) showNum.textContent = getCountryCode() + val;
+                        if (otpContainer) otpContainer.style.display = 'flex';
+                        startOtpTimer();
+                        pinviewInputs.forEach(function(i) { i.value = ''; });
+                        if (pinviewInputs[0]) pinviewInputs[0].focus();
+                    } else {
+                        document.body.classList.remove('scrollBlock');
+                        showError('bookingMobileError', 'Failed to send OTP. Please try again.');
+                    }
+                }).catch(function() {
+                    document.body.classList.remove('scrollBlock');
+                    showError('bookingMobileError', 'Failed to send OTP. Please try again.');
+                });
+            });
+
+            document.querySelectorAll('.booking-otp-cancel-btn').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    if (otpContainer) otpContainer.style.display = 'none';
+                    document.body.classList.remove('scrollBlock');
+                    clearInterval(otpInterval);
+                });
+            });
+            document.querySelectorAll('.booking-otp-verify-btn').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    var otp = Array.prototype.map.call(pinviewInputs, function(i) { return i.value; }).join('');
+                    if (otp.length !== 4) { alert('Enter 4-digit OTP.'); return; }
+                    var phone = showNum ? showNum.textContent : '';
+                    verifyOtp(phone, otp).then(function(r) {
+                        if (r && r.code === 200) {
+                            if (otpContainer) otpContainer.style.display = 'none';
+                            document.body.classList.remove('scrollBlock');
+                            clearInterval(otpInterval);
+                            if (verifyBtn) { verifyBtn.textContent = 'Verified'; verifyBtn.disabled = true; }
+                            is_mobileNumber_verify = true;
+                        } else alert('Verification failed.');
+                    }).catch(function() { alert('Verification failed.'); });
+                });
+            });
+            document.querySelectorAll('.booking-otp-resend-btn').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    var phone = showNum ? showNum.textContent : '';
+                    if (!phone) return;
+                    sendOtp(phone).then(function(r) {
+                        if (r && r.code === 200) {
+                            startOtpTimer();
+                            pinviewInputs.forEach(function(i) { i.value = ''; });
+                            if (pinviewInputs[0]) pinviewInputs[0].focus();
+                        }
+                    });
+                });
+            });
+            pinviewInputs.forEach(function(inp, i, arr) {
+                inp.addEventListener('input', function() {
+                    if (this.value.length >= 1 && arr[i + 1]) arr[i + 1].focus();
+                });
+                inp.addEventListener('keydown', function(e) {
+                    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault();
+                    if (e.key === 'Backspace' && this.value.length === 0 && arr[i - 1]) arr[i - 1].focus();
+                });
+                inp.addEventListener('wheel', function(e) { e.preventDefault(); }, { passive: false });
+            });
+
+            var nameInput = document.getElementById('bookingName');
+            var emailInput = document.getElementById('bookingEmail');
+            var langSelect = document.getElementById('bookingLanguage');
+            var dateInput = document.getElementById('bookingDate');
+            var timeInput = document.getElementById('bookingTime');
+
+            var errorIds = ['bookingNameError', 'bookingMobileError', 'bookingEmailError', 'bookingLanguageError', 'bookingDateError', 'bookingTimeError'];
+            var summaryErrorEl = document.getElementById('bookingFormSummaryError');
+
+            // Same pattern as consultation-99: hideError / showError / hideAllErrors
+            function hideError(id) {
+                var el = document.getElementById(id);
+                if (el) {
+                    el.style.setProperty('display', 'none', 'important');
+                    el.textContent = '';
+                }
+            }
+            function showError(id, msg) {
+                var el = document.getElementById(id);
+                if (el) {
+                    el.style.setProperty('display', 'block', 'important');
+                    el.textContent = msg;
+                }
+            }
+            function hideAllErrors() {
+                errorIds.forEach(function(id) { hideError(id); });
+                if (summaryErrorEl) hideError('bookingFormSummaryError');
+                bookingForm.querySelectorAll('.form-group.has-error').forEach(function(g) { g.classList.remove('has-error'); });
+            }
+            function setFieldError(field, msg) {
+                var errId = 'booking' + (field === 'mobile' ? 'Mobile' : field.charAt(0).toUpperCase() + field.slice(1)) + 'Error';
+                var g = bookingForm.querySelector('.form-group[data-field="' + field + '"]');
+                if (g) g.classList.add('has-error');
+                showError(errId, msg);
+            }
+
+            // Same as consultation-99: validateEmail (optional email – only format when provided)
+            function validateEmail(e) {
+                if (!e) return false;
+                var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+                return re.test(e);
+            }
+            // Same as consultation-99: 10 digits only (lenient – strip non-digits)
+            function validatePhone(raw) {
+                if (!raw) return false;
+                var digits = String(raw).replace(/\D/g, '');
+                return /^\d{10}$/.test(digits);
+            }
+
+            function validateForm() {
+                hideAllErrors();
+                var valid = true;
+
+                // Name: required, 2-50 chars (consultation-99)
+                var name = (nameInput && nameInput.value) ? nameInput.value.trim() : '';
+                if (!name || name.length < 2) {
+                    setFieldError('name', 'Please enter your full name (at least 2 characters).');
+                    valid = false;
+                } else if (name.length > 50) {
+                    setFieldError('name', 'Name must be 50 characters or fewer.');
+                    valid = false;
+                }
+
+                // Mobile: required, 10 digits (consultation-99)
+                var mobRaw = (mobileInput && mobileInput.value) ? String(mobileInput.value).trim() : '';
+                if (!mobRaw) {
+                    setFieldError('mobile', 'Please enter your mobile number.');
+                    valid = false;
+                } else if (!validatePhone(mobRaw)) {
+                    setFieldError('mobile', 'Enter a valid 10-digit mobile number (numbers only).');
+                    valid = false;
+                }
+
+                // Email: optional – if provided, validate format (consultation-99)
+                var email = (emailInput && emailInput.value) ? emailInput.value.trim() : '';
+                if (email && !validateEmail(email)) {
+                    setFieldError('email', 'Please enter a valid email address.');
+                    valid = false;
+                }
+
+                // Language: required (consultation-99 style)
+                var lang = (langSelect && langSelect.value) ? langSelect.value.trim() : '';
+                if (!lang) {
+                    setFieldError('language', 'Please select your preferred language.');
+                    valid = false;
+                }
+
+                // Date: required
+                var date = (dateInput && dateInput.value) ? dateInput.value.trim() : '';
+                if (!date) {
+                    setFieldError('date', 'Please select a date.');
+                    valid = false;
+                }
+
+                // Time: required
+                var time = (timeInput && timeInput.value) ? timeInput.value.trim() : '';
+                if (!time) {
+                    setFieldError('time', 'Please select a time.');
+                    valid = false;
+                }
+
+                if (!valid && summaryErrorEl) {
+                    showError('bookingFormSummaryError', 'Please fix the errors below.');
+                }
+                return valid;
+            }
+
+            // Auto-hide errors when user corrects field (consultation-99 setupAutoHideErrors)
+            function setupAutoHideErrors() {
+                if (nameInput) {
+                    nameInput.addEventListener('input', function() {
+                        var n = nameInput.value.trim();
+                        if (n.length >= 2 && n.length <= 50) hideError('bookingNameError');
+                    });
+                }
+                if (mobileInput) {
+                    mobileInput.addEventListener('input', function() {
+                        if (validatePhone(mobileInput.value)) hideError('bookingMobileError');
+                    });
+                }
+                if (emailInput) {
+                    emailInput.addEventListener('input', function() {
+                        var e = emailInput.value.trim();
+                        if (!e || validateEmail(e)) hideError('bookingEmailError');
+                    });
+                }
+                if (langSelect) {
+                    langSelect.addEventListener('change', function() {
+                        if (langSelect.value) hideError('bookingLanguageError');
+                    });
+                }
+                if (dateInput) {
+                    dateInput.addEventListener('change', function() {
+                        if (dateInput.value) hideError('bookingDateError');
+                    });
+                }
+                if (timeInput) {
+                    timeInput.addEventListener('change', function() {
+                        if (timeInput.value) hideError('bookingTimeError');
+                    });
+                }
+            }
+            setupAutoHideErrors();
+
+            function buildBody() {
+                var phone = (mobileInput && mobileInput.value) ? String(mobileInput.value).trim().replace(/\D/g, '') : '';
+                var emailValue = (emailInput && emailInput.value) ? emailInput.value.trim() : '';
+                if (!emailValue && phone) emailValue = phone + '@gmail.com';
+                var params = new URLSearchParams(window.location.search);
+                var genderBtn = document.querySelector('.gender-btn.active');
+                var gender = (genderBtn && genderBtn.getAttribute('data-gender')) || 'Other';
+                return {
+                    first_name: (nameInput && nameInput.value) ? nameInput.value.trim() : '',
+                    emails: emailValue,
+                    country_code: getCountryCode(),
+                    mobile_number: phone,
+                    cf_gender: gender,
+                    cf_age: 30,
+                    cf_weight: 68,
+                    cf_height: 165,
+                    'cf_preferred_language[]': (langSelect && langSelect.value) ? [langSelect.value.trim()] : [],
+                    landing_page: window.location.href,
+                    cf_lead_source: 'Weight_Loss_499_form',
+                    lead_source_id: '16000610862',
+                    htMatrix: 'Cm',
+                    wtMatrix: 'Kg',
+                    cf_gclid: params.get('gclid') || '',
+                    cf_fbclid: params.get('fbclid') || '',
+                    latest_source: params.get('utm_source') || '',
+                    latest_medium: params.get('utm_medium') || '',
+                    first_campaign: params.get('utm_campaign') || '',
+                    medium: params.get('utm_term') || '',
+                    keyword: params.get('utm_content') || '',
+                    cf_preferred_consultation_day: (dateInput && dateInput.value) ? dateInput.value.trim() : '',
+                    cf_preferred_consultation_time: (timeInput && timeInput.value) ? timeInput.value.trim() : ''
+                };
+            }
+
+            async function submitForm() {
+                var btn = bookingForm.querySelector('button[type="submit"]');
+                var orig = btn ? btn.innerHTML : '';
+                if (btn) { btn.disabled = true; btn.innerHTML = 'Submitting...'; }
+                try {
+                    var body = buildBody();
+                    var fd = new URLSearchParams();
+                    fd.append('is_freshwork_acct_from_script', '0');
+                    Object.keys(body).forEach(function(k) {
+                        var v = body[k];
+                        if (v != null && v !== '') {
+                            if (Array.isArray(v)) v.forEach(function(x) { if (x) fd.append(k, x); });
+                            else fd.append(k, v);
+                        }
+                    });
+                    var resp = await fetch(API_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: fd });
+                    if (resp.ok || (resp.status >= 200 && resp.status < 303)) {
+                        var text = await resp.text();
+                        var data = null;
+                        try { data = JSON.parse(text); } catch (e) {}
+                        var lead_id = (data && data.lead_id) ? data.lead_id : null;
+                        if (btn) btn.innerHTML = 'Redirecting...';
+                        var paymentLink = getPaymentLink();
+                        window.location.href = lead_id ? paymentLink + '?lead_id=' + encodeURIComponent(lead_id) : paymentLink;
+                        return;
+                    }
+                    if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+                    alert('Failed to submit. Try again.');
+                } catch (err) {
+                    if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+                    alert('An error occurred.');
+                }
+            }
+
+            bookingForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                if (!validateForm()) {
+                    if (summaryErrorEl && summaryErrorEl.textContent) {
+                        summaryErrorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                    var first = bookingForm.querySelector('.form-group.has-error');
+                    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    return;
+                }
+                if (!is_mobileNumber_verify) {
+                    setFieldError('mobile', 'Please verify your mobile number first.');
+                    showError('bookingFormSummaryError', 'Please verify your mobile number first.');
+                    summaryErrorEl && summaryErrorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    return;
+                }
+                await submitForm();
+            });
+        }
+        initBookingForm();
+        }
+        if (document.readyState === 'complete') setTimeout(unlimitrOnLoad, 0);
+        else window.addEventListener('load', unlimitrOnLoad);
+    </script>
+
+    <!-- FOMO offer popup -->
+    <div id="fomoOfferOverlay" class="fomo-offer-overlay" role="dialog" aria-modal="true" aria-label="Limited time offer" style="display: none;">
+        <div class="fomo-offer-card">
+            <button type="button" class="fomo-offer-close" id="fomoOfferClose" aria-label="Close offer">×</button>
+            <div class="fomo-offer-badge">
+                <i class="bi bi-lightning-charge-fill"></i>
+                Limited bonus for this visit
+            </div>
+            <div class="fomo-offer-amount">Get extra $20 off</div>
+            <p class="fomo-offer-subtext mt-2 mb-3">
+                Claim your additional discount now before slots fill up.
+            </p>
+            <div class="fw-semibold text-neutral-700 mb-3">
+                Offer ends in <span id="fomoOfferTimerDisplay">05:00</span>
+            </div>
+            <button type="button" class="btn btn-primary-custom w-100 py-3 mb-2" id="fomoAvailBtn">
+                Avail Now
+                <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+            <div class="small text-neutral-500 text-center">
+                Offer reserved for this visit only.
+            </div>
+        </div>
+    </div>
+</body>
+</html>

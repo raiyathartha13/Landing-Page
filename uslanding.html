@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlimitr - Personalized Weight Loss Coaching</title>
+    <meta name="description" content="Get personalized weight loss coaching from experienced health coaches. $49 assessment, fully refundable.">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #fafafa;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Custom Colors */
+        .bg-neutral-50 { background-color: #fafafa; }
+        .bg-neutral-900 { background-color: #171717; }
+        .text-neutral-400 { color: #a3a3a3; }
+        .text-neutral-500 { color: #737373; }
+        .text-neutral-600 { color: #525252; }
+        .text-neutral-700 { color: #404040; }
+        .text-neutral-900 { color: #171717; }
+        .border-neutral-200 { border-color: #e5e5e5; }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(16, 185, 129, 0.6);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .scale-in {
+            animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #059669 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glass Effect */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        #unlimitr-logo {
+            width: 120px;
+            height: auto;
+        }
+
+        /* FOMO offer popup */
+        .fomo-offer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1.5rem;
+        }
+
+        .fomo-offer-card {
+            width: 100%;
+            max-width: 520px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+            animation: fomo-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fomo-offer-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #f5f5f5;
+            color: #1f2937;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .fomo-offer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .fomo-offer-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #059669;
+            line-height: 1.1;
+        }
+
+        .fomo-offer-subtext {
+            color: #4b5563;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fomo-pop {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Card Hover */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Button Primary */
+        .btn-primary-custom {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            background: linear-gradient(to right, #10b981, #059669);
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary-custom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary-custom:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.4);
+            color: white;
+        }
+
+        /* Background Blobs */
+        .bg-blob {
+            position: absolute;
+            width: 384px;
+            height: 384px;
+            border-radius: 50%;
+            mix-blend-mode: multiply;
+            filter: blur(64px);
+            opacity: 0.3;
+        }
+
+        .bg-blob-emerald {
+            background-color: #a7f3d0;
+            top: 0;
+            right: 0;
+        }
+
+        .bg-blob-orange {
+            background-color: #fed7aa;
+            bottom: 0;
+            left: 0;
+            animation-delay: 2s;
+        }
+
+        /* Custom Rounded */
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+
+        /* Gradient Backgrounds */
+        .bg-gradient-emerald {
+            background: linear-gradient(to bottom right, #d1fae5, #a7f3d0);
+        }
+
+        .bg-gradient-orange {
+            background: linear-gradient(to bottom right, #ffedd5, #fecaca);
+        }
+
+        .bg-gradient-emerald-solid {
+            background: linear-gradient(to right, #059669, #10b981);
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1050;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding-top: 8rem;
+            padding-bottom: 4rem;
+            position: relative;
+        }
+
+        /* Offer timer - full width on all devices */
+        #offerTimerWrap.offer-timer-wrap,
+        .offer-timer-wrap {
+            width: 100%;
+            max-width: 100%;
+        }
+        .offer-timer-inner {
+            width: 100%;
+            min-width: 0;
+        }
+
+        /* Stats Icons */
+        .stat-icon {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(to bottom right, #10b981, #059669);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Mobile Sticky CTA */
+        .mobile-sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1040;
+            box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* FAQ Accordion */
+        .faq-btn {
+            width: 100%;
+            text-align: left;
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 0.5rem;
+            transition: box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .faq-btn:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-icon {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background-color: #d1fae5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #059669;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .faq-icon.active {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 1.5rem;
+        }
+
+        .faq-answer.show {
+            max-height: 500px;
+            padding: 0 1.5rem 1.5rem 1.5rem;
+        }
+
+        /* Form Focus */
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25);
+        }
+
+        /* Pattern Background */
+        .pattern-bg {
+            background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0);
+            background-size: 30px 30px;
+        }
+
+        /* Trust Badge */
+        .trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            border: 1px solid #e5e5e5;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            html {
+                font-size: 14px;
+            }
+            
+            .mobile-sticky-cta {
+                display: block !important;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-sticky-cta {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-custom glass-effect">
+        <div class="container">
+            <img src="https://healthclickaway.com/new_cms/uploads/media_files/1767703992_695d05b8088f2.png" alt="Unlimitr Logo" id="unlimitr-logo" width="50" decoding="async">
+            <button class="btn btn-primary-custom btn-sm" onclick="scrollToBooking()">
+                Book Now
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section position-relative">
+        <!-- Background Blobs -->
+        <div class="position-absolute w-100 h-100" style="z-index: -10; overflow: hidden;">
+            <div class="bg-blob bg-blob-emerald float"></div>
+            <div class="bg-blob bg-blob-orange float"></div>
+        </div>
+
+        <div class="container">
+            <!-- 5-min offer timer: full width on all devices (above hero row) -->
+            <div id="offerTimerWrap" class="mb-3 offer-timer-wrap" style="display: none;">
+                <div class="offer-timer-inner d-flex align-items-center justify-content-center gap-2 bg-opacity-25 border px-4 py-3 rounded" style="border-color: #0b920b !important; background: linear-gradient(to bottom right, #d1fae5, #a7f3d0) !important;">
+                    <i class="bi bi-clock-fill text-warning"></i>
+                    <span class="fw-bold text-dark text-center">Hurry! Your exclusive extra $20 off expires in <span id="offerTimerDisplay">05:00</span></span>
+                </div>
+            </div>
+
+            <div class="row g-5 align-items-center">
+                <!-- Left Column -->
+                <div class="col-lg-6 animate-in">
+                    <!-- Trust Badges -->
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <div class="trust-badge">
+                            <i class="bi bi-shield-check text-success"></i>
+                            <span class="fw-semibold">Secure Payments</span>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="bi bi-arrow-clockwise text-success"></i>
+                            <span class="fw-semibold">100% Refundable</span>
+                        </div>
+                    </div>
+
+                    <!-- Headline -->
+                    <h1 class="font-display fw-bold display-4 text-neutral-900 mb-3">
+                        Why Can't You
+                        <span class="d-block gradient-text mt-1">Lose Weight?</span>
+                    </h1>
+                    <p class="fs-5 text-neutral-700 mb-4">
+                        Get real answers from an <strong>experienced health coach</strong> in a personalized 30-minute assessment.
+                    </p>
+
+                    <!-- Pain Points -->
+                    <div class="mb-4">
+                        <div class="d-flex align-items-start gap-3 mb-3">
+                            <div class="text-success fs-5">✓</div>
+                            <div>
+                                <div class="fw-semibold text-neutral-900">Tried every diet and failed?</div>
+                                <div class="small text-neutral-600">Find out what's actually blocking your progress</div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3 mb-3">
+                            <div class="text-success fs-5">✓</div>
+                            <div>
+                                <div class="fw-semibold text-neutral-900">Lose weight then gain it back?</div>
+                                <div class="small text-neutral-600">Get a sustainable plan that actually works for YOU</div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3 mb-3">
+                            <div class="text-success fs-5">✓</div>
+                            <div>
+                                <div class="fw-semibold text-neutral-900">Busy schedule, no time to meal prep?</div>
+                                <div class="small text-neutral-600">Realistic plans that fit your lifestyle (15 min/day)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Value Proposition Box -->
+                    <div class="bg-white border border-2 border-success rounded-3xl p-4 mb-4 shadow-lg">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <div class="small text-neutral-600 mb-2">
+                                    <strong>30-Minute Personalized Assessment</strong>
+                                </div>
+                                <div class="d-flex align-items-baseline gap-2 mb-2" id="heroPayPrice">
+                                    <span class="text-neutral-400 text-decoration-line-through fs-5">$49</span>
+                                    <span class="display-5 font-display fw-bold gradient-text">$29</span>
+                                </div>
+                                <div class="small text-success fw-semibold">
+                                    ✓ 100% Refundable toward your personalized plan
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                <div class="badge bg-warning text-dark px-3 py-2 rounded-pill">
+                                    <strong id="heroSaveBadge">Save $20 (41% OFF)</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <button class="btn btn-primary-custom d-inline-flex align-items-center gap-2 mb-3" onclick="scrollToBooking()">
+                        Book Your $<span class="offer-price-text">29</span> Assessment
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                    <!-- Social Proof -->
+                    <div class="d-flex align-items-center gap-3 small text-neutral-600 flex-wrap">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="d-flex" style="margin-left: -0.5rem;">
+                                <img src="https://i.pravatar.cc/40?img=1" alt="" class="rounded-circle border border-2 border-white" style="width: 2rem; height: 2rem; margin-left: -0.5rem;">
+                                <img src="https://i.pravatar.cc/40?img=2" alt="" class="rounded-circle border border-2 border-white" style="width: 2rem; height: 2rem; margin-left: -0.5rem;">
+                                <img src="https://i.pravatar.cc/40?img=3" alt="" class="rounded-circle border border-2 border-white" style="width: 2rem; height: 2rem; margin-left: -0.5rem;">
+                            </div>
+                            <span class="fw-medium">12,000+ clients helped</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-1">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-half text-warning"></i>
+                            <span class="fw-semibold">4.8/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Image/Testimonial -->
+                <div class="col-lg-6 scale-in" style="animation-delay: 0.2s;">
+                    <div class="position-relative">
+                        <!-- Main Testimonial Card -->
+                        <div class="testimonial-card">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <img src="https://i.pravatar.cc/80?img=5" alt="Sarah M." class="rounded-circle" style="width: 60px; height: 60px;">
+                                <div>
+                                    <div class="fw-bold text-neutral-900">Sarah M.</div>
+                                    <div class="small text-neutral-600">Lost 28 lbs in 3 months</div>
+                                    <div class="d-flex gap-1 mt-1">
+                                        <i class="bi bi-star-fill text-warning small"></i>
+                                        <i class="bi bi-star-fill text-warning small"></i>
+                                        <i class="bi bi-star-fill text-warning small"></i>
+                                        <i class="bi bi-star-fill text-warning small"></i>
+                                        <i class="bi bi-star-fill text-warning small"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-neutral-700 mb-3">
+                                "The assessment helped me understand why I wasn't losing weight despite eating healthy. Once I made the recommended changes, everything clicked."
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="small text-neutral-500">Houston, TX</div>
+                                <div class="badge bg-success">Verified Client</div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Stats -->
+                        <div class="position-absolute bg-white rounded-2xl p-3 shadow float" style="bottom: -1.5rem; left: -1.5rem;">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="stat-icon">
+                                    <i class="bi bi-graph-down-arrow"></i>
+                                </div>
+                                <div>
+                                    <div class="fs-4 fw-bold text-neutral-900">-40 lbs</div>
+                                    <div class="small text-neutral-600">Avg. Loss</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="position-absolute bg-white rounded-2xl p-3 shadow float" style="top: -1.5rem; right: -1.5rem; animation-delay: 1s;">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="stat-icon" style="background: linear-gradient(to bottom right, #f97316, #ef4444);">
+                                    <i class="bi bi-people-fill"></i>
+                                </div>
+                                <div>
+                                    <div class="fs-4 fw-bold text-neutral-900">12K+</div>
+                                    <div class="small text-neutral-600">Clients</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Badges Row -->
+            <div class="row mt-5 animate-in" style="animation-delay: 0.4s;">
+                <div class="col-12">
+                    <div class="d-flex flex-wrap justify-content-center align-items-center gap-4 text-center">
+                        <div>
+                            <i class="bi bi-shield-check text-success fs-4"></i>
+                            <div class="small fw-semibold text-neutral-700 mt-1">Secure<br>Payments</div>
+                        </div>
+                        <div class="border-start border-2 border-neutral-300" style="height: 40px;"></div>
+                        <div>
+                            <i class="bi bi-arrow-clockwise text-success fs-4"></i>
+                            <div class="small fw-semibold text-neutral-700 mt-1">100%<br>Refundable</div>
+                        </div>
+                        <div class="border-start border-2 border-neutral-300" style="height: 40px;"></div>
+                        <div>
+                            <i class="bi bi-chat-dots-fill text-primary fs-4"></i>
+                            <div class="small fw-semibold text-neutral-700 mt-1">24/7<br>Support</div>
+                        </div>
+                        <div class="border-start border-2 border-neutral-300" style="height: 40px;"></div>
+                        <div>
+                            <i class="bi bi-people-fill text-info fs-4"></i>
+                            <div class="small fw-semibold text-neutral-700 mt-1">12,000+<br>Clients</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="d-inline-block bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill small fw-semibold mb-3">
+                    How It Works
+                </div>
+                <h2 class="font-display fw-bold display-5 text-neutral-900 mb-3">
+                    Simple, Transparent <span class="gradient-text">3-Step Process</span>
+                </h2>
+                <p class="fs-5 text-neutral-600 mx-auto" style="max-width: 42rem;">
+                    No hidden fees. No pressure. Just honest guidance.
+                </p>
+            </div>
+
+            <div class="row g-4" style="max-width: 80rem; margin: 0 auto;">
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="stat-icon mx-auto mb-4" style="width: 4rem; height: 4rem; font-size: 2rem;">
+                            1
+                        </div>
+                        <h3 class="fw-bold fs-4 text-neutral-900 mb-3">Book Your $<span class="offer-price-text">29</span> Assessment</h3>
+                        <p class="text-neutral-600">
+                            30-minute video call with an experienced health coach. We'll review your health history, diet, lifestyle, and goals.
+                        </p>
+                        <div class="small text-neutral-500 mt-3">
+                            <strong>What to expect:</strong> Health questionnaire, lifestyle evaluation, goal setting
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="stat-icon mx-auto mb-4" style="width: 4rem; height: 4rem; font-size: 2rem; background: linear-gradient(to bottom right, #f97316, #ef4444);">
+                            2
+                        </div>
+                        <h3 class="fw-bold fs-4 text-neutral-900 mb-3">Receive Your Custom Plan</h3>
+                        <p class="text-neutral-600">
+                            Get a personalized roadmap with pricing options. Monthly coaching typically $99-199 depending on support level.
+                        </p>
+                        <div class="small text-neutral-500 mt-3">
+                            <strong>No obligation:</strong> Your $<span class="offer-price-text">29</span> is 100% refundable if you join, or keep it as standalone advice
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="stat-icon mx-auto mb-4" style="width: 4rem; height: 4rem; font-size: 2rem; background: linear-gradient(to bottom right, #8b5cf6, #a855f7);">
+                            3
+                        </div>
+                        <h3 class="fw-bold fs-4 text-neutral-900 mb-3">Start Your Transformation</h3>
+                        <p class="text-neutral-600">
+                            Weekly coaching calls, meal plans, 24/7 app support, and accountability. Cancel anytime—no contracts.
+                        </p>
+                        <div class="small text-neutral-500 mt-3">
+                            <strong>Flexible:</strong> Choose your level of support based on your needs and budget
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Transparency Box -->
+            <div class="mt-5 mx-auto" style="max-width: 48rem;">
+                <div class="bg-gradient-emerald border border-2 border-success rounded-3xl p-4">
+                    <h4 class="fw-bold text-neutral-900 mb-3 text-center">
+                        <i class="bi bi-cash-coin text-success"></i> Transparent Pricing
+                    </h4>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="bg-white rounded-xl p-3">
+                                <div class="small text-neutral-600 mb-1">Assessment (Today)</div>
+                                <div class="fs-4 fw-bold text-neutral-900">$<span class="offer-price-text">29</span></div>
+                                <div class="small text-success">100% refundable toward program</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="bg-white rounded-xl p-3">
+                                <div class="small text-neutral-600 mb-1">Monthly Coaching (If you join)</div>
+                                <div class="fs-4 fw-bold text-neutral-900">$99-199</div>
+                                <div class="small text-neutral-600">Based on support level • Cancel anytime</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-5 bg-neutral-50">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="font-display fw-bold display-5 text-neutral-900 mb-3">
+                    Real People, <span class="gradient-text">Real Results</span>
+                </h2>
+                <p class="text-neutral-600">Individual results may vary based on commitment and adherence to the plan.</p>
+            </div>
+
+            <div class="row g-4" style="max-width: 80rem; margin: 0 auto;">
+                <div class="col-md-4">
+                    <div class="testimonial-card h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <img src="https://i.pravatar.cc/60?img=6" alt="Mike T." class="rounded-circle" style="width: 50px; height: 50px;">
+                            <div>
+                                <div class="fw-bold">Mike T.</div>
+                                <div class="small text-neutral-600">Los Angeles, CA</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-1 mb-2">
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                        </div>
+                        <p class="text-neutral-700 small mb-3">
+                            "Lost 35 lbs and kept it off for a year now. The personalized approach made all the difference compared to generic diet apps."
+                        </p>
+                        <div class="badge bg-success small">Lost 35 lbs</div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="testimonial-card h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <img src="https://i.pravatar.cc/60?img=9" alt="Jessica R." class="rounded-circle" style="width: 50px; height: 50px;">
+                            <div>
+                                <div class="fw-bold">Jessica R.</div>
+                                <div class="small text-neutral-600">New York, NY</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-1 mb-2">
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                        </div>
+                        <p class="text-neutral-700 small mb-3">
+                            "Best $<span class="offer-price-text">29</span> I ever spent. The coach really took time to understand my challenges and created a plan I could actually stick to."
+                        </p>
+                        <div class="badge bg-success small">Lost 22 lbs</div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="testimonial-card h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <img src="https://i.pravatar.cc/60?img=12" alt="David L." class="rounded-circle" style="width: 50px; height: 50px;">
+                            <div>
+                                <div class="fw-bold">David L.</div>
+                                <div class="small text-neutral-600">Chicago, IL</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-1 mb-2">
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-half text-warning small"></i>
+                        </div>
+                        <p class="text-neutral-700 small mb-3">
+                            "I travel constantly for work. They gave me practical strategies that work at airports and hotels. Down 41 lbs without giving up my lifestyle."
+                        </p>
+                        <div class="badge bg-success small">Lost 41 lbs</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <p class="small text-neutral-500">
+                    <strong>Disclaimer:</strong> Individual results may vary. Success depends on commitment and adherence to personalized plans.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="font-display fw-bold display-5 text-neutral-900 mb-3">
+                    Why Choose <span class="gradient-text">Unlimitr</span>
+                </h2>
+            </div>
+
+            <div class="row g-4" style="max-width: 80rem; margin: 0 auto;">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-hover bg-neutral-50 border border-neutral-200 rounded-2xl p-4">
+                        <div class="stat-icon mb-3" style="width: 3rem; height: 3rem;">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <h3 class="fw-bold fs-6 text-neutral-900 mb-2">Experienced Coaches</h3>
+                        <p class="text-neutral-600 small">Certified health coaches with proven track records</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-hover bg-neutral-50 border border-neutral-200 rounded-2xl p-4">
+                        <div class="stat-icon mb-3" style="width: 3rem; height: 3rem;">
+                            <i class="bi bi-person-check-fill"></i>
+                        </div>
+                        <h3 class="fw-bold fs-6 text-neutral-900 mb-2">Personalized Plans</h3>
+                        <p class="text-neutral-600 small">Custom strategies based on YOUR lifestyle and goals</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-hover bg-neutral-50 border border-neutral-200 rounded-2xl p-4">
+                        <div class="stat-icon mb-3" style="width: 3rem; height: 3rem;">
+                            <i class="bi bi-clock-fill"></i>
+                        </div>
+                        <h3 class="fw-bold fs-6 text-neutral-900 mb-2">Fits Busy Lives</h3>
+                        <p class="text-neutral-600 small">Average 15 min/day. No meal prep. Real food from grocery stores</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-hover bg-neutral-50 border border-neutral-200 rounded-2xl p-4">
+                        <div class="stat-icon mb-3" style="width: 3rem; height: 3rem;">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h3 class="fw-bold fs-6 text-neutral-900 mb-2">Secure Platform</h3>
+                        <p class="text-neutral-600 small">Your data is protected with industry-standard encryption</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-1" style="max-width: 80rem; margin: 0 auto;">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-hover bg-neutral-50 border border-neutral-200 rounded-2xl p-4">
+                        <div class="stat-icon mb-3" style="width: 3rem; height: 3rem;">
+                            <i class="bi bi-cup-straw"></i>
+                        </div>
+                        <h3 class="fw-bold fs-6 text-neutral-900 mb-2">Keep Your Favorites</h3>
+                        <p class="text-neutral-600 small">Yes to pizza, burgers, wine. No extreme restrictions or elimination</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-hover bg-neutral-50 border border-neutral-200 rounded-2xl p-4">
+                        <div class="stat-icon mb-3" style="width: 3rem; height: 3rem;">
+                            <i class="bi bi-chat-dots-fill"></i>
+                        </div>
+                        <h3 class="fw-bold fs-6 text-neutral-900 mb-2">24/7 App Support</h3>
+                        <p class="text-neutral-600 small">Message your coach anytime through our mobile app</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-hover bg-neutral-50 border border-neutral-200 rounded-2xl p-4">
+                        <div class="stat-icon mb-3" style="width: 3rem; height: 3rem;">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h3 class="fw-bold fs-6 text-neutral-900 mb-2">Track Progress</h3>
+                        <p class="text-neutral-600 small">Monitor your weight, measurements, and habits in real-time</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-hover bg-neutral-50 border border-neutral-200 rounded-2xl p-4">
+                        <div class="stat-icon mb-3" style="width: 3rem; height: 3rem;">
+                            <i class="bi bi-x-circle-fill"></i>
+                        </div>
+                        <h3 class="fw-bold fs-6 text-neutral-900 mb-2">Cancel Anytime</h3>
+                        <p class="text-neutral-600 small">No contracts. No commitments. Stop whenever you want</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5 bg-neutral-50">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="font-display fw-bold display-5 text-neutral-900 mb-3">
+                    Common <span class="gradient-text">Questions</span>
+                </h2>
+            </div>
+
+            <div class="mx-auto" style="max-width: 48rem;">
+                <!-- FAQ 1 -->
+                <div class="mb-3">
+                    <button class="faq-btn d-flex justify-content-between align-items-center" onclick="toggleFaq(0)">
+                        <span class="fw-bold text-neutral-900">Is the $<span class="offer-price-text">29</span> assessment really refundable?</span>
+                        <div class="faq-icon" id="faq-icon-0">+</div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-0">
+                        <p class="text-neutral-600 mb-0">Yes. If you enroll in a monthly coaching plan, your $<span class="offer-price-text">29</span> is fully credited. If you choose not to continue, you keep the assessment advice. Either way, you get value.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="mb-3">
+                    <button class="faq-btn d-flex justify-content-between align-items-center" onclick="toggleFaq(1)">
+                        <span class="fw-bold text-neutral-900">What qualifications do your coaches have?</span>
+                        <div class="faq-icon" id="faq-icon-1">+</div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-1">
+                        <p class="text-neutral-600 mb-0">Our coaches are certified health and wellness professionals with extensive training in nutrition, fitness, and behavior change. Each has helped hundreds of clients achieve their weight loss goals.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="mb-3">
+                    <button class="faq-btn d-flex justify-content-between align-items-center" onclick="toggleFaq(2)">
+                        <span class="fw-bold text-neutral-900">What happens after the $<span class="offer-price-text">29</span> assessment?</span>
+                        <div class="faq-icon" id="faq-icon-2">+</div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-2">
+                        <p class="text-neutral-600 mb-0">You'll receive a custom plan with pricing options (typically $99-199/month based on support level). There's no obligation to continue. If you do join, your $<span class="offer-price-text">29</span> is credited. If not, you keep the assessment advice.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="mb-3">
+                    <button class="faq-btn d-flex justify-content-between align-items-center" onclick="toggleFaq(3)">
+                        <span class="fw-bold text-neutral-900">I've tried Noom, Weight Watchers, and keto. How is this different?</span>
+                        <div class="faq-icon" id="faq-icon-3">+</div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-3">
+                        <p class="text-neutral-600 mb-0">Those are one-size-fits-all approaches. We start with an assessment to understand YOUR lifestyle, preferences, and challenges. You get a plan based on what works for you, not a generic app algorithm.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="mb-3">
+                    <button class="faq-btn d-flex justify-content-between align-items-center" onclick="toggleFaq(4)">
+                        <span class="fw-bold text-neutral-900">Do I have to give up my favorite foods?</span>
+                        <div class="faq-icon" id="faq-icon-4">+</div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-4">
+                        <p class="text-neutral-600 mb-0">No. We believe in moderation, not elimination. Enjoy pizza, burgers, wine—all in reasonable portions. Sustainable weight loss means keeping foods you love.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="mb-3">
+                    <button class="faq-btn d-flex justify-content-between align-items-center" onclick="toggleFaq(5)">
+                        <span class="fw-bold text-neutral-900">I have a busy schedule. Will this realistically work?</span>
+                        <div class="faq-icon" id="faq-icon-5">+</div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-5">
+                        <p class="text-neutral-600 mb-0">Yes. Our average client spends 15 minutes per day. No meal prep required. Shop at regular grocery stores. We work with your schedule, not against it.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 7 -->
+                <div class="mb-3">
+                    <button class="faq-btn d-flex justify-content-between align-items-center" onclick="toggleFaq(6)">
+                        <span class="fw-bold text-neutral-900">Can this help with specific health conditions?</span>
+                        <div class="faq-icon" id="faq-icon-6">+</div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-6">
+                        <p class="text-neutral-600 mb-0">Our coaches work with common wellness goals, but we're not medical professionals. We recommend consulting your doctor for medical advice and can work alongside your healthcare provider to support your goals.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transformation Calculator -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="font-display fw-bold display-5 text-neutral-900 mb-3">
+                    Your Realistic <span class="gradient-text">Timeline</span>
+                </h2>
+                <p class="fs-5 text-neutral-600 mx-auto" style="max-width: 42rem;">
+                    Calculate your sustainable weight loss journey
+                </p>
+            </div>
+
+            <div class="mx-auto" style="max-width: 42rem;">
+                <!-- Calculator -->
+                <div class="bg-gradient-emerald border border-success rounded-3xl p-4">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-neutral-700">Current Weight (lbs)</label>
+                        <input type="number" 
+                               id="currentWeight" 
+                               class="form-control form-control-lg text-center fw-bold rounded-2xl border-2 border-success" 
+                               value="180" 
+                               min="80" 
+                               max="500"
+                               onchange="calculateTransformation()"
+                               style="font-size: 2.5rem;">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-neutral-700">Target Weight (lbs)</label>
+                        <input type="number" 
+                               id="targetWeight" 
+                               class="form-control form-control-lg text-center fw-bold rounded-2xl border-2 border-success" 
+                               value="150" 
+                               min="80" 
+                               max="500"
+                               onchange="calculateTransformation()"
+                               style="font-size: 2.5rem;">
+                    </div>
+
+                    <div id="calculatorResult" class="bg-white rounded-2xl p-4 border border-2 border-success">
+                        <div class="text-center mb-4">
+                            <div class="small fw-semibold text-neutral-600 mb-2">Your Sustainable Timeline</div>
+                            <div class="display-4 fw-bold gradient-text mb-2" id="resultMonths">4 Months</div>
+                            <div class="small text-neutral-600" id="resultWeeks">(20 weeks to lose 30 lbs)</div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <div class="bg-success bg-opacity-10 rounded-xl p-3 text-center">
+                                    <div class="fs-4 fw-bold" style="color: #15803d;" id="resultWeightLoss">-30 lbs</div>
+                                    <div class="small" style="color: #15803d;">Total Loss</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bg-warning bg-opacity-10 rounded-xl p-3 text-center">
+                                    <div class="fs-4 fw-bold" style="color: #c2410c;">~1.5 lbs</div>
+                                    <div class="small" style="color: #c2410c;">Per Week</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info small mb-3">
+                            <strong>Why This Works:</strong> Sustainable 1-2 lbs/week prevents muscle loss, loose skin, and yo-yo dieting.
+                        </div>
+
+                        <button class="btn btn-primary-custom w-100 d-flex align-items-center justify-content-center gap-2" onclick="scrollToBooking()">
+                            Start Your Journey - $<span class="offer-price-text">29</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <p class="small text-neutral-600 mb-0">* Based on healthy weight loss of 1-2 lbs per week. Individual results may vary.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="booking-form" class="py-5 position-relative overflow-hidden" style="background: linear-gradient(to bottom right, #059669, #10b981);">
+        <div class="position-absolute w-100 h-100 opacity-10 pattern-bg" style="top: 0; left: 0;"></div>
+
+        <div class="container position-relative">
+            <div class="mx-auto" style="max-width: 42rem;">
+                <div class="text-center mb-5">
+                    <div class="d-inline-block bg-white text-success px-4 py-2 rounded-pill fw-bold small mb-4">
+                        🎯 Take The First Step Today
+                    </div>
+                    <h2 class="font-display fw-bold display-5 text-white mb-4">
+                        Book Your Assessment
+                    </h2>
+                    <div class="bg-white bg-opacity-10 border border-white border-opacity-25 rounded-2xl p-4 mb-4" style="backdrop-filter: blur(10px);">
+                        <div class="d-flex justify-content-center align-items-center gap-3 flex-wrap text-white">
+                            <div>
+                                <div class="opacity-75 small">30-Min Assessment</div>
+                            <div class="display-4 font-display fw-bold" id="bookingFormPrice">$29</div>
+                            </div>
+                        </div>
+                        <div class="text-white small mt-2">
+                            ✓ Experienced Coach • ✓ 100% Refundable • ✓ Secure Payment
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-lg p-4 p-md-5">
+                    <form id="bookingForm" onsubmit="handleSubmit(event)">
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-neutral-700">Full Name *</label>
+                            <input type="text" 
+                                   class="form-control form-control-lg rounded-xl border-2" 
+                                   placeholder="John Smith" 
+                                   required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-neutral-700">Email Address *</label>
+                            <input type="email" 
+                                   class="form-control form-control-lg rounded-xl border-2" 
+                                   placeholder="john@example.com"
+                                   required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-neutral-700">Phone Number *</label>
+                            <input type="tel" 
+                                   class="form-control form-control-lg rounded-xl border-2" 
+                                   placeholder="(555) 123-4567" 
+                                   required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-neutral-700">Time Zone</label>
+                            <select class="form-select form-select-lg rounded-xl border-2">
+                                <option>Eastern Time (ET)</option>
+                                <option>Central Time (CT)</option>
+                                <option>Mountain Time (MT)</option>
+                                <option>Pacific Time (PT)</option>
+                                <option>Alaska Time (AKT)</option>
+                                <option>Hawaii Time (HST)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary-custom w-100 py-3">
+                            Secure My $<span class="offer-price-text">29</span> Assessment
+                        </button>
+
+                        <div class="bg-success bg-opacity-10 border border-2 border-success rounded-xl p-3 text-center mt-4">
+                            <p class="small fw-semibold mb-2" style="color: #15803d;">
+                                <i class="bi bi-shield-check"></i> Secure Checkout • 100% Refundable
+                            </p>
+                        </div>
+
+                        <p class="text-center small text-neutral-500 mt-3 mb-0">
+                            By submitting, you agree to our <a href="#" class="text-success">Privacy Policy</a> and <a href="#" class="text-success">Terms of Service</a>.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-900 text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="stat-icon" style="width: 2.5rem; height: 2.5rem;">
+                            <span class="fw-bold fs-5">U</span>
+                        </div>
+                        <span class="font-display fw-bold fs-4">Unlimitr</span>
+                    </div>
+                    <p class="text-neutral-400 small mb-3">
+                        Personalized weight loss coaching with experienced health coaches. Real results, real support.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-neutral-400 text-decoration-none small">How It Works</a></li>
+                        <li class="mb-2"><a href="#" class="text-neutral-400 text-decoration-none small">Pricing</a></li>
+                        <li class="mb-2"><a href="#" class="text-neutral-400 text-decoration-none small">Success Stories</a></li>
+                        <li class="mb-2"><a href="#" class="text-neutral-400 text-decoration-none small">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3">Contact</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="bi bi-envelope-fill text-success me-2"></i>
+                            <a href="mailto:hello@unlimitr.com" class="text-neutral-400 text-decoration-none small">hello@unlimitr.com</a>
+                        </li>
+                        <li class="mb-2 small text-neutral-400">
+                            <i class="bi bi-geo-alt-fill text-success me-2"></i>
+                            Available Nationwide
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-neutral-700 my-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="small text-neutral-500">
+                    © 2024 Unlimitr. All rights reserved.
+                </div>
+                <div class="d-flex flex-wrap gap-3 small">
+                    <a href="#" class="text-neutral-400 text-decoration-none">Privacy Policy</a>
+                    <a href="#" class="text-neutral-400 text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+            <div class="mt-3">
+                <p class="small text-neutral-500 mb-0">
+                    <strong>Important Notice:</strong> Our coaches are not medical doctors or registered dietitians. We provide general wellness coaching only. Always consult your doctor before starting any weight loss program, especially if you have medical conditions. Individual results may vary.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky CTA -->
+    <div class="mobile-sticky-cta glass-effect border-top border-neutral-200 p-3">
+        <div class="d-flex align-items-center justify-content-between gap-3">
+            <div>
+                <div class="small text-neutral-500">Assessment</div>
+                <div class="fs-4 font-display fw-bold gradient-text" id="stickyCtaPrice">$29</div>
+            </div>
+            <button class="btn btn-primary-custom" onclick="scrollToBooking()">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+    <!-- FOMO offer popup -->
+    <div id="fomoOfferOverlay" class="fomo-offer-overlay" role="dialog" aria-modal="true" aria-label="Limited time offer" style="display: none;">
+        <div class="fomo-offer-card">
+            <button type="button" class="fomo-offer-close" id="fomoOfferClose" aria-label="Close offer">×</button>
+            <div class="fomo-offer-badge">
+                <i class="bi bi-lightning-charge-fill"></i>
+                Limited bonus for this visit
+            </div>
+            <div class="fomo-offer-amount">Get extra $20 off</div>
+            <p class="fomo-offer-subtext mt-2 mb-3">
+                Claim your additional discount now before slots fill up.
+            </p>
+            <div class="fw-semibold text-neutral-700 mb-3">
+                Offer ends in <span id="fomoOfferTimerDisplay">05:00</span>
+            </div>
+            <button type="button" class="btn btn-primary-custom w-100 py-3 mb-2" id="fomoAvailBtn">
+                Avail Now
+                <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+            <div class="small text-neutral-500 text-center">
+                Offer reserved for this visit only.
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Smooth Scroll to Booking
+        function scrollToBooking() {
+            document.getElementById('booking-form').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // FAQ Toggle
+        function toggleFaq(index) {
+            const answer = document.getElementById(`faq-answer-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-answer').forEach((item, idx) => {
+                if (idx !== index) {
+                    item.classList.remove('show');
+                    document.getElementById(`faq-icon-${idx}`).classList.remove('active');
+                    document.getElementById(`faq-icon-${idx}`).textContent = '+';
+                }
+            });
+            
+            // Toggle current FAQ
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                icon.classList.remove('active');
+                icon.textContent = '+';
+            } else {
+                answer.classList.add('show');
+                icon.classList.add('active');
+                icon.textContent = '−';
+            }
+        }
+
+        // Transformation Calculator
+        function calculateTransformation() {
+            const current = parseFloat(document.getElementById('currentWeight').value);
+            const target = parseFloat(document.getElementById('targetWeight').value);
+            
+            if (current && target && current > target) {
+                const weightToLose = current - target;
+                const weeksNeeded = Math.ceil(weightToLose / 1.5);
+                const monthsNeeded = Math.ceil(weeksNeeded / 4);
+                
+                document.getElementById('resultMonths').textContent = 
+                    `${monthsNeeded} ${monthsNeeded === 1 ? 'Month' : 'Months'}`;
+                document.getElementById('resultWeeks').textContent = 
+                    `(${weeksNeeded} weeks to lose ${weightToLoss} lbs)`;
+                document.getElementById('resultWeightLoss').textContent = 
+                    `-${weightToLoss} lbs`;
+            }
+        }
+
+        // Form Submit Handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            var PAYMENT_LINK_BASE = 'https://buy.stripe.com/9B67sK9cC8tvabA8EL0kE03';
+            var PAYMENT_LINK_OFFER = 'https://buy.stripe.com/aFa00i4WmdNPcjIf390kE04';
+            var link = (window.UNLIMITR_OFFER_ACTIVE === true) ? PAYMENT_LINK_OFFER : PAYMENT_LINK_BASE;
+            window.location.href = link;
+            return false;
+        }
+
+        // 5-min offer timer: first visit sets start in localStorage; show $29 until expiry then $49
+        (function() {
+            var STORAGE_KEY = 'unlimitr_us_campaign_timer_start';
+            var DURATION_MS = 5 * 60 * 1000;
+            var BASE_PRICE = 49;
+            var BASE_OFFER_PRICE = 49;
+            var EXTRA_DISCOUNT = 20;
+            var OFFER_PRICE = BASE_OFFER_PRICE - EXTRA_DISCOUNT;
+            var timerWrap = null;
+            var timerDisplay = null;
+            var popupTimerDisplay = null;
+            var tickInterval = null;
+
+            window.UNLIMITR_OFFER_STORAGE_KEY = STORAGE_KEY;
+            window.UNLIMITR_OFFER_DURATION_MS = DURATION_MS;
+
+            function getStartTime() {
+                var stored = localStorage.getItem(STORAGE_KEY);
+                if (!stored) {
+                    var now = new Date().toISOString();
+                    localStorage.setItem(STORAGE_KEY, now);
+                    return new Date(now).getTime();
+                }
+                return new Date(stored).getTime();
+            }
+
+            function updateOfferCopy(saveAmount, percent) {
+                var heroSave = document.getElementById('heroSaveBadge');
+                if (heroSave) heroSave.textContent = saveAmount > 0 ? 'Save $' + saveAmount + ' (' + percent + '% OFF)' : 'Regular Price';
+            }
+
+            function showOfferPrice() {
+                window.UNLIMITR_OFFER_ACTIVE = true;
+                var hero = document.getElementById('heroPayPrice');
+                if (hero) {
+                    hero.innerHTML = '<span class="text-neutral-400 text-decoration-line-through fs-5">$' + BASE_PRICE + '</span>' +
+                        '<span class="display-5 font-display fw-bold gradient-text">$' + OFFER_PRICE + '</span>';
+                }
+                document.querySelectorAll('.offer-price-text').forEach(function(el) {
+                    el.textContent = OFFER_PRICE;
+                });
+                var booking = document.getElementById('bookingFormPrice');
+                if (booking) booking.textContent = '$' + OFFER_PRICE;
+                var sticky = document.getElementById('stickyCtaPrice');
+                if (sticky) sticky.textContent = '$' + OFFER_PRICE;
+                var saveAmount = BASE_PRICE - OFFER_PRICE;
+                var percent = Math.round((saveAmount / BASE_PRICE) * 100);
+                updateOfferCopy(saveAmount, percent);
+            }
+
+            function showBasePrice() {
+                window.UNLIMITR_OFFER_ACTIVE = false;
+                var hero = document.getElementById('heroPayPrice');
+                if (hero) {
+                    hero.innerHTML = '<span class="display-5 font-display fw-bold gradient-text">$' + BASE_PRICE + '</span>';
+                }
+                document.querySelectorAll('.offer-price-text').forEach(function(el) {
+                    el.textContent = BASE_PRICE;
+                });
+                var booking = document.getElementById('bookingFormPrice');
+                if (booking) booking.textContent = '$' + BASE_PRICE;
+                var sticky = document.getElementById('stickyCtaPrice');
+                if (sticky) sticky.textContent = '$' + BASE_PRICE;
+                updateOfferCopy(0, 0);
+            }
+
+            function tick() {
+                timerWrap = document.getElementById('offerTimerWrap');
+                timerDisplay = document.getElementById('offerTimerDisplay');
+                popupTimerDisplay = document.getElementById('fomoOfferTimerDisplay');
+                var start = getStartTime();
+                var end = start + DURATION_MS;
+                var remaining = end - Date.now();
+
+                if (remaining <= 0) {
+                    if (tickInterval) clearInterval(tickInterval);
+                    tickInterval = null;
+                    if (timerWrap) timerWrap.style.display = 'none';
+                    if (timerDisplay) timerDisplay.textContent = '00:00';
+                    if (popupTimerDisplay) popupTimerDisplay.textContent = '00:00';
+                    showBasePrice();
+                    return;
+                }
+
+                if (timerWrap) timerWrap.style.display = 'block';
+                showOfferPrice();
+                var m = Math.floor(remaining / 60000);
+                var s = Math.floor((remaining % 60000) / 1000);
+                var display = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+                if (timerDisplay) timerDisplay.textContent = display;
+                if (popupTimerDisplay) popupTimerDisplay.textContent = display;
+            }
+
+            function initTimer() {
+                tick();
+                if (tickInterval) clearInterval(tickInterval);
+                var start = getStartTime();
+                var end = start + DURATION_MS;
+                if (end - Date.now() > 0) tickInterval = setInterval(tick, 1000);
+            }
+
+            if (document.readyState === 'complete') initTimer();
+            else window.addEventListener('load', initTimer);
+        })();
+
+        // FOMO popup: show immediately on page load (once per session)
+        (function() {
+            var POPUP_KEY = 'unlimitr_us_fomo_popup_shown';
+            var overlay = document.getElementById('fomoOfferOverlay');
+            var closeBtn = document.getElementById('fomoOfferClose');
+            var availBtn = document.getElementById('fomoAvailBtn');
+
+            function getRemainingMs() {
+                var key = window.UNLIMITR_OFFER_STORAGE_KEY || 'unlimitr_us_campaign_timer_start';
+                var duration = window.UNLIMITR_OFFER_DURATION_MS || (5 * 60 * 1000);
+                var stored = localStorage.getItem(key);
+                if (!stored) return duration;
+                var start = new Date(stored).getTime();
+                return (start + duration) - Date.now();
+            }
+
+            function showPopup() {
+                if (!overlay) return;
+                var remaining = getRemainingMs();
+                if (remaining <= 0) return;
+                overlay.style.display = 'flex';
+            }
+
+            function hidePopup() {
+                if (!overlay) return;
+                overlay.style.display = 'none';
+            }
+
+            if (!sessionStorage.getItem(POPUP_KEY)) {
+                sessionStorage.setItem(POPUP_KEY, '1');
+                showPopup();
+            }
+
+            if (overlay) {
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === overlay) hidePopup();
+                });
+            }
+            if (closeBtn) closeBtn.addEventListener('click', hidePopup);
+            if (availBtn) {
+                availBtn.addEventListener('click', function() {
+                    hidePopup();
+                    if (typeof scrollToBooking === 'function') scrollToBooking();
+                });
+            }
+        })();
+
+        // Initialize
+        window.addEventListener('load', function() {
+            document.querySelectorAll('.animate-in, .scale-in').forEach(function(element) {
+                element.style.opacity = '1';
+            });
+            calculateTransformation();
+        });
+    </script>
+</body>
+</html>
+apps-fileview.texmex_20260122.00_p1
+unlimitr-us-final-honest.html
+Displaying unlimitr-us-final-honest.html.
