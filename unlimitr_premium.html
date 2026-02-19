@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Outdoor Fitness Session – Nashik | Unlimitr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+:root {
+  --indigo:  #0D3256;
+  --green:   #008944;
+  --green2:  #00a651;
+  --blue:    #0080DD;
+  --yellow:  #FFC305;
+  --sky:     #23D2FF;
+  --red:     #FF0A0A;
+  --pink:    #FFA1E6;
+  --almond:  #F1DACC;
+  --bg:      #F7F9FC;
+  --bg2:     #EEF3F9;
+  --text:    #0D1A2A;
+  --muted:   #5A7185;
+  --border:  rgba(13,50,86,0.09);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── CUSTOM CURSOR ─────────────────────────────────────── */
+#cursor-dot, #cursor-ring {
+  position: fixed; top:0; left:0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  transition: opacity 0.3s;
+}
+#cursor-dot  { width:8px; height:8px; background: var(--green); }
+#cursor-ring { width:36px; height:36px; border:1.5px solid var(--green); transition: width 0.25s, height 0.25s, border-color 0.25s, background 0.25s; }
+body:hover #cursor-dot { opacity:1; }
+.cursor-grow #cursor-ring { width:60px; height:60px; background: rgba(0,137,68,0.08); border-color: var(--green2); }
+
+/* ─── NOISE OVERLAY ──────────────────────────────────────── */
+body::after {
+  content:'';
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:9998;
+  opacity:0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 150px;
+}
+
+/* ─── GLASS NAV ─────────────────────────────────────────── */
+.gnav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  padding: 18px 0;
+  transition: all 0.5s cubic-bezier(0.23,1,0.32,1);
+}
+.gnav.solid {
+  background: rgba(247,249,252,0.85);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  box-shadow: 0 4px 40px rgba(13,50,86,0.06);
+}
+.gnav-inner { max-width:1200px; margin:0 auto; padding:0 32px; display:flex; align-items:center; justify-content:space-between; }
+.gnav-logo img { height:36px; display:block; }
+.gnav-cta {
+  background: var(--indigo);
+  color:#fff;
+  text-decoration:none;
+  border-radius:50px;
+  padding:11px 26px;
+  font-weight:700;
+  font-size:0.88rem;
+  letter-spacing:0.03em;
+  transition: all 0.3s cubic-bezier(0.23,1,0.32,1);
+  display:inline-flex; align-items:center; gap:8px;
+  position:relative; overflow:hidden;
+}
+.gnav-cta::before {
+  content:'';
+  position:absolute; inset:0;
+  background: var(--green2);
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+  z-index:0;
+}
+.gnav-cta:hover::before { transform:translateX(0); }
+.gnav-cta span, .gnav-cta i { position:relative; z-index:1; }
+.gnav-cta:hover { color:#fff; box-shadow: 0 12px 40px rgba(0,137,68,0.35); transform:translateY(-1px); }
+
+/* ─── HERO ──────────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #fff;
+  padding-top: 80px;
+}
+
+/* Animated mesh gradient background */
+.hero-mesh {
+  position:absolute; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(0,137,68,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 20% 70%, rgba(0,128,221,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 85% 80%, rgba(255,195,5,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 10% 15%, rgba(35,210,255,0.05) 0%, transparent 60%);
+  animation: meshShift 12s ease-in-out infinite alternate;
+}
+@keyframes meshShift {
+  0%   { opacity:0.8; transform:scale(1) rotate(0deg); }
+  100% { opacity:1;   transform:scale(1.05) rotate(1deg); }
+}
+
+/* Floating orbs */
+.orb {
+  position:absolute; border-radius:50%;
+  filter: blur(60px);
+  pointer-events:none;
+}
+.orb-1 { width:500px; height:500px; background:rgba(0,137,68,0.1); top:-100px; right:-80px; animation:orbFloat 8s ease-in-out infinite; }
+.orb-2 { width:350px; height:350px; background:rgba(0,128,221,0.08); bottom:0; left:-60px; animation:orbFloat 10s ease-in-out infinite 2s reverse; }
+.orb-3 { width:250px; height:250px; background:rgba(255,195,5,0.1);  top:50%; right:25%; animation:orbFloat 7s ease-in-out infinite 1s; }
+@keyframes orbFloat {
+  0%,100% { transform:translateY(0) scale(1); }
+  50%      { transform:translateY(-30px) scale(1.05); }
+}
+
+/* Geometric lines */
+.geo-lines {
+  position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+}
+.geo-line {
+  position:absolute; background:linear-gradient(90deg, transparent, rgba(13,50,86,0.04), transparent);
+  height:1px; left:0; right:0;
+}
+.geo-line:nth-child(1) { top:20%; animation:lineScan 6s ease-in-out infinite; }
+.geo-line:nth-child(2) { top:50%; animation:lineScan 8s ease-in-out infinite 2s; }
+.geo-line:nth-child(3) { top:80%; animation:lineScan 7s ease-in-out infinite 4s; }
+@keyframes lineScan { 0%,100%{opacity:0} 50%{opacity:1} }
+
+.hero-content { position:relative; z-index:2; padding: 80px 0; }
+
+/* Pill badge */
+.event-pill {
+  display:inline-flex; align-items:center; gap:10px;
+  background:#fff;
+  border:1.5px solid var(--border);
+  border-radius:50px;
+  padding:8px 18px;
+  margin-bottom:32px;
+  box-shadow: 0 4px 20px rgba(13,50,86,0.06);
+  animation: pillIn 0.8s cubic-bezier(0.23,1,0.32,1) both;
+}
+@keyframes pillIn { from{opacity:0;transform:translateY(-16px) scale(0.95)} to{opacity:1;transform:none} }
+.pill-dot {
+  width:8px; height:8px; border-radius:50%; background:var(--red);
+  animation: pillDot 1.4s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(255,10,10,0.4);
+}
+@keyframes pillDot {
+  0%  { box-shadow: 0 0 0 0 rgba(255,10,10,0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(255,10,10,0); }
+  100%{ box-shadow: 0 0 0 0 rgba(255,10,10,0); }
+}
+.pill-text { font-size:0.8rem; font-weight:700; color:var(--indigo); letter-spacing:0.04em; }
+.pill-tag {
+  background:var(--green2); color:#fff;
+  border-radius:50px; padding:3px 11px;
+  font-size:0.72rem; font-weight:800; letter-spacing:0.05em;
+}
+
+/* Hero headline — split word animation */
+.hero-h1 {
+  font-size: clamp(3rem,7vw,6.5rem);
+  font-weight:900;
+  line-height:1.0;
+  letter-spacing:-0.03em;
+  color: var(--indigo);
+  margin-bottom:28px;
+  overflow:hidden;
+}
+.hero-h1 .word { display:inline-block; overflow:hidden; margin-right:0.15em; }
+.hero-h1 .word span {
+  display:inline-block;
+  animation: wordUp 0.9s cubic-bezier(0.23,1,0.32,1) both;
+}
+.hero-h1 .word:nth-child(1) span { animation-delay:0.1s; }
+.hero-h1 .word:nth-child(2) span { animation-delay:0.2s; }
+.hero-h1 .word:nth-child(3) span { animation-delay:0.3s; }
+.hero-h1 .word:nth-child(4) span { animation-delay:0.4s; }
+.hero-h1 .word:nth-child(5) span { animation-delay:0.5s; }
+.hero-h1 .word:nth-child(6) span { animation-delay:0.6s; }
+@keyframes wordUp { from{transform:translateY(110%)} to{transform:translateY(0)} }
+
+.hero-h1 .accent {
+  -webkit-text-stroke: 2px var(--green2);
+  color: transparent;
+  font-style:italic;
+}
+.hero-h1 .filled { color:var(--green2); }
+
+.hero-sub {
+  font-size:clamp(1rem,1.8vw,1.2rem);
+  color:var(--muted);
+  font-weight:400;
+  max-width:520px;
+  line-height:1.7;
+  margin-bottom:40px;
+  animation: fadeUp 1s cubic-bezier(0.23,1,0.32,1) 0.6s both;
+}
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+
+.hero-cta-row {
+  display:flex; flex-wrap:wrap; align-items:center; gap:16px;
+  animation: fadeUp 1s cubic-bezier(0.23,1,0.32,1) 0.75s both;
+}
+
+.btn-magna {
+  display:inline-flex; align-items:center; gap:12px;
+  background:var(--indigo);
+  color:#fff;
+  text-decoration:none;
+  border-radius:50px;
+  padding:18px 40px;
+  font-size:1rem; font-weight:800;
+  letter-spacing:0.02em;
+  position:relative; overflow:hidden;
+  transition: transform 0.35s cubic-bezier(0.23,1,0.32,1), box-shadow 0.35s;
+}
+.btn-magna::before {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg, var(--green2), var(--blue));
+  transform:translateX(-100%);
+  transition:transform 0.45s cubic-bezier(0.23,1,0.32,1);
+}
+.btn-magna:hover::before { transform:translateX(0); }
+.btn-magna:hover { color:#fff; transform:translateY(-3px); box-shadow:0 20px 60px rgba(13,50,86,0.3); }
+.btn-magna span, .btn-magna i { position:relative; z-index:1; }
+.btn-magna .arrow-circle {
+  width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.2);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; z-index:1;
+  transition: background 0.3s, transform 0.3s;
+}
+.btn-magna:hover .arrow-circle { background:rgba(255,255,255,0.3); transform:rotate(45deg); }
+
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:8px;
+  color:var(--indigo); text-decoration:none;
+  font-weight:600; font-size:0.9rem;
+  padding:16px 24px;
+  border-radius:50px;
+  border:1.5px solid var(--border);
+  transition:all 0.3s;
+}
+.btn-ghost:hover { background:#fff; box-shadow:0 8px 30px rgba(13,50,86,0.1); color:var(--indigo); border-color:transparent; }
+
+/* Info strip */
+.hero-strip {
+  display:flex; flex-wrap:wrap; gap:0;
+  margin-top:52px;
+  border:1.5px solid var(--border);
+  border-radius:20px;
+  background:#fff;
+  overflow:hidden;
+  box-shadow:0 8px 40px rgba(13,50,86,0.07);
+  animation: fadeUp 1s cubic-bezier(0.23,1,0.32,1) 0.9s both;
+}
+.strip-item {
+  flex:1; min-width:200px;
+  display:flex; align-items:center; gap:14px;
+  padding:22px 24px;
+  border-right:1px solid var(--border);
+  transition:background 0.3s;
+}
+.strip-item:last-child { border-right:none; }
+.strip-item:hover { background:var(--bg); }
+.strip-icon {
+  width:44px; height:44px; border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; flex-shrink:0;
+}
+.strip-label { font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--muted); margin-bottom:3px; }
+.strip-val   { font-size:0.95rem; font-weight:700; color:var(--indigo); }
+
+/* Hero image side */
+.hero-visual {
+  position:relative; z-index:2;
+  animation: heroImgIn 1.1s cubic-bezier(0.23,1,0.32,1) 0.3s both;
+}
+@keyframes heroImgIn { from{opacity:0;transform:translateX(60px) scale(0.97)} to{opacity:1;transform:none} }
+
+.hero-img-frame {
+  position:relative;
+  border-radius:32px;
+  overflow:hidden;
+  box-shadow: 0 40px 100px rgba(13,50,86,0.18), 0 0 0 1px rgba(13,50,86,0.06);
+}
+.hero-img-frame img { width:100%; height:560px; object-fit:cover; display:block; }
+.hero-img-frame::after {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(180deg,transparent 50%, rgba(13,50,86,0.45) 100%);
+}
+
+/* Floating stats cards */
+.float-card {
+  position:absolute;
+  background:#fff;
+  border-radius:18px;
+  padding:16px 20px;
+  box-shadow:0 12px 50px rgba(13,50,86,0.15), 0 0 0 1px var(--border);
+  backdrop-filter:blur(12px);
+  z-index:10;
+}
+.fc-1 { bottom:36px; left:-44px; animation:fc1Float 4s ease-in-out infinite; }
+.fc-2 { top:40px;   right:-24px; animation:fc2Float 5s ease-in-out infinite 1s; }
+.fc-3 { top:50%;    left:-36px;  animation:fc1Float 6s ease-in-out infinite 2s; }
+@keyframes fc1Float { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-10px) rotate(0deg)} }
+@keyframes fc2Float { 0%,100%{transform:translateY(0) rotate(1deg)}  50%{transform:translateY(-12px) rotate(0deg)} }
+
+.fc-label { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--muted); margin-bottom:4px; }
+.fc-val   { font-size:1.4rem; font-weight:900; color:var(--indigo); }
+.fc-sub   { font-size:0.75rem; color:var(--muted); font-weight:500; }
+.fc-bar   { display:flex; gap:3px; margin-top:8px; }
+.fc-bar span { height:4px; border-radius:4px; background:var(--bg2); flex:1; }
+.fc-bar span.a { background:var(--green2); }
+.fc-avatar-row { display:flex; }
+.fc-avatar-row img { width:28px; height:28px; border-radius:50%; border:2px solid #fff; margin-left:-8px; object-fit:cover; }
+.fc-avatar-row img:first-child { margin-left:0; }
+
+/* ─── SECTION SHARED ───────────────────────────────────── */
+section { overflow:hidden; }
+.container-xl { max-width:1200px; margin:0 auto; padding:0 32px; }
+
+.s-eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:0.75rem; font-weight:800;
+  text-transform:uppercase; letter-spacing:0.1em;
+  color:var(--green2);
+  margin-bottom:18px;
+}
+.s-eyebrow::before {
+  content:'';
+  width:24px; height:2px; background:var(--green2); border-radius:2px;
+}
+.s-title {
+  font-size:clamp(2rem,4.5vw,3.4rem);
+  font-weight:900;
+  letter-spacing:-0.03em;
+  line-height:1.05;
+  color:var(--indigo);
+}
+.s-title em { font-style:italic; color:var(--green2); }
+
+.reveal-item {
+  opacity:0;
+  transform:translateY(36px);
+  transition: opacity 0.8s cubic-bezier(0.23,1,0.32,1), transform 0.8s cubic-bezier(0.23,1,0.32,1);
+}
+.reveal-item.in { opacity:1; transform:none; }
+.ri-d1 { transition-delay:0.1s; }
+.ri-d2 { transition-delay:0.2s; }
+.ri-d3 { transition-delay:0.3s; }
+.ri-d4 { transition-delay:0.4s; }
+.ri-d5 { transition-delay:0.5s; }
+
+/* ─── WHY JOIN ──────────────────────────────────────────── */
+.why-section { background:#fff; padding:120px 0; }
+
+.why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+@media(max-width:768px){ .why-grid{grid-template-columns:1fr 1fr;} }
+@media(max-width:520px){ .why-grid{grid-template-columns:1fr;} }
+
+.why-card {
+  background:var(--bg);
+  border:1.5px solid var(--border);
+  border-radius:24px;
+  padding:36px 30px;
+  position:relative; overflow:hidden;
+  transition:all 0.5s cubic-bezier(0.23,1,0.32,1);
+  cursor:default;
+}
+.why-card::before {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg, var(--green2), var(--blue));
+  opacity:0;
+  transition:opacity 0.5s;
+  z-index:0;
+}
+.why-card:hover::before { opacity:1; }
+.why-card:hover { transform:translateY(-8px) scale(1.01); border-color:transparent; box-shadow:0 24px 70px rgba(0,137,68,0.2); }
+.why-card:hover .wc-icon { background:rgba(255,255,255,0.2); color:#fff; }
+.why-card:hover .wc-title, .why-card:hover .wc-body { color:#fff; }
+.why-card:hover .wc-num { color:rgba(255,255,255,0.15); }
+
+.wc-inner { position:relative; z-index:1; }
+.wc-num {
+  position:absolute; top:0; right:0;
+  font-size:5rem; font-weight:900; color:rgba(13,50,86,0.04);
+  line-height:1; letter-spacing:-0.05em;
+  transition:color 0.5s;
+  user-select:none;
+}
+.wc-icon {
+  width:52px; height:52px; border-radius:16px;
+  background:rgba(0,137,68,0.1);
+  color:var(--green2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem; margin-bottom:20px;
+  transition:all 0.4s;
+}
+.wc-title { font-size:1.05rem; font-weight:800; color:var(--indigo); margin-bottom:10px; transition:color 0.4s; }
+.wc-body  { font-size:0.88rem; color:var(--muted); line-height:1.7; transition:color 0.4s; }
+
+/* ─── HOW IT WORKS ─────────────────────────────────────── */
+.how-section {
+  padding:140px 0;
+  background:var(--indigo);
+  position:relative;
+  overflow:hidden;
+}
+.how-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 10% 50%, rgba(0,137,68,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 90% 20%, rgba(0,128,221,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 50% 90%, rgba(255,195,5,0.08) 0%, transparent 60%);
+  pointer-events:none;
+}
+
+/* Animated grid */
+.how-bg-grid {
+  position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  animation:gridDrift 20s linear infinite;
+}
+@keyframes gridDrift { from{background-position:0 0} to{background-position:60px 60px} }
+
+.steps-row { display:flex; align-items:stretch; gap:0; position:relative; }
+.step-connector {
+  position:absolute; top:42px; left:calc(20% + 40px); right:calc(20% + 40px);
+  height:1px; background:linear-gradient(90deg, var(--green2), var(--blue), var(--yellow));
+  opacity:0.3;
+}
+
+.step-item {
+  flex:1; text-align:center; padding:0 16px;
+  position:relative;
+}
+.step-num-wrap {
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  margin-bottom:28px;
+}
+.step-num-ring {
+  width:84px; height:84px; border-radius:50%;
+  border:1px solid rgba(255,255,255,0.12);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; z-index:1;
+  background:rgba(255,255,255,0.04);
+  transition:all 0.4s;
+}
+.step-item:hover .step-num-ring {
+  background:var(--green2);
+  border-color:var(--green2);
+  box-shadow:0 0 40px rgba(0,166,81,0.5);
+  transform:scale(1.1);
+}
+.step-num {
+  font-size:1.6rem; font-weight:900; color:rgba(255,255,255,0.25);
+  transition:color 0.4s;
+}
+.step-item:hover .step-num { color:#fff; }
+.step-icon {
+  position:absolute; top:-2px; right:-10px;
+  width:28px; height:28px; border-radius:50%;
+  background:var(--yellow);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.7rem; color:var(--indigo); font-weight:800;
+}
+.step-title { font-size:1.05rem; font-weight:800; color:#fff; margin-bottom:10px; }
+.step-body   { font-size:0.87rem; color:rgba(255,255,255,0.55); line-height:1.7; }
+
+@media(max-width:768px){
+  .steps-row { flex-direction:column; gap:40px; }
+  .step-connector { display:none; }
+}
+
+/* ─── ABOUT ─────────────────────────────────────────────── */
+.about-section { background:#fff; padding:130px 0; }
+.about-image-frame {
+  border-radius:32px; overflow:hidden;
+  box-shadow:0 30px 80px rgba(13,50,86,0.12), 0 0 0 1px var(--border);
+  position:relative;
+}
+.about-image-frame img { width:100%; height:480px; object-fit:cover; display:block; }
+.about-image-badge {
+  position:absolute; bottom:28px; left:28px;
+  background:rgba(255,255,255,0.95);
+  border-radius:18px; padding:16px 20px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 8px 30px rgba(13,50,86,0.1);
+}
+
+.stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:40px; }
+.stat-block {
+  padding:28px 24px;
+  border-radius:22px;
+  border:1.5px solid var(--border);
+  background:var(--bg);
+  transition:all 0.4s cubic-bezier(0.23,1,0.32,1);
+  position:relative; overflow:hidden;
+}
+.stat-block::after {
+  content:'';
+  position:absolute; bottom:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--green2), var(--blue));
+  transform:scaleX(0); transform-origin:left;
+  transition:transform 0.4s;
+}
+.stat-block:hover::after { transform:scaleX(1); }
+.stat-block:hover { transform:translateY(-5px); box-shadow:0 16px 50px rgba(13,50,86,0.09); border-color:transparent; }
+.stat-num  { font-size:2.4rem; font-weight:900; color:var(--green2); line-height:1; margin-bottom:6px; }
+.stat-desc { font-size:0.85rem; color:var(--muted); font-weight:500; }
+
+/* ─── EVENT DETAILS ─────────────────────────────────────── */
+.event-section { padding:130px 0; background:var(--bg); position:relative; }
+
+.event-card-main {
+  background:#fff;
+  border-radius:32px;
+  border:1.5px solid var(--border);
+  overflow:hidden;
+  box-shadow:0 20px 80px rgba(13,50,86,0.08);
+}
+.event-card-header {
+  background:linear-gradient(135deg, var(--indigo), #0a4070);
+  padding:40px 44px;
+  position:relative; overflow:hidden;
+}
+.event-card-header::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image: radial-gradient(circle at 80% 50%, rgba(0,137,68,0.2) 0%, transparent 50%);
+}
+.event-card-body { padding:40px 44px; }
+.event-row {
+  display:flex; align-items:center; gap:18px;
+  padding:20px 0;
+  border-bottom:1px solid var(--border);
+  transition:all 0.3s;
+}
+.event-row:last-child { border-bottom:none; padding-bottom:0; }
+.event-row:hover { transform:translateX(6px); }
+.event-icon-box {
+  width:50px; height:50px; border-radius:15px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.15rem; flex-shrink:0;
+}
+.ev-lbl { font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--muted); margin-bottom:3px; }
+.ev-val { font-size:1rem; font-weight:700; color:var(--indigo); }
+
+.free-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(0,166,81,0.1); border:1px solid rgba(0,166,81,0.2);
+  color:var(--green2); border-radius:50px;
+  padding:8px 18px; font-weight:700; font-size:0.85rem;
+  margin-bottom:20px;
+}
+
+/* ─── MAP & FORM ─────────────────────────────────────────── */
+.form-section {
+  padding:130px 0;
+  background: linear-gradient(175deg, var(--indigo) 0%, #0a2d50 60%, #0d3a5e 100%);
+  position:relative; overflow:hidden;
+}
+.form-bg-circuit {
+  position:absolute; inset:0; pointer-events:none; opacity:0.04;
+  background-image:
+    linear-gradient(rgba(255,255,255,1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);
+  background-size:40px 40px;
+}
+.form-bg-glows {
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 50% 50% at 80% 80%, rgba(0,137,68,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 15% 20%, rgba(0,128,221,0.12) 0%, transparent 60%);
+}
+
+.map-card {
+  border-radius:24px; overflow:hidden;
+  box-shadow:0 16px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.1);
+}
+.map-card iframe { display:block; width:100%; height:320px; border:0; }
+.map-footer {
+  background:rgba(255,255,255,0.05);
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding:16px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.map-address { color:rgba(255,255,255,0.7); font-size:0.85rem; }
+.map-open-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--green2); color:#fff;
+  text-decoration:none; border-radius:50px;
+  padding:9px 18px; font-weight:700; font-size:0.82rem;
+  transition:all 0.3s;
+}
+.map-open-btn:hover { background:#006d36; color:#fff; transform:translateY(-1px); }
+
+.checklist {
+  margin-top:28px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:20px; padding:24px 26px;
+}
+.cl-title { color:var(--yellow); font-weight:800; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.09em; margin-bottom:16px; }
+.cl-item {
+  display:flex; align-items:center; gap:12px;
+  color:rgba(255,255,255,0.8); font-size:0.9rem;
+  padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.cl-item:last-child { border-bottom:none; padding-bottom:0; }
+.cl-check { width:22px; height:22px; border-radius:50%; background:rgba(0,166,81,0.2); color:var(--green2); display:flex; align-items:center; justify-content:center; font-size:0.65rem; flex-shrink:0; }
+
+/* FORM CARD */
+.form-card-wrap {
+  background:#fff;
+  border-radius:30px;
+  box-shadow:0 40px 120px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1);
+  overflow:hidden;
+}
+.form-card-top {
+  background:linear-gradient(135deg, var(--green2), #00c46a);
+  padding:32px 40px;
+  position:relative; overflow:hidden;
+}
+.form-card-top::before {
+  content:'';
+  position:absolute; top:-40px; right:-40px;
+  width:200px; height:200px; border-radius:50%;
+  background:rgba(255,255,255,0.08);
+}
+.form-card-top::after {
+  content:'';
+  position:absolute; bottom:-30px; left:20px;
+  width:140px; height:140px; border-radius:50%;
+  background:rgba(255,255,255,0.05);
+}
+.form-card-body { padding:36px 40px; }
+@media(max-width:576px){ .form-card-body{padding:24px 20px;} .form-card-top{padding:24px 20px;} }
+
+/* form controls */
+.flabel { font-size:0.82rem; font-weight:700; color:var(--indigo); margin-bottom:8px; display:block; letter-spacing:0.01em; }
+.finput, .fselect {
+  width:100%; border:2px solid #E8EEF4;
+  border-radius:14px; padding:14px 18px;
+  font-size:0.95rem; font-family:'Outfit',sans-serif;
+  color:var(--indigo); background:#FAFCFE;
+  transition:all 0.3s cubic-bezier(0.23,1,0.32,1);
+  outline:none; appearance:none;
+}
+.finput:focus, .fselect:focus {
+  border-color:var(--green2);
+  background:#fff;
+  box-shadow:0 0 0 5px rgba(0,166,81,0.1);
+}
+.finput::placeholder { color:#B0C0CF; }
+
+.gender-row { display:flex; gap:10px; }
+.gbtn {
+  flex:1; border:2px solid #E8EEF4; border-radius:14px;
+  padding:13px 10px; background:#FAFCFE;
+  font-family:'Outfit',sans-serif; font-size:0.88rem; font-weight:700;
+  color:var(--muted); cursor:pointer; text-align:center;
+  transition:all 0.3s; position:relative; overflow:hidden;
+}
+.gbtn::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--green2),var(--blue)); opacity:0; transition:opacity 0.3s; }
+.gbtn.active, .gbtn:hover { border-color:var(--green2); }
+.gbtn.active::before { opacity:1; }
+.gbtn.active { color:#fff; }
+.gbtn span { position:relative; z-index:1; }
+
+.mobile-row { display:flex; gap:10px; }
+.cc-sel {
+  border:2px solid #E8EEF4; border-radius:14px; padding:14px 10px;
+  font-family:'Outfit',sans-serif; font-weight:700; color:var(--indigo);
+  background:#FAFCFE; width:88px; flex-shrink:0;
+  transition:all 0.3s; outline:none; cursor:pointer;
+}
+.cc-sel:focus { border-color:var(--green2); box-shadow:0 0 0 5px rgba(0,166,81,0.1); }
+.ver-btn {
+  border:none; border-radius:14px;
+  background:var(--blue); color:#fff;
+  padding:14px 18px; font-family:'Outfit',sans-serif;
+  font-weight:800; font-size:0.85rem; cursor:pointer;
+  white-space:nowrap; flex-shrink:0;
+  transition:all 0.3s;
+}
+.ver-btn:hover { background:#006ab5; }
+.ver-btn.done { background:var(--green2); cursor:default; }
+
+.err-msg { color:var(--red); font-size:0.8rem; margin-top:5px; display:none; }
+
+.submit-btn {
+  width:100%; border:none; border-radius:16px;
+  background:var(--indigo);
+  color:#fff; padding:18px;
+  font-family:'Outfit',sans-serif; font-size:1.05rem; font-weight:900;
+  cursor:pointer; position:relative; overflow:hidden;
+  transition:all 0.4s cubic-bezier(0.23,1,0.32,1);
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  letter-spacing:0.01em;
+}
+.submit-btn::before {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg,var(--green2),var(--blue));
+  transform:translateX(-100%);
+  transition:transform 0.5s cubic-bezier(0.23,1,0.32,1);
+}
+.submit-btn:hover::before { transform:translateX(0); }
+.submit-btn:hover { transform:translateY(-3px); box-shadow:0 20px 60px rgba(13,50,86,0.35); }
+.submit-btn span, .submit-btn i { position:relative; z-index:1; }
+.submit-btn .sb-arrow {
+  width:34px; height:34px; border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; z-index:1;
+  transition:transform 0.3s;
+}
+.submit-btn:hover .sb-arrow { transform:rotate(45deg); }
+
+.form-guarantee {
+  display:flex; align-items:center; gap:10px;
+  background:#F0FDF6; border:1px solid rgba(0,166,81,0.2);
+  border-radius:12px; padding:14px 18px; margin-top:20px;
+}
+.form-guarantee i { color:var(--green2); font-size:1.1rem; flex-shrink:0; }
+.form-guarantee p { font-size:0.82rem; color:var(--green); font-weight:600; margin:0; }
+.form-policy { text-align:center; font-size:0.78rem; color:#B0C0CF; margin-top:14px; }
+.form-policy a { color:var(--blue); text-decoration:none; }
+.form-policy a:hover { text-decoration:underline; }
+
+/* ─── OTP MODAL ─────────────────────────────────────────── */
+.otp-backdrop {
+  position:fixed; inset:0; z-index:10000;
+  background:rgba(13,26,42,0.5);
+  backdrop-filter:blur(6px);
+  display:none; align-items:center; justify-content:center;
+}
+.otp-modal {
+  background:#fff;
+  border-radius:28px;
+  padding:48px 40px;
+  max-width:400px; width:92%;
+  text-align:center;
+  box-shadow:0 40px 100px rgba(0,0,0,0.3);
+  animation:modalIn 0.4s cubic-bezier(0.23,1,0.32,1) both;
+}
+@keyframes modalIn { from{opacity:0;transform:scale(0.9) translateY(20px)} to{opacity:1;transform:none} }
+.otp-emoji { font-size:3rem; margin-bottom:16px; display:block; }
+.otp-title { font-size:1.4rem; font-weight:900; color:var(--indigo); margin-bottom:8px; }
+.otp-sub   { font-size:0.88rem; color:var(--muted); margin-bottom:0; }
+.otp-inputs { display:flex; gap:12px; justify-content:center; margin:28px 0 16px; }
+.otp-inputs input {
+  width:58px; height:64px; border:2px solid #E8EEF4;
+  border-radius:16px; text-align:center;
+  font-size:1.6rem; font-weight:900; font-family:'Outfit',sans-serif;
+  color:var(--indigo); outline:none;
+  transition:all 0.25s;
+}
+.otp-inputs input:focus { border-color:var(--green2); box-shadow:0 0 0 5px rgba(0,166,81,0.1); }
+.otp-timer { font-size:0.88rem; color:var(--muted); margin-bottom:24px; }
+.otp-actions { display:flex; gap:12px; justify-content:center; }
+.otp-verify-btn {
+  background:var(--green2); color:#fff; border:none;
+  border-radius:14px; padding:14px 32px;
+  font-family:'Outfit',sans-serif; font-weight:800; font-size:0.95rem;
+  cursor:pointer; transition:all 0.3s;
+}
+.otp-verify-btn:hover { background:#006d36; transform:translateY(-1px); }
+.otp-cancel-btn {
+  background:#F0F4F8; color:var(--indigo); border:none;
+  border-radius:14px; padding:14px 24px;
+  font-family:'Outfit',sans-serif; font-weight:700; font-size:0.9rem;
+  cursor:pointer; transition:all 0.3s;
+}
+.otp-cancel-btn:hover { background:#E2EAF0; }
+.otp-err { color:var(--red); font-size:0.85rem; margin-top:10px; display:none; }
+
+/* ─── MOBILE STICKY ─────────────────────────────────────── */
+.mob-sticky {
+  display:none;
+  position:fixed; bottom:0; left:0; right:0; z-index:900;
+  background:rgba(13,50,86,0.96);
+  backdrop-filter:blur(20px);
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding:16px 20px;
+  align-items:center; justify-content:space-between; gap:12px;
+}
+@media(max-width:768px){ .mob-sticky{display:flex;} }
+.ms-info strong { display:block; color:#fff; font-size:0.95rem; font-weight:800; }
+.ms-info span   { color:rgba(255,255,255,0.6); font-size:0.78rem; }
+.ms-btn {
+  background:linear-gradient(135deg,var(--green2),#00c46a);
+  color:#fff; border:none; border-radius:50px;
+  padding:13px 24px; font-family:'Outfit',sans-serif;
+  font-weight:800; font-size:0.9rem; cursor:pointer;
+  white-space:nowrap; box-shadow:0 8px 24px rgba(0,137,68,0.4);
+  transition:all 0.3s;
+}
+.ms-btn:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(0,137,68,0.5); }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media(max-width:1024px){
+  .fc-1,.fc-2,.fc-3 { display:none; }
+  .hero-img-frame img { height:420px; }
+}
+@media(max-width:768px){
+  .hero { padding-top:100px; }
+  .hero-content { padding:60px 0 40px; }
+  .hero-strip { border-radius:16px; }
+  .strip-item { min-width:170px; padding:16px 18px; }
+  body { cursor:auto; }
+  #cursor-dot, #cursor-ring { display:none; }
+}
+@media(max-width:576px){
+  .strip-item { min-width:140px; }
+  .hero-img-frame img { height:320px; }
+  .gnav-inner { padding:0 18px; }
+  .container-xl { padding:0 18px; }
+  .form-card-body { padding:24px 16px; }
+  .event-card-body, .event-card-header { padding:28px 24px; }
+}
+
+/* Smooth pulse on nav cta */
+@keyframes navPulse {
+  0%,100%{ box-shadow:0 0 0 0 rgba(0,137,68,0.4); }
+  50%    { box-shadow:0 0 0 12px rgba(0,137,68,0); }
+}
+.pulse { animation: navPulse 2.5s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- ══════════════ GLASS NAV ══════════════ -->
+<nav class="gnav" id="mainNav">
+  <div class="gnav-inner">
+    <a href="#" class="gnav-logo">
+      <img src="https://healthclickaway.com/new_cms/uploads/media_files/1767703992_695d05b8088f2.png" alt="Unlimitr">
+    </a>
+    <a href="#register" class="gnav-cta pulse" id="navCta">
+      <span>Book Your Spot</span>
+      <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="home">
+  <div class="hero-mesh"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="geo-lines">
+    <div class="geo-line"></div>
+    <div class="geo-line"></div>
+    <div class="geo-line"></div>
+  </div>
+
+  <div class="container-xl">
+    <div class="row align-items-center gy-5" style="--bs-gutter-x:3rem;">
+
+      <!-- LEFT -->
+      <div class="col-lg-6 hero-content">
+        <div class="event-pill">
+          <span class="pill-dot"></span>
+          <span class="pill-text">LIVE EVENT · NASHIK</span>
+          <span class="pill-tag">FREE</span>
+        </div>
+
+        <h1 class="hero-h1">
+          <span class="word"><span>Free</span></span>
+          <span class="word"><span>Outdoor</span></span><br>
+          <span class="word"><span class="accent">Fitness</span></span>
+          <span class="word"><span>Session</span></span><br>
+          <span class="word"><span>in</span></span>
+          <span class="word"><span class="filled">Nashik</span></span>
+        </h1>
+
+        <p class="hero-sub">
+          Join an energizing 20-minute HIIT workout and kickstart your healthy routine. Guided by certified trainers. Open to all fitness levels.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#register" class="btn-magna">
+            <span>Register Free</span>
+            <span class="arrow-circle"><i class="bi bi-arrow-up-right"></i></span>
+          </a>
+          <a href="#why" class="btn-ghost">
+            <i class="bi bi-play-circle"></i> Learn More
+          </a>
+        </div>
+
+        <div class="hero-strip">
+          <div class="strip-item">
+            <div class="strip-icon" style="background:rgba(0,137,68,0.1);color:var(--green2);">
+              <i class="bi bi-calendar3"></i>
+            </div>
+            <div>
+              <div class="strip-label">Date</div>
+              <div class="strip-val">1 March</div>
+            </div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-icon" style="background:rgba(0,128,221,0.1);color:var(--blue);">
+              <i class="bi bi-clock-fill"></i>
+            </div>
+            <div>
+              <div class="strip-label">Time</div>
+              <div class="strip-val">6 AM – 10 AM</div>
+            </div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-icon" style="background:rgba(255,195,5,0.15);color:#b88900;">
+              <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <div>
+              <div class="strip-label">Location</div>
+              <div class="strip-val">Govind Nagar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="col-lg-6 hero-visual">
+        <div class="hero-img-frame" style="position:relative;">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=85" alt="HIIT Fitness Session Nashik">
+
+          <!-- Float card 1 -->
+          <div class="float-card fc-1">
+            <div class="fc-label">Event Capacity</div>
+            <div class="fc-val">250</div>
+            <div class="fc-sub">participants max</div>
+            <div class="fc-bar">
+              <span class="a"></span><span class="a"></span><span class="a"></span><span class="a"></span><span></span>
+            </div>
+          </div>
+
+          <!-- Float card 2 -->
+          <div class="float-card fc-2">
+            <div class="fc-label" style="margin-bottom:8px;">Certified Trainers</div>
+            <div class="fc-avatar-row">
+              <img src="https://i.pravatar.cc/60?img=1" alt="T1">
+              <img src="https://i.pravatar.cc/60?img=5" alt="T2">
+              <img src="https://i.pravatar.cc/60?img=9" alt="T3">
+            </div>
+            <div class="fc-sub" style="margin-top:8px;">+ 2 more experts</div>
+          </div>
+
+          <!-- Float card 3 -->
+          <div class="float-card fc-3">
+            <div style="font-size:1.4rem;margin-bottom:4px;">🔥</div>
+            <div style="font-weight:900;font-size:0.95rem;color:var(--indigo);">100% Free</div>
+            <div class="fc-sub">No charges</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WHY JOIN ══════════════ -->
+<section class="why-section" id="why">
+  <div class="container-xl">
+    <div class="row align-items-end justify-content-between mb-5 reveal-item">
+      <div class="col-md-6">
+        <div class="s-eyebrow">Why Attend</div>
+        <h2 class="s-title">Six Reasons to <em>Show Up</em></h2>
+      </div>
+      <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a href="#register" class="btn-ghost">Reserve My Spot <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal-item ri-d1">
+        <div class="wc-inner">
+          <div class="wc-num">01</div>
+          <div class="wc-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+          <div class="wc-title">Quick, Effective HIIT</div>
+          <div class="wc-body">A power-packed 20-minute session built for both beginners and active individuals. Real results, zero overwhelm.</div>
+        </div>
+      </div>
+      <div class="why-card reveal-item ri-d2">
+        <div class="wc-inner">
+          <div class="wc-num">02</div>
+          <div class="wc-icon" style="background:rgba(0,128,221,0.1);color:var(--blue);"><i class="bi bi-journal-check"></i></div>
+          <div class="wc-title">Practical Daily Habits</div>
+          <div class="wc-body">Take home a set of habits you can actually maintain — no gym membership, no equipment required.</div>
+        </div>
+      </div>
+      <div class="why-card reveal-item ri-d3">
+        <div class="wc-inner">
+          <div class="wc-num">03</div>
+          <div class="wc-icon" style="background:rgba(255,195,5,0.15);color:#b88900;"><i class="bi bi-patch-check-fill"></i></div>
+          <div class="wc-title">Certified Experts</div>
+          <div class="wc-body">Train under the guidance of professionals who understand your body, your level, and your goals.</div>
+        </div>
+      </div>
+      <div class="why-card reveal-item ri-d2">
+        <div class="wc-inner">
+          <div class="wc-num">04</div>
+          <div class="wc-icon" style="background:rgba(35,210,255,0.12);color:#0a8fa8;"><i class="bi bi-people-fill"></i></div>
+          <div class="wc-title">Community Energy</div>
+          <div class="wc-body">Surround yourself with driven, like-minded people from your city. Momentum is contagious.</div>
+        </div>
+      </div>
+      <div class="why-card reveal-item ri-d3">
+        <div class="wc-inner">
+          <div class="wc-num">05</div>
+          <div class="wc-icon" style="background:rgba(255,161,230,0.18);color:#b0358a;"><i class="bi bi-chat-heart-fill"></i></div>
+          <div class="wc-title">Open Consultation</div>
+          <div class="wc-body">After every session, our trainers answer your personal fitness questions one-on-one.</div>
+        </div>
+      </div>
+      <div class="why-card reveal-item ri-d4">
+        <div class="wc-inner">
+          <div class="wc-num">06</div>
+          <div class="wc-icon" style="background:rgba(255,10,10,0.08);color:var(--red);"><i class="bi bi-gift-fill"></i></div>
+          <div class="wc-title">Absolutely Free</div>
+          <div class="wc-body">Zero cost, zero catch. Just show up and experience what a structured fitness routine actually feels like.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ HOW IT WORKS ══════════════ -->
+<section class="how-section" id="format">
+  <div class="how-bg"></div>
+  <div class="how-bg-grid"></div>
+  <div class="container-xl" style="position:relative;z-index:1;">
+    <div class="text-center mb-5 reveal-item">
+      <div class="s-eyebrow" style="color:var(--yellow);justify-content:center;">
+        <span style="background:var(--yellow);"></span>Event Format
+      </div>
+      <h2 class="s-title" style="color:#fff;">How the <em style="color:var(--yellow);">Session</em> Works</h2>
+      <p style="color:rgba(255,255,255,0.55);font-size:1rem;margin-top:14px;max-width:420px;margin-left:auto;margin-right:auto;">Simple. Structured. Unforgettable.</p>
+    </div>
+
+    <div class="steps-row reveal-item">
+      <div class="step-connector"></div>
+      <div class="step-item ri-d1">
+        <div class="step-num-wrap">
+          <div class="step-num-ring">
+            <div class="step-num">01</div>
+          </div>
+          <div class="step-icon">🏃</div>
+        </div>
+        <div class="step-title">3 Guided Sessions</div>
+        <div class="step-body">Three expert-led fitness sessions across the morning, each with a unique focus and intensity.</div>
+      </div>
+      <div class="step-item ri-d2">
+        <div class="step-num-wrap">
+          <div class="step-num-ring">
+            <div class="step-num">02</div>
+          </div>
+          <div class="step-icon">⏱</div>
+        </div>
+        <div class="step-title">20 Min Each</div>
+        <div class="step-body">Short enough to love, intense enough to transform. Science-backed HIIT principles throughout.</div>
+      </div>
+      <div class="step-item ri-d3">
+        <div class="step-num-wrap">
+          <div class="step-num-ring">
+            <div class="step-num">03</div>
+          </div>
+          <div class="step-icon">👥</div>
+        </div>
+        <div class="step-title">Small Groups</div>
+        <div class="step-body">Limited participants per batch so every person gets the attention their form and technique deserves.</div>
+      </div>
+      <div class="step-item ri-d4">
+        <div class="step-num-wrap">
+          <div class="step-num-ring">
+            <div class="step-num">04</div>
+          </div>
+          <div class="step-icon">💬</div>
+        </div>
+        <div class="step-title">Q&A & Consult</div>
+        <div class="step-body">Open floor with fitness experts post-sessions. Get your personal questions answered, guilt-free.</div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5 pt-3 reveal-item">
+      <a href="#register" class="btn-magna">
+        <span>Register Now</span>
+        <span class="arrow-circle"><i class="bi bi-arrow-up-right"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section class="about-section" id="about">
+  <div class="container-xl">
+    <div class="row align-items-center gy-5" style="--bs-gutter-x:5rem;">
+      <div class="col-lg-5 reveal-item">
+        <div class="about-image-frame">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700&q=85" alt="Unlimitr Fitness Community">
+          <div class="about-image-badge">
+            <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:4px;">Trusted Platform</div>
+            <div style="font-size:1.3rem;font-weight:900;color:var(--indigo);">India's #1</div>
+            <div style="font-size:0.8rem;color:var(--muted);">Health & Fitness App</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal-item ri-d2">
+        <div class="s-eyebrow">Who We Are</div>
+        <h2 class="s-title mb-4">About <em>Unlimitr</em></h2>
+        <p style="font-size:1.05rem;color:var(--muted);line-height:1.8;margin-bottom:20px;">
+          Unlimitr is a health and fitness platform focused on helping people build sustainable healthy habits through structured guidance, expert support, and consistent motivation.
+        </p>
+        <p style="font-size:0.97rem;color:var(--muted);line-height:1.8;margin-bottom:0;">
+          Our community sessions are designed to make fitness simple, accessible, and enjoyable for everyone — whether you're just starting out or already on your journey.
+        </p>
+        <div class="stat-grid">
+          <div class="stat-block reveal-item ri-d1">
+            <div class="stat-num">100K+</div>
+            <div class="stat-desc">Happy Users Across India</div>
+          </div>
+          <div class="stat-block reveal-item ri-d2">
+            <div class="stat-num">500+</div>
+            <div class="stat-desc">Certified Fitness Trainers</div>
+          </div>
+          <div class="stat-block reveal-item ri-d3">
+            <div class="stat-num">4.8★</div>
+            <div class="stat-desc">Average User Rating</div>
+          </div>
+          <div class="stat-block reveal-item ri-d4">
+            <div class="stat-num">#1</div>
+            <div class="stat-desc">Weight Loss Platform in India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ EVENT DETAILS ══════════════ -->
+<section class="event-section" id="details">
+  <div class="container-xl">
+    <div class="text-center mb-5 reveal-item">
+      <div class="s-eyebrow" style="justify-content:center;"><span></span>Event Info</div>
+      <h2 class="s-title">Everything You <em>Need to Know</em></h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8 reveal-item">
+        <div class="event-card-main">
+          <div class="event-card-header">
+            <div class="free-badge"><i class="bi bi-ticket-perforated-fill"></i> Free Entry</div>
+            <h3 style="color:#fff;font-weight:900;font-size:1.8rem;margin-bottom:8px;position:relative;z-index:1;">Unlimitr Community Fitness Session</h3>
+            <p style="color:rgba(255,255,255,0.65);position:relative;z-index:1;font-size:0.95rem;margin:0;">Your ticket to a healthier lifestyle starts here.</p>
+          </div>
+          <div class="event-card-body">
+            <div class="event-row">
+              <div class="event-icon-box" style="background:rgba(0,137,68,0.1);color:var(--green2);">
+                <i class="bi bi-geo-alt-fill"></i>
+              </div>
+              <div>
+                <div class="ev-lbl">Venue</div>
+                <div class="ev-val">Golf Course Ground, Govind Nagar, Nashik</div>
+              </div>
+            </div>
+            <div class="event-row">
+              <div class="event-icon-box" style="background:rgba(0,128,221,0.1);color:var(--blue);">
+                <i class="bi bi-calendar3"></i>
+              </div>
+              <div>
+                <div class="ev-lbl">Date</div>
+                <div class="ev-val">Saturday, 1 March 2025</div>
+              </div>
+            </div>
+            <div class="event-row">
+              <div class="event-icon-box" style="background:rgba(255,195,5,0.15);color:#b88900;">
+                <i class="bi bi-clock-fill"></i>
+              </div>
+              <div>
+                <div class="ev-lbl">Time</div>
+                <div class="ev-val">6:00 AM – 10:00 AM</div>
+              </div>
+            </div>
+            <div class="event-row">
+              <div class="event-icon-box" style="background:rgba(255,10,10,0.08);color:var(--red);">
+                <i class="bi bi-people-fill"></i>
+              </div>
+              <div>
+                <div class="ev-lbl">Participation</div>
+                <div class="ev-val">Free · All Fitness Levels Welcome</div>
+              </div>
+            </div>
+            <div style="text-align:center;padding-top:28px;">
+              <a href="#register" class="btn-magna">
+                <span>Secure My Free Pass</span>
+                <span class="arrow-circle"><i class="bi bi-arrow-up-right"></i></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FORM + MAP ══════════════ -->
+<section class="form-section" id="register">
+  <div class="form-bg-circuit"></div>
+  <div class="form-bg-glows"></div>
+
+  <div class="container-xl" style="position:relative;z-index:1;">
+    <div class="text-center mb-5 reveal-item">
+      <div class="s-eyebrow" style="color:var(--yellow);justify-content:center;"><span style="background:var(--yellow);"></span>Limited Slots</div>
+      <h2 class="s-title" style="color:#fff;">Register for Your <em style="color:var(--yellow);">Free Session</em></h2>
+      <p style="color:rgba(255,255,255,0.6);font-size:1rem;margin-top:14px;">Fill in your details and we'll confirm your spot instantly.</p>
+    </div>
+
+    <div class="row g-5 align-items-start">
+
+      <!-- MAP COL -->
+      <div class="col-lg-5 reveal-item">
+        <h5 style="color:#fff;font-weight:800;margin-bottom:18px;font-size:1.1rem;">
+          <i class="bi bi-map-fill me-2" style="color:var(--yellow);"></i>Getting There
+        </h5>
+        <div class="map-card">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3748.9327!2d73.8119!3d19.9881!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bddeba9ffffffff%3A0x1!2sGolf+Course+Ground%2C+Govind+Nagar%2C+Nashik%2C+Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Golf Course Ground, Nashik">
+          </iframe>
+          <div class="map-footer">
+            <div class="map-address"><i class="bi bi-geo-alt me-1"></i>Govind Nagar, Nashik</div>
+            <a href="https://maps.app.goo.gl/zXRfgAEaTu3ySdxG9" target="_blank" rel="noopener" class="map-open-btn">
+              <i class="bi bi-google"></i> Open Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="checklist">
+          <div class="cl-title">🎯 What to Bring</div>
+          <div class="cl-item"><span class="cl-check"><i class="bi bi-check"></i></span> Water bottle & towel</div>
+          <div class="cl-item"><span class="cl-check"><i class="bi bi-check"></i></span> Comfortable workout clothes</div>
+          <div class="cl-item"><span class="cl-check"><i class="bi bi-check"></i></span> Your energy & enthusiasm</div>
+          <div class="cl-item"><span class="cl-check"><i class="bi bi-check"></i></span> Registration confirmation (SMS/WA)</div>
+        </div>
+      </div>
+
+      <!-- FORM COL -->
+      <div class="col-lg-7 reveal-item ri-d2">
+        <div class="form-card-wrap">
+          <div class="form-card-top">
+            <h3 style="color:#fff;font-weight:900;font-size:1.5rem;margin-bottom:6px;position:relative;z-index:1;">Book My Spot</h3>
+            <p style="color:rgba(255,255,255,0.8);font-size:0.9rem;margin:0;position:relative;z-index:1;">
+              <i class="bi bi-shield-check me-1"></i> Free registration · Instant confirmation
+            </p>
+          </div>
+          <div class="form-card-body">
+            <form id="fitForm" novalidate>
+              <div id="frmErr" style="background:#FFF0F0;border:1.5px solid rgba(255,10,10,0.2);border-radius:12px;padding:12px 16px;color:var(--red);font-size:0.85rem;margin-bottom:20px;display:none;"></div>
+
+              <!-- Name -->
+              <div style="margin-bottom:20px;">
+                <label class="flabel" for="fName">Full Name <span style="color:var(--red);">*</span></label>
+                <input type="text" id="fName" class="finput" placeholder="Enter your full name">
+                <div class="err-msg" id="e-name">Please enter your full name.</div>
+              </div>
+
+              <!-- Gender -->
+              <div style="margin-bottom:20px;">
+                <label class="flabel">Gender <span style="color:var(--red);">*</span></label>
+                <div class="gender-row">
+                  <button type="button" class="gbtn" data-g="Male" onclick="selGender(this)"><span>♂ Male</span></button>
+                  <button type="button" class="gbtn" data-g="Female" onclick="selGender(this)"><span>♀ Female</span></button>
+                  <button type="button" class="gbtn" data-g="Other" onclick="selGender(this)"><span>⚧ Other</span></button>
+                </div>
+                <div class="err-msg" id="e-gender">Please select your gender.</div>
+              </div>
+
+              <!-- Mobile -->
+              <div style="margin-bottom:20px;">
+                <label class="flabel" for="fMobile">Mobile Number <span style="color:var(--red);">*</span></label>
+                <div class="mobile-row">
+                  <select class="cc-sel" id="fCC">
+                    <option value="+91">🇮🇳 +91</option>
+                    <option value="+1">🇺🇸 +1</option>
+                    <option value="+44">🇬🇧 +44</option>
+                    <option value="+971">🇦🇪 +971</option>
+                  </select>
+                  <input type="tel" id="fMobile" class="finput" placeholder="10-digit number" maxlength="10" style="flex:1;">
+                  <button type="button" class="ver-btn" id="verBtn" onclick="sendOtp()">Verify</button>
+                </div>
+                <div class="err-msg" id="e-mobile">Please enter a valid 10-digit number.</div>
+              </div>
+
+              <!-- Email -->
+              <div style="margin-bottom:20px;">
+                <label class="flabel" for="fEmail">Email <span style="color:var(--muted);font-weight:400;font-size:0.78rem;">(Optional)</span></label>
+                <input type="email" id="fEmail" class="finput" placeholder="youremail@example.com">
+                <div class="err-msg" id="e-email">Please enter a valid email.</div>
+              </div>
+
+              <!-- Language -->
+              <div style="margin-bottom:20px;">
+                <label class="flabel" for="fLang">Preferred Language <span style="color:var(--red);">*</span></label>
+                <select id="fLang" class="fselect">
+                  <option value="">Select Language</option>
+                  <option value="en">English</option>
+                  <option value="hi">Hindi</option>
+                  <option value="mr">Marathi</option>
+                  <option value="bn">Bengali</option>
+                  <option value="te">Telugu</option>
+                  <option value="ta">Tamil</option>
+                  <option value="gu">Gujarati</option>
+                  <option value="kn">Kannada</option>
+                  <option value="ml">Malayalam</option>
+                  <option value="pa">Punjabi</option>
+                  <option value="or">Odia</option>
+                  <option value="ur">Urdu</option>
+                </select>
+                <div class="err-msg" id="e-lang">Please select your language.</div>
+              </div>
+
+              <!-- Date & Time -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;">
+                <div>
+                  <label class="flabel" for="fDate">Preferred Day <span style="color:var(--red);">*</span></label>
+                  <input type="date" id="fDate" class="finput">
+                  <div class="err-msg" id="e-date">Please select a date.</div>
+                </div>
+                <div>
+                  <label class="flabel" for="fTime">Preferred Time <span style="color:var(--red);">*</span></label>
+                  <select id="fTime" class="fselect">
+                    <option value="">Select Time</option>
+                    <option value="06:00">6:00 AM</option>
+                    <option value="06:30">6:30 AM</option>
+                    <option value="07:00">7:00 AM</option>
+                    <option value="07:30">7:30 AM</option>
+                    <option value="08:00">8:00 AM</option>
+                    <option value="08:30">8:30 AM</option>
+                    <option value="09:00">9:00 AM</option>
+                    <option value="09:30">9:30 AM</option>
+                  </select>
+                  <div class="err-msg" id="e-time">Please select a time.</div>
+                </div>
+              </div>
+
+              <button type="submit" class="submit-btn" id="submitBtn">
+                <span>Book My Spot</span>
+                <span class="sb-arrow"><i class="bi bi-arrow-up-right"></i></span>
+              </button>
+
+              <div class="form-guarantee">
+                <i class="bi bi-shield-fill-check"></i>
+                <p>100% Free · No credit card · Open for all fitness levels · Instant WhatsApp confirmation</p>
+              </div>
+              <p class="form-policy">By submitting, you agree to our <a href="https://unlimitr.com/privacy-policy">Privacy Policy</a></p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OTP Modal -->
+<div class="otp-backdrop" id="otpBg">
+  <div class="otp-modal">
+    <span class="otp-emoji">📲</span>
+    <div class="otp-title">Verify Your Number</div>
+    <p class="otp-sub">OTP sent to <strong id="otpNum"></strong></p>
+    <div class="otp-inputs">
+      <input type="number" maxlength="1" inputmode="numeric" aria-label="Digit 1">
+      <input type="number" maxlength="1" inputmode="numeric" aria-label="Digit 2">
+      <input type="number" maxlength="1" inputmode="numeric" aria-label="Digit 3">
+      <input type="number" maxlength="1" inputmode="numeric" aria-label="Digit 4">
+    </div>
+    <p class="otp-timer" id="otpTimerTxt">Resend in <strong id="otpCount">30</strong>s <span id="otpResendSpan" style="display:none;">· <a href="#" onclick="sendOtp();return false;" style="color:var(--blue);">Resend OTP</a></span></p>
+    <div class="otp-actions">
+      <button class="otp-verify-btn" onclick="verifyOtp()">Verify & Continue</button>
+      <button class="otp-cancel-btn" onclick="closeOtp()">Cancel</button>
+    </div>
+    <div class="otp-err" id="otpErr"></div>
+  </div>
+</div>
+
+<!-- Mobile Sticky -->
+<div class="mob-sticky">
+  <div class="ms-info">
+    <strong>Free Fitness Session</strong>
+    <span>Golf Course Ground · 1 March 2025</span>
+  </div>
+  <button class="ms-btn" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">Register Free</button>
+</div>
+
+<script>
+/* ── CURSOR ── */
+var dot=document.getElementById('cursor-dot'), ring=document.getElementById('cursor-ring');
+if(dot && ring){
+  document.addEventListener('mousemove',function(e){
+    dot.style.left=e.clientX+'px'; dot.style.top=e.clientY+'px';
+    ring.style.left=e.clientX+'px'; ring.style.top=e.clientY+'px';
+  });
+  document.querySelectorAll('a,button').forEach(function(el){
+    el.addEventListener('mouseenter',function(){ document.body.classList.add('cursor-grow'); });
+    el.addEventListener('mouseleave',function(){ document.body.classList.remove('cursor-grow'); });
+  });
+}
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll',function(){
+  document.getElementById('mainNav').classList.toggle('solid', window.scrollY>50);
+});
+
+/* ── SMOOTH LINKS ── */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id=this.getAttribute('href').slice(1);
+    var el=document.getElementById(id);
+    if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+});
+
+/* ── REVEAL ── */
+var ro=new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){ entry.target.classList.add('in'); ro.unobserve(entry.target); }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal-item').forEach(function(el){ ro.observe(el); });
+
+/* ── DATE MIN ── */
+(function(){
+  var d=new Date();
+  var y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), dd=String(d.getDate()).padStart(2,'0');
+  var fd=document.getElementById('fDate');
+  if(fd) fd.min=y+'-'+m+'-'+dd;
+})();
+
+/* ── GENDER ── */
+window.selGender=function(btn){
+  document.querySelectorAll('.gbtn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  hideE('e-gender');
+};
+
+/* ── ERROR HELPERS ── */
+function showE(id,msg){ var el=document.getElementById(id); if(el){if(msg)el.textContent=msg;el.style.display='block';} }
+function hideE(id){ var el=document.getElementById(id); if(el)el.style.display='none'; }
+function validateEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+var mobileVerified=false;
+var otpTimerInterval;
+
+/* ── OTP ── */
+window.sendOtp=function(){
+  var m=document.getElementById('fMobile').value.trim().replace(/\D/g,'');
+  if(!m||m.length!==10){ showE('e-mobile','Please enter a valid 10-digit number.'); return; }
+  hideE('e-mobile');
+  document.getElementById('otpNum').textContent=document.getElementById('fCC').value+' '+m;
+  document.querySelectorAll('.otp-inputs input').forEach(function(i){i.value='';});
+  document.getElementById('otpErr').style.display='none';
+  document.getElementById('otpBg').style.display='flex';
+  startOtpTimer();
+};
+
+function startOtpTimer(){
+  clearInterval(otpTimerInterval);
+  var t=30;
+  document.getElementById('otpCount').textContent=t;
+  document.getElementById('otpResendSpan').style.display='none';
+  otpTimerInterval=setInterval(function(){
+    t--;
+    document.getElementById('otpCount').textContent=t;
+    if(t<=0){ clearInterval(otpTimerInterval); document.getElementById('otpResendSpan').style.display='inline'; }
+  },1000);
+}
+
+window.verifyOtp=function(){
+  var inputs=document.querySelectorAll('.otp-inputs input');
+  var otp=Array.from(inputs).map(function(i){return i.value;}).join('');
+  if(otp.length<4){ showE('otpErr','Please enter all 4 digits.'); document.getElementById('otpErr').style.display='block'; return; }
+  clearInterval(otpTimerInterval);
+  mobileVerified=true;
+  var vb=document.getElementById('verBtn');
+  vb.textContent='✓ Verified';
+  vb.classList.add('done');
+  vb.disabled=true;
+  closeOtp();
+};
+
+window.closeOtp=function(){
+  clearInterval(otpTimerInterval);
+  document.getElementById('otpBg').style.display='none';
+};
+
+/* OTP input auto-advance */
+document.querySelectorAll('.otp-inputs input').forEach(function(input,i,all){
+  input.addEventListener('input',function(){
+    this.value=this.value.slice(-1);
+    if(this.value&&i<all.length-1) all[i+1].focus();
+  });
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Backspace'&&!this.value&&i>0) all[i-1].focus();
+  });
+});
+
+/* ── FORM SUBMIT ── */
+document.getElementById('fitForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var ok=true;
+
+  var name=document.getElementById('fName').value.trim();
+  if(!name){ showE('e-name'); ok=false; } else hideE('e-name');
+
+  var gBtn=document.querySelector('.gbtn.active');
+  if(!gBtn){ showE('e-gender'); ok=false; } else hideE('e-gender');
+
+  var mob=document.getElementById('fMobile').value.trim().replace(/\D/g,'');
+  if(!mob||mob.length!==10){ showE('e-mobile','Please enter a valid 10-digit number.'); ok=false; }
+  else if(!mobileVerified){ showE('e-mobile','Please verify your mobile number first.'); ok=false; }
+  else hideE('e-mobile');
+
+  var email=document.getElementById('fEmail').value.trim();
+  if(email&&!validateEmail(email)){ showE('e-email'); ok=false; } else hideE('e-email');
+
+  var lang=document.getElementById('fLang').value;
+  if(!lang){ showE('e-lang'); ok=false; } else hideE('e-lang');
+
+  var date=document.getElementById('fDate').value;
+  if(!date){ showE('e-date'); ok=false; } else hideE('e-date');
+
+  var time=document.getElementById('fTime').value;
+  if(!time){ showE('e-time'); ok=false; } else hideE('e-time');
+
+  if(!ok){
+    var fe=document.getElementById('frmErr');
+    fe.textContent='Please fill all required fields correctly.';
+    fe.style.display='block';
+    fe.scrollIntoView({behavior:'smooth',block:'nearest'});
+    return;
+  }
+  document.getElementById('frmErr').style.display='none';
+
+  var btn=document.getElementById('submitBtn');
+  btn.disabled=true;
+  btn.innerHTML='<span class="spinner-border spinner-border-sm me-2" style="color:#fff;"></span><span>Submitting...</span>';
+
+  var emailVal=email;
+  if(!emailVal&&mob){ emailVal=Math.random().toString(36).slice(2,7)+mob+'@optional.com'; }
+
+  var params=new URLSearchParams(window.location.search);
+  var body={
+    first_name:name, emails:emailVal,
+    country_code:document.getElementById('fCC').value||'+91',
+    mobile_number:mob, cf_gender:gBtn.getAttribute('data-g'),
+    cf_age:30, cf_weight:68, cf_height:165,
+    'cf_preferred_language[]':lang,
+    landing_page:window.location.href,
+    cf_lead_source:'Unlimitr Free Community Session Nashik',
+    lead_source_id:'16000610862', htMatrix:'Cm', wtMatrix:'Kg',
+    cf_gclid:params.get('gclid')||'', cf_fbclid:params.get('fbclid')||'',
+    latest_source:params.get('utm_source')||'',
+    latest_medium:params.get('utm_medium')||'',
+    first_campaign:params.get('utm_campaign')||'',
+    medium:params.get('utm_term')||'',
+    keyword:params.get('utm_content')||'',
+    cf_preferred_consultation_day:date,
+    cf_preferred_consultation_time:time
+  };
+
+  var fd=new URLSearchParams();
+  fd.append('is_freshwork_acct_from_script','0');
+  Object.keys(body).forEach(function(k){
+    var v=body[k];
+    if(v!=null&&v!==''){
+      if(Array.isArray(v)) v.forEach(function(x){if(x)fd.append(k,x);});
+      else fd.append(k,v);
+    }
+  });
+
+  try{
+    var resp=await fetch('https://healthclickaway.com/user-web-service/V6/lead/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:fd
+    });
+    if(resp.ok||(resp.status>=200&&resp.status<303)){
+      btn.innerHTML='<i class="bi bi-check-circle-fill me-2"></i><span>Registered! See you on 1 March 🎉</span>';
+      btn.style.background='var(--green2)';
+      btn.style.transform='none';
+      btn.style.boxShadow='0 12px 40px rgba(0,137,68,0.4)';
+    }else{
+      throw new Error('Failed');
+    }
+  }catch(err){
+    btn.disabled=false;
+    btn.innerHTML='<span>Book My Spot</span><span class="sb-arrow"><i class="bi bi-arrow-up-right"></i></span>';
+    var fe=document.getElementById('frmErr');
+    fe.textContent='Submission failed. Please try again.';
+    fe.style.display='block';
+  }
+});
+
+/* ── PARALLAX subtle on hero ── */
+window.addEventListener('scroll',function(){
+  var sy=window.scrollY;
+  var mesh=document.querySelector('.hero-mesh');
+  if(mesh) mesh.style.transform='translateY('+sy*0.25+'px)';
+  var orbs=document.querySelectorAll('.orb');
+  orbs.forEach(function(o,i){
+    o.style.transform='translateY('+sy*(0.1*(i+1))+'px)';
+  });
+});
+</script>
+</body>
+</html>

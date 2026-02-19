@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Outdoor Fitness Session – Nashik | Unlimitr</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --indigo: #0D3256;
+            --green: #008944;
+            --blue: #0080DD;
+            --yellow: #FFC305;
+            --pink: #FFA1E6;
+            --sky: #23D2FF;
+            --red: #FF0A0A;
+            --almond: #F1DACC;
+            --white: #ffffff;
+            --light-bg: #f8fafc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--light-bg);
+            overflow-x: hidden;
+            color: var(--indigo);
+        }
+
+        /* ── NAVBAR ────────────────────────────────────── */
+        .glass-nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding: 14px 0;
+            transition: all 0.3s ease;
+        }
+        .glass-nav.scrolled {
+            background: rgba(13, 50, 86, 0.88);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .glass-nav.scrolled .nav-logo-img { filter: brightness(10); }
+        .glass-nav .nav-book-btn {
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 26px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.25s;
+            letter-spacing: 0.02em;
+            display: inline-block;
+        }
+        .glass-nav .nav-book-btn:hover {
+            background: #006d36;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(0,137,68,0.4);
+            color: #fff;
+        }
+
+        /* ── HERO ────────────────────────────────────────── */
+        .hero-section {
+            min-height: 100vh;
+            position: relative;
+            background: linear-gradient(135deg, var(--indigo) 0%, #0a2540 40%, #0a4d8c 100%);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-bg-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.25;
+        }
+        .blob-1 { width: 500px; height: 500px; background: var(--green); top: -100px; right: -100px; animation: blobPulse 6s ease-in-out infinite; }
+        .blob-2 { width: 350px; height: 350px; background: var(--blue); bottom: -50px; left: -80px; animation: blobPulse 8s ease-in-out infinite reverse; }
+        .blob-3 { width: 250px; height: 250px; background: var(--yellow); top: 40%; left: 35%; animation: blobPulse 7s ease-in-out infinite 2s; }
+
+        @keyframes blobPulse {
+            0%, 100% { transform: scale(1); opacity: 0.2; }
+            50% { transform: scale(1.15); opacity: 0.35; }
+        }
+
+        .hero-content { position: relative; z-index: 2; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 50px;
+            padding: 8px 18px;
+            color: var(--yellow);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+            backdrop-filter: blur(8px);
+            animation: fadeInDown 0.7s ease both;
+        }
+        .hero-badge .dot { width: 8px; height: 8px; background: #FF0A0A; border-radius: 50%; animation: blinkDot 1.4s infinite; }
+        @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+        .hero-h1 {
+            font-size: clamp(2.6rem, 6vw, 4.8rem);
+            font-weight: 900;
+            line-height: 1.06;
+            color: #fff;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease 0.1s both;
+        }
+        .hero-h1 span {
+            background: linear-gradient(90deg, var(--yellow) 0%, var(--sky) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-h2 {
+            font-size: clamp(1rem, 2vw, 1.35rem);
+            font-weight: 400;
+            color: rgba(255,255,255,0.82);
+            max-width: 560px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            animation: fadeInDown 0.8s ease 0.2s both;
+        }
+
+        .hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 36px;
+            animation: fadeInDown 0.8s ease 0.3s both;
+        }
+        .hero-pill {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 7px 16px;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.82rem;
+            font-weight: 500;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .hero-pill i { color: var(--yellow); }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 42px;
+            animation: fadeInDown 0.8s ease 0.4s both;
+        }
+
+        .btn-hero-primary {
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 16px 36px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 12px 40px rgba(0,137,68,0.45);
+        }
+        .btn-hero-primary:hover { background: #006d36; transform: translateY(-2px); box-shadow: 0 18px 50px rgba(0,137,68,0.55); color: #fff; }
+
+        .hero-meta {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 18px;
+            padding: 22px 26px;
+            backdrop-filter: blur(12px);
+            animation: fadeInDown 0.8s ease 0.5s both;
+        }
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+        }
+        .hero-meta-item i { color: var(--yellow); font-size: 1.1rem; }
+
+        .hero-image-wrap {
+            position: relative;
+            z-index: 2;
+            animation: fadeInRight 0.9s ease 0.2s both;
+        }
+        .hero-img-card {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .hero-img-card img { width: 100%; height: 480px; object-fit: cover; display: block; }
+        .hero-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(13,50,86,0.7) 100%);
+        }
+        .hero-img-floating {
+            position: absolute;
+            background: rgba(255,255,255,0.95);
+            border-radius: 16px;
+            padding: 14px 18px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        .hero-img-floating.f1 { bottom: 24px; left: -30px; animation: floatCard 3s ease-in-out infinite; }
+        .hero-img-floating.f2 { top: 24px; right: -20px; animation: floatCard 4s ease-in-out infinite 1s; }
+        @keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+        /* ── SECTIONS ─────────────────────────────────────── */
+        .section-label {
+            display: inline-block;
+            background: rgba(0,137,68,0.1);
+            color: var(--green);
+            border-radius: 50px;
+            padding: 5px 16px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .section-heading {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            color: var(--indigo);
+            line-height: 1.1;
+        }
+        .section-heading span {
+            background: linear-gradient(90deg, var(--green), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ── WHY JOIN ───────────────────────────────────────── */
+        .why-section { background: #fff; padding: 100px 0; }
+        .why-card {
+            background: var(--light-bg);
+            border-radius: 20px;
+            padding: 32px 28px;
+            border: 1px solid #e8eef4;
+            transition: all 0.35s;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .why-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--green), var(--blue));
+            transform: scaleX(0);
+            transition: transform 0.35s;
+        }
+        .why-card:hover::before { transform: scaleX(1); }
+        .why-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(13,50,86,0.12); border-color: transparent; }
+
+        .why-icon {
+            width: 56px; height: 56px;
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+        }
+
+        .why-card h5 { font-weight: 700; font-size: 1.05rem; color: var(--indigo); margin-bottom: 10px; }
+        .why-card p { color: #5a7085; font-size: 0.92rem; line-height: 1.65; }
+
+        .btn-secondary-custom {
+            background: transparent;
+            color: var(--green);
+            border: 2px solid var(--green);
+            border-radius: 50px;
+            padding: 14px 34px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.25s;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-secondary-custom:hover { background: var(--green); color: #fff; transform: translateY(-2px); }
+
+        .btn-primary-custom {
+            background: var(--green);
+            color: #fff;
+            border: 2px solid var(--green);
+            border-radius: 50px;
+            padding: 14px 34px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.25s;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-primary-custom:hover { background: #006d36; border-color: #006d36; color: #fff; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,137,68,0.35); }
+
+        /* ── HOW IT WORKS ─────────────────────────────────── */
+        .how-section { background: linear-gradient(135deg, var(--indigo) 0%, #0a3060 100%); padding: 100px 0; position: relative; overflow: hidden; }
+        .how-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 20% 50%, rgba(0,137,68,0.15) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 20%, rgba(0,128,221,0.15) 0%, transparent 50%);
+        }
+        .step-card {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 24px;
+            padding: 36px 28px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            transition: all 0.35s;
+            height: 100%;
+        }
+        .step-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-6px); }
+        .step-number {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: var(--green);
+            color: #fff;
+            font-weight: 900;
+            font-size: 1.4rem;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 24px rgba(0,137,68,0.45);
+        }
+        .step-card h5 { color: #fff; font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; }
+        .step-card p { color: rgba(255,255,255,0.7); font-size: 0.92rem; line-height: 1.65; }
+
+        /* ── ABOUT ──────────────────────────────────────────── */
+        .about-section { background: #fff; padding: 100px 0; }
+        .about-stat {
+            text-align: center;
+            padding: 28px 20px;
+            border-radius: 20px;
+            background: var(--light-bg);
+            border: 1px solid #e8eef4;
+            transition: all 0.3s;
+        }
+        .about-stat:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(13,50,86,0.1); }
+        .about-stat .num { font-size: 2.4rem; font-weight: 900; color: var(--green); }
+        .about-stat .label { font-size: 0.88rem; color: #5a7085; font-weight: 500; margin-top: 4px; }
+
+        /* ── EVENT DETAILS ──────────────────────────────────── */
+        .event-section {
+            background: linear-gradient(135deg, #f0f9f4 0%, #e6f4ff 100%);
+            padding: 100px 0;
+        }
+        .event-detail-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 0 8px 40px rgba(13,50,86,0.08);
+            border: 1px solid #e8eef4;
+        }
+        .event-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f4f8;
+        }
+        .event-item:last-child { border-bottom: none; }
+        .event-item-icon {
+            width: 48px; height: 48px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; flex-shrink: 0;
+        }
+        .event-item-label { font-size: 0.8rem; color: #8a9bb0; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+        .event-item-value { font-size: 1.05rem; font-weight: 700; color: var(--indigo); }
+
+        /* ── MAP ────────────────────────────────────────────── */
+        .map-wrap {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(13,50,86,0.15);
+            border: 2px solid rgba(0,137,68,0.2);
+        }
+        .map-wrap iframe { display: block; width: 100%; height: 350px; border: 0; }
+
+        /* ── FORM ───────────────────────────────────────────── */
+        .form-section {
+            background: linear-gradient(135deg, var(--indigo) 0%, #0a3060 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .form-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 80% 80%, rgba(0,137,68,0.2) 0%, transparent 50%);
+        }
+        .form-card {
+            background: #fff;
+            border-radius: 28px;
+            padding: 48px 44px;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+            position: relative;
+            z-index: 1;
+        }
+        @media (max-width: 576px) { .form-card { padding: 32px 22px; } }
+
+        .form-label-custom { font-weight: 600; color: var(--indigo); font-size: 0.92rem; margin-bottom: 8px; }
+        .form-control-custom, .form-select-custom {
+            border: 2px solid #e2eaf2;
+            border-radius: 14px;
+            padding: 13px 18px;
+            font-size: 0.95rem;
+            font-family: 'Outfit', sans-serif;
+            color: var(--indigo);
+            background: #f8fafc;
+            transition: all 0.25s;
+            width: 100%;
+        }
+        .form-control-custom:focus, .form-select-custom:focus {
+            border-color: var(--green);
+            background: #fff;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(0,137,68,0.12);
+        }
+        .gender-btn-group { display: flex; gap: 10px; }
+        .gender-btn {
+            flex: 1;
+            border: 2px solid #e2eaf2;
+            border-radius: 14px;
+            padding: 12px;
+            background: #f8fafc;
+            color: #5a7085;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .gender-btn.active { border-color: var(--green); background: rgba(0,137,68,0.08); color: var(--green); }
+        .gender-btn:hover { border-color: var(--green); color: var(--green); }
+
+        .mobile-wrap {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+        }
+        .country-code-select {
+            border: 2px solid #e2eaf2;
+            border-radius: 14px;
+            padding: 13px 10px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            color: var(--indigo);
+            background: #f8fafc;
+            width: 90px;
+            flex-shrink: 0;
+        }
+        .verify-btn {
+            border: none;
+            border-radius: 14px;
+            background: var(--blue);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 13px 18px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.25s;
+            flex-shrink: 0;
+        }
+        .verify-btn:hover { background: #0065b3; }
+
+        .form-submit-btn {
+            width: 100%;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 16px;
+            padding: 18px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .form-submit-btn:hover { background: #006d36; transform: translateY(-2px); box-shadow: 0 16px 40px rgba(0,137,68,0.4); }
+
+        .otp-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(4px);
+            display: none;
+        }
+        .otp-modal {
+            background: #fff;
+            border-radius: 24px;
+            padding: 40px 36px;
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+        }
+        .otp-inputs { display: flex; gap: 12px; justify-content: center; margin: 24px 0; }
+        .otp-inputs input {
+            width: 56px; height: 60px;
+            border: 2px solid #e2eaf2;
+            border-radius: 14px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            color: var(--indigo);
+            transition: all 0.2s;
+        }
+        .otp-inputs input:focus { border-color: var(--green); outline: none; box-shadow: 0 0 0 4px rgba(0,137,68,0.12); }
+
+        /* ── STICKY MOBILE CTA ─────────────────────────────── */
+        .mobile-sticky { display: none; }
+        @media (max-width: 768px) {
+            .mobile-sticky {
+                display: flex;
+                position: fixed;
+                bottom: 0; left: 0; right: 0;
+                z-index: 999;
+                background: rgba(13,50,86,0.95);
+                backdrop-filter: blur(12px);
+                border-top: 1px solid rgba(255,255,255,0.15);
+                padding: 14px 18px;
+                gap: 12px;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .mobile-sticky-text { color: #fff; font-size: 0.88rem; }
+            .mobile-sticky-text strong { display: block; font-weight: 700; font-size: 0.95rem; }
+            .mobile-sticky-btn {
+                background: var(--green);
+                color: #fff;
+                border: none;
+                border-radius: 50px;
+                padding: 12px 22px;
+                font-weight: 700;
+                font-size: 0.9rem;
+                white-space: nowrap;
+                cursor: pointer;
+            }
+        }
+
+        /* ── ANIMATIONS ─────────────────────────────────────── */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        .form-error-msg { color: #FF0A0A; font-size: 0.82rem; margin-top: 5px; display: none; }
+
+        .date-input-wrap { position: relative; }
+    </style>
+</head>
+<body>
+
+<!-- GLASS NAV -->
+<nav class="glass-nav" id="mainNav">
+    <div class="container d-flex align-items-center justify-content-between">
+        <a href="#" class="d-flex align-items-center text-decoration-none">
+            <img src="https://healthclickaway.com/new_cms/uploads/media_files/1767703992_695d05b8088f2.png" alt="Unlimitr" height="36" class="nav-logo-img">
+        </a>
+        <a href="#register" class="nav-book-btn" onclick="smoothScroll(event,'register')">Register Free <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+</nav>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<section class="hero-section" id="home">
+    <div class="blob-1 hero-bg-blob"></div>
+    <div class="blob-2 hero-bg-blob"></div>
+    <div class="blob-3 hero-bg-blob"></div>
+
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6 hero-content">
+                <div class="hero-badge">
+                    <div class="dot"></div>
+                    Free Community Event · March 2025
+                </div>
+                <h1 class="hero-h1">Free Outdoor <span>Fitness Session</span> in Nashik</h1>
+                <p class="hero-h2">Join an energizing 20-minute HIIT workout and kickstart your healthy routine.</p>
+                <div class="hero-pills">
+                    <span class="hero-pill"><i class="bi bi-people-fill"></i> Limited Slots</span>
+                    <span class="hero-pill"><i class="bi bi-activity"></i> All Fitness Levels</span>
+                    <span class="hero-pill"><i class="bi bi-patch-check-fill"></i> Certified Trainers</span>
+                </div>
+                <div class="hero-cta-group">
+                    <a href="#register" class="btn-hero-primary" onclick="smoothScroll(event,'register')">
+                        Register for Free Session <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="hero-meta">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="hero-meta-item">
+                                <i class="bi bi-geo-alt-fill"></i>
+                                <span>Golf Course Ground, Govind Nagar, Nashik</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="hero-meta-item">
+                                <i class="bi bi-calendar3"></i>
+                                <span>1 March 2025</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="hero-meta-item">
+                                <i class="bi bi-clock-fill"></i>
+                                <span>6:00 AM – 10:00 AM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 hero-image-wrap">
+                <div class="hero-img-card">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80" alt="HIIT Fitness Workout" loading="eager">
+                    <div class="hero-img-overlay"></div>
+                    <div class="hero-img-floating f1">
+                        <div class="d-flex align-items-center gap-10">
+                            <span style="font-size:1.6rem;">🔥</span>
+                            <div>
+                                <div style="font-weight:800;font-size:1rem;color:var(--indigo);">100% Free</div>
+                                <div style="font-size:0.78rem;color:#5a7085;">No hidden charges</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-img-floating f2">
+                        <div class="d-flex align-items-center gap-10">
+                            <span style="font-size:1.6rem;">🏅</span>
+                            <div>
+                                <div style="font-weight:800;font-size:1rem;color:var(--indigo);">Expert Trainers</div>
+                                <div style="font-size:0.78rem;color:#5a7085;">Certified & experienced</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════ WHY JOIN ════════════════════ -->
+<section class="why-section" id="why">
+    <div class="container">
+        <div class="text-center mb-5 reveal">
+            <div class="section-label">Why Attend</div>
+            <h2 class="section-heading">Why You Should <span>Attend</span></h2>
+            <p class="mt-3 text-muted" style="max-width:520px;margin:auto;font-size:1rem;">Five great reasons to show up and transform your morning.</p>
+        </div>
+        <div class="row g-4 mb-5">
+            <div class="col-md-4 reveal reveal-delay-1">
+                <div class="why-card">
+                    <div class="why-icon" style="background:rgba(0,137,68,0.12);color:var(--green);">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+                    <h5>Quick, Effective HIIT</h5>
+                    <p>A power-packed 20-minute session designed for beginners and active individuals alike. No experience needed.</p>
+                </div>
+            </div>
+            <div class="col-md-4 reveal reveal-delay-2">
+                <div class="why-card">
+                    <div class="why-icon" style="background:rgba(0,128,221,0.12);color:var(--blue);">
+                        <i class="bi bi-journal-check"></i>
+                    </div>
+                    <h5>Practical Daily Habits</h5>
+                    <p>Learn fitness habits you can implement from day one — no gym, no equipment, no excuses.</p>
+                </div>
+            </div>
+            <div class="col-md-4 reveal reveal-delay-3">
+                <div class="why-card">
+                    <div class="why-icon" style="background:rgba(255,195,5,0.15);color:#b88900;">
+                        <i class="bi bi-patch-check-fill"></i>
+                    </div>
+                    <h5>Certified Experts</h5>
+                    <p>Get guidance directly from certified fitness professionals who understand your body and goals.</p>
+                </div>
+            </div>
+            <div class="col-md-4 reveal reveal-delay-1">
+                <div class="why-card">
+                    <div class="why-icon" style="background:rgba(35,210,255,0.12);color:#0a8fa8;">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h5>Community Connection</h5>
+                    <p>Meet like-minded fitness enthusiasts from your city. Build a support network that keeps you going.</p>
+                </div>
+            </div>
+            <div class="col-md-4 reveal reveal-delay-2">
+                <div class="why-card">
+                    <div class="why-icon" style="background:rgba(255,10,10,0.08);color:var(--red);">
+                        <i class="bi bi-gift-fill"></i>
+                    </div>
+                    <h5>Absolutely Free</h5>
+                    <p>Zero cost. Zero catch. Just show up and experience what a structured fitness routine feels like.</p>
+                </div>
+            </div>
+            <div class="col-md-4 reveal reveal-delay-3">
+                <div class="why-card">
+                    <div class="why-icon" style="background:rgba(255,161,230,0.18);color:#b0358a;">
+                        <i class="bi bi-chat-heart-fill"></i>
+                    </div>
+                    <h5>Open Consultation</h5>
+                    <p>After sessions, our trainers are available for one-on-one guidance and personalized advice.</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center reveal">
+            <a href="#register" class="btn-primary-custom" onclick="smoothScroll(event,'register')">Reserve My Spot <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════ HOW IT WORKS ════════════════════ -->
+<section class="how-section" id="format">
+    <div class="container position-relative">
+        <div class="text-center mb-5 reveal">
+            <div class="section-label" style="background:rgba(255,255,255,0.12);color:var(--yellow);">Event Format</div>
+            <h2 class="section-heading" style="color:#fff;">How the Session <span>Works</span></h2>
+            <p class="mt-3" style="color:rgba(255,255,255,0.7);max-width:480px;margin:12px auto 0;font-size:1rem;">Simple. Structured. Life-changing.</p>
+        </div>
+        <div class="row g-4 mb-5">
+            <div class="col-sm-6 col-lg-3 reveal reveal-delay-1">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h5>3 Guided Sessions</h5>
+                    <p>Three structured fitness sessions spread across the morning for maximum energy and variety.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 reveal reveal-delay-2">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h5>20 Min Per Session</h5>
+                    <p>Each session is exactly 20 minutes — intense enough to challenge you, short enough to love it.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 reveal reveal-delay-3">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h5>Small Groups</h5>
+                    <p>Limited participants per batch ensures every person receives proper attention and form correction.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 reveal reveal-delay-4">
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h5>Q&A & Consultation</h5>
+                    <p>Open interaction with our fitness experts after sessions for personalized guidance.</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center reveal">
+            <a href="#register" class="btn-primary-custom" onclick="smoothScroll(event,'register')">Register Now <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════ ABOUT ════════════════════ -->
+<section class="about-section" id="about">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6 reveal">
+                <div class="section-label">Who We Are</div>
+                <h2 class="section-heading mb-4">About <span>Unlimitr</span></h2>
+                <p style="font-size:1.05rem;color:#4a6377;line-height:1.75;margin-bottom:24px;">Unlimitr is a health and fitness platform focused on helping people build sustainable healthy habits through structured guidance, expert support, and consistent motivation.</p>
+                <p style="font-size:1rem;color:#4a6377;line-height:1.75;margin-bottom:36px;">Our community sessions are designed to make fitness simple, accessible, and enjoyable for everyone — whether you're just starting or already on your journey.</p>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="about-stat">
+                            <div class="num">100K+</div>
+                            <div class="label">Happy Users</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="about-stat">
+                            <div class="num">500+</div>
+                            <div class="label">Certified Trainers</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="about-stat">
+                            <div class="num">4.8★</div>
+                            <div class="label">Average Rating</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="about-stat">
+                            <div class="num">#1</div>
+                            <div class="label">In India</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 reveal reveal-delay-2">
+                <div style="border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(13,50,86,0.15);">
+                    <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=700&q=80" alt="Unlimitr Team" style="width:100%;height:420px;object-fit:cover;display:block;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════ EVENT DETAILS ════════════════════ -->
+<section class="event-section" id="details">
+    <div class="container">
+        <div class="text-center mb-5 reveal">
+            <div class="section-label">Event Info</div>
+            <h2 class="section-heading">Event <span>Information</span></h2>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8 reveal">
+                <div class="event-detail-card">
+                    <div class="event-item">
+                        <div class="event-item-icon" style="background:rgba(0,137,68,0.1);color:var(--green);"><i class="bi bi-geo-alt-fill"></i></div>
+                        <div>
+                            <div class="event-item-label">Location</div>
+                            <div class="event-item-value">Golf Course Ground, Govind Nagar, Nashik</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-item-icon" style="background:rgba(0,128,221,0.1);color:var(--blue);"><i class="bi bi-calendar3"></i></div>
+                        <div>
+                            <div class="event-item-label">Date</div>
+                            <div class="event-item-value">Saturday, 1 March 2025</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-item-icon" style="background:rgba(255,195,5,0.15);color:#b88900;"><i class="bi bi-clock-fill"></i></div>
+                        <div>
+                            <div class="event-item-label">Time</div>
+                            <div class="event-item-value">6:00 AM – 10:00 AM</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-item-icon" style="background:rgba(255,10,10,0.08);color:var(--red);"><i class="bi bi-ticket-perforated-fill"></i></div>
+                        <div>
+                            <div class="event-item-label">Participation</div>
+                            <div class="event-item-value">🎉 Free — Registration Required</div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <a href="#register" class="btn-primary-custom" onclick="smoothScroll(event,'register')">Secure My Free Pass <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════ REGISTRATION FORM ════════════════════ -->
+<section class="form-section" id="register">
+    <div class="container position-relative">
+        <div class="text-center mb-5 reveal">
+            <div class="section-label" style="background:rgba(255,255,255,0.12);color:var(--yellow);">Limited Slots</div>
+            <h2 class="section-heading" style="color:#fff;">Register for Your <span>Free Fitness Session</span></h2>
+            <p class="mt-3" style="color:rgba(255,255,255,0.75);font-size:1rem;">Fill in your details and we'll confirm your spot.</p>
+        </div>
+
+        <div class="row justify-content-center g-5 align-items-start">
+            <!-- MAP -->
+            <div class="col-lg-5 reveal">
+                <h5 style="color:#fff;font-weight:700;margin-bottom:18px;"><i class="bi bi-map-fill me-2" style="color:var(--yellow);"></i>Directions to Venue</h5>
+                <div class="map-wrap">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3748.5!2d73.7898!3d19.9975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bddebf8f3d00001%3A0x9f8c9b8a8b8c8d8e!2sGolf+Course+Ground%2C+Govind+Nagar%2C+Nashik!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="Golf Course Ground Nashik">
+                    </iframe>
+                </div>
+                <a href="https://maps.app.goo.gl/zXRfgAEaTu3ySdxG9" target="_blank" rel="noopener"
+                   style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:50px;padding:12px 22px;text-decoration:none;font-weight:600;font-size:0.9rem;margin-top:14px;transition:all 0.25s;"
+                   onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">
+                    <i class="bi bi-google" style="color:var(--yellow);"></i> Open in Google Maps
+                </a>
+
+                <div style="margin-top:32px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:20px;padding:26px;">
+                    <div style="color:var(--yellow);font-weight:700;font-size:0.85rem;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:16px;">🔒 What To Expect</div>
+                    <ul style="list-style:none;padding:0;margin:0;">
+                        <li style="color:rgba(255,255,255,0.85);font-size:0.92rem;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:10px;"><i class="bi bi-check-circle-fill" style="color:var(--green);"></i> Confirmation via WhatsApp/SMS</li>
+                        <li style="color:rgba(255,255,255,0.85);font-size:0.92rem;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:10px;"><i class="bi bi-check-circle-fill" style="color:var(--green);"></i> Just bring water & comfortable clothes</li>
+                        <li style="color:rgba(255,255,255,0.85);font-size:0.92rem;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:10px;"><i class="bi bi-check-circle-fill" style="color:var(--green);"></i> All fitness levels welcome</li>
+                        <li style="color:rgba(255,255,255,0.85);font-size:0.92rem;padding:8px 0;display:flex;align-items:center;gap:10px;"><i class="bi bi-check-circle-fill" style="color:var(--green);"></i> No equipment needed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FORM -->
+            <div class="col-lg-7 reveal reveal-delay-2">
+                <div class="form-card">
+                    <h4 style="font-weight:800;color:var(--indigo);margin-bottom:6px;">Book My Spot</h4>
+                    <p style="color:#5a7085;font-size:0.9rem;margin-bottom:28px;">Limited slots available. Register now to secure yours!</p>
+
+                    <form id="fitForm" novalidate>
+                        <div id="formSummaryError" style="background:#fff0f0;border:1px solid #FF0A0A;border-radius:12px;padding:12px 16px;color:var(--red);font-size:0.88rem;margin-bottom:18px;display:none;"></div>
+
+                        <!-- Name -->
+                        <div class="mb-4">
+                            <label class="form-label-custom">Full Name *</label>
+                            <input type="text" id="fitName" class="form-control-custom" placeholder="Enter your full name">
+                            <div class="form-error-msg" id="nameErr">Please enter your full name.</div>
+                        </div>
+
+                        <!-- Gender -->
+                        <div class="mb-4">
+                            <label class="form-label-custom">Gender *</label>
+                            <div class="gender-btn-group">
+                                <button type="button" class="gender-btn" data-gender="Male" onclick="selectGender(this)">♂ Male</button>
+                                <button type="button" class="gender-btn" data-gender="Female" onclick="selectGender(this)">♀ Female</button>
+                                <button type="button" class="gender-btn" data-gender="Other" onclick="selectGender(this)">⚧ Other</button>
+                            </div>
+                            <div class="form-error-msg" id="genderErr">Please select your gender.</div>
+                        </div>
+
+                        <!-- Mobile -->
+                        <div class="mb-4">
+                            <label class="form-label-custom">Mobile Number *</label>
+                            <div class="mobile-wrap">
+                                <select class="country-code-select" id="fitCountryCode">
+                                    <option value="+91">🇮🇳 +91</option>
+                                    <option value="+1">🇺🇸 +1</option>
+                                    <option value="+44">🇬🇧 +44</option>
+                                    <option value="+971">🇦🇪 +971</option>
+                                </select>
+                                <input type="tel" id="fitMobile" class="form-control-custom" placeholder="Enter 10-digit number" maxlength="10" style="flex:1;">
+                                <button type="button" class="verify-btn" id="verifyBtn" onclick="sendOtp()">Verify</button>
+                            </div>
+                            <div class="form-error-msg" id="mobileErr">Please enter a valid 10-digit mobile number.</div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-4">
+                            <label class="form-label-custom">Email (Optional)</label>
+                            <input type="email" id="fitEmail" class="form-control-custom" placeholder="youremail@example.com">
+                            <div class="form-error-msg" id="emailErr">Please enter a valid email address.</div>
+                        </div>
+
+                        <!-- Language -->
+                        <div class="mb-4">
+                            <label class="form-label-custom">Preferred Language *</label>
+                            <select id="fitLanguage" class="form-select-custom">
+                                <option value="">Select Language</option>
+                                <option value="en">English</option>
+                                <option value="hi">Hindi</option>
+                                <option value="mr">Marathi</option>
+                                <option value="bn">Bengali</option>
+                                <option value="te">Telugu</option>
+                                <option value="ta">Tamil</option>
+                                <option value="gu">Gujarati</option>
+                                <option value="kn">Kannada</option>
+                                <option value="ml">Malayalam</option>
+                                <option value="pa">Punjabi</option>
+                                <option value="or">Odia</option>
+                                <option value="ur">Urdu</option>
+                            </select>
+                            <div class="form-error-msg" id="langErr">Please select your preferred language.</div>
+                        </div>
+
+                        <!-- Date & Time -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label-custom">Preferred Day *</label>
+                                <input type="date" id="fitDate" class="form-control-custom" min="">
+                                <div class="form-error-msg" id="dateErr">Please select a preferred day.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-custom">Preferred Time *</label>
+                                <select id="fitTime" class="form-select-custom">
+                                    <option value="">Select Time</option>
+                                    <option value="06:00">6:00 AM</option>
+                                    <option value="06:30">6:30 AM</option>
+                                    <option value="07:00">7:00 AM</option>
+                                    <option value="07:30">7:30 AM</option>
+                                    <option value="08:00">8:00 AM</option>
+                                    <option value="08:30">8:30 AM</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="09:30">9:30 AM</option>
+                                </select>
+                                <div class="form-error-msg" id="timeErr">Please select a preferred time.</div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="form-submit-btn" id="submitBtn">
+                            <i class="bi bi-check-circle-fill"></i> Book My Spot
+                        </button>
+
+                        <div style="background:rgba(0,137,68,0.07);border:1.5px solid rgba(0,137,68,0.2);border-radius:12px;padding:14px 18px;text-align:center;margin-top:20px;">
+                            <p style="color:var(--green);font-weight:700;font-size:0.88rem;margin:0;">🎉 100% Free · No Credit Card · Open for all fitness levels</p>
+                        </div>
+                        <p style="text-align:center;font-size:0.8rem;color:#8a9bb0;margin-top:14px;margin-bottom:0;">By submitting, you agree to our <a href="https://unlimitr.com/privacy-policy" style="color:var(--blue);text-decoration:none;">Privacy Policy</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OTP Modal -->
+<div class="otp-overlay" id="otpOverlay">
+    <div class="otp-modal">
+        <div style="font-size:2rem;margin-bottom:14px;">📲</div>
+        <h5 style="font-weight:800;color:var(--indigo);margin-bottom:8px;">OTP Verification</h5>
+        <p style="font-size:0.88rem;color:#5a7085;margin-bottom:0;">OTP sent to <strong id="otpNum"></strong></p>
+        <div class="otp-inputs">
+            <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 1">
+            <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 2">
+            <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 3">
+            <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 4">
+        </div>
+        <p style="font-size:0.85rem;color:#5a7085;margin-bottom:16px;"><span id="otpTimer">00:30</span> <span id="otpResend" style="display:none;">· <a href="#" onclick="sendOtp();return false;" style="color:var(--blue);">Resend</a></span></p>
+        <div class="d-flex gap-3 justify-content-center">
+            <button type="button" onclick="verifyOtp()" style="background:var(--green);color:#fff;border:none;border-radius:12px;padding:12px 28px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;">Verify</button>
+            <button type="button" onclick="closeOtp()" style="background:#f0f4f8;color:var(--indigo);border:none;border-radius:12px;padding:12px 28px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;">Cancel</button>
+        </div>
+        <div id="otpMsg" style="margin-top:12px;font-size:0.85rem;color:var(--red);display:none;"></div>
+    </div>
+</div>
+
+<!-- Mobile Sticky CTA -->
+<div class="mobile-sticky">
+    <div class="mobile-sticky-text">
+        <strong>Free Fitness Session</strong>
+        Golf Course Ground · 1 March
+    </div>
+    <button class="mobile-sticky-btn" onclick="smoothScroll(event,'register')">Register Free</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+<script>
+    // SMOOTH SCROLL
+    function smoothScroll(e, id) {
+        e.preventDefault();
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // NAVBAR SCROLL
+    window.addEventListener('scroll', function() {
+        var nav = document.getElementById('mainNav');
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // REVEAL ON SCROLL
+    var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+
+    // GENDER SELECT
+    window.selectGender = function(btn) {
+        document.querySelectorAll('.gender-btn').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        hideErr('genderErr');
+    };
+
+    // DATE MIN
+    var today = new Date();
+    var yyyy = today.getFullYear();
+    var mm = String(today.getMonth()+1).padStart(2,'0');
+    var dd = String(today.getDate()).padStart(2,'0');
+    var fitDate = document.getElementById('fitDate');
+    if (fitDate) fitDate.min = yyyy+'-'+mm+'-'+dd;
+
+    // HELPERS
+    function showErr(id, msg) { var el = document.getElementById(id); if(el){el.textContent=msg||el.textContent;el.style.display='block';} }
+    function hideErr(id) { var el = document.getElementById(id); if(el) el.style.display='none'; }
+    function validateEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+    var isMobileVerified = false;
+
+    // OTP
+    var otpTimer;
+    window.sendOtp = function() {
+        var mobile = document.getElementById('fitMobile').value.trim().replace(/\D/g,'');
+        if (!mobile || mobile.length !== 10) { showErr('mobileErr','Please enter a valid 10-digit number.'); return; }
+        hideErr('mobileErr');
+        document.getElementById('otpNum').textContent = '+91 ' + mobile;
+        document.getElementById('otpOverlay').style.display = 'flex';
+        document.querySelectorAll('.otp-inputs input').forEach(function(i){i.value='';});
+        document.getElementById('otpMsg').style.display='none';
+        startOtpTimer();
+    };
+
+    function startOtpTimer() {
+        clearInterval(otpTimer);
+        var t = 30;
+        document.getElementById('otpTimer').textContent = '00:30';
+        document.getElementById('otpResend').style.display='none';
+        otpTimer = setInterval(function(){
+            t--;
+            document.getElementById('otpTimer').textContent = '00:'+String(t).padStart(2,'0');
+            if (t <= 0) {
+                clearInterval(otpTimer);
+                document.getElementById('otpResend').style.display='inline';
+            }
+        }, 1000);
+    }
+
+    window.verifyOtp = function() {
+        var inputs = document.querySelectorAll('.otp-inputs input');
+        var otp = Array.from(inputs).map(function(i){return i.value;}).join('');
+        if (otp.length < 4) { document.getElementById('otpMsg').textContent='Enter complete OTP.'; document.getElementById('otpMsg').style.display='block'; return; }
+        // Demo: accept any 4-digit OTP
+        isMobileVerified = true;
+        document.getElementById('verifyBtn').textContent = '✓ Verified';
+        document.getElementById('verifyBtn').style.background = 'var(--green)';
+        document.getElementById('verifyBtn').disabled = true;
+        closeOtp();
+    };
+
+    window.closeOtp = function() {
+        clearInterval(otpTimer);
+        document.getElementById('otpOverlay').style.display='none';
+    };
+
+    // OTP input auto-advance
+    document.querySelectorAll('.otp-inputs input').forEach(function(input, i, inputs) {
+        input.addEventListener('input', function() {
+            this.value = this.value.slice(-1);
+            if (this.value && i < inputs.length - 1) inputs[i+1].focus();
+        });
+        input.addEventListener('keydown', function(e) {
+            if (e.key==='Backspace' && !this.value && i > 0) inputs[i-1].focus();
+        });
+    });
+
+    // FORM SUBMIT
+    document.getElementById('fitForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        var valid = true;
+
+        var name = document.getElementById('fitName').value.trim();
+        if (!name) { showErr('nameErr','Please enter your full name.'); valid = false; } else hideErr('nameErr');
+
+        var gender = document.querySelector('.gender-btn.active');
+        if (!gender) { showErr('genderErr','Please select your gender.'); valid = false; } else hideErr('genderErr');
+
+        var mobile = document.getElementById('fitMobile').value.trim().replace(/\D/g,'');
+        if (!mobile || mobile.length !== 10) { showErr('mobileErr','Please enter a valid 10-digit number.'); valid = false; } else hideErr('mobileErr');
+
+        if (!isMobileVerified) { showErr('mobileErr','Please verify your mobile number first.'); valid = false; }
+
+        var email = document.getElementById('fitEmail').value.trim();
+        if (email && !validateEmail(email)) { showErr('emailErr','Please enter a valid email address.'); valid = false; } else hideErr('emailErr');
+
+        var lang = document.getElementById('fitLanguage').value;
+        if (!lang) { showErr('langErr','Please select your preferred language.'); valid = false; } else hideErr('langErr');
+
+        var date = document.getElementById('fitDate').value;
+        if (!date) { showErr('dateErr','Please select a preferred day.'); valid = false; } else hideErr('dateErr');
+
+        var time = document.getElementById('fitTime').value;
+        if (!time) { showErr('timeErr','Please select a preferred time.'); valid = false; } else hideErr('timeErr');
+
+        if (!valid) {
+            document.getElementById('formSummaryError').textContent = 'Please fill all required fields correctly.';
+            document.getElementById('formSummaryError').style.display = 'block';
+            document.getElementById('formSummaryError').scrollIntoView({behavior:'smooth',block:'nearest'});
+            return;
+        }
+        document.getElementById('formSummaryError').style.display='none';
+
+        var btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Submitting...';
+
+        // Build body matching original form logic
+        var genderVal = gender.getAttribute('data-gender');
+        var emailValue = email;
+        if (!emailValue && mobile) {
+            var rnd = Math.random().toString(36).substring(2,7);
+            emailValue = rnd + mobile + '@optional.com';
+        }
+        var params = new URLSearchParams(window.location.search);
+        var body = {
+            first_name: name,
+            emails: emailValue,
+            country_code: document.getElementById('fitCountryCode').value || '+91',
+            mobile_number: mobile,
+            cf_gender: genderVal,
+            cf_age: 30,
+            cf_weight: 68,
+            cf_height: 165,
+            'cf_preferred_language[]': lang,
+            landing_page: window.location.href,
+            cf_lead_source: 'Unlimitr Free Community Session Nashik',
+            lead_source_id: '16000610862',
+            htMatrix: 'Cm',
+            wtMatrix: 'Kg',
+            cf_gclid: params.get('gclid') || '',
+            cf_fbclid: params.get('fbclid') || '',
+            latest_source: params.get('utm_source') || '',
+            latest_medium: params.get('utm_medium') || '',
+            first_campaign: params.get('utm_campaign') || '',
+            medium: params.get('utm_term') || '',
+            keyword: params.get('utm_content') || '',
+            cf_preferred_consultation_day: date,
+            cf_preferred_consultation_time: time
+        };
+
+        var fd = new URLSearchParams();
+        fd.append('is_freshwork_acct_from_script', '0');
+        Object.keys(body).forEach(function(k) {
+            var v = body[k];
+            if (v != null && v !== '') {
+                if (Array.isArray(v)) v.forEach(function(x) { if(x) fd.append(k,x); });
+                else fd.append(k, v);
+            }
+        });
+
+        try {
+            var resp = await fetch('https://healthclickaway.com/user-web-service/V6/lead/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: fd
+            });
+            if (resp.ok || (resp.status >= 200 && resp.status < 303)) {
+                btn.innerHTML = '✅ Registered! See you there!';
+                btn.style.background = '#059669';
+            } else {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-check-circle-fill"></i> Book My Spot';
+                document.getElementById('formSummaryError').textContent = 'Registration failed. Please try again.';
+                document.getElementById('formSummaryError').style.display = 'block';
+            }
+        } catch (err) {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-check-circle-fill"></i> Book My Spot';
+            document.getElementById('formSummaryError').textContent = 'Network error. Please try again.';
+            document.getElementById('formSummaryError').style.display = 'block';
+        }
+    });
+</script>
+</body>
+</html>
