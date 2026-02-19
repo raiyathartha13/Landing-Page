@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Couples Weight Loss Program | Unlimitr - Your Love, Your Health</title>
+    <meta name="description" content="Valentine's Couple Offer: Get your partner for FREE. Join the Couples Weight Loss Program. Expert mentoring, daily s upport, personalized diet & exercise.">
+    <link rel="icon" type="image/x-icon" href="https://unlimitr.com/favicon.ico?v=3">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- UTM / session: persist utm_*, gclid, fbclid and restore to URL when missing -->
+    <script>
+        (function() {
+            var params = new URLSearchParams(window.location.search);
+            var allowedKeys = ["gclid", "fbclid"];
+            var obj = {};
+            params.forEach(function(value, key) {
+                var k = key.toLowerCase();
+                if (k.indexOf("utm_") === 0 || allowedKeys.indexOf(k) !== -1) obj[key] = value;
+            });
+            var isFirstPage = !sessionStorage.getItem("visited");
+            if (Object.keys(obj).length > 0) localStorage.setItem("tracking_params", JSON.stringify(obj));
+            else if (isFirstPage) localStorage.removeItem("tracking_params");
+            sessionStorage.setItem("visited", "1");
+            var tracking = localStorage.getItem("tracking_params");
+            if (tracking) {
+                var utmObj = JSON.parse(tracking);
+                var url = new URL(window.location.href);
+                var changed = false;
+                Object.keys(utmObj).forEach(function(key) {
+                    if (!url.searchParams.has(key)) { url.searchParams.set(key, utmObj[key]); changed = true; }
+                });
+                if (changed) window.history.replaceState({}, "", url.toString());
+            }
+        })();
+    </script>
+
+    <!-- GTM, Clarity, Meta Pixel: load after page load to avoid blocking LCP -->
+    <script>
+        function loadThirdPartyAfterLoad() {
+            var w = window, d = document;
+            // Google Tag Manager
+            w.dataLayer = w.dataLayer || [];
+            w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var g = d.createElement('script'); g.async = true;
+            g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PCWCPZJS';
+            d.body.appendChild(g);
+            // Microsoft Clarity
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(w,d,"clarity","script","su0mrtxrtc");
+            // Meta (Facebook) Pixel
+            !function(f,b,e,v,n,t,s){
+                if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+                if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];
+                t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);
+            }(w,d,"script","https://connect.facebook.net/en_US/fbevents.js");
+            fbq("init","343772743533423");fbq("track","PageView");
+        }
+        function scheduleThirdParty() {
+            if (window.requestIdleCallback) {
+                requestIdleCallback(loadThirdPartyAfterLoad, { timeout: 2000 });
+            } else {
+                setTimeout(loadThirdPartyAfterLoad, 500);
+            }
+        }
+        if (document.readyState === 'complete') scheduleThirdParty();
+        else window.addEventListener('load', scheduleThirdParty);
+    </script>
+    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=343772743533423&amp;ev=PageView&amp;noscript=1" /></noscript>
+
+    <style>
+        :root {
+            --couples-pink: #e91e63;
+            --couples-pink-dark: #c2185b;
+            --couples-magenta: #ad1457;
+            --couples-green: #0b920b;
+            --couples-green-light: #10b981;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #fef7f9;
+            overflow-x: hidden;
+        }
+
+        /* Sticky header (outside hero – not inside first-section-valentine) */
+        .couples-sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+            background: #fef0f4;
+            border-bottom: 1px solid #058532;
+        }
+        .couples-sticky-header .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+        }
+        .couples-sticky-header .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: inherit;
+            font-weight: 800;
+            font-size: 3.06rem;
+        }
+        .couples-sticky-header .logo-wrap .logo-heart { color: #e91e63; font-size: 1.95rem; }
+        .couples-sticky-header .logo-wrap .logo-u,
+        .couples-sticky-header .logo-wrap .logo-l { color: var(--couples-green); }
+        .couples-sticky-header .logo-wrap .logo-rest { color: #2d2d2d; }
+        /* Fix 2: Unlimitr logo – increase height proportionally, scales with breakpoints */
+        .couples-sticky-header .logo-wrap img { height: 2.6rem; width: auto; object-fit: contain; }
+        .couples-sticky-header .btn-book-now {
+            background: linear-gradient(to right, #2AA181 0%, #058532 100%);
+            color: #fff;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 10px 20px;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .couples-sticky-header .btn-book-now:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(5,133,50,0.4); }
+        .couples-sticky-header .header-sep {
+            height: 1.5px;
+            background: #058532;
+            margin: 0;
+            border: none;
+        }
+
+        /* First section - Valentine hero (headline + offer boxes, no header) */
+        .first-section-valentine {
+            background: #fef0f4;
+            padding: 0 0 2.5rem;
+        }
+        .first-section-valentine .hero-content {
+            text-align: center;
+            /* padding: 2rem 0 1.5rem; */
+        }
+        @media (min-width: 992px) {
+            .first-section-valentine .hero-content { text-align: left; padding: 0; }
+            .first-section-valentine .offer-box { margin-left: 0; margin-right: 0; }
+            .first-section-valentine .banner-bottom { margin-left: 0; margin-right: 0; }
+        }
+        .first-section-valentine .hero-headline-1 { font-size: clamp(1.82rem, 4.84vw, 2.73rem); font-weight: 800; color: #171717; margin-bottom: 0.25rem; }
+        .first-section-valentine .hero-headline-2 { font-size: clamp(1.82rem, 4.84vw, 2.73rem); font-weight: 800; color: #e91e63; margin-bottom: 0.5rem; }
+        .first-section-valentine .hero-sub { font-size: 1.21rem; color: #525252; margin-bottom: 1.5rem; }
+        .first-section-valentine .offer-box {
+            background: linear-gradient(180deg, #ffffff 0%, #fff8fa 100%);
+            border: 2px solid rgba(233, 30, 99, 0.35);
+            border-radius: 1.5rem;
+            padding: 1.5rem 1.75rem;
+            max-width: 420px;
+            margin: 0 auto 1rem;
+            box-shadow: 0 4px 6px -1px rgba(233, 30, 99, 0.08), 0 10px 20px -2px rgba(233, 30, 99, 0.12), 0 0 0 1px rgba(255,255,255,0.8) inset;
+        }
+        .first-section-valentine .offer-box .offer-title { font-size: 1.64rem; font-weight: 800; color: #e91e63; margin-bottom: 0.5rem; line-height: 1.3; }
+        .first-section-valentine .offer-box .offer-sub { font-size: 0.97rem; font-weight: 600; color: #525252; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.45; }
+        .first-section-valentine .banner-bottom {
+            background: linear-gradient(135deg, #FFD1D9 0%, #FC8EAC 50%, #f8a0b8 100%);
+            border-radius: 1.5rem;
+            padding: 1.25rem 1.5rem;
+            max-width: 520px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 14px rgba(252, 142, 172, 0.35), 0 0 0 1px rgba(255,255,255,0.3) inset;
+        }
+        .first-section-valentine .banner-bottom .banner-heart { color: #e91e63; font-size: 1.51rem; flex-shrink: 0; }
+        .first-section-valentine .banner-bottom .banner-text { color: #fff; font-weight: 600; font-size: 1.16rem; text-align: center; flex: 1; line-height: 1.5; }
+        @media (max-width: 576px) {
+            .first-section-valentine .banner-bottom .banner-text { font-size: 1.03rem; }
+        }
+
+        /* Image + stats section – overflow visible so floating cards are never clipped */
+        .section-image-stats { background-color: #fef0f4; overflow: visible; }
+        .section-image-stats .row { overflow: visible; }
+        .section-image-stats .col-12,
+        .section-image-stats .col-lg-6 { overflow: visible; }
+        .section-image-stats__wrap {
+            position: relative;
+            max-width: 480px;
+            width: 100%;
+            overflow: visible;
+        }
+        /* 1️⃣ Hero image – pixel-perfect frame: green border, outer light line, image to edge */
+        .section-image-stats__frame {
+            outline-offset: 1px;
+            aspect-ratio: 4/5;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            overflow: hidden;
+        }
+        .section-image-stats__frame img {
+            display: block;
+            width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            margin: 0;
+            border-radius: calc(var(--frame-radius) - var(--frame-border-px));
+        }
+        @keyframes float-couples {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes float-couples-users {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+        /* Floating cards: inset so never clipped; content never cut or wrapped badly */
+        .section-image-stats__card {
+            position: absolute;
+            width: 6.25rem;
+            height: 6.25rem;
+            min-width: 6.25rem;
+            min-height: 6.25rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            background: #fff;
+            border: none;
+            z-index: 2;
+            overflow: visible;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .section-image-stats__card--rating {
+            top: 0 !important;
+            right: 0 !important;
+            left: auto !important;
+            bottom: auto !important;
+            box-shadow: -2px 3px 8px rgba(0,0,0,0.25);
+            animation: float-couples 4s ease-in-out infinite;
+        }
+        .section-image-stats__card--users {
+            bottom: 0 !important;
+            left: 0 !important;
+            right: auto !important;
+            top: auto !important;
+            min-width: 7rem;
+            width: 7rem;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.25);
+            animation: float-couples-users 4s ease-in-out infinite 1s;
+        }
+        .section-image-stats__icon-wrap {
+            width: 2.5rem;
+            height: 2.5rem;
+            flex-shrink: 0;
+            border-radius: 0.375rem;
+            background-color: #e91e63 !important;
+        }
+        .section-image-stats__value { font-size: 1.51rem; color: #171717; line-height: 1.2; flex-shrink: 0; }
+        .section-image-stats__label { font-size: 0.91rem; white-space: nowrap; line-height: 1.3; }
+        @media (max-width: 576px) {
+            .section-image-stats__wrap { max-width: 100%; }
+            .section-image-stats__card {
+                width: 5.5rem; height: 5.5rem;
+                min-width: 5.5rem; min-height: 5.5rem;
+                padding: 0.4rem 0.5rem;
+            }
+            .section-image-stats__value { font-size: 1.21rem; }
+            .section-image-stats__icon-wrap { width: 2rem; height: 2rem; }
+            .section-image-stats__icon-wrap i { font-size: 1.21rem; }
+        }
+
+        /* Navbar (sticky after first section - reused for scroll) */
+        .navbar-couples {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1050;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(233,30,99,0.15);
+        }
+        .navbar-couples .btn-book {
+            background: linear-gradient(135deg, var(--couples-green), var(--couples-green-light));
+            color: #fff;
+            font-weight: 700;
+            border-radius: 100px;
+            padding: 10px 24px;
+            border: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .navbar-couples .btn-book:hover {
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(11,146,11,0.35);
+        }
+        .navbar-couples .logo-text { color: var(--couples-green); font-weight: 800; font-size: 1.35rem; }
+
+        /* Hero - single column: title bar → tagline → offer ends (below first section) */
+        .hero-couples {
+            padding: 1.5rem 0 2.5rem;
+            position: relative;
+        }
+        .hero-couples .hero-image-wrap {
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+            width: 100%;
+            aspect-ratio: 4/3;
+            max-height: 320px;
+        }
+        .hero-couples .hero-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .btn-valentine-cta {
+            display: block;
+            width: 100%;
+            max-width: 340px;
+            margin: 1.25rem auto 1rem;
+            background: linear-gradient(135deg, var(--couples-pink), var(--couples-magenta));
+            color: #fff !important;
+            font-weight: 700;
+            font-size: 1.15rem;
+            padding: 18px 24px;
+            border-radius: 1rem;
+            border: none;
+            box-shadow: 0 10px 25px rgba(233,30,99,0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-valentine-cta:hover {
+            color: #fff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(233,30,99,0.45);
+        }
+        .btn-valentine-cta .sub { font-size: 0.9rem; opacity: 0.95; display: block; margin-top: 6px; font-weight: 500; }
+        .program-title-bar {
+            background: linear-gradient(90deg, var(--couples-pink), var(--couples-magenta));
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            width: 100%;
+        }
+        .program-title-bar i { flex-shrink: 0; }
+        .program-tagline { color: #525252; font-size: 1rem; margin-bottom: 1rem; }
+        .offer-ends-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            border: 2px solid #000;
+            border-radius: 0.5rem;
+            background: rgba(233,30,99,0.2);
+            width: 100%;
+            max-width: 360px;
+        }
+        .offer-ends-box .badge-text { font-weight: 700; color: #171717; }
+        .offer-ends-box .countdown-wrap { display: flex; align-items: center; gap: 8px; }
+        .countdown { font-weight: 800; font-size: 1rem; color: #171717; font-variant-numeric: tabular-nums; }
+
+        /* Buy for one get benefits for two - package cards */
+        .section-buy-one-get-two { background: #fff; padding: 3rem 0 4rem; }
+        .section-buy-one-get-two .pack-headline {
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .section-buy-one-get-two .pack-headline .hl-black,
+        .section-buy-one-get-two .pack-headline .hl-pink { font-weight: 800; font-size: 1.82rem; line-height: 1.3; }
+        .section-buy-one-get-two .pack-headline .hl-black { color: #171717; }
+        .section-buy-one-get-two .pack-headline .hl-pink { color: #e91e63; }
+        .section-buy-one-get-two .pack-sub { text-align: center; color: #404040; font-size: 1.06rem; margin-bottom: 2rem; padding: 0 5rem; }
+        .section-buy-one-get-two .package-card {
+            background: #fff;
+            border: 2px solid #e91e63;
+            border-radius: 2rem;
+            padding: 1rem 1.3rem;
+            height: 100%;
+            position: relative;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 10px 1px rgba(224, 30, 79, 0.12);
+        }
+        .section-buy-one-get-two .package-card .card-logo {
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            margin-bottom: 0.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        .section-buy-one-get-two .package-card .card-logo .logo-heart-pink { color: #e91e63; font-size: 1rem; }
+        .section-buy-one-get-two .package-card .card-logo .logo-text-dark { color: #2d2d2d; }
+        .section-buy-one-get-two .package-card .card-title {
+            font-size: 1.82rem;
+            font-weight: 800;
+            color: #DD2468;
+            text-align: center;
+            margin-bottom: 0.2rem;
+        }
+        .section-buy-one-get-two .package-card .card-desc {
+            text-align: center;
+            color: #6C757D;
+            font-size: 1.07rem;
+            margin-bottom: 1rem;
+            font-weight: 500
+        }
+        .section-buy-one-get-two .package-card .price-box {
+            background: #fef0f4;
+            border-radius: 0.75rem;
+            padding: 0.58rem 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 1rem;
+        }
+        .section-buy-one-get-two .package-card .price-col { display: flex; flex-direction: column; justify-content: start; align-items: center; }
+        .section-buy-one-get-two .package-card .price-col .label { font-size: 1.21rem; color: #E01E4F; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.02em; font-weight: 700; }
+        .section-buy-one-get-two .package-card .price-col .value { font-size: 1.36rem; font-weight: 800; color: #171717; }
+        .section-buy-one-get-two .package-card .price-col .value-free { color: #198754; font-size: 1.36rem; }
+        .section-buy-one-get-two .package-card .price-col .free-label { font-size: 1.82rem; font-weight: 700; color: #198754; margin-top: 0; text-align: center;}
+        .section-buy-one-get-two .package-card .card-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 0;
+            flex: 0 0 auto;
+        }
+        .section-buy-one-get-two .package-card .card-features li {
+            padding: 5px 0 5px 26px;
+            position: relative;
+            color: #171717;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .section-buy-one-get-two .package-card .card-features li .card-feature-icon {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            color: #e91e63;
+            font-size: 0.9375rem;
+        }
+        .section-buy-one-get-two .package-card .btn-package {
+            width: 100%;
+            background: #e91e63;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9375rem;
+            padding: 12px 20px;
+            border-radius: 0.5rem;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.2s;
+            margin-top: auto;
+        }
+        .section-buy-one-get-two .package-card .btn-package:hover { color: #fff; background: #c2185b; transform: translateY(-1px); }
+        .section-buy-one-get-two .package-card .tag-popular {
+            position: absolute;
+            top: 0.5rem;
+            right: 1rem;
+            background: #DD2468;
+            color: #fff;
+            font-size: 0.625rem;
+            /* font-weight: 700; */
+            padding: 4px 10px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        @media (max-width: 576px) {
+            .section-buy-one-get-two .pack-headline .hl-black,
+            .section-buy-one-get-two .pack-headline .hl-pink { font-size: 1.87rem; }
+            .section-buy-one-get-two .package-card .card-title { font-size: 1.65rem; }
+            .section-buy-one-get-two .package-card .price-col .value,
+            .section-buy-one-get-two .package-card .price-col .value-free { font-size: 1.65rem; }
+        }
+
+        /* Plans (legacy) */
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            color: #171717;
+            margin-bottom: 0.5rem;
+        }
+        .section-sub { color: #737373; margin-bottom: 1.5rem; }
+        .plan-card {
+            background: #fff;
+            border-radius: 1.25rem;
+            border: 2px solid #e5e5e5;
+            padding: 1.5rem;
+            height: 100%;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .plan-card:hover {
+            border-color: var(--couples-pink);
+            box-shadow: 0 12px 30px rgba(233,30,99,0.12);
+        }
+        .plan-card h3 { font-size: 1.25rem; font-weight: 700; color: #171717; margin-bottom: 1rem; }
+        .plan-card .price-old { text-decoration: line-through; color: #737373; font-size: 1rem; }
+        .plan-card .price-new { color: var(--couples-green); font-weight: 800; font-size: 1.5rem; }
+        .plan-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+        .plan-card ul li {
+            padding: 6px 0;
+            padding-left: 24px;
+            position: relative;
+            color: #404040;
+            font-size: 0.95rem;
+        }
+        .plan-card ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--couples-pink);
+        }
+        .btn-select-plan {
+            width: 100%;
+            background: linear-gradient(135deg, var(--couples-pink), var(--couples-magenta));
+            color: #fff;
+            font-weight: 700;
+            padding: 14px 20px;
+            border-radius: 0.75rem;
+            border: none;
+            margin-top: 0.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-select-plan:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(233,30,99,0.35); }
+
+        /* What's included - two-line heading + 2x2 grid, heart icons (reference: py-5, max-width 80rem) */
+        .includes-section { background: #FFF1F4; padding: 3rem 0; }
+        .includes-section .includes-headline {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .includes-section .includes-headline .hl-line1 {
+            display: block;
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: #333;
+            line-height: 1.25;
+        }
+        .includes-section .includes-headline .hl-line2 {
+            display: block;
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: #E94E77;
+            line-height: 1.3;
+        }
+        .includes-section .include-item {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 180px;
+        }
+        /* Fix 12: Icon size + align text – consistent scale, flex alignment, equal card heights */
+        .includes-section .include-icon-heart {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            flex-shrink: 0;
+        }
+        .includes-section .include-icon-heart img { width: 3.5rem; height: 3.5rem; object-fit: contain; }
+        .includes-section .include-item .include-title {
+            font-weight: 700;
+            color: #333;
+            font-size: 1rem;
+            margin-bottom: 0.35rem;
+        }
+        .includes-section .include-item .include-desc {
+            font-weight: 400;
+            color: #777;
+            font-size: 0.75rem;
+            line-height: 1.4;
+        }
+
+        /* Why Choose Unlimitr - title, subheading, 4 feature cards, 4 stats */
+        .why-section { background: #fff; padding: 2.5rem 0 4rem; }
+        .why-section .why-headline {
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .why-section .why-headline .why-hl-black { font-size: 2.28rem; font-weight: 800; color: #171717; }
+        .why-section .why-headline .why-hl-pink { font-size: 2.28rem; font-weight: 800; color: #E91E63; }
+        .why-section .why-sub { text-align: center; color: #171717; font-size: 1.05rem; font-weight: 400; margin-bottom: 2.5rem; padding: 0 5rem; }
+        .why-section .why-cards { margin-bottom: 2.5rem; }
+        /* 4️⃣ Feature cards: icon 48px, flex row on desktop, text beside icon, equal min-height */
+        .why-section .why-card {
+            background: #FDF2F8;
+            border-radius: .68rem;
+            padding: .6rem .48rem;
+            height: 100%;
+            min-height: 120px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: box-shadow 0.3s;
+        }
+        @media (min-width: 768px) {
+            .why-section .why-card {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            .why-section .why-card .why-icon { margin: 0; }
+        }
+        .why-section .why-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+        .why-section .why-card .why-icon {
+            width: 53px;
+            height: 53px;
+            min-width: 53px;
+            min-height: 53px;
+            margin: 0 0 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            flex-shrink: 0;
+        }
+        @media (min-width: 768px) {
+            .why-section .why-card .why-icon { margin: 0; }
+        }
+        .why-section .why-card .why-icon img { width: 53px; height: 53px; object-fit: contain; }
+        .why-section .why-card .why-title { font-weight: 700; color: #171717; font-size: 1.05rem; margin-bottom: 0.25rem; }
+        .why-section .why-card .why-desc { font-weight: 400; color: #171717; font-size: 0.9rem; }
+        .why-section .why-stats .why-stat-block { text-align: center; padding: 1rem 0.5rem; }
+        .why-section .why-stats .why-stat-num { font-size: 2.4rem; font-weight: 800; color: #E91E63; display: block; line-height: 1.2; }
+        .why-section .why-stats .why-stat-label { font-size: 1.05rem; color: #171717; font-weight: 400; }
+
+        /* Stats (legacy - kept for any other use) */
+        .stats-section { background: linear-gradient(135deg, var(--couples-pink), var(--couples-magenta)); color: #fff; padding: 3rem 0; }
+        .stat-block { text-align: center; padding: 1rem; }
+        .stat-block .stat-num { font-size: 2rem; font-weight: 800; display: block; line-height: 1.2; }
+        .stat-block .stat-label { font-size: 0.9rem; opacity: 0.95; }
+
+        /* Booking form */
+        #booking-form {
+            background: #FEF0F4;
+            padding: 1rem 0 4rem;
+            position: relative;
+        }
+        #booking-form .booking-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.35em;
+            background: #ffffff;
+            border: 1px solid #e91e63;
+            border-radius: 0.75rem;
+            padding: clamp(8px, 2vw, 12px) clamp(12px, 3vw, 20px);
+            font-size: clamp(0.875rem, 2.5vw, 1.25rem);
+            font-weight: 500;
+            color: #DF2054;
+            margin-bottom: 0.32rem;
+            text-align: center;
+        }
+        #booking-form .booking-badge .badge-heart { color: #e91e63; font-size: 1em; flex-shrink: 0; }
+        #booking-form .booking-headline {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        #booking-form .booking-headline .bh-black { font-size: 1.75rem; font-weight: 800; color: #171717; }
+        #booking-form .booking-headline .bh-pink { font-size: 1.5rem; font-weight: 800; color: #e91e63; }
+        #booking-form .form-card {
+            background: #fff;
+            border: 2px solid rgba(11,146,11,0.4);
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+        }
+        #booking-form .form-label { color: #171717; font-weight: 600; font-size: 0.9375rem; }
+        .text-neutral-700 { color: #404040; }
+        .text-neutral-400 { color: #a3a3a3; }
+        .text-neutral-500 { color: #737373; }
+        .text-neutral-900 { color: #171717; }
+        .rounded-xl { border-radius: 0.75rem; }
+        #booking-form .form-control, #booking-form .form-select {
+            border-radius: 0.35rem;
+            border: 1px solid #dee2e6;
+        }
+        #booking-form .form-control:focus, #booking-form .form-select:focus {
+            border-color: var(--couples-green);
+            box-shadow: 0 0 0 0.2rem rgba(11,146,11,0.2);
+        }
+        /* Mobile input: country code (own rounded box) + number field + Verify button */
+        #booking-form .mobile-input-block {
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+        }
+        /* Custom country code dropdown */
+        #booking-form .mobile-cc-wrap {
+            position: relative;
+            display: flex;
+            align-items: stretch;
+            background: #fff;
+            border: 1px solid #E0E0E0;
+            border-right: none;
+            border-radius: 0.75rem 0 0 0.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            overflow: visible;
+        }
+        #booking-form .form-card { overflow: visible; }
+        #booking-form .mobile-cc-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 12px 12px 12px 14px;
+            min-width: 80px;
+            cursor: pointer;
+            color: #171717;
+            font-size: 1rem;
+            font-weight: 500;
+            user-select: none;
+        }
+        /* Chevron: V shape (two lines meeting at bottom), dark grey, like screenshot */
+        #booking-form .mobile-cc-trigger .mobile-cc-chevron {
+            display: inline-block;
+            width: 12px;
+            height: 8px;
+            position: relative;
+            flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+        #booking-form .mobile-cc-trigger .mobile-cc-chevron::before,
+        #booking-form .mobile-cc-trigger .mobile-cc-chevron::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 1.5px;
+            height: 9px;
+            background: #555;
+            border-radius: 1px;
+        }
+        #booking-form .mobile-cc-trigger .mobile-cc-chevron::before {
+            left: 5px;
+            transform-origin: bottom right;
+            transform: rotate(45deg);
+        }
+        #booking-form .mobile-cc-trigger .mobile-cc-chevron::after {
+            right: 4px;
+            transform-origin: bottom left;
+            transform: rotate(-45deg);
+        }
+        #booking-form .mobile-cc-wrap.is-open .mobile-cc-trigger .mobile-cc-chevron { transform: rotate(180deg); }
+        #booking-form .mobile-cc-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 100%;
+            margin-top: 4px;
+            background: #fff;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            z-index: 1050;
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: visibility 0.15s, opacity 0.15s, transform 0.15s;
+        }
+        #booking-form .mobile-cc-wrap.is-open .mobile-cc-dropdown {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #booking-form .mobile-cc-dropdown .mobile-cc-option {
+            padding: 10px 14px;
+            cursor: pointer;
+            color: #444;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        #booking-form .mobile-cc-dropdown .mobile-cc-option:hover { background: #f5f5f5; }
+        #booking-form .mobile-cc-dropdown .mobile-cc-option.selected { background: #f0f7f0; color: #2E8B57; }
+        input#bookingCountryCode { position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0; }
+        #booking-form .mobile-input-inner {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #E0E0E0;
+            border-left: none;
+            border-right: none;
+            border-radius: 0;
+            overflow: hidden;
+        }
+        #booking-form .mobile-number-input {
+            flex: 1;
+            min-width: 0;
+            border: none !important;
+            background: transparent !important;
+            padding: 12px 5px;
+            font-size: 1rem;
+            border-radius: 0;
+        }
+        #booking-form input::placeholder,
+        #booking-form textarea::placeholder,
+        #booking-form input::-webkit-input-placeholder,
+        #booking-form textarea::-webkit-input-placeholder { color: #5f5f5f64; }
+        #booking-form input::-ms-input-placeholder,
+        #booking-form textarea::-ms-input-placeholder { color: #5F5F5F; }
+        /* Language select: placeholder option ("Select Language") in same grey */
+        #booking-form select { color: #171717; }
+        #booking-form select:invalid { color: #5F5F5F; }
+        #booking-form .mobile-number-input:focus { box-shadow: none !important; outline: none !important; }
+        /* Fix 4: Verify button – rounded corners, height aligned with phone input */
+        #booking-form .btn-verify {
+            border-radius: 999px;
+            flex-shrink: 0;
+            min-height: 3rem;
+        }
+        .btn-book-consultation {
+            width: 100%;
+            background: linear-gradient(to right, #2AA181, #058532);
+            color: #fff;
+            font-weight: 700;
+            padding: 16px 24px;
+            border-radius: 0.5rem;
+            border: none;
+            font-size: 1.0625rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-book-consultation:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(11,146,11,0.4); }
+        #booking-form .btn-verify {
+            background: #2E8B57;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 20px;
+            border: none;
+            white-space: nowrap;
+        }
+        #booking-form .btn-verify:hover { color: #fff; background: #267a4a; }
+
+        /* Form styles from Healthians+Unlimitr – date placeholder, mobile wrap, errors */
+        #booking-form .date-input-wrap { position: relative; }
+        #booking-form .date-input-wrap.overlay-placeholder #bookingDate { color: transparent; caret-color: transparent; }
+        #booking-form .date-input-wrap.overlay-placeholder #bookingDate::-webkit-datetime-edit { color: transparent; }
+        #booking-form .date-input-wrap.overlay-placeholder.has-value #bookingDate { color: #111827; caret-color: auto; }
+        #booking-form .date-input-wrap.overlay-placeholder.has-value #bookingDate::-webkit-datetime-edit { color: #111827; }
+        #booking-form .date-input-wrap .date-placeholder {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            pointer-events: none;
+        }
+        #booking-form .date-input-wrap.native-placeholder .date-placeholder { display: none; }
+        #booking-form .date-input-wrap.has-value .date-placeholder { display: none; }
+        /* 2️⃣ Mobile: date placeholder clearly visible (do not override when value selected) */
+        @media (max-width: 768px) {
+            #booking-form .date-input-wrap.overlay-placeholder .date-placeholder { display: block !important; }
+            #booking-form .date-input-wrap.overlay-placeholder.has-value .date-placeholder { display: none !important; }
+            #booking-form .date-input-wrap .date-placeholder { color: #6b7280; font-size: 1rem; }
+        }
+        /* 2️⃣ Time select: first option "HH:MM (24HR)" acts as placeholder; ensure visible on mobile */
+        #booking-form select#bookingTime option[value=""] { color: #6b7280; }
+        .booking-mobile-input-wrap {
+            display: flex;
+            align-items: stretch;
+            flex: 1;
+            min-width: 0;
+            min-height: calc(3.5rem + 4px);
+            overflow: visible;
+            box-sizing: border-box;
+            border: 2px solid #dee2e6;
+            border-radius: 0.75rem;
+            padding: 3px 0.5rem;
+            gap: 0 4px;
+        }
+        .booking-mobile-input-wrap .form-control-lg,
+        .booking-mobile-input-wrap .form-select-lg { min-height: 2.5rem; height: auto; box-sizing: border-box; }
+        .booking-mobile-input-wrap .form-select {
+            flex-shrink: 0;
+            min-width: 5rem;
+            max-width: 5rem;
+            border: none;
+            border-right: 1px solid #e5e7eb;
+            min-height: 2.5rem;
+            padding-right: 0.5rem;
+            background: transparent;
+        }
+        .booking-mobile-input-wrap .form-control { box-sizing: border-box; flex: 1; min-width: 0; border: none; }
+        .booking-field-error {
+            display: none;
+            min-height: 1.25em;
+            font-size: 0.875rem;
+            color: #dc2626;
+            margin-top: 0.25rem;
+        }
+        .booking-field-error.show { display: block !important; visibility: visible !important; }
+        .form-error:not(:empty) { display: block !important; }
+        .booking-form-summary-error.show { display: block !important; }
+        /* 5️⃣ Submit button loading state */
+        #booking-form button[type="submit"].loading { cursor: not-allowed; opacity: 0.9; }
+
+        /* Sticky CTA */
+        .mobile-sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1040;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            padding: 12px 16px;
+            padding-bottom: max(12px, env(safe-area-inset-bottom, 0));
+            border-top: 1px solid #e5e5e5;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+        }
+        .sticky-cta-btn {
+            background: linear-gradient(135deg, var(--couples-green), var(--couples-green-light));
+            color: #fff;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 100px;
+            border: none;
+            width: 100%;
+            max-width: 200px;
+        }
+        .sticky-cta-btn:hover { color: #fff; }
+        @media (min-width: 769px) { .mobile-sticky-cta { display: none !important; } }
+        @media (max-width: 768px) { footer.footer-with-sticky { padding-bottom: 5rem !important; } }
+
+        /* Countdown timer */
+        .countdown-sep { margin: 0 2px; }
+
+        /* ========== Full responsive: all devices ========== */
+        img { max-width: 100%; height: auto; }
+        .container { padding-left: 1rem; padding-right: 1rem; }
+        @media (min-width: 576px) {
+            .container { padding-left: 1.25rem; padding-right: 1.25rem; }
+        }
+        @media (min-width: 768px) {
+            .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+        }
+
+        /* Mobile: up to 575px */
+        @media (max-width: 575px) {
+            .couples-sticky-header .header-inner { padding: 0.75rem 0; }
+            .couples-sticky-header .logo-wrap { font-size: 1.5rem; }
+            .couples-sticky-header .logo-wrap img { height: 2.28rem; }
+            .couples-sticky-header .logo-wrap .logo-heart { font-size: 1.63rem; }
+            .couples-sticky-header .btn-book-now { padding: 8px 14px; font-size: 0.875rem; }
+            .first-section-valentine .hero-content { padding: 1.5rem 0 1.25rem; }
+            .first-section-valentine .hero-headline-1,
+            .first-section-valentine .hero-headline-2 { font-size: 1.64rem; }
+            .first-section-valentine .hero-sub { font-size: 1.09rem; }
+            .first-section-valentine .offer-box { padding: 1.25rem 1.25rem; margin-left: 0; margin-right: 0; max-width: 100%; }
+            .first-section-valentine .offer-box .offer-title { font-size: 1.4rem; }
+            .first-section-valentine .banner-bottom { padding: 1rem 1.25rem; margin-left: 0; margin-right: 0; max-width: 100%; gap: 0.6rem; }
+            .first-section-valentine .banner-bottom .banner-heart { font-size: 1.1rem; }
+            .section-image-stats { padding: 1.5rem 0 2rem; }
+            .section-image-stats__frame { border-width: 4px; }
+            .section-buy-one-get-two { padding: 2rem 0 2.5rem; }
+            .section-buy-one-get-two .pack-sub { padding: 0 0; }
+            .section-buy-one-get-two .pack-headline .hl-black,
+            .section-buy-one-get-two .pack-headline .hl-pink { font-size: 1.52rem; }
+            .section-buy-one-get-two .package-card { padding: 1rem 1rem; margin-bottom: 1.5rem; border-radius: 1.25rem; }
+            .section-buy-one-get-two .package-card .card-title { font-size: 1.52rem; }
+            .section-buy-one-get-two .package-card .card-features li { font-size: 1.09rem; }
+            .section-buy-one-get-two .package-card .price-col .label { font-size: 1.03rem; }
+            .section-buy-one-get-two .package-card .price-col .value,
+            .section-buy-one-get-two .package-card .price-col .value-free { font-size: 1.21rem; }
+            .section-buy-one-get-two .package-card .price-col .free-label { font-size: 1.45rem; }
+            .includes-section { padding: 2rem 0 2rem; }
+            .includes-section .includes-headline .hl-line1,
+            .includes-section .includes-headline .hl-line2 { font-size: 1.4rem; }
+            .includes-section .include-item { padding: 1rem 0.5rem; }
+            .includes-section .include-icon-heart { width: 52px; height: 52px; font-size: 1.25rem; }
+            .includes-section .include-item .include-title { font-size: 0.9rem; }
+            .includes-section .include-item .include-desc { font-size: 0.7rem; }
+            .why-section { padding: 2rem 0 2.5rem; }
+            .why-section .why-headline .why-hl-black,
+            .why-section .why-headline .why-hl-pink { font-size: 1.35rem; }
+            .why-section .why-sub { padding: 0 0; margin-bottom: 1.5rem; }
+            .why-section .why-card { padding: 0.75rem 0.75rem; }
+            .why-section .why-card .why-title { font-size: 0.9rem; }
+            .why-section .why-card .why-desc { font-size: 0.8rem; }
+            .why-section .why-stats .why-stat-num { font-size: 1.5rem; }
+            .why-section .why-stats .why-stat-label { font-size: 0.8rem; }
+            #booking-form { padding: 2rem 0 3rem; }
+            #booking-form .booking-badge { font-size: 0.9375rem; padding: 8px 14px; gap: 6px; }
+            #booking-form .booking-headline .bh-black,
+            #booking-form .booking-headline .bh-pink { font-size: 1.25rem; }
+            #booking-form .form-card { padding: 1.25rem 1rem; }
+            #booking-form .mobile-cc-wrap { min-width: 70px; }
+            #booking-form .btn-verify { padding: 10px 14px; font-size: 0.875rem; }
+        }
+
+        /* Tablet: 576px to 767px */
+        @media (min-width: 576px) and (max-width: 767px) {
+            .first-section-valentine .offer-box { max-width: 100%; }
+            .first-section-valentine .banner-bottom { max-width: 100%; }
+            .section-buy-one-get-two .pack-sub { padding: 0 2rem; }
+            .why-section .why-sub { padding: 0 2rem; }
+        }
+
+        /* Tablet: 768px to 991px */
+        @media (min-width: 768px) and (max-width: 991px) {
+            .section-buy-one-get-two .pack-sub { padding: 0 3rem; }
+            .why-section .why-sub { padding: 0 3rem; }
+            #booking-form .booking-badge { font-size: 1.0625rem; padding: 9px 16px; }
+            #booking-form .form-card { padding: 1.5rem 1.5rem; }
+        }
+
+        /* Laptop / large: 992px (lg) – Bootstrap container (960px), scale up elements */
+        @media (min-width: 992px) {
+            .couples-sticky-header .header-inner { padding: 1.25rem 0; }
+            .couples-sticky-header .logo-wrap { font-size: 1.89rem; }
+            .couples-sticky-header .logo-wrap img { height: 2.93rem; }
+            .couples-sticky-header .logo-wrap .logo-heart { font-size: 2.08rem; }
+            .couples-sticky-header .btn-book-now { padding: 11px 22px; font-size: 0.95rem; }
+            /* .first-section-valentine .hero-content { padding: 2.75rem 0 2.25rem; } */
+            .first-section-valentine .hero-headline-1,
+            .first-section-valentine .hero-headline-2 { font-size: 2.48rem; }
+            .first-section-valentine .hero-sub { font-size: 1.16rem; }
+            .first-section-valentine .offer-box { max-width: 460px; padding: 1.35rem 1.6rem; }
+            .first-section-valentine .offer-box .offer-title { font-size: 1.6rem; }
+            .first-section-valentine .offer-box .offer-sub { font-size: 0.94rem; }
+            .first-section-valentine .banner-bottom { max-width: 540px; padding: 1.1rem 1.25rem; }
+            .first-section-valentine .banner-bottom .banner-text { font-size: 1.08rem; }
+            .section-image-stats { padding: 3rem 0 3.5rem; }
+            .section-image-stats__wrap { max-width: 400px; }
+            .section-image-stats__frame { border-width: 4px; }
+            .section-image-stats__card { padding: 0.6rem 0.75rem; }
+            .section-image-stats__value { font-size: 1.49rem; }
+            .section-image-stats__label { font-size: 0.88rem; }
+            .section-image-stats__icon-wrap { width: 2.5rem; height: 2.5rem; }
+            .section-image-stats__icon-wrap i { font-size: 1.49rem; }
+            .section-buy-one-get-two { padding: 3.5rem 0 4rem; }
+            .section-buy-one-get-two .pack-headline .hl-black,
+            .section-buy-one-get-two .pack-headline .hl-pink { font-size: 1.82rem; }
+            .section-buy-one-get-two .pack-sub { font-size: 0.99rem; padding: 0 2rem; }
+            .section-buy-one-get-two .package-card { padding: 1.35rem 1.4rem; }
+            .section-buy-one-get-two .package-card .card-title { font-size: 1.71rem; }
+            .section-buy-one-get-two .package-card .card-desc { font-size: 0.99rem; }
+            .includes-section { padding: 3rem 0 3rem; }
+            .includes-section .includes-headline .hl-line1,
+            .includes-section .includes-headline .hl-line2 { font-size: 2.34rem; }
+            .includes-section .include-icon-heart { width: 75px; height: 75px; font-size: 1.71rem; }
+            .includes-section .include-item .include-title { font-size: 1.44rem; }
+            .includes-section .include-item .include-desc { font-size: 1.2rem; }
+            .why-section { padding: 3rem 0 4rem; }
+            .why-section .why-headline .why-hl-black,
+            .why-section .why-headline .why-hl-pink { font-size: 2.47rem; }
+            .why-section .why-sub { font-size: 1.08rem; padding: 0 2rem; }
+            .why-section .why-card .why-title { font-size: 1.2rem; }
+            .why-section .why-card .why-desc { font-size: 1.02rem; }
+            .why-section .why-stats .why-stat-num { font-size: 2.52rem; }
+            .why-section .why-stats .why-stat-label { font-size: 1.08rem; }
+            #booking-form { padding: 3.5rem 0 4.5rem; }
+            #booking-form .booking-badge { font-size: 1.125rem; padding: 10px 18px; }
+            #booking-form .booking-headline .bh-black,
+            #booking-form .booking-headline .bh-pink { font-size: 1.55rem; }
+            #booking-form .form-card { padding: 2rem 1.75rem; min-width: 0; }
+        }
+
+        /* Extra large / laptop: 1200px (xl) – Bootstrap container 1140px */
+        @media (min-width: 1200px) {
+            .first-section-valentine .hero-headline-1,
+            .first-section-valentine .hero-headline-2 { font-size: 2.75rem; }
+            .first-section-valentine .hero-sub { font-size: 1.17rem; }
+            .first-section-valentine .offer-box { max-width: 480px; padding: 1.5rem 1.75rem; }
+            .first-section-valentine .offer-box .offer-title { font-size: 1.65rem; }
+            .first-section-valentine .banner-bottom { max-width: 560px; padding: 1.25rem 1.5rem; }
+            .first-section-valentine .banner-bottom .banner-text { font-size: 1.1rem; }
+            .section-image-stats__wrap { max-width: 440px; }
+            .section-buy-one-get-two .pack-headline .hl-black,
+            .section-buy-one-get-two .pack-headline .hl-pink { font-size: 1.93rem; }
+            .section-buy-one-get-two .pack-sub { font-size: 1.03rem; }
+            .section-buy-one-get-two .package-card { padding: 1.5rem 1.5rem; }
+            .section-buy-one-get-two .package-card .card-title { font-size: 1.76rem; }
+            .section-buy-one-get-two .package-card .card-desc { font-size: 1.03rem; }
+            .includes-section .includes-headline .hl-line1,
+            .includes-section .includes-headline .hl-line2 { font-size: 2.1rem; }
+            .includes-section .include-icon-heart { width: 72px; height: 72px; font-size: 1.65rem; }
+            .includes-section .include-item .include-title { font-size: 1.3rem; }
+            .includes-section .include-item .include-desc { font-size: 1.0625rem; }
+            .why-section .why-headline .why-hl-black,
+            .why-section .why-headline .why-hl-pink { font-size: 2rem; }
+            .why-section .why-sub { font-size: 0.9375rem; }
+            .why-section .why-card .why-title { font-size: 1.0625rem; }
+            .why-section .why-card .why-desc { font-size: 0.9rem; }
+            .why-section .why-stats .why-stat-num { font-size: 2.25rem; }
+            .why-section .why-stats .why-stat-label { font-size: 0.9375rem; }
+            #booking-form .booking-badge { font-size: 1.25rem; padding: 10px 18px; gap: 8px; }
+            #booking-form .booking-headline .bh-black,
+            #booking-form .booking-headline .bh-pink { font-size: 1.65rem; }
+            #booking-form .form-card { padding: 2.25rem 2rem; }
+        }
+
+        /* Extra extra large: 1400px (xxl) – Bootstrap container 1320px */
+        @media (min-width: 1400px) {
+            /* .first-section-valentine .hero-content { padding: 3rem 0 2.5rem; } */
+            .first-section-valentine .hero-headline-1,
+            .first-section-valentine .hero-headline-2 { font-size: 3.03rem; }
+            .couples-sticky-header .logo-wrap { font-size: 1.95rem; }
+            .couples-sticky-header .logo-wrap img { height: 3.25rem; }
+            .couples-sticky-header .btn-book-now { padding: 12px 24px; font-size: 1rem; }
+            .section-image-stats { padding: 4rem 0 4rem; }
+            .section-image-stats__wrap { max-width: 400px; }
+            .section-image-stats__frame { border-width: 4px; }
+            .section-buy-one-get-two { padding: 4rem 0 5rem; }
+            .section-buy-one-get-two .pack-headline .hl-black,
+            .section-buy-one-get-two .pack-headline .hl-pink { font-size: 2.09rem; }
+            .section-buy-one-get-two .package-card { padding: 1.75rem 1.75rem; }
+            .section-buy-one-get-two .package-card .card-title { font-size: 1.87rem; }
+            .includes-section { padding: 3.5rem 0 3.5rem; }
+            .includes-section .includes-headline .hl-line1,
+            .includes-section .includes-headline .hl-line2 { font-size: 2.7rem; }
+            .includes-section .include-item .include-title { font-size: 1.74rem; }
+            .includes-section .include-item .include-desc { font-size: 1.35rem; }
+            .why-section { padding: 3.5rem 0 4.5rem; }
+            .why-section .why-headline .why-hl-black,
+            .why-section .why-headline .why-hl-pink { font-size: 2.8rem; }
+            .why-section .why-stats .why-stat-num { font-size: 3rem; }
+            #booking-form { padding: 4rem 0 5rem; }
+            #booking-form .booking-badge { font-size: 1.25rem; padding: 11px 20px; gap: 8px; }
+            #booking-form .booking-headline .bh-black,
+            #booking-form .booking-headline .bh-pink { font-size: 1.85rem; }
+            #booking-form .form-card { padding: 2.5rem 2.5rem; max-width: 720px; margin-left: auto; margin-right: auto; }
+        }
+
+        /* Ultra-wide: 1920px+ */
+        @media (min-width: 1920px) {
+            .first-section-valentine .hero-headline-1,
+            .first-section-valentine .hero-headline-2 { font-size: 3.3rem; }
+            /* .first-section-valentine .hero-content { padding: 3.5rem 0 3rem; } */
+            .section-image-stats__wrap { max-width: 400px; }
+            .section-buy-one-get-two .pack-headline .hl-black,
+            .section-buy-one-get-two .pack-headline .hl-pink { font-size: 2.2rem; }
+            .includes-section .includes-headline .hl-line1,
+            .includes-section .includes-headline .hl-line2 { font-size: 2.59rem; }
+            .includes-section .include-item .include-title { font-size: 1.5rem; }
+            .includes-section .include-item .include-desc { font-size: 1.2rem; }
+            .why-section .why-headline .why-hl-black,
+            .why-section .why-headline .why-hl-pink { font-size: 2.25rem; }
+        }
+
+        /* Booking form summary error + OTP (ref: unlimitr-weight-loss.html) */
+        .booking-form-summary-error {
+            display: none;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0.75rem;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .booking-form-summary-error:not(:empty) { display: block !important; }
+        .form-group.has-error .form-control,
+        .form-group.has-error .form-select,
+        .form-group.has-error .d-flex.border,
+        .form-group.has-error .booking-mobile-input-wrap { border-color: #dc2626 !important; box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.15); }
+        .form-group[data-field="mobile"] { overflow: visible; }
+        body.scrollBlock { overflow: hidden; }
+        .booking-otp-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5); z-index: 9999;
+            display: flex; align-items: center; justify-content: center; padding: 16px;
+        }
+        .booking-otp-modal {
+            background: #fff; border-radius: 1rem; padding: 1.5rem; max-width: 360px; width: 100%;
+        }
+        .booking-pinview { display: flex; gap: 8px; justify-content: center; margin-bottom: 1rem; }
+        .booking-pinview input {
+            width: 52px; height: 52px; text-align: center; font-size: 1.25rem;
+            border: 2px solid #e5e5e5; border-radius: 0.75rem; -moz-appearance: textfield; appearance: none;
+        }
+        .booking-pinview input::-webkit-outer-spin-button,
+        .booking-pinview input::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
+
+        /* 3️⃣ Mobile: feature icons and text centered, consistent spacing */
+        @media (max-width: 767px) {
+            .includes-section .include-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                justify-content: center;
+            }
+            .why-section .why-card {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .why-section .why-card .why-icon { margin-left: auto; margin-right: auto; }
+        }
+        /* Touch targets: min 44px for interactive elements */
+        @media (max-width: 768px) {
+            .couples-sticky-header .btn-book-now { min-height: 44px; }
+            #booking-form .btn-verify { min-height: 44px; padding: 12px 20px; }
+            .section-buy-one-get-two .package-card .btn-package { min-height: 48px; }
+            .btn-book-consultation { min-height: 48px; }
+        }
+
+        /* Prevent long words from breaking layout */
+        .first-section-valentine .banner-text,
+        .section-buy-one-get-two .pack-headline,
+        .includes-section .include-item .include-desc,
+        .why-section .why-card .why-desc { word-wrap: break-word; overflow-wrap: break-word; }
+    </style>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PCWCPZJS" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+
+    <!-- Sticky header (outside hero section) -->
+    <header class="couples-sticky-header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="https://unlimitr.com/" class="logo-wrap">
+                    <img src="https://healthclickaway.com/new_cms/uploads/media_files/1770900227_698dcb03b2fe2.svg" alt="Unlimitr Logo">
+                </a>
+                <a class="btn-book-now" href="#booking-form">
+                    <i class="bi bi-heart-fill" aria-hidden="true"></i>
+                    BOOK NOW
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero section: on laptop/large = two columns (text left, image right) like unlimitr-weight-loss -->
+    <section class="first-section-valentine section-image-stats py-lg-5">
+        <div class="container">
+            <div class="row g-5 pt-4">
+                <!-- Left column: headline + offer (reference: col-lg-6) -->
+                <div class="col-12 col-lg-6">
+                    <div class="hero-content text-lg-center">
+                        <h1 class="hero-headline-1">This Month, Let Love</h1>
+                        <h1 class="hero-headline-2">Transform You & Your +1</h1>
+                        <p class="hero-sub">India's Most Trusted 360° Health Ecosystem</p>
+                        <div class="offer-box">
+                            <div class="offer-title">Valentine's Special Offer</div>
+                            <div class="offer-sub">Buy For One, Get Benefits For Two</div>
+                        </div>
+                        <div class="banner-bottom">
+                            <i class="bi bi-heart-fill banner-heart" aria-hidden="true"></i>
+                            <span class="banner-text">This February, Buy A Plan For Yourself & Get Extra Months Absolutely Free For Your Loved Ones</span>
+                            <i class="bi bi-heart-fill banner-heart" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right column: image + float cards (reference: col-lg-6, position-relative) -->
+                <div class="col-12 col-lg-6">
+                    <div class="position-relative mx-auto section-image-stats__wrap">
+                        <div class="section-image-stats__frame rounded-3 overflow-hidden shadow">
+                            <img src="https://healthclickaway.com/new_cms/uploads/media_files/1770963156_698ec0d444cd7.png" alt="Couples Weight Loss Journey" class="w-100 h-100 object-fit-cover" width="600" height="750" loading="lazy" decoding="async">
+                        </div>
+                        <div class="section-image-stats__card section-image-stats__card--rating position-absolute top-0 end-0 bg-white rounded shadow d-flex flex-column align-items-center justify-content-center text-center">
+                            <div class="rounded bg-danger d-flex align-items-center justify-content-center section-image-stats__icon-wrap mb-1">
+                                <i class="bi bi-star-fill text-white" aria-hidden="true"></i>
+                            </div>
+                            <span class="fw-bold section-image-stats__value dynamic-rating">4.8/5</span>
+                            <span class="small text-secondary section-image-stats__label">Rating</span>
+                        </div>
+                        <div class="section-image-stats__card section-image-stats__card--users position-absolute bottom-0 start-0 bg-white rounded shadow d-flex flex-column align-items-center justify-content-center text-center">
+                            <div class="rounded bg-danger d-flex align-items-center justify-content-center section-image-stats__icon-wrap mb-1">
+                                <i class="bi bi-people-fill text-white" aria-hidden="true"></i>
+                            </div>
+                            <span class="fw-bold section-image-stats__value dynamic-users">102,400+</span>
+                            <span class="small text-secondary section-image-stats__label">Happy Users</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- Buy for one, get benefits for two - package cards -->
+        <section class="section-buy-one-get-two py-5">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h1 class="pack-headline">
+                        <span class="hl-black">BUY FOR ONE, GET </span><br/><span class="hl-pink">BENEFITS</span><span class="hl-black"> FOR TWO</span>
+                    </h1>
+                    <p class="pack-sub mx-auto" style="max-width: 42rem;">Choose your package and get free months for your loved ones</p>
+                </div>
+                <div class="row g-4 justify-content-center" style="max-width: 80rem; margin: 0 auto;">
+                    <div class="col-md-6 col-lg-5">
+                        <div class="package-card" data-plan="6" style="cursor: pointer;">
+                            <div class="card-logo"><img src="https://healthclickaway.com/new_cms/uploads/media_files/1770900227_698dcb03b2fe2.svg" alt="6 Months Package" width="100" height="100"></div>
+                            <h3 class="card-title">6 Months Package</h3>
+                            <p class="card-desc">Perfect for building lasting habits together</p>
+                            <div class="price-box">
+                                <div class="price-col">
+                                    <div class="label">You Get</div>
+                                    <div class="value">6 MONTHS</div>
+                                </div>
+                                <div class="price-col">
+                                    <div class="label">+1 Gets</div>
+                                    <div class="value value-free">3 MONTHS</div>
+                                    <div class="free-label">FREE</div>
+                                </div>
+                            </div>
+                            <ul class="card-features">
+                                <li><i class="bi bi-check-circle-fill card-feature-icon" aria-hidden="true"></i>1:1 Expert Coaching for BOTH</li>
+                                <li><i class="bi bi-check-circle-fill card-feature-icon" aria-hidden="true"></i>360° Medical Assessment</li>
+                                <li><i class="bi bi-check-circle-fill card-feature-icon" aria-hidden="true"></i>Personalized Action Plans</li>
+                                <li><i class="bi bi-check-circle-fill card-feature-icon" aria-hidden="true"></i>24/7 Support</li>
+                            </ul>
+                            <button type="button" class="btn btn-package" onclick="scrollToBooking('6')">
+                                Buy 6 Months, Get 3 Free <i class="bi bi-heart-fill" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-5">
+                        <div class="package-card" data-plan="12" style="cursor: pointer;">
+                            <span class="tag-popular"><img src="https://healthclickaway.com/new_cms/uploads/media_files/1770901214_698dcedeb564d.svg" alt="Most Popular" width="10" height="10"> MOST POPULAR</span>
+                            <div class="card-logo"><img src="https://healthclickaway.com/new_cms/uploads/media_files/1770900227_698dcb03b2fe2.svg" alt="12 Months Package" width="100" height="100"></div>
+                            <h3 class="card-title">12 Months Package</h3>
+                            <p class="card-desc">Complete transformation journey as a couple</p>
+                            <div class="price-box">
+                                <div class="price-col">
+                                    <div class="label">You Get</div>
+                                    <div class="value">12 MONTHS</div>
+                                </div>
+                                <div class="price-col text-end">
+                                    <div class="label">+1 Gets</div>
+                                    <div class="value value-free">6 MONTHS</div>
+                                    <div class="free-label">FREE</div>
+                                </div>
+                            </div>
+                            <ul class="card-features">
+                                <li><i class="bi bi-check-circle-fill card-feature-icon" aria-hidden="true"></i>1:1 Expert Coaching for BOTH</li>
+                                <li><i class="bi bi-check-circle-fill card-feature-icon" aria-hidden="true"></i>360° Medical Assessment</li>
+                                <li><i class="bi bi-check-circle-fill card-feature-icon" aria-hidden="true"></i>Personalized Action Plans</li>
+                                <li><i class="bi bi-check-circle-fill card-feature-icon" aria-hidden="true"></i>24/7 Support</li>
+                                <li><i class="bi bi-check-circle-fill card-feature-icon" aria-hidden="true"></i>BEST VALUE - 50% More Free</li>
+                            </ul>
+                            <button type="button" class="btn btn-package" onclick="scrollToBooking('12')">
+                                Buy 12 Months, Get 6 Free <i class="bi bi-heart-fill" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What's included -->
+        <section class="includes-section">
+            <div class="container">
+                <h2 class="includes-headline">
+                    <span class="hl-line1">What's Included In</span>
+                    <span class="hl-line2">Your Package</span>
+                </h2>
+                <div class="row g-4 justify-content-center" style="max-width: 80rem; margin: 0 auto;">
+                    <div class="col-6 col-md-6">
+                        <div class="include-item">
+                            <div class="include-icon-heart"><img src="https://healthclickaway.com/new_cms/uploads/media_files/1770901288_698dcf286414a.svg" alt="1:1 Expert Coaching" width="100" height="100" loading="lazy" decoding="async" class="include-icon-img"></div>
+                            <div class="include-title">1:1 Expert Coaching</div>
+                            <div class="include-desc">Personal guidance for both partners</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6">
+                        <div class="include-item">
+                            <div class="include-icon-heart"><img src="https://healthclickaway.com/new_cms/uploads/media_files/1770901655_698dd09722be7.svg" alt="360° Assessment" width="100" height="100" loading="lazy" decoding="async" class="include-icon-img"></div>
+                            <div class="include-title">360° Assessment</div>
+                            <div class="include-desc">Medical & lifestyle evaluation</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6">
+                        <div class="include-item">
+                            <div class="include-icon-heart"><img src="https://healthclickaway.com/new_cms/uploads/media_files/1770901716_698dd0d4f4064.svg" alt="Custom Action Plan" width="100" height="100" loading="lazy" decoding="async" class="include-icon-img"></div>
+                            <div class="include-title">Custom Action Plan</div>
+                            <div class="include-desc">Built around your lifestyle</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6">
+                        <div class="include-item">
+                            <div class="include-icon-heart"><img src="https://healthclickaway.com/new_cms/uploads/media_files/1770901965_698dd1cdb0ccf.svg" alt="24/7 Support" width="100" height="100" loading="lazy" decoding="async" class="include-icon-img"></div>
+                            <div class="include-title">24/7 Support</div>
+                            <div class="include-desc">Always there when needed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Unlimitr (reference: py-5, max-width 80rem for content) -->
+        <section class="why-section py-5">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h2 class="why-headline">
+                        <span class="why-hl-black">Why Choose </span><span class="why-hl-pink">Unlimitr</span>
+                    </h2>
+                    <p class="why-sub mx-auto" style="max-width: 42rem;">A Lifestyle-First Approach Designed For Sustainable Result</p>
+                </div>
+                <div class="row g-4 why-cards" style="max-width: 80rem; margin: 0 auto 2rem;">
+                    <div class="col-6 col-md-6">
+                        <div class="why-card">
+                            <div class="why-icon"><img src="https://healthclickaway.com/new_cms/uploads/media_files/1770902351_698dd34fd2f97.svg" alt="Culture Based Diet Plans" width="100" height="100" loading="lazy" decoding="async"></div>
+                            <div class="why-title">Culture Based Diet Plans</div>
+                            <div class="why-desc">Tailored to inform food habits</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6">
+                        <div class="why-card">
+                            <div class="why-icon"><img src="https://healthclickaway.com/new_cms/uploads/media_files/1770902489_698dd3d9c3b3a.svg" alt="Up to 16 Live Sessions" width="100" height="100" loading="lazy" decoding="async"></div>
+                            <div class="why-title">Up to 16 Live Sessions</div>
+                            <div class="why-desc">Personal guidance from experts</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6">
+                        <div class="why-card">
+                            <div class="why-icon"><img src="https://healthclickaway.com/new_cms/uploads/media_files/1770902546_698dd4128b4c9.svg" alt="24/7 Support" width="100" height="100" loading="lazy" decoding="async"></div>
+                            <div class="why-title">24/7 Support</div>
+                            <div class="why-desc">Always there when you need us</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6">
+                        <div class="why-card">
+                            <div class="why-icon"><img src="https://healthclickaway.com/new_cms/uploads/media_files/1770902598_698dd446427e0.svg" alt="Dual Coach Support" width="100" height="100" loading="lazy" decoding="async"></div>
+                            <div class="why-title">Dual Coach Support</div>
+                            <div class="why-desc">Nutritionist + Fitness Coach</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4 why-stats" style="max-width: 80rem; margin: 0 auto;">
+                    <div class="col-6 col-md-6">
+                        <div class="why-stat-block">
+                            <span class="why-stat-num dynamic-users">102,400+</span>
+                            <span class="why-stat-label">Users Worldwide</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6">
+                        <div class="why-stat-block">
+                            <span class="why-stat-num dynamic-rating">4.8/5</span>
+                            <span class="why-stat-label">App Rating</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6">
+                        <div class="why-stat-block">
+                            <span class="why-stat-num dynamic-coaches">7,100+</span>
+                            <span class="why-stat-label">Expert Coaches</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6">
+                        <div class="why-stat-block">
+                            <span class="why-stat-num">40+</span>
+                            <span class="why-stat-label">Countries</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form – same structure and JS as Healthians+Unlimitr.html -->
+        <section id="booking-form" class="footer-with-sticky">
+            <div class="container">
+                <div class="text-center">
+                    <div class="booking-badge d-inline-flex">
+                        <i class="bi bi-heart-fill badge-heart" aria-hidden="true"></i>
+                        Ready to Transform Together?
+                        <i class="bi bi-heart-fill badge-heart" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <h2 class="booking-headline text-center">
+                    <span class="bh-black">Book Your </span><span class="bh-pink">Assessment</span><span class="bh-black"> Now</span>
+                </h2>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="form-card bg-white rounded-3xl shadow-lg p-4 p-md-5">
+                            <form id="bookingForm">
+                                <div id="bookingFormSummaryError" class="booking-form-summary-error" role="alert" aria-live="polite"></div>
+                                <input type="hidden" id="hiddenUTM_source" name="utm_source">
+                                <input type="hidden" id="hiddenUTM_medium" name="utm_medium">
+                                <input type="hidden" id="hiddenUTM_campaign" name="utm_campaign">
+                                <input type="hidden" id="hiddenLandingPage" name="landing_page" value="Couples_Weight_Loss">
+                                <input type="hidden" id="hiddenReferrer" name="referrer">
+                                <input type="hidden" id="hiddenDevice" name="device_type">
+                                <input type="hidden" id="hiddenFormVersion" name="form_version" value="Couples Weight Loss Form">
+                                <input type="hidden" name="selected_plan" id="hiddenPlan" value="">
+                                <div class="mb-4 form-group" data-field="name">
+                                    <label class="form-label fw-semibold text-neutral-700" for="bookingName">Full Name *</label>
+                                    <input type="text" id="bookingName" name="name" class="form-control form-control-lg rounded-xl border-2" placeholder="Enter Your Full Name" aria-required="true">
+                                    <div class="small text-danger mt-1 booking-field-error form-error" id="bookingNameError" role="alert"></div>
+                                </div>
+                                <div class="mb-4 form-group" data-field="mobile">
+                                    <label class="form-label fw-semibold text-neutral-700" for="bookingMobileInput">Mobile Number *</label>
+                                    <div class="d-flex gap-2 align-items-stretch">
+                                        <div class="d-flex align-items-center rounded-xl border flex-fill border-2 booking-mobile-input-wrap">
+                                            <select id="bookingCountryCode" class="form-select form-select-lg border-0 bg-transparent px-2 text-neutral-700" style="max-width: 5rem;" aria-label="Country code">
+                                                <option value="+91">+91</option>
+                                                <option value="+1">+1</option>
+                                            </select>
+                                            <input type="tel" id="bookingMobileInput" name="mobile_number" class="form-control form-control-lg border-0" placeholder="xxxxxxxxxx" maxlength="10" aria-required="true">
+                                        </div>
+                                        <button type="button" id="bookingNumVerifyBtn" class="btn btn-success btn-lg px-4 rounded-xl">Verify</button>
+                                    </div>
+                                    <div class="small text-danger mt-1" id="bookingMobileError"></div>
+                                </div>
+                                <div class="mb-4 form-group" data-field="email">
+                                    <label class="form-label fw-semibold text-neutral-700" for="bookingEmail">Email (Optional)</label>
+                                    <input type="email" id="bookingEmail" class="form-control form-control-lg rounded-xl border-2" placeholder="youremail@example.com">
+                                    <div class="small text-danger mt-1 booking-field-error form-error" id="bookingEmailError" role="alert"></div>
+                                </div>
+                                <div class="mb-4 form-group" data-field="language">
+                                    <label class="form-label fw-semibold text-neutral-700" for="bookingLanguage">Preferred Language *</label>
+                                    <select id="bookingLanguage" class="form-select form-select-lg rounded-xl border-2" aria-required="true">
+                                        <option value="">Select Language</option>
+                                        <option value="en">English</option>
+                                        <option value="hi">Hindi</option>
+                                        <option value="bn">Bengali</option>
+                                        <option value="te">Telugu</option>
+                                        <option value="mr">Marathi</option>
+                                        <option value="ta">Tamil</option>
+                                        <option value="gu">Gujarati</option>
+                                        <option value="kn">Kannada</option>
+                                        <option value="ml">Malayalam</option>
+                                        <option value="pa">Punjabi</option>
+                                        <option value="or">Odia</option>
+                                        <option value="ur">Urdu</option>
+                                    </select>
+                                    <div class="small text-danger mt-1 booking-field-error form-error" id="bookingLanguageError" role="alert"></div>
+                                </div>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6 form-group" data-field="date">
+                                        <label class="form-label fw-semibold text-neutral-700">Preferred Day of Consultation *</label>
+                                        <div class="date-input-wrap">
+                                            <input type="date" id="bookingDate" class="form-control form-control-lg rounded-xl border-2" min="" placeholder="DD/MM/YYYY" aria-required="true">
+                                            <span class="date-placeholder">DD/MM/YYYY</span>
+                                        </div>
+                                        <div class="small text-danger mt-1 booking-field-error form-error" id="bookingDateError" role="alert"></div>
+                                    </div>
+                                    <div class="col-md-6 form-group" data-field="time">
+                                        <label class="form-label fw-semibold text-neutral-700" for="bookingTime">Preferred Time of Consultation *</label>
+                                        <select id="bookingTime" class="form-select form-select-lg rounded-xl border-2" aria-required="true">
+                                            <option value="">HH:MM (24HR)</option>
+                                        </select>
+                                        <div class="small text-danger mt-1 booking-field-error form-error" id="bookingTimeError" role="alert"></div>
+                                    </div>
+                                </div>
+                                <button type="submit" id="bookingSubmitBtn" class="btn btn-book-consultation w-100 py-3"><i class="bi bi-heart-fill" aria-hidden="true"></i> Book Your Session Now</button>
+                                <div class="bg-success bg-opacity-10 border border-2 border-success rounded-xl p-3 text-center mt-4">
+                                    <p class="small fw-semibold mb-0" style="color: #15803d;">
+                                        100% Refundable or Adjustable
+                                    </p>
+                                </div>
+                                <p class="text-center small text-neutral-500 mt-3 mb-0">
+                                    By submitting, you agree to our <a href="https://unlimitr.com/privacy-policy" class="text-neutral-400">Privacy Policy</a>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="bookingOtpContainer" class="booking-otp-overlay" style="display: none;">
+                <div class="booking-otp-modal">
+                    <h3 class="mb-3 text-neutral-900">OTP Verification</h3>
+                    <p class="small text-secondary">Enter the OTP sent to – <strong id="bookingShowNum"></strong></p>
+                    <div class="booking-pinview">
+                        <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 1">
+                        <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 2">
+                        <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 3">
+                        <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 4">
+                    </div>
+                    <p class="small text-center mb-2">
+                        <span id="bookingOtpTimer">00:30 Sec</span>
+                        <span id="bookingOtpResend" style="display: none;">Didn't receive? <button type="button" class="btn btn-link p-0 booking-otp-resend-btn">Re-send</button></span>
+                    </p>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="button" class="btn btn-success booking-otp-verify-btn">Verify</button>
+                        <button type="button" class="btn btn-outline-secondary booking-otp-cancel-btn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mobile Sticky CTA -->
+    <!-- <div class="mobile-sticky-cta d-md-none">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between gap-3">
+                <div>
+                    <div class="fw-bold text-dark small">Couples Weight Loss</div>
+                    <div class="text-muted small">Free Consultation</div>
+                </div>
+                <button type="button" class="sticky-cta-btn" onclick="document.getElementById('booking-form').scrollIntoView({behavior:'smooth'})">Book a Call</button>
+            </div>
+        </div>
+    </div> --> 
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script>
+        window.UNLIMITR_STORAGE = window.localStorage || window.sessionStorage;
+        function scrollToBooking(plan) {
+            var el = document.getElementById('booking-form');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+            var hidden = document.getElementById('hiddenPlan');
+            if (hidden && plan) hidden.value = plan + ' months';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.package-card[data-plan]').forEach(function(card) {
+                card.addEventListener('click', function(e) {
+                    if (e.target.closest('.btn-package')) return;
+                    var plan = card.getAttribute('data-plan');
+                    if (plan) scrollToBooking(plan);
+                });
+            });
+        });
+
+        // Analytics API: dynamic users, rating, coaches (ref: unlimitr-weight-loss.html)
+        (function() {
+            function runAnalytics() {
+                var API = 'https://healthclickaway.com/user-web-service/V6/utilities/get_analytics';
+                function applyAnalytics(data) {
+                    if (!data || !data.data) return;
+                    var d = data.data;
+                    var rating = (d.totalRating != null) ? (Math.round(parseFloat(d.totalRating) * 10) / 10) + '/5' : '4.8/5';
+                    document.querySelectorAll('.dynamic-rating').forEach(function(el) { el.textContent = rating; });
+                    if (d.totalUserRecord != null) {
+                        var u = parseInt(d.totalUserRecord, 10);
+                        document.querySelectorAll('.dynamic-users').forEach(function(el) { el.textContent = u.toLocaleString() + '+'; });
+                    }
+                    if (d.totalTrainerRecord != null)
+                        document.querySelectorAll('.dynamic-coaches').forEach(function(el) { el.textContent = parseInt(d.totalTrainerRecord, 10).toLocaleString() + '+'; });
+                }
+                fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'is_freshwork_acct_from_script=0' })
+                    .then(function(r) { return r.json(); })
+                    .then(applyAnalytics)
+                    .catch(function() {});
+            }
+            if (document.readyState === 'complete') setTimeout(runAnalytics, 100);
+            else window.addEventListener('load', function() { setTimeout(runAnalytics, 100); });
+        })();
+
+        // Countdown (example: 7 days from now)
+        (function() {
+            function pad(n) { return n < 10 ? '0' + n : n; }
+            function updateCountdown() {
+                var end = new Date();
+                end.setDate(end.getDate() + 7);
+                end.setHours(23, 59, 59, 999);
+                var now = new Date();
+                var d = Math.max(0, end - now);
+                var days = Math.floor(d / 86400000);
+                var h = Math.floor((d % 86400000) / 3600000);
+                var m = Math.floor((d % 3600000) / 60000);
+                var s = Math.floor((d % 60000) / 1000);
+                var el = document.getElementById('countdownDisplay');
+                if (el) el.textContent = pad(days) + ' : ' + pad(h) + ' : ' + pad(m) + ' : ' + pad(s);
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        })();
+
+        // Booking form – exact copy from Indian_Paid_Landing.html (redirect to thank-you for Couple)
+        function initBookingForm() {
+            var DOMAIN_URL = 'https://healthclickaway.com';
+            var API_ENDPOINT = DOMAIN_URL + '/user-web-service/V6/utilities/save_campaign_form_data';
+            var THANK_YOU_URL = 'https://unlimitr.com/weight-loss/thank-you';
+            function getCountryCode() { var el = document.getElementById('bookingCountryCode'); return (el && el.value) ? el.value : '+91'; }
+            var is_mobileNumber_verify = false;
+            var otpTimer = 30;
+            var otpInterval;
+
+            var bookingForm = document.getElementById('bookingForm');
+            if (!bookingForm) return;
+
+            var dateInputEl = document.getElementById('bookingDate');
+            var timeSelectEl = document.getElementById('bookingTime');
+            if (dateInputEl) {
+                var today = new Date();
+                dateInputEl.setAttribute('min', today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0'));
+                dateInputEl.addEventListener('keydown', function(e) { e.preventDefault(); });
+                dateInputEl.addEventListener('paste', function(e) { e.preventDefault(); });
+                var wrapEl = dateInputEl.closest('.date-input-wrap');
+                var ua = navigator.userAgent || '';
+                var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                var isAndroid = /Android/.test(ua);
+                var isMobile = isIOS || isAndroid || /Mobile/.test(ua) || window.innerWidth <= 768;
+                if (wrapEl) {
+                    if (isMobile) wrapEl.classList.add('overlay-placeholder');
+                    else wrapEl.classList.add('native-placeholder');
+                }
+                dateInputEl.addEventListener('focus', function() {
+                    if (dateInputEl.showPicker) dateInputEl.showPicker();
+                });
+                dateInputEl.addEventListener('blur', function() {
+                    syncDatePlaceholder();
+                });
+            }
+            function syncDatePlaceholder() {
+                if (!dateInputEl) return;
+                var wrap = dateInputEl.closest('.date-input-wrap');
+                if (!wrap) return;
+                if (dateInputEl.value) wrap.classList.add('has-value');
+                else wrap.classList.remove('has-value');
+            }
+
+            function buildTimeOptions(selectedDate) {
+                if (!timeSelectEl) return;
+                var placeholder = '<option value="">HH:MM (24HR)</option>';
+                var options = [placeholder];
+                var startHour = 0;
+                var endHour = 23;
+                var now = new Date();
+                var isToday = false;
+                if (selectedDate) {
+                    var parts = selectedDate.split('-');
+                    if (parts.length === 3) {
+                        var selDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+                        isToday = selDate.toDateString() === now.toDateString();
+                    }
+                }
+                for (var h = startHour; h <= endHour; h++) {
+                    for (var m = 0; m < 60; m += 30) {
+                        if (isToday) {
+                            var slot = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m);
+                            if (slot.getTime() <= now.getTime()) continue;
+                        }
+                        var hh = String(h).padStart(2, '0');
+                        var mm = String(m).padStart(2, '0');
+                        var value = hh + ':' + mm;
+                        options.push('<option value="' + value + '">' + value + '</option>');
+                    }
+                }
+                timeSelectEl.innerHTML = options.join('');
+            }
+
+            if (timeSelectEl) {
+                buildTimeOptions(dateInputEl ? dateInputEl.value : '');
+            }
+            if (dateInputEl && timeSelectEl) {
+                dateInputEl.addEventListener('change', function() {
+                    buildTimeOptions(dateInputEl.value);
+                    syncDatePlaceholder();
+                });
+            }
+            syncDatePlaceholder();
+
+            var mobileInput = document.getElementById('bookingMobileInput');
+            var countrySelect = document.getElementById('bookingCountryCode');
+            var verifyBtn = document.getElementById('bookingNumVerifyBtn');
+            var otpContainer = document.getElementById('bookingOtpContainer');
+            var showNum = document.getElementById('bookingShowNum');
+            var timerEl = document.getElementById('bookingOtpTimer');
+            var resendWrap = document.getElementById('bookingOtpResend');
+            var pinviewInputs = document.querySelectorAll('.booking-pinview input');
+
+            function startOtpTimer() {
+                otpTimer = 30;
+                if (timerEl) { timerEl.textContent = '00:30 Sec'; timerEl.style.display = 'inline'; }
+                if (resendWrap) resendWrap.style.display = 'none';
+                clearInterval(otpInterval);
+                otpInterval = setInterval(function() {
+                    otpTimer--;
+                    if (timerEl) timerEl.textContent = '00:' + (otpTimer < 10 ? '0' : '') + otpTimer + ' Sec';
+                    if (otpTimer <= 0) {
+                        clearInterval(otpInterval);
+                        if (timerEl) timerEl.style.display = 'none';
+                        if (resendWrap) resendWrap.style.display = 'inline';
+                    }
+                }, 1000);
+            }
+
+            function sendOtp(n) {
+                var fd = new FormData();
+                fd.append('phone_number', n);
+                return fetch(DOMAIN_URL + '/user-web-service/V6/users/send_otp', { method: 'POST', body: fd }).then(function(r) { return r.json(); });
+            }
+            function verifyOtp(phone, otp) {
+                var fd = new FormData();
+                fd.append('phone_number', phone);
+                fd.append('otp', otp);
+                return fetch(DOMAIN_URL + '/user-web-service/V6/users/verify_otp', { method: 'POST', body: fd }).then(function(r) { return r.json(); });
+            }
+
+            if (verifyBtn) verifyBtn.addEventListener('click', function() {
+                var val = (mobileInput && mobileInput.value) ? mobileInput.value.trim() : '';
+                if (!validatePhone(val)) {
+                    showError('bookingMobileError', 'Enter a valid 10-digit mobile number (numbers only).');
+                    return;
+                }
+                document.body.classList.add('scrollBlock');
+                sendOtp(getCountryCode() + val).then(function(res) {
+                    if (res && res.code === 200) {
+                        hideError('bookingMobileError');
+                        if (showNum) showNum.textContent = getCountryCode() + ' ' + val;
+                        if (otpContainer) otpContainer.style.display = 'flex';
+                        startOtpTimer();
+                        pinviewInputs.forEach(function(i) { i.value = ''; });
+                        if (pinviewInputs[0]) pinviewInputs[0].focus();
+                    } else {
+                        document.body.classList.remove('scrollBlock');
+                        showError('bookingMobileError', 'Failed to send OTP. Please try again.');
+                    }
+                }).catch(function() {
+                    document.body.classList.remove('scrollBlock');
+                    showError('bookingMobileError', 'Failed to send OTP. Please try again.');
+                });
+            });
+
+            document.querySelectorAll('.booking-otp-cancel-btn').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    if (otpContainer) otpContainer.style.display = 'none';
+                    document.body.classList.remove('scrollBlock');
+                    clearInterval(otpInterval);
+                });
+            });
+            document.querySelectorAll('.booking-otp-verify-btn').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    var otp = Array.prototype.map.call(pinviewInputs, function(i) { return i.value; }).join('');
+                    if (otp.length !== 4) { alert('Enter 4-digit OTP.'); return; }
+                    var phone = showNum ? String(showNum.textContent || '').replace(/\s/g, '') : '';
+                    if (!phone) { alert('Verification failed.'); return; }
+                    verifyOtp(phone, otp).then(function(r) {
+                        if (r && (r.code === 200 || r.status === 'success' || r.status === 1)) {
+                            if (otpContainer) otpContainer.style.display = 'none';
+                            document.body.classList.remove('scrollBlock');
+                            clearInterval(otpInterval);
+                            if (verifyBtn) { verifyBtn.textContent = 'Verified'; verifyBtn.disabled = true; }
+                            if (mobileInput) { mobileInput.readOnly = true; mobileInput.classList.add('is-verified'); }
+                            if (countrySelect) { countrySelect.disabled = true; countrySelect.classList.add('is-verified'); }
+                            is_mobileNumber_verify = true;
+                        } else alert('Verification failed.');
+                    }).catch(function() { alert('Verification failed.'); });
+                });
+            });
+            document.querySelectorAll('.booking-otp-resend-btn').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    var phone = showNum ? showNum.textContent : '';
+                    if (!phone) return;
+                    sendOtp(phone.replace(/\s/g, '')).then(function(r) {
+                        if (r && r.code === 200) {
+                            startOtpTimer();
+                            pinviewInputs.forEach(function(i) { i.value = ''; });
+                            if (pinviewInputs[0]) pinviewInputs[0].focus();
+                        }
+                    });
+                });
+            });
+            pinviewInputs.forEach(function(inp, i, arr) {
+                inp.addEventListener('input', function() {
+                    if (this.value.length >= 1 && arr[i + 1]) arr[i + 1].focus();
+                });
+                inp.addEventListener('keydown', function(e) {
+                    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault();
+                    if (e.key === 'Backspace' && this.value.length === 0 && arr[i - 1]) arr[i - 1].focus();
+                });
+                inp.addEventListener('wheel', function(e) { e.preventDefault(); }, { passive: false });
+            });
+
+            var nameInput = document.getElementById('bookingName');
+            var emailInput = document.getElementById('bookingEmail');
+            var langSelect = document.getElementById('bookingLanguage');
+            var dateInput = document.getElementById('bookingDate');
+            var timeInput = document.getElementById('bookingTime');
+
+            var errorIds = ['bookingNameError', 'bookingMobileError', 'bookingEmailError', 'bookingLanguageError', 'bookingDateError', 'bookingTimeError'];
+            var summaryErrorEl = document.getElementById('bookingFormSummaryError');
+
+            function hideError(id) {
+                var el = document.getElementById(id);
+                if (el) {
+                    el.style.setProperty('display', 'none', 'important');
+                    el.textContent = '';
+                }
+            }
+            function showError(id, msg) {
+                var el = document.getElementById(id);
+                if (el) {
+                    el.style.setProperty('display', 'block', 'important');
+                    el.textContent = msg;
+                }
+            }
+            function hideAllErrors() {
+                errorIds.forEach(function(id) { hideError(id); });
+                if (summaryErrorEl) hideError('bookingFormSummaryError');
+                bookingForm.querySelectorAll('.form-group.has-error').forEach(function(g) { g.classList.remove('has-error'); });
+            }
+            function setFieldError(field, msg) {
+                var errId = 'booking' + (field === 'mobile' ? 'Mobile' : field.charAt(0).toUpperCase() + field.slice(1)) + 'Error';
+                var g = bookingForm.querySelector('.form-group[data-field="' + field + '"]');
+                if (g) g.classList.add('has-error');
+                showError(errId, msg);
+            }
+
+            function validateEmail(e) {
+                if (!e) return false;
+                var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+                return re.test(e);
+            }
+            function validatePhone(raw) {
+                if (!raw) return false;
+                var digits = String(raw).replace(/\D/g, '');
+                return /^\d{10}$/.test(digits);
+            }
+
+            function validateForm() {
+                hideAllErrors();
+                var valid = true;
+                var name = (nameInput && nameInput.value) ? nameInput.value.trim() : '';
+                if (!name || name.length < 2) {
+                    setFieldError('name', 'Please enter your full name (at least 2 characters).');
+                    valid = false;
+                } else if (name.length > 50) {
+                    setFieldError('name', 'Name must be 50 characters or fewer.');
+                    valid = false;
+                }
+                var mobRaw = (mobileInput && mobileInput.value) ? String(mobileInput.value).trim() : '';
+                if (!mobRaw) {
+                    setFieldError('mobile', 'Please enter your mobile number.');
+                    valid = false;
+                } else if (!validatePhone(mobRaw)) {
+                    setFieldError('mobile', 'Enter a valid 10-digit mobile number (numbers only).');
+                    valid = false;
+                }
+                var email = (emailInput && emailInput.value) ? emailInput.value.trim() : '';
+                if (email && !validateEmail(email)) {
+                    setFieldError('email', 'Please enter a valid email address.');
+                    valid = false;
+                }
+                var lang = (langSelect && langSelect.value) ? langSelect.value.trim() : '';
+                if (!lang) {
+                    setFieldError('language', 'Please select your preferred language.');
+                    valid = false;
+                }
+                var date = (dateInput && dateInput.value) ? dateInput.value.trim() : '';
+                if (!date) {
+                    setFieldError('date', 'Please select a date.');
+                    valid = false;
+                }
+                var time = (timeInput && timeInput.value) ? timeInput.value.trim() : '';
+                if (!time) {
+                    setFieldError('time', 'Please select a time.');
+                    valid = false;
+                }
+                if (!valid && summaryErrorEl) {
+                    showError('bookingFormSummaryError', 'Please fix the errors below.');
+                }
+                return valid;
+            }
+
+            function setupAutoHideErrors() {
+                if (nameInput) {
+                    nameInput.addEventListener('input', function() {
+                        var n = nameInput.value.trim();
+                        if (n.length >= 2 && n.length <= 50) hideError('bookingNameError');
+                    });
+                }
+                if (mobileInput) {
+                    mobileInput.addEventListener('input', function() {
+                        if (validatePhone(mobileInput.value)) hideError('bookingMobileError');
+                    });
+                }
+                if (emailInput) {
+                    emailInput.addEventListener('input', function() {
+                        var e = emailInput.value.trim();
+                        if (!e || validateEmail(e)) hideError('bookingEmailError');
+                    });
+                }
+                if (langSelect) {
+                    langSelect.addEventListener('change', function() {
+                        if (langSelect.value) hideError('bookingLanguageError');
+                    });
+                }
+                if (dateInput) {
+                    dateInput.addEventListener('change', function() {
+                        if (dateInput.value) hideError('bookingDateError');
+                    });
+                }
+                if (timeInput) {
+                    timeInput.addEventListener('change', function() {
+                        if (timeInput.value) hideError('bookingTimeError');
+                    });
+                }
+            }
+            setupAutoHideErrors();
+
+            function generateRandomString(length) {
+                var chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                var result = '';
+                for (var i = 0; i < length; i++) {
+                    result += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return result;
+            }
+
+            function buildBody() {
+                var phone = (mobileInput && mobileInput.value) ? String(mobileInput.value).trim().replace(/\D/g, '') : '';
+                var emailValue = (emailInput && emailInput.value) ? emailInput.value.trim() : '';
+                if (!emailValue && phone) {
+                    var randomString = generateRandomString(5);
+                    emailValue = randomString + phone + '@optional.com';
+                }
+                var params = new URLSearchParams(window.location.search);
+                var genderBtn = document.querySelector('.gender-btn.active');
+                var gender = (genderBtn && genderBtn.getAttribute('data-gender')) || 'Other';
+                var hiddenPlanEl = document.getElementById('hiddenPlan');
+                var selectedPlan = (hiddenPlanEl && hiddenPlanEl.value) ? hiddenPlanEl.value.trim() : '';
+                return {
+                    first_name: (nameInput && nameInput.value) ? nameInput.value.trim() : '',
+                    emails: emailValue,
+                    country_code: getCountryCode(),
+                    mobile_number: phone,
+                    cf_gender: gender,
+                    cf_age: 1,
+                    cf_weight: 1,
+                    cf_height: 10,
+                    cf_subscribed_plan: selectedPlan,
+                    'cf_preferred_language[]': (langSelect && langSelect.value) ? [langSelect.value.trim()] : [],
+                    landing_page: window.location.href,
+                    cf_lead_source: 'Couple Weight Loss Form',
+                    lead_source_id: '16000610862',
+                    htMatrix: 'Cm',
+                    wtMatrix: 'Kg',
+                    cf_gclid: params.get('gclid') || '',
+                    cf_fbclid: params.get('fbclid') || '',
+                    latest_source: params.get('utm_source') || '',
+                    latest_medium: params.get('utm_medium') || '',
+                    first_campaign: params.get('utm_campaign') || '',
+                    medium: params.get('utm_term') || '',
+                    keyword: params.get('utm_content') || '',
+                    cf_preferred_consultation_day: (dateInput && dateInput.value) ? dateInput.value.trim() : '',
+                    cf_preferred_consultation_time: (timeInput && timeInput.value) ? timeInput.value.trim() : ''
+                };
+            }
+
+            async function submitForm() {
+                var btn = bookingForm.querySelector('button[type="submit"]');
+                var orig = btn ? btn.innerHTML : '';
+                if (btn) { btn.disabled = true; btn.innerHTML = 'Submitting...'; }
+                try {
+                    var body = buildBody();
+                    var fd = new URLSearchParams();
+                    fd.append('is_freshwork_acct_from_script', '0');
+                    Object.keys(body).forEach(function(k) {
+                        var v = body[k];
+                        if (v != null && v !== '') {
+                            if (Array.isArray(v)) v.forEach(function(x) { if (x) fd.append(k, x); });
+                            else fd.append(k, v);
+                        }
+                    });
+                    var resp = await fetch(API_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: fd });
+                    if (resp.ok || (resp.status >= 200 && resp.status < 303)) {
+                        var text = await resp.text();
+                        var data = null;
+                        try { data = JSON.parse(text); } catch (e) {}
+                        var lead_id = (data && data.lead_id) ? data.lead_id : null;
+                        if (btn) btn.innerHTML = 'Redirecting...';
+                        window.location.href = lead_id ? THANK_YOU_URL + (THANK_YOU_URL.indexOf('?') >= 0 ? '&' : '?') + 'lead_id=' + encodeURIComponent(lead_id) : THANK_YOU_URL;
+                        return;
+                    }
+                    if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+                    alert('Failed to submit. Try again.');
+                } catch (err) {
+                    if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+                    alert('An error occurred.');
+                }
+            }
+
+            bookingForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                if (!validateForm()) {
+                    if (summaryErrorEl && summaryErrorEl.textContent) {
+                        summaryErrorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                    var first = bookingForm.querySelector('.form-group.has-error');
+                    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    return;
+                }
+                if (!is_mobileNumber_verify) {
+                    setFieldError('mobile', 'Please verify your mobile number first.');
+                    showError('bookingFormSummaryError', 'Please verify your mobile number first.');
+                    summaryErrorEl && summaryErrorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    return;
+                }
+                await submitForm();
+            });
+        }
+        if (document.readyState === 'complete') {
+            initBookingForm();
+        } else {
+            window.addEventListener('load', function() { initBookingForm(); });
+        }
+    </script>
+</body>
+</html>

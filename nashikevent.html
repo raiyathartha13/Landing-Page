@@ -1,0 +1,1061 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nashik Event | Unlimitr</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        .section-pad {
+            padding-top: 100px;
+            padding-bottom: 100px;
+        }
+        @media (max-width: 991.98px) {
+            .section-pad { padding-top: 80px; padding-bottom: 80px; }
+        }
+        @media (max-width: 575.98px) {
+            .section-pad { padding-top: 60px; padding-bottom: 60px; }
+        }
+        .container-custom {
+            max-width: 1140px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+        @media (min-width: 768px) {
+            .container-custom { padding-left: 40px; padding-right: 40px; }
+        }
+        @media (min-width: 992px) {
+            .container-custom { padding-left: 0; padding-right: 0; }
+        }
+
+        .glass-header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 1140px;
+            z-index: 1000;
+            height: 70px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(14px);
+            border: 1px solid #F1DACC;
+            border-radius: 50px;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .glass-header .logo {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            color: #0D3256;
+        }
+        .glass-header .btn-register {
+            height: 44px;
+            padding: 0 28px;
+            background: #008944;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+            border: none;
+            border-radius: 50px;
+            transition: background 0.3s ease;
+        }
+        .glass-header .btn-register:hover {
+            background: #0D3256;
+            color: #FFFFFF;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0D3256 0%, #008944 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06) 0%, transparent 55%);
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.2;
+            color: #FFFFFF;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+        .hero h2 {
+            font-size: 20px;
+            color: #F1DACC;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+        .hero h3 {
+            font-size: 16px;
+            color: #FFFFFF;
+            opacity: 0.85;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        .hero .btn-cta {
+            height: 54px;
+            padding: 0 40px;
+            background: #FFC305;
+            color: #0D3256;
+            font-size: 16px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+            border: none;
+            border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hero .btn-cta:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            color: #0D3256;
+        }
+        .hero .subtext {
+            font-size: 14px;
+            color: #F1DACC;
+            margin-top: 25px;
+            line-height: 1.6;
+        }
+        @media (max-width: 991.98px) {
+            .hero h1 { font-size: 36px; }
+        }
+        @media (max-width: 575.98px) {
+            .hero h1 { font-size: 28px; }
+            .hero h2 { font-size: 18px; }
+        }
+
+        .fold-why {
+            background: #F1DACC;
+        }
+        .fold-why .heading {
+            font-size: 36px;
+            color: #0D3256;
+            margin-bottom: 60px;
+            text-align: center;
+            font-weight: 400;
+        }
+        .fold-why .card-why {
+            padding: 30px;
+            background: rgba(255,255,255,0.4);
+            border: 1px solid #008944;
+            border-radius: 20px;
+            min-height: 180px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        .fold-why .card-why:hover {
+            transform: translateY(-8px);
+        }
+        .fold-why .icon-circle {
+            width: 60px;
+            height: 60px;
+            background: #008944;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+        .fold-why .card-why h4 {
+            font-size: 18px;
+            color: #0D3256;
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+        .fold-why .card-why p {
+            font-size: 16px;
+            color: #0D3256;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+        .fold-why .btn-cta-wrap .btn-cta {
+            height: 54px;
+            padding: 0 40px;
+            background: #008944;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+            border: none;
+            border-radius: 50px;
+            transition: background 0.3s ease;
+        }
+        .fold-why .btn-cta-wrap .btn-cta:hover {
+            background: #0D3256;
+            color: #FFFFFF;
+        }
+
+        .fold-format {
+            background: #FFFFFF;
+        }
+        .fold-format .heading {
+            font-size: 36px;
+            color: #0D3256;
+            margin-bottom: 80px;
+            text-align: center;
+            font-weight: 400;
+        }
+        .timeline-line {
+            width: 2px;
+            background: #008944;
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            transform: translateX(-50%);
+        }
+        @media (max-width: 991.98px) {
+            .timeline-line { left: 20px; transform: none; }
+        }
+        .timeline-card {
+            background: #F1DACC;
+            padding: 25px;
+            border-radius: 20px;
+            width: 45%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        @media (max-width: 991.98px) {
+            .timeline-card { width: 100%; margin-left: 0 !important; margin-right: 0 !important; }
+        }
+        .timeline-card h4 {
+            font-size: 18px;
+            color: #0D3256;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+        .timeline-card p {
+            font-size: 16px;
+            color: #0D3256;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .fold-about {
+            background: linear-gradient(135deg, #008944 0%, #0D3256 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .fold-about::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            top: 10%;
+            right: 10%;
+            animation: float 6s ease-in-out infinite;
+        }
+        .fold-about .content-wrap {
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .fold-about .heading {
+            font-size: 36px;
+            color: #FFFFFF;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        .fold-about p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #F1DACC;
+            font-weight: 400;
+        }
+
+        .fold-details {
+            background: #F1DACC;
+        }
+        .fold-details .info-card {
+            background: #FFFFFF;
+            padding: 50px;
+            border-radius: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        @media (max-width: 767.98px) {
+            .fold-details .info-card { flex-direction: column; }
+        }
+        .fold-details .info-card .btn-detail {
+            height: 54px;
+            padding: 0 40px;
+            background: #008944;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+            border: none;
+            border-radius: 50px;
+            transition: background 0.3s ease;
+        }
+        .fold-details .info-card .btn-detail:hover {
+            background: #0D3256;
+            color: #FFFFFF;
+        }
+
+        .map-section {
+            background: #FFFFFF;
+        }
+        .map-section .heading {
+            font-size: 32px;
+            color: #0D3256;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 400;
+        }
+        .map-section iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        #register {
+            background: #F1DACC;
+        }
+        #register .heading {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #0D3256;
+            font-weight: 400;
+        }
+        #register .form-control,
+        #register .form-select {
+            height: 50px;
+            border-radius: 12px;
+            border: 1px solid #0D3256;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+        }
+        #register .form-control:focus,
+        #register .form-select:focus {
+            border-color: #008944;
+            box-shadow: none;
+            outline: none;
+        }
+        #register .booking-mobile-input-wrap {
+            height: 50px;
+            border-radius: 12px;
+            border: 1px solid #0D3256;
+        }
+        #register .booking-mobile-input-wrap:focus-within {
+            border-color: #008944;
+            box-shadow: none;
+        }
+        #register .booking-mobile-input-wrap .form-control,
+        #register .booking-mobile-input-wrap .form-select {
+            border: none;
+            height: auto;
+        }
+        #register button[type="submit"] {
+            height: 54px;
+            background: #008944;
+            color: #FFFFFF;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+            font-size: 16px;
+            transition: background 0.3s ease;
+        }
+        #register button[type="submit"]:hover {
+            background: #0D3256;
+            color: #FFFFFF;
+        }
+        #register #bookingNumVerifyBtn {
+            height: 50px;
+            padding: 0 24px;
+            background: #008944;
+            color: #FFFFFF;
+            border-radius: 12px;
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+        }
+        #register #bookingNumVerifyBtn:hover {
+            background: #0D3256;
+            color: #FFFFFF;
+        }
+        .date-input-wrap { position: relative; }
+        .date-input-wrap .date-placeholder { display: none; }
+        .date-input-wrap.has-value .date-placeholder { display: none; }
+        .booking-form-summary-error {
+            display: none;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            background: rgba(255,10,10,0.08);
+            border: 1px solid #FF0A0A;
+            color: #FF0A0A;
+            font-size: 0.875rem;
+        }
+        .form-group.has-error .form-control,
+        .form-group.has-error .form-select,
+        .form-group.has-error .booking-mobile-input-wrap {
+            border-color: #FF0A0A !important;
+        }
+        body.scrollBlock { overflow: hidden; }
+        .booking-otp-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .booking-otp-modal {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 1.5rem;
+            max-width: 360px;
+            width: 100%;
+        }
+        .booking-otp-modal h3 { color: #0D3256; font-weight: 400; }
+        .booking-pinview {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .booking-pinview input {
+            width: 52px;
+            height: 52px;
+            text-align: center;
+            font-size: 1.25rem;
+            border: 2px solid #0D3256;
+            border-radius: 12px;
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+        .booking-pinview input::-webkit-outer-spin-button,
+        .booking-pinview input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            appearance: none;
+            margin: 0;
+        }
+        .booking-otp-verify-btn {
+            background: #008944 !important;
+            color: #FFFFFF !important;
+            border-radius: 50px;
+        }
+        .booking-otp-cancel-btn { border-radius: 50px; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass-header">
+        <div class="logo">Unlimitr</div>
+        <a href="#register" class="btn-register text-decoration-none">Register</a>
+    </header>
+
+    <section class="hero">
+        <div class="container-custom">
+            <h1 class="reveal">Live With Calm</h1>
+            <h2 class="reveal">Join the experience</h2>
+            <h3 class="reveal">Discover mindfulness and wellness at our exclusive event.</h3>
+            <a href="#register" class="btn-cta reveal">Get Started</a>
+            <p class="subtext reveal">Limited spots available. Register today.</p>
+        </div>
+    </section>
+
+    <section class="fold-why section-pad">
+        <div class="container container-custom">
+            <h2 class="heading reveal">Why Join</h2>
+            <div class="row g-4 g-md-4 g-lg-5 mb-5">
+                <div class="col-12 col-md-6 col-lg-4 reveal">
+                    <div class="card-why h-100">
+                        <div class="icon-circle"></div>
+                        <h4>Personalized Programs</h4>
+                        <p>Tailored sessions designed for your goals and level.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 reveal">
+                    <div class="card-why h-100">
+                        <div class="icon-circle"></div>
+                        <h4>Live & On-Demand</h4>
+                        <p>Join real-time or practice at your own pace.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 reveal">
+                    <div class="card-why h-100">
+                        <div class="icon-circle"></div>
+                        <h4>Community & Support</h4>
+                        <p>Connect with like-minded people and experts.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center btn-cta-wrap reveal">
+                <a href="#register" class="btn-cta">Register Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="fold-format section-pad">
+        <div class="container container-custom">
+            <h2 class="heading reveal">Event Format</h2>
+            <div class="position-relative">
+                <div class="timeline-line d-none d-lg-block"></div>
+                <div class="row justify-content-between align-items-start mb-4 mb-lg-5">
+                    <div class="col-lg-6 reveal">
+                        <div class="timeline-card mb-lg-0" style="margin-right: auto;">
+                            <h4>Session One</h4>
+                            <p>Introduction and grounding practices to set the tone for the day.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 d-none d-lg-block"></div>
+                </div>
+                <div class="row justify-content-between align-items-start mb-4 mb-lg-5">
+                    <div class="col-lg-6 d-none d-lg-block"></div>
+                    <div class="col-lg-6 reveal">
+                        <div class="timeline-card mb-lg-0" style="margin-left: auto;">
+                            <h4>Session Two</h4>
+                            <p>Deep dive into techniques and guided exercises.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-between align-items-start">
+                    <div class="col-lg-6 reveal">
+                        <div class="timeline-card mb-0" style="margin-right: auto;">
+                            <h4>Session Three</h4>
+                            <p>Integration and closing with Q&A and next steps.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 d-none d-lg-block"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="fold-about section-pad">
+        <div class="container container-custom">
+            <div class="content-wrap reveal">
+                <h2 class="heading">About Unlimitr</h2>
+                <p>Unlimitr blends clarity and energy to create a grounded, confident approach to wellness. Join us for this special event and take the first step on your mindful journey.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="fold-details section-pad">
+        <div class="container container-custom">
+            <div class="info-card reveal">
+                <div>
+                    <h3 class="mb-3" style="font-size: 24px; color: #0D3256; font-weight: 400;">Event Details</h3>
+                    <p class="mb-0" style="font-size: 16px; color: #0D3256; font-weight: 400;">Date, time and venue information. Get all the details you need.</p>
+                </div>
+                <a href="#register" class="btn-detail text-decoration-none">Register</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="map-section section-pad">
+        <div class="container container-custom">
+            <h2 class="heading reveal">Location</h2>
+            <div class="reveal">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3748.382946899999!2d73.7897!3d19.9975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDU5JzUxLjAiTiA3M8KwNDcnMjIuOSJF!5e0!3m2!1sen!2sin!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Event location"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" class="section-pad">
+        <div class="container container-custom">
+            <h2 class="heading reveal">Register</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="bg-white rounded-3 p-4 p-md-5 reveal" style="border-radius: 20px !important; box-shadow: 0 20px 40px rgba(0,0,0,0.08);">
+                        <form id="bookingForm">
+                            <div id="bookingFormSummaryError" class="booking-form-summary-error" role="alert" aria-live="polite"></div>
+                            <input type="hidden" id="hiddenUTM_source" name="utm_source">
+                            <input type="hidden" id="hiddenUTM_medium" name="utm_medium">
+                            <input type="hidden" id="hiddenUTM_campaign" name="utm_campaign">
+                            <input type="hidden" id="hiddenLandingPage" name="landing_page">
+                            <input type="hidden" id="hiddenReferrer" name="referrer">
+                            <input type="hidden" id="hiddenDevice" name="device_type">
+                            <input type="hidden" id="hiddenFormVersion" name="form_version" value="Weight Loss Form 499">
+                            <div class="mb-4 form-group" data-field="name">
+                                <label class="form-label" for="bookingName" style="color: #0D3256;">Full Name *</label>
+                                <input type="text" id="bookingName" name="name" class="form-control form-control-lg" placeholder="Enter Your Full Name" aria-required="true">
+                                <div class="small mt-1 booking-field-error form-error" id="bookingNameError" role="alert" style="color: #FF0A0A;"></div>
+                            </div>
+                            <div class="mb-4 form-group" data-field="mobile">
+                                <label class="form-label" for="bookingMobileInput" style="color: #0D3256;">Mobile Number *</label>
+                                <div class="d-flex gap-2 align-items-stretch">
+                                    <div class="d-flex align-items-center flex-fill booking-mobile-input-wrap">
+                                        <select id="bookingCountryCode" class="form-select border-0 bg-transparent px-2" style="max-width: 5rem; color: #0D3256;" aria-label="Country code">
+                                            <option value="+91">+91</option>
+                                            <option value="+1">+1</option>
+                                        </select>
+                                        <input type="tel" id="bookingMobileInput" name="mobile_number" class="form-control form-control-lg border-0" placeholder="xxxxxxxxxx" maxlength="10" aria-required="true">
+                                    </div>
+                                    <button type="button" id="bookingNumVerifyBtn" class="btn">Verify</button>
+                                </div>
+                                <div class="small mt-1" id="bookingMobileError" style="color: #FF0A0A;"></div>
+                            </div>
+                            <div class="mb-4 form-group" data-field="email">
+                                <label class="form-label" for="bookingEmail" style="color: #0D3256;">Email (Optional)</label>
+                                <input type="email" id="bookingEmail" class="form-control form-control-lg" placeholder="youremail@example.com">
+                                <div class="small mt-1 booking-field-error form-error" id="bookingEmailError" role="alert" style="color: #FF0A0A;"></div>
+                            </div>
+                            <div class="mb-4 form-group" data-field="language">
+                                <label class="form-label" for="bookingLanguage" style="color: #0D3256;">Preferred Language *</label>
+                                <select id="bookingLanguage" class="form-select form-select-lg" aria-required="true">
+                                    <option value="">Select Language</option>
+                                    <option value="en">English</option>
+                                    <option value="hi">Hindi</option>
+                                    <option value="bn">Bengali</option>
+                                    <option value="te">Telugu</option>
+                                    <option value="mr">Marathi</option>
+                                    <option value="ta">Tamil</option>
+                                    <option value="gu">Gujarati</option>
+                                    <option value="kn">Kannada</option>
+                                    <option value="ml">Malayalam</option>
+                                    <option value="pa">Punjabi</option>
+                                    <option value="or">Odia</option>
+                                    <option value="ur">Urdu</option>
+                                </select>
+                                <div class="small mt-1 booking-field-error form-error" id="bookingLanguageError" role="alert" style="color: #FF0A0A;"></div>
+                            </div>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6 form-group" data-field="date">
+                                    <label class="form-label" style="color: #0D3256;">Preferred Day of Consultation *</label>
+                                    <div class="date-input-wrap">
+                                        <input type="date" id="bookingDate" class="form-control form-control-lg" min="" placeholder="DD/MM/YYYY" aria-required="true">
+                                        <span class="date-placeholder">DD/MM/YYYY</span>
+                                    </div>
+                                    <div class="small mt-1 booking-field-error form-error" id="bookingDateError" role="alert" style="color: #FF0A0A;"></div>
+                                </div>
+                                <div class="col-md-6 form-group" data-field="time">
+                                    <label class="form-label" for="bookingTime" style="color: #0D3256;">Preferred Time of Consultation *</label>
+                                    <select id="bookingTime" class="form-select form-select-lg" aria-required="true">
+                                        <option value="">HH:MM (24HR)</option>
+                                    </select>
+                                    <div class="small mt-1 booking-field-error form-error" id="bookingTimeError" role="alert" style="color: #FF0A0A;"></div>
+                                </div>
+                            </div>
+                            <button type="submit" id="bookingSubmitBtn" class="btn w-100 py-3">Book Your Assessment At ₹499</button>
+                            <div class="p-3 text-center mt-4" style="background: rgba(0,137,68,0.1); border: 1px solid #008944; border-radius: 12px;">
+                                <p class="small mb-0" style="color: #0D3256;" id="bookingSaveNote">💰 Save ₹1,001 • 100% Refundable or Adjustable</p>
+                            </div>
+                            <p class="text-center small mt-3 mb-0" style="color: #0D3256;">By submitting, you agree to our <a href="https://unlimitr.com/privacy-policy" style="color: #008944;">Privacy Policy</a></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="bookingOtpContainer" class="booking-otp-overlay" style="display: none;">
+        <div class="booking-otp-modal">
+            <h3 class="mb-3">OTP Verification</h3>
+            <p class="small mb-3" style="color: #0D3256;">Enter the OTP sent to – <strong id="bookingShowNum"></strong></p>
+            <div class="booking-pinview">
+                <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 1">
+                <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 2">
+                <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 3">
+                <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 4">
+            </div>
+            <p class="small text-center mb-2" style="color: #0D3256;">
+                <span id="bookingOtpTimer">00:30 Sec</span>
+                <span id="bookingOtpResend" style="display: none;">Didn't receive? <button type="button" class="btn btn-link p-0 booking-otp-resend-btn" style="color: #008944;">Re-send</button></span>
+            </p>
+            <div class="d-flex gap-2 justify-content-center">
+                <button type="button" class="btn btn-success booking-otp-verify-btn">Verify</button>
+                <button type="button" class="btn btn-outline-secondary booking-otp-cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script>
+        (function() {
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+            document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+        })();
+
+        document.querySelectorAll('a[href="#register"]').forEach(function(a) {
+            a.addEventListener('click', function(e) {
+                var t = document.getElementById('register');
+                if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+            });
+        });
+        var heroCta = document.querySelector('.hero .btn-cta');
+        if (heroCta) heroCta.addEventListener('click', function(e) { e.preventDefault(); document.getElementById('register').scrollIntoView({ behavior: 'smooth' }); });
+        var regLink = document.querySelector('.fold-why .btn-cta');
+        if (regLink) regLink.addEventListener('click', function(e) { e.preventDefault(); document.getElementById('register').scrollIntoView({ behavior: 'smooth' }); });
+
+        function initBookingForm() {
+            var DOMAIN_URL = 'https://healthclickaway.com';
+            var API_ENDPOINT = DOMAIN_URL + '/user-web-service/V6/utilities/save_campaign_form_data';
+            var PAYMENT_LINK_499 = 'https://rzp.io/rzp/unlimitr499';
+            var PAYMENT_LINK_299 = 'https://rzp.io/rzp/unlimitr299';
+            function getPaymentLink() { return (window.UNLIMITR_OFFER_ACTIVE === true) ? PAYMENT_LINK_299 : PAYMENT_LINK_499; }
+            function getCountryCode() { var el = document.getElementById('bookingCountryCode'); return (el && el.value) ? el.value : '+91'; }
+            var is_mobileNumber_verify = false;
+            var otpTimer = 30;
+            var otpInterval;
+            var bookingForm = document.getElementById('bookingForm');
+            if (!bookingForm) return;
+            var dateInputEl = document.getElementById('bookingDate');
+            var timeSelectEl = document.getElementById('bookingTime');
+            if (dateInputEl) {
+                var today = new Date();
+                dateInputEl.setAttribute('min', today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0'));
+                dateInputEl.addEventListener('keydown', function(e) { e.preventDefault(); });
+                dateInputEl.addEventListener('paste', function(e) { e.preventDefault(); });
+                var wrapEl = dateInputEl.closest('.date-input-wrap');
+                var ua = navigator.userAgent || '';
+                var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                var isAndroid = /Android/.test(ua);
+                var isMobile = isIOS || isAndroid || /Mobile/.test(ua) || window.innerWidth <= 768;
+                if (wrapEl) {
+                    if (isMobile) wrapEl.classList.add('overlay-placeholder');
+                    else wrapEl.classList.add('native-placeholder');
+                }
+                dateInputEl.addEventListener('focus', function() { if (dateInputEl.showPicker) dateInputEl.showPicker(); });
+                dateInputEl.addEventListener('blur', function() { syncDatePlaceholder(); });
+            }
+            function syncDatePlaceholder() {
+                if (!dateInputEl) return;
+                var wrap = dateInputEl.closest('.date-input-wrap');
+                if (!wrap) return;
+                if (dateInputEl.value) wrap.classList.add('has-value');
+                else wrap.classList.remove('has-value');
+            }
+            function buildTimeOptions(selectedDate) {
+                if (!timeSelectEl) return;
+                var placeholder = '<option value="">HH:MM (24HR)</option>';
+                var options = [placeholder];
+                var startHour = 0, endHour = 23;
+                var now = new Date();
+                var isToday = false;
+                if (selectedDate) {
+                    var parts = selectedDate.split('-');
+                    if (parts.length === 3) {
+                        var selDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+                        isToday = selDate.toDateString() === now.toDateString();
+                    }
+                }
+                for (var h = startHour; h <= endHour; h++) {
+                    for (var m = 0; m < 60; m += 30) {
+                        if (isToday) {
+                            var slot = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m);
+                            if (slot.getTime() <= now.getTime()) continue;
+                        }
+                        var hh = String(h).padStart(2, '0'), mm = String(m).padStart(2, '0');
+                        options.push('<option value="' + hh + ':' + mm + '">' + hh + ':' + mm + '</option>');
+                    }
+                }
+                timeSelectEl.innerHTML = options.join('');
+            }
+            if (timeSelectEl) buildTimeOptions(dateInputEl ? dateInputEl.value : '');
+            if (dateInputEl && timeSelectEl) {
+                dateInputEl.addEventListener('change', function() { buildTimeOptions(dateInputEl.value); syncDatePlaceholder(); });
+            }
+            syncDatePlaceholder();
+            var mobileInput = document.getElementById('bookingMobileInput');
+            var countrySelect = document.getElementById('bookingCountryCode');
+            var verifyBtn = document.getElementById('bookingNumVerifyBtn');
+            var otpContainer = document.getElementById('bookingOtpContainer');
+            var showNum = document.getElementById('bookingShowNum');
+            var timerEl = document.getElementById('bookingOtpTimer');
+            var resendWrap = document.getElementById('bookingOtpResend');
+            var pinviewInputs = document.querySelectorAll('.booking-pinview input');
+            function startOtpTimer() {
+                otpTimer = 30;
+                if (timerEl) { timerEl.textContent = '00:30 Sec'; timerEl.style.display = 'inline'; }
+                if (resendWrap) resendWrap.style.display = 'none';
+                clearInterval(otpInterval);
+                otpInterval = setInterval(function() {
+                    otpTimer--;
+                    if (timerEl) timerEl.textContent = '00:' + (otpTimer < 10 ? '0' : '') + otpTimer + ' Sec';
+                    if (otpTimer <= 0) { clearInterval(otpInterval); if (timerEl) timerEl.style.display = 'none'; if (resendWrap) resendWrap.style.display = 'inline'; }
+                }, 1000);
+            }
+            function sendOtp(n) {
+                var fd = new FormData();
+                fd.append('phone_number', n);
+                return fetch(DOMAIN_URL + '/user-web-service/V6/users/send_otp', { method: 'POST', body: fd }).then(function(r) { return r.json(); });
+            }
+            function verifyOtp(phone, otp) {
+                var fd = new FormData();
+                fd.append('phone_number', phone);
+                fd.append('otp', otp);
+                return fetch(DOMAIN_URL + '/user-web-service/V6/users/verify_otp', { method: 'POST', body: fd }).then(function(r) { return r.json(); });
+            }
+            if (verifyBtn) verifyBtn.addEventListener('click', function() {
+                var val = (mobileInput && mobileInput.value) ? mobileInput.value.trim() : '';
+                if (!validatePhone(val)) { showError('bookingMobileError', 'Enter a valid 10-digit mobile number (numbers only).'); return; }
+                document.body.classList.add('scrollBlock');
+                sendOtp(getCountryCode() + val).then(function(res) {
+                    if (res && res.code === 200) {
+                        hideError('bookingMobileError');
+                        if (showNum) showNum.textContent = getCountryCode() + val;
+                        if (otpContainer) otpContainer.style.display = 'flex';
+                        startOtpTimer();
+                        pinviewInputs.forEach(function(i) { i.value = ''; });
+                        if (pinviewInputs[0]) pinviewInputs[0].focus();
+                    } else {
+                        document.body.classList.remove('scrollBlock');
+                        showError('bookingMobileError', 'Failed to send OTP. Please try again.');
+                    }
+                }).catch(function() {
+                    document.body.classList.remove('scrollBlock');
+                    showError('bookingMobileError', 'Failed to send OTP. Please try again.');
+                });
+            });
+            document.querySelectorAll('.booking-otp-cancel-btn').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    if (otpContainer) otpContainer.style.display = 'none';
+                    document.body.classList.remove('scrollBlock');
+                    clearInterval(otpInterval);
+                });
+            });
+            document.querySelectorAll('.booking-otp-verify-btn').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    var otp = Array.prototype.map.call(pinviewInputs, function(i) { return i.value; }).join('');
+                    if (otp.length !== 4) { alert('Enter 4-digit OTP.'); return; }
+                    var phone = showNum ? showNum.textContent : '';
+                    verifyOtp(phone, otp).then(function(r) {
+                        if (r && r.code === 200) {
+                            if (otpContainer) otpContainer.style.display = 'none';
+                            document.body.classList.remove('scrollBlock');
+                            clearInterval(otpInterval);
+                            if (verifyBtn) { verifyBtn.textContent = 'Verified'; verifyBtn.disabled = true; }
+                            if (mobileInput) { mobileInput.readOnly = true; mobileInput.classList.add('is-verified'); }
+                            if (countrySelect) { countrySelect.disabled = true; countrySelect.classList.add('is-verified'); }
+                            is_mobileNumber_verify = true;
+                        } else alert('Verification failed.');
+                    }).catch(function() { alert('Verification failed.'); });
+                });
+            });
+            document.querySelectorAll('.booking-otp-resend-btn').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    var phone = showNum ? showNum.textContent : '';
+                    if (!phone) return;
+                    sendOtp(phone).then(function(r) {
+                        if (r && r.code === 200) {
+                            startOtpTimer();
+                            pinviewInputs.forEach(function(i) { i.value = ''; });
+                            if (pinviewInputs[0]) pinviewInputs[0].focus();
+                        }
+                    });
+                });
+            });
+            pinviewInputs.forEach(function(inp, i, arr) {
+                inp.addEventListener('input', function() { if (this.value.length >= 1 && arr[i + 1]) arr[i + 1].focus(); });
+                inp.addEventListener('keydown', function(e) {
+                    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault();
+                    if (e.key === 'Backspace' && this.value.length === 0 && arr[i - 1]) arr[i - 1].focus();
+                });
+                inp.addEventListener('wheel', function(e) { e.preventDefault(); }, { passive: false });
+            });
+            var nameInput = document.getElementById('bookingName');
+            var emailInput = document.getElementById('bookingEmail');
+            var langSelect = document.getElementById('bookingLanguage');
+            var dateInput = document.getElementById('bookingDate');
+            var timeInput = document.getElementById('bookingTime');
+            var errorIds = ['bookingNameError', 'bookingMobileError', 'bookingEmailError', 'bookingLanguageError', 'bookingDateError', 'bookingTimeError'];
+            var summaryErrorEl = document.getElementById('bookingFormSummaryError');
+            function hideError(id) {
+                var el = document.getElementById(id);
+                if (el) { el.style.setProperty('display', 'none', 'important'); el.textContent = ''; }
+            }
+            function showError(id, msg) {
+                var el = document.getElementById(id);
+                if (el) { el.style.setProperty('display', 'block', 'important'); el.textContent = msg; }
+            }
+            function hideAllErrors() {
+                errorIds.forEach(function(id) { hideError(id); });
+                if (summaryErrorEl) hideError('bookingFormSummaryError');
+                bookingForm.querySelectorAll('.form-group.has-error').forEach(function(g) { g.classList.remove('has-error'); });
+            }
+            function setFieldError(field, msg) {
+                var errId = 'booking' + (field === 'mobile' ? 'Mobile' : field.charAt(0).toUpperCase() + field.slice(1)) + 'Error';
+                var g = bookingForm.querySelector('.form-group[data-field="' + field + '"]');
+                if (g) g.classList.add('has-error');
+                showError(errId, msg);
+            }
+            function validateEmail(e) {
+                if (!e) return false;
+                return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(e);
+            }
+            function validatePhone(raw) {
+                if (!raw) return false;
+                return /^\d{10}$/.test(String(raw).replace(/\D/g, ''));
+            }
+            function validateForm() {
+                hideAllErrors();
+                var valid = true;
+                var name = (nameInput && nameInput.value) ? nameInput.value.trim() : '';
+                if (!name || name.length < 2) { setFieldError('name', 'Please enter your full name (at least 2 characters).'); valid = false; }
+                else if (name.length > 50) { setFieldError('name', 'Name must be 50 characters or fewer.'); valid = false; }
+                var mobRaw = (mobileInput && mobileInput.value) ? String(mobileInput.value).trim() : '';
+                if (!mobRaw) { setFieldError('mobile', 'Please enter your mobile number.'); valid = false; }
+                else if (!validatePhone(mobRaw)) { setFieldError('mobile', 'Enter a valid 10-digit mobile number (numbers only).'); valid = false; }
+                var email = (emailInput && emailInput.value) ? emailInput.value.trim() : '';
+                if (email && !validateEmail(email)) { setFieldError('email', 'Please enter a valid email address.'); valid = false; }
+                var lang = (langSelect && langSelect.value) ? langSelect.value.trim() : '';
+                if (!lang) { setFieldError('language', 'Please select your preferred language.'); valid = false; }
+                var date = (dateInput && dateInput.value) ? dateInput.value.trim() : '';
+                if (!date) { setFieldError('date', 'Please select a date.'); valid = false; }
+                var time = (timeInput && timeInput.value) ? timeInput.value.trim() : '';
+                if (!time) { setFieldError('time', 'Please select a time.'); valid = false; }
+                if (!valid && summaryErrorEl) showError('bookingFormSummaryError', 'Please fix the errors below.');
+                return valid;
+            }
+            if (nameInput) nameInput.addEventListener('input', function() { if (nameInput.value.trim().length >= 2 && nameInput.value.trim().length <= 50) hideError('bookingNameError'); });
+            if (mobileInput) mobileInput.addEventListener('input', function() { if (validatePhone(mobileInput.value)) hideError('bookingMobileError'); });
+            if (emailInput) emailInput.addEventListener('input', function() { var e = emailInput.value.trim(); if (!e || validateEmail(e)) hideError('bookingEmailError'); });
+            if (langSelect) langSelect.addEventListener('change', function() { if (langSelect.value) hideError('bookingLanguageError'); });
+            if (dateInput) dateInput.addEventListener('change', function() { if (dateInput.value) hideError('bookingDateError'); });
+            if (timeInput) timeInput.addEventListener('change', function() { if (timeInput.value) hideError('bookingTimeError'); });
+            function generateRandomString(length) {
+                var chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                var result = '';
+                for (var i = 0; i < length; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
+                return result;
+            }
+            function buildBody() {
+                var phone = (mobileInput && mobileInput.value) ? String(mobileInput.value).trim().replace(/\D/g, '') : '';
+                var emailValue = (emailInput && emailInput.value) ? emailInput.value.trim() : '';
+                if (!emailValue && phone) emailValue = generateRandomString(5) + phone + '@optional.com';
+                var params = new URLSearchParams(window.location.search);
+                var genderBtn = document.querySelector('.gender-btn.active');
+                var gender = (genderBtn && genderBtn.getAttribute('data-gender')) || 'Other';
+                return {
+                    first_name: (nameInput && nameInput.value) ? nameInput.value.trim() : '',
+                    emails: emailValue,
+                    country_code: getCountryCode(),
+                    mobile_number: phone,
+                    cf_gender: gender,
+                    cf_age: 30,
+                    cf_weight: 68,
+                    cf_height: 165,
+                    'cf_preferred_language[]': (langSelect && langSelect.value) ? [langSelect.value.trim()] : [],
+                    landing_page: window.location.href,
+                    cf_lead_source: 'Unlimitr Paid 499 Campaign',
+                    lead_source_id: '16000610862',
+                    htMatrix: 'Cm',
+                    wtMatrix: 'Kg',
+                    cf_gclid: params.get('gclid') || '',
+                    cf_fbclid: params.get('fbclid') || '',
+                    latest_source: params.get('utm_source') || '',
+                    latest_medium: params.get('utm_medium') || '',
+                    first_campaign: params.get('utm_campaign') || '',
+                    medium: params.get('utm_term') || '',
+                    keyword: params.get('utm_content') || '',
+                    cf_preferred_consultation_day: (dateInput && dateInput.value) ? dateInput.value.trim() : '',
+                    cf_preferred_consultation_time: (timeInput && timeInput.value) ? timeInput.value.trim() : ''
+                };
+            }
+            async function submitForm() {
+                var btn = bookingForm.querySelector('button[type="submit"]');
+                var orig = btn ? btn.innerHTML : '';
+                if (btn) { btn.disabled = true; btn.innerHTML = 'Submitting...'; }
+                try {
+                    var body = buildBody();
+                    var fd = new URLSearchParams();
+                    fd.append('is_freshwork_acct_from_script', '0');
+                    Object.keys(body).forEach(function(k) {
+                        var v = body[k];
+                        if (v != null && v !== '') {
+                            if (Array.isArray(v)) v.forEach(function(x) { if (x) fd.append(k, x); });
+                            else fd.append(k, v);
+                        }
+                    });
+                    var resp = await fetch(API_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: fd });
+                    if (resp.ok || (resp.status >= 200 && resp.status < 303)) {
+                        var text = await resp.text();
+                        var data = null;
+                        try { data = JSON.parse(text); } catch (e) {}
+                        var lead_id = (data && data.lead_id) ? data.lead_id : null;
+                        if (btn) btn.innerHTML = 'Redirecting...';
+                        var paymentLink = getPaymentLink();
+                        window.location.href = lead_id ? paymentLink + '?lead_id=' + encodeURIComponent(lead_id) : paymentLink;
+                        return;
+                    }
+                    if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+                    alert('Failed to submit. Try again.');
+                } catch (err) {
+                    if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+                    alert('An error occurred.');
+                }
+            }
+            bookingForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                if (!validateForm()) {
+                    if (summaryErrorEl && summaryErrorEl.textContent) summaryErrorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    var first = bookingForm.querySelector('.form-group.has-error');
+                    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    return;
+                }
+                if (!is_mobileNumber_verify) {
+                    setFieldError('mobile', 'Please verify your mobile number first.');
+                    showError('bookingFormSummaryError', 'Please verify your mobile number first.');
+                    if (summaryErrorEl) summaryErrorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    return;
+                }
+                await submitForm();
+            });
+        }
+        if (document.readyState === 'complete') setTimeout(function() { initBookingForm(); }, 0);
+        else window.addEventListener('load', function() { initBookingForm(); });
+    </script>
+</body>
+</html>

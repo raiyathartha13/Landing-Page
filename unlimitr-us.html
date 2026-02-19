@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlimitr — Find Your Certified Health Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════
+   BRAND TOKENS
+═══════════════════════════════════════ */
+:root {
+  --indigo:       #0D3256;
+  --indigo-light: #12406E;
+  --green:        #008944;
+  --green-light:  #00A352;
+  --green-bg:     #EBF7F1;
+  --green-bd:     #B3DFC9;
+  --blue-gray:    #0080DD;
+  --blue-bg:      #EBF4FF;
+  --blue-bd:      #B3D6F7;
+  --earth-yellow: #FFC305;
+  --yellow-bg:    #FFF8E6;
+  --yellow-bd:    #FFE49A;
+  --almond:       #F1DACC;
+  --almond-dark:  #E2C4B0;
+  --pink-bg:      #FFF0FB;
+  --sky-bg:       #EAF9FF;
+  --white:        #FFFFFF;
+  --bg:           #F8F8F6;
+  --border:       #E8E6E1;
+  --border-2:     #D4D1CA;
+  --ink:          #0D3256;
+  --ink-2:        #2A3F55;
+  --muted:        #6B7A8D;
+  --light:        #AAB4BF;
+  --px: 18px;
+  --r:  12px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+}
+
+/* ═══════════════════════════════════════
+   RESET
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, select { font-family: inherit; }
+
+/* ═══════════════════════════════════════
+   REVEAL
+═══════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+.hdr {
+  position: fixed;
+  top: 0; left: 0; right: 0; z-index: 100;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--px);
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--indigo);
+}
+.logo .inf { color: var(--green); font-size: 22px; }
+
+.hdr-right { display: flex; align-items: center; gap: 8px; }
+
+.hdr-login {
+  font-size: 13px; font-weight: 600;
+  color: var(--muted); padding: 7px 14px;
+  border-radius: 100px;
+  transition: color .2s;
+}
+.hdr-login:active { color: var(--indigo); }
+
+.hdr-cta {
+  font-size: 13px; font-weight: 700;
+  color: var(--white);
+  background: var(--indigo);
+  padding: 8px 16px;
+  border-radius: 100px;
+  transition: background .2s, transform .15s;
+}
+.hdr-cta:active { background: var(--green); transform: scale(0.97); }
+
+/* ═══════════════════════════════════════
+   ANNOUNCEMENT BAR
+═══════════════════════════════════════ */
+.announce-bar {
+  background: var(--indigo);
+  color: rgba(255,255,255,0.9);
+  font-size: 12px; font-weight: 600;
+  text-align: center;
+  padding: 8px var(--px);
+  padding-top: calc(58px + 8px);
+  letter-spacing: .2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.announce-bar .pill {
+  background: var(--earth-yellow);
+  color: var(--indigo);
+  font-size: 10px; font-weight: 800;
+  padding: 2px 8px; border-radius: 100px;
+  letter-spacing: .5px; text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-img-wrap {
+  width: 100%; height: 240px;
+  overflow: hidden; position: relative;
+  background: linear-gradient(135deg, #EBF7F1 0%, #C5E8D7 40%, #EBF4FF 100%);
+}
+.hero-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  display: block;
+}
+.hero-img-wrap::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(13,50,86,.05) 0%, rgba(13,50,86,.28) 100%);
+}
+
+.hero-pill {
+  position: absolute;
+  bottom: 14px; left: 16px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 12px 5px 8px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.93);
+  backdrop-filter: blur(8px);
+  font-size: 11px; font-weight: 700;
+  color: var(--indigo); letter-spacing: .3px;
+}
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green);
+  animation: livePulse 2s ease infinite;
+}
+@keyframes livePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(0,137,68,.45); }
+  70%  { box-shadow: 0 0 0 5px rgba(0,137,68,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,137,68,0); }
+}
+
+.hero-copy {
+  padding: 28px var(--px) 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-h1 {
+  font-size: clamp(32px, 9vw, 48px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1.2px;
+  color: var(--indigo);
+  margin-bottom: 14px;
+  animation: upIn .5s ease both .15s;
+}
+.hero-h1 em { font-style: normal; color: var(--green); }
+
+.hero-sub {
+  font-size: 15px; line-height: 1.7;
+  color: var(--muted); margin-bottom: 24px;
+  max-width: 420px; font-weight: 400;
+  animation: upIn .5s ease both .25s;
+}
+
+/* US-specific: insurance/HSA badge */
+.hsa-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--blue-bg);
+  border: 1px solid var(--blue-bd);
+  font-size: 11px; font-weight: 700;
+  color: var(--blue-gray);
+  margin-bottom: 22px;
+  animation: upIn .5s ease both .3s;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+  animation: upIn .5s ease both .38s;
+}
+
+.btn-primary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 16px; border-radius: var(--r);
+  background: var(--indigo); color: var(--white);
+  font-size: 15px; font-weight: 700;
+  transition: background .2s, transform .15s;
+}
+.btn-primary:active { background: var(--green); transform: scale(0.98); }
+
+.btn-secondary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px; border-radius: var(--r);
+  background: var(--white); color: var(--indigo);
+  font-size: 14px; font-weight: 600;
+  border: 1.5px solid var(--border-2);
+  transition: border-color .2s, background .2s;
+}
+.btn-secondary:active { border-color: var(--indigo); background: var(--bg); }
+
+.trust-row {
+  display: flex; align-items: center; gap: 10px;
+  animation: upIn .5s ease both .46s;
+}
+.av-stack { display: flex; }
+.av {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: var(--white);
+}
+.av + .av { margin-left: -7px; }
+.av-a { background: var(--indigo); }
+.av-b { background: var(--blue-gray); }
+.av-c { background: var(--green); }
+.av-d { background: var(--earth-yellow); color: var(--indigo); }
+
+.trust-text { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.trust-text strong { color: var(--indigo); display: block; font-weight: 700; }
+
+@keyframes upIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ═══════════════════════════════════════
+   AS SEEN IN / MEDIA STRIP
+═══════════════════════════════════════ */
+.media-strip {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 14px var(--px);
+  text-align: center;
+}
+.media-strip p {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--light); margin-bottom: 10px;
+}
+.media-logos {
+  display: flex; align-items: center; justify-content: center;
+  gap: 6px; flex-wrap: wrap;
+}
+.media-logo {
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  font-size: 11px; font-weight: 800;
+  color: var(--muted); letter-spacing: -.2px;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════
+   STATS BAR
+═══════════════════════════════════════ */
+.stats-bar {
+  display: flex;
+  overflow-x: auto; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  background: var(--indigo);
+}
+.stats-bar::-webkit-scrollbar { display: none; }
+
+.stat-cell {
+  flex-shrink: 0;
+  padding: 18px 22px; text-align: center; position: relative;
+}
+.stat-cell + .stat-cell::before {
+  content: ''; position: absolute;
+  left: 0; top: 22%; bottom: 22%;
+  width: 1px; background: rgba(255,255,255,0.14);
+}
+.stat-n {
+  font-size: 22px; font-weight: 800;
+  line-height: 1; color: var(--white); margin-bottom: 3px;
+}
+.stat-n .g { color: #5DE8A0; }
+.stat-n .y { color: var(--earth-yellow); }
+.stat-l {
+  font-size: 10px; font-weight: 600;
+  color: rgba(255,255,255,.4);
+  letter-spacing: .5px; text-transform: uppercase; white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════
+   SEARCH
+═══════════════════════════════════════ */
+.search-section {
+  padding: 36px var(--px) 30px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--green); margin-bottom: 10px;
+}
+.eyebrow-line {
+  display: block; width: 16px; height: 2px;
+  background: var(--green); border-radius: 2px;
+}
+
+.sh2 {
+  font-size: clamp(20px, 5.5vw, 30px);
+  font-weight: 800; line-height: 1.15;
+  letter-spacing: -.6px; color: var(--indigo);
+  margin-bottom: 20px;
+}
+.sh2 em { font-style: normal; color: var(--blue-gray); }
+
+.search-box {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+  margin-bottom: 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.search-box:focus-within {
+  border-color: var(--blue-gray);
+  box-shadow: 0 0 0 4px rgba(0,128,221,.08);
+}
+
+.s-top {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.s-ico { color: var(--light); flex-shrink: 0; }
+.s-input {
+  flex: 1; border: none; outline: none;
+  font-size: 15px; font-weight: 500;
+  color: var(--indigo); background: transparent;
+}
+.s-input::placeholder { color: var(--light); font-weight: 400; }
+
+.s-bot {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px;
+}
+.s-sel {
+  flex: 1; border: none; outline: none;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px; font-weight: 500;
+  color: var(--muted); background: transparent;
+  -webkit-appearance: none;
+}
+.s-go {
+  display: flex; align-items: center; gap: 6px;
+  padding: 9px 18px; border-radius: var(--r);
+  background: var(--indigo); color: var(--white);
+  font-size: 13px; font-weight: 700; white-space: nowrap;
+  transition: background .2s, transform .15s;
+}
+.s-go:active { background: var(--green); transform: scale(0.97); }
+
+.qtags {
+  display: flex; gap: 7px;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.qtags::-webkit-scrollbar { display: none; }
+
+.qtag {
+  flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 13px; border-radius: 100px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-size: 12px; font-weight: 600;
+  color: var(--muted); white-space: nowrap;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.qtag.active {
+  border-color: var(--indigo); color: var(--indigo); background: var(--blue-bg);
+}
+.qtag:active { border-color: var(--indigo); color: var(--indigo); background: var(--blue-bg); }
+
+/* ═══════════════════════════════════════
+   TRUST CHIPS
+═══════════════════════════════════════ */
+.chips-row {
+  display: flex; gap: 8px;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: 14px var(--px);
+  background: var(--white); border-bottom: 1px solid var(--border);
+}
+.chips-row::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 100px;
+  border: 1px solid var(--border);
+  font-size: 11px; font-weight: 600;
+  color: var(--muted); white-space: nowrap;
+}
+.chip-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green); flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════
+   CATEGORIES
+═══════════════════════════════════════ */
+.cat-section {
+  padding: 32px 0 28px;
+  background: var(--white); border-bottom: 1px solid var(--border);
+}
+
+.sec-hdr {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--px); margin-bottom: 16px;
+}
+.sec-title {
+  font-size: 18px; font-weight: 800;
+  letter-spacing: -.4px; color: var(--indigo);
+}
+.sec-title em { font-style: normal; color: var(--green); }
+.sec-link {
+  font-size: 12px; font-weight: 700; color: var(--blue-gray);
+  display: flex; align-items: center; gap: 3px;
+}
+
+.cat-scroll {
+  display: flex; gap: 10px;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: 0 var(--px);
+}
+.cat-scroll::-webkit-scrollbar { display: none; }
+
+.cat-card {
+  flex-shrink: 0; width: 108px;
+  padding: 16px 10px 14px; border-radius: var(--r-lg);
+  border: 1.5px solid var(--border); background: var(--white);
+  text-align: center; cursor: pointer;
+  transition: border-color .2s, background .2s, transform .15s;
+}
+.cat-card:active { transform: scale(0.96); }
+.cat-card.active { border-color: var(--indigo); background: var(--blue-bg); }
+
+.cat-icon-wrap {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin: 0 auto 10px;
+}
+.ci-yoga    { background: var(--green-bg); }
+.ci-fit     { background: var(--blue-bg); }
+.ci-sport   { background: var(--yellow-bg); }
+.ci-nut     { background: #FFF3F0; }
+.ci-mental  { background: var(--sky-bg); }
+.ci-rehab   { background: var(--pink-bg); }
+
+.cat-name { font-size: 11px; font-weight: 700; color: var(--ink-2); line-height: 1.3; margin-bottom: 3px; }
+.cat-count { font-size: 10px; color: var(--light); font-weight: 500; }
+
+/* ═══════════════════════════════════════
+   COACH CARDS
+═══════════════════════════════════════ */
+.coaches-section {
+  padding: 32px 0 28px;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+}
+
+.coaches-scroll {
+  display: flex; gap: 12px;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: 4px var(--px) 8px;
+}
+.coaches-scroll::-webkit-scrollbar { display: none; }
+
+.ccard {
+  flex-shrink: 0; width: 210px;
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--r-xl); overflow: hidden;
+  cursor: pointer; transition: transform .2s, box-shadow .2s;
+}
+.ccard:active { transform: scale(0.97); }
+
+.ccard-img {
+  height: 128px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 46px; position: relative;
+}
+.ci1 { background: linear-gradient(135deg, #EBF7F1, #C5E8D7); }
+.ci2 { background: linear-gradient(135deg, #EBF4FF, #BAD6F5); }
+.ci3 { background: linear-gradient(135deg, #FFF8E6, #FFE5A0); }
+.ci4 { background: linear-gradient(135deg, #FEF0EE, #FAC8C0); }
+
+.ctag {
+  position: absolute; top: 10px; left: 10px;
+  padding: 3px 9px; border-radius: 100px;
+  font-size: 10px; font-weight: 700;
+}
+.ctag-f { background: var(--earth-yellow); color: var(--indigo); }
+.ctag-t { background: var(--indigo); color: var(--white); }
+
+/* US-specific: NASM/ACE certification badge */
+.cert-badge {
+  position: absolute; top: 10px; right: 10px;
+  padding: 3px 8px; border-radius: 6px;
+  background: rgba(255,255,255,0.92);
+  font-size: 9px; font-weight: 800;
+  color: var(--green); letter-spacing: .3px;
+  border: 1px solid var(--green-bd);
+}
+
+.ccard-body { padding: 13px; }
+.ccard-name { font-size: 15px; font-weight: 700; color: var(--indigo); margin-bottom: 2px; }
+.ccard-spec { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+
+.ccard-rating {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 600; color: var(--indigo); margin-bottom: 9px;
+}
+.ccard-rating .stars { color: var(--earth-yellow); font-size: 11px; }
+.ccard-rating .cnt { color: var(--light); font-weight: 400; }
+
+.ccard-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 11px; }
+.ctag-sm {
+  padding: 2px 8px; border-radius: 100px;
+  font-size: 10px; font-weight: 600;
+  background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+}
+
+.ccard-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 10px; border-top: 1px solid var(--border);
+}
+.cc-price { font-size: 18px; font-weight: 800; color: var(--indigo); line-height: 1; }
+.cc-plbl { font-size: 10px; color: var(--light); margin-top: 2px; }
+.cc-book {
+  padding: 7px 13px; border-radius: var(--r);
+  background: var(--green); color: var(--white);
+  font-size: 11px; font-weight: 700;
+  transition: background .2s, transform .15s;
+}
+.cc-book:active { background: var(--green-light); transform: scale(0.97); }
+
+.view-all-wrap { text-align: center; padding: 22px var(--px) 0; }
+.btn-view {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 13px 28px; border-radius: 100px;
+  background: var(--white); color: var(--indigo);
+  font-size: 13px; font-weight: 700;
+  border: 1.5px solid var(--border-2);
+  transition: border-color .2s, color .2s;
+}
+.btn-view:active { border-color: var(--indigo); }
+
+/* ═══════════════════════════════════════
+   US WELLNESS FOCUS SECTION
+═══════════════════════════════════════ */
+.wellness-bar {
+  background: var(--almond);
+  border-bottom: 1px solid var(--almond-dark);
+  padding: 24px var(--px);
+}
+.wellness-bar .eyebrow { margin-bottom: 12px; }
+
+.wellness-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.w-card {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  padding: 16px 14px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.w-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.wi-1 { background: var(--green-bg); }
+.wi-2 { background: var(--blue-bg); }
+.wi-3 { background: var(--yellow-bg); }
+.wi-4 { background: var(--pink-bg); }
+.w-title { font-size: 12px; font-weight: 700; color: var(--indigo); margin-bottom: 2px; }
+.w-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+/* ═══════════════════════════════════════
+   HOW IT WORKS
+═══════════════════════════════════════ */
+.how-section {
+  padding: 36px var(--px) 32px;
+  background: var(--white); border-bottom: 1px solid var(--border);
+}
+
+.steps { display: flex; flex-direction: column; gap: 0; margin-top: 24px; }
+
+.step {
+  display: flex; gap: 16px;
+  padding: 18px 0; border-bottom: 1px solid var(--border);
+}
+.step:last-child { border-bottom: none; padding-bottom: 0; }
+
+.step-n {
+  width: 40px; height: 40px; flex-shrink: 0;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800; margin-top: 1px;
+}
+.sn-1 { background: var(--green-bg); color: var(--green); border: 1.5px solid var(--green-bd); }
+.sn-2 { background: var(--yellow-bg); color: var(--earth-yellow); border: 1.5px solid var(--yellow-bd); }
+.sn-3 { background: var(--blue-bg); color: var(--blue-gray); border: 1.5px solid var(--blue-bd); }
+
+.step-title { font-size: 15px; font-weight: 700; color: var(--indigo); margin-bottom: 4px; }
+.step-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* ═══════════════════════════════════════
+   TESTIMONIALS — US social proof
+═══════════════════════════════════════ */
+.testimonials-section {
+  padding: 36px 0 28px;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+}
+
+.testi-scroll {
+  display: flex; gap: 12px;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: 4px var(--px) 8px;
+}
+.testi-scroll::-webkit-scrollbar { display: none; }
+
+.tcard {
+  flex-shrink: 0; width: 260px;
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--r-xl); padding: 18px;
+}
+.tcard-stars { color: var(--earth-yellow); font-size: 13px; letter-spacing: 1px; margin-bottom: 10px; }
+.tcard-quote { font-size: 13px; line-height: 1.65; color: var(--ink-2); margin-bottom: 14px; font-weight: 400; }
+.tcard-quote::before { content: '"'; }
+.tcard-quote::after  { content: '"'; }
+.tcard-user { display: flex; align-items: center; gap: 8px; }
+.tcard-av {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: var(--white); flex-shrink: 0;
+}
+.ta1 { background: var(--indigo); }
+.ta2 { background: var(--blue-gray); }
+.ta3 { background: var(--green); }
+.ta4 { background: #7C5CBF; }
+.tcard-info .name { font-size: 12px; font-weight: 700; color: var(--indigo); }
+.tcard-info .meta { font-size: 11px; color: var(--light); }
+
+/* ═══════════════════════════════════════
+   PRICE BLOCK
+═══════════════════════════════════════ */
+.price-section {
+  padding: 36px var(--px) 32px;
+  background: var(--white); border-bottom: 1px solid var(--border);
+}
+
+.price-pre { text-align: center; margin-bottom: 20px; }
+.price-pre .eyebrow { justify-content: center; margin-bottom: 8px; }
+.price-pre .sh2 { margin-bottom: 0; }
+
+.price-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-xl); overflow: hidden;
+}
+
+.price-top {
+  background: var(--indigo);
+  padding: 28px 24px 22px; text-align: center; position: relative; overflow: hidden;
+}
+.price-top::before {
+  content: ''; position: absolute;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(255,255,255,0.04); top: -80px; right: -60px;
+}
+.price-badge {
+  display: inline-block; padding: 4px 14px; border-radius: 100px;
+  background: rgba(255,255,255,0.12);
+  font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  color: rgba(255,255,255,0.7); margin-bottom: 14px;
+}
+.price-num {
+  font-size: 68px; font-weight: 800; line-height: 1;
+  color: var(--white); letter-spacing: -3px; margin-bottom: 8px;
+}
+.price-num sup { font-size: 0.35em; vertical-align: super; letter-spacing: 0; color: rgba(255,255,255,.55); }
+.price-tag {
+  display: inline-block;
+  background: var(--earth-yellow); color: var(--indigo);
+  font-size: 11px; font-weight: 800;
+  padding: 4px 14px; border-radius: 100px; letter-spacing: .3px;
+}
+
+/* US: HSA/FSA eligible note */
+.hsa-note {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 10px;
+  background: rgba(255,255,255,0.1);
+  padding: 4px 12px; border-radius: 100px;
+  font-size: 11px; font-weight: 600;
+  color: rgba(255,255,255,0.75);
+}
+
+.price-features {
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.pf { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.pf-check {
+  width: 20px; height: 20px; border-radius: 6px;
+  background: var(--green-bg); border: 1.5px solid var(--green-bd);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--green); font-size: 10px; font-weight: 700; flex-shrink: 0;
+}
+
+.price-cta-wrap { padding: 18px 20px; }
+.btn-book {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 16px; border-radius: var(--r);
+  background: var(--green); color: var(--white);
+  font-size: 15px; font-weight: 700;
+  transition: background .2s, transform .15s;
+}
+.btn-book:active { background: var(--green-light); transform: scale(0.98); }
+
+.price-note {
+  text-align: center; font-size: 12px; color: var(--light); margin-top: 10px;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+
+/* ═══════════════════════════════════════
+   BOTTOM CTA
+═══════════════════════════════════════ */
+.bottom-cta {
+  padding: 52px var(--px);
+  background: var(--indigo); text-align: center;
+}
+.bottom-cta h2 {
+  font-size: clamp(26px, 7vw, 40px); font-weight: 800;
+  line-height: 1.1; letter-spacing: -.8px;
+  color: var(--white); margin-bottom: 10px;
+}
+.bottom-cta h2 em { font-style: normal; color: var(--earth-yellow); }
+.bottom-cta p {
+  font-size: 14px; line-height: 1.65;
+  color: rgba(255,255,255,0.5);
+  max-width: 340px; margin: 0 auto 28px;
+}
+.bottom-btns { display: flex; flex-direction: column; gap: 10px; }
+.btn-cta-green {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 16px; border-radius: var(--r);
+  background: var(--green); color: var(--white);
+  font-size: 15px; font-weight: 700;
+  transition: background .2s, transform .15s;
+}
+.btn-cta-green:active { background: var(--green-light); transform: scale(0.98); }
+.btn-cta-outline {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 15px; border-radius: var(--r);
+  background: transparent; border: 1.5px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.65); font-size: 14px; font-weight: 600;
+  transition: border-color .2s, color .2s;
+}
+.btn-cta-outline:active { border-color: rgba(255,255,255,.5); color: var(--white); }
+.bottom-note { margin-top: 20px; font-size: 11px; color: rgba(255,255,255,0.22); letter-spacing: .3px; }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+.footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 24px var(--px) 32px;
+}
+.footer-logo { font-size: 18px; font-weight: 800; color: var(--indigo); margin-bottom: 6px; }
+.footer-logo span { color: var(--green); }
+.footer-tag { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+.footer-links {
+  display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+}
+.footer-links a { font-size: 12px; font-weight: 600; color: var(--muted); transition: color .2s; }
+.footer-links a:active { color: var(--indigo); }
+.footer-legal {
+  font-size: 11px; color: var(--light); line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════
+   TABLET 640px+
+═══════════════════════════════════════ */
+@media (min-width: 640px) {
+  :root { --px: 28px; }
+  .hero-img-wrap { height: 320px; }
+  .hero-ctas { flex-direction: row; }
+  .btn-primary, .btn-secondary { flex: 1; }
+  .cat-scroll { display: grid; grid-template-columns: repeat(3, 1fr); overflow-x: visible; padding: 0 var(--px); }
+  .cat-card { width: auto; }
+  .coaches-scroll { display: grid; grid-template-columns: repeat(2, 1fr); overflow-x: visible; padding: 4px var(--px); }
+  .ccard { width: auto; }
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border-radius: var(--r-xl); border: 1.5px solid var(--border); overflow: hidden; margin-top: 24px;
+  }
+  .step { flex-direction: column; gap: 12px; padding: 22px; border-bottom: none; background: var(--white); }
+  .step:last-child { padding-bottom: 22px; }
+  .wellness-grid { grid-template-columns: repeat(4, 1fr); }
+  .bottom-btns { flex-direction: row; }
+  .btn-cta-green, .btn-cta-outline { flex: 1; }
+}
+
+/* ═══════════════════════════════════════
+   DESKTOP 1024px+
+═══════════════════════════════════════ */
+@media (min-width: 1024px) {
+  :root { --px: 48px; }
+  .hdr { height: 64px; padding: 0 var(--px); }
+  .logo { font-size: 22px; }
+  .announce-bar { padding-top: calc(64px + 8px); font-size: 13px; }
+
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; align-items: stretch; border-bottom: none; }
+  .hero-img-wrap { height: 100%; min-height: 500px; order: 2; }
+  .hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 60px var(--px); order: 1; border-bottom: none; border-right: 1px solid var(--border); }
+  .hero-h1 { font-size: 54px; }
+  .hero-ctas { flex-direction: row; width: auto; }
+  .btn-primary, .btn-secondary { flex: none; padding: 15px 28px; }
+  .hero-wrap { border-bottom: 1px solid var(--border); }
+
+  .stats-bar { justify-content: center; }
+  .stat-cell { flex: 1; max-width: 180px; padding: 20px; }
+  .stat-n { font-size: 26px; }
+
+  .search-section { padding: 48px var(--px); }
+  .search-inner { max-width: 720px; margin: 0 auto; }
+
+  .cat-section { padding: 48px var(--px) 40px; }
+  .cat-scroll { display: grid; grid-template-columns: repeat(6, 1fr); overflow-x: visible; max-width: 1280px; margin: 0 auto; padding: 0; }
+  .cat-card { width: auto; }
+  .sec-hdr { max-width: 1280px; margin: 0 auto 18px; padding: 0; }
+
+  .coaches-section { padding: 48px var(--px) 40px; }
+  .coaches-scroll { display: grid; grid-template-columns: repeat(4, 1fr); overflow-x: visible; max-width: 1280px; margin: 0 auto; padding: 4px 0; }
+  .ccard { width: auto; }
+  .coaches-hdr { max-width: 1280px; margin: 0 auto; padding: 0 0 18px; }
+
+  .how-section { padding: 48px var(--px); }
+  .how-inner { max-width: 1024px; margin: 0 auto; }
+
+  .wellness-bar { padding: 32px var(--px); }
+  .wellness-inner { max-width: 1024px; margin: 0 auto; }
+
+  .testimonials-section { padding: 48px var(--px) 40px; }
+  .testi-hdr { max-width: 1280px; margin: 0 auto; padding: 0 0 18px; }
+  .testi-scroll { max-width: 1280px; margin: 0 auto; padding: 4px 0 8px; display: grid; grid-template-columns: repeat(4, 1fr); overflow-x: visible; }
+  .tcard { width: auto; }
+
+  .price-section { padding: 48px var(--px); }
+  .price-card { max-width: 420px; margin: 0 auto; }
+
+  .bottom-cta { padding: 80px var(--px); }
+  .bottom-btns { max-width: 400px; margin: 0 auto; }
+
+  .footer { padding: 32px var(--px) 40px; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .footer-links { gap: 16px; }
+}
+
+@media (min-width: 1280px) {
+  .hero-h1 { font-size: 62px; }
+  .hero-copy { padding: 60px 64px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header class="hdr">
+  <a href="#" class="logo">u<span class="inf">∞</span>limitr</a>
+  <div class="hdr-right">
+    <button class="hdr-login">Log in</button>
+    <a href="#search" class="hdr-cta">Find a Coach</a>
+  </div>
+</header>
+
+<!-- ─── ANNOUNCEMENT BAR ─── -->
+<div class="announce-bar">
+  <span class="pill">New</span>
+  HSA &amp; FSA eligible coaching sessions — maximize your benefits before year-end
+</div>
+
+<!-- ─── HERO ─── -->
+<div class="hero-wrap">
+<section class="hero">
+
+  <div class="hero-img-wrap">
+    <img
+      src="https://healthclickaway.com/new_cms/uploads/media_files/1767703992_695d05b8088f2.png"
+      alt="Certified health coaching session"
+      onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#EBF7F1 0%,#C5E8D7 40%,#EBF4FF 100%)'"
+    >
+    <div class="hero-pill">
+      <span class="live-dot"></span>
+      500+ coaches available now
+    </div>
+  </div>
+
+  <div class="hero-copy">
+    <h1 class="hero-h1">
+      Certified coaching<br>
+      for your <em>best health</em><br>
+      — on your schedule.
+    </h1>
+
+    <p class="hero-sub">
+      Connect with NASM, ACE &amp; NBHWC-certified coaches for fitness, nutrition, mental wellness, and more. Plans starting at $9.
+    </p>
+
+    <div class="hsa-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      HSA / FSA Eligible
+    </div>
+
+    <div class="hero-ctas">
+      <a href="#search" class="btn-primary">
+        Find My Coach
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#how" class="btn-secondary">How it works</a>
+    </div>
+
+    <div class="trust-row">
+      <div class="av-stack">
+        <div class="av av-a">J</div>
+        <div class="av av-b">M</div>
+        <div class="av av-c">A</div>
+        <div class="av av-d">K</div>
+      </div>
+      <div class="trust-text">
+        <strong>40,000+ Americans transformed</strong>
+        ⭐ 4.9 &nbsp;·&nbsp; 10,000+ reviews
+      </div>
+    </div>
+  </div>
+
+</section>
+</div>
+
+<!-- ─── AS SEEN IN ─── -->
+<div class="media-strip">
+  <p>As seen in</p>
+  <div class="media-logos">
+    <span class="media-logo">Forbes</span>
+    <span class="media-logo">Men's Health</span>
+    <span class="media-logo">Women's Health</span>
+    <span class="media-logo">Shape</span>
+    <span class="media-logo">Healthline</span>
+  </div>
+</div>
+
+<!-- ─── STATS ─── -->
+<div class="stats-bar">
+  <div class="stat-cell">
+    <div class="stat-n">500<span class="g">+</span></div>
+    <div class="stat-l">Certified Coaches</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-n">40K<span class="g">+</span></div>
+    <div class="stat-l">Clients Served</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-n"><span class="y">$9</span></div>
+    <div class="stat-l">Starting Price</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-n">4.9<span class="y">★</span></div>
+    <div class="stat-l">Avg Rating</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-n">10<span class="g">+</span></div>
+    <div class="stat-l">Specialties</div>
+  </div>
+</div>
+
+<!-- ─── SEARCH ─── -->
+<section class="search-section" id="search">
+  <div class="search-inner">
+    <div class="eyebrow"><span class="eyebrow-line"></span>Find Your Match</div>
+    <h2 class="sh2">Browse <em>500+ certified</em> coaches</h2>
+
+    <div class="search-box reveal">
+      <div class="s-top">
+        <span class="s-ico">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </span>
+        <input class="s-input" type="text" placeholder="Search by name, goal, or specialty…">
+      </div>
+      <div class="s-bot">
+        <svg class="s-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg>
+        <select class="s-sel">
+          <option>All Specialties</option>
+          <option>Personal Training</option>
+          <option>Weight Loss</option>
+          <option>Nutrition &amp; Dietetics</option>
+          <option>Mental Wellness</option>
+          <option>Sports Performance</option>
+          <option>Physical Therapy</option>
+          <option>Yoga &amp; Mindfulness</option>
+          <option>Women's Health</option>
+        </select>
+        <button class="s-go">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Search
+        </button>
+      </div>
+    </div>
+
+    <div class="qtags reveal">
+      <button class="qtag active">🏋️ Weight Loss</button>
+      <button class="qtag">🥗 Nutrition</button>
+      <button class="qtag">🧠 Mental Health</button>
+      <button class="qtag">🏃 Running</button>
+      <button class="qtag">🧘 Yoga</button>
+      <button class="qtag">💪 Strength</button>
+      <button class="qtag">❤️ Heart Health</button>
+      <button class="qtag">👩 Women's Health</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TRUST CHIPS ─── -->
+<div class="chips-row">
+  <div class="chip"><span class="chip-dot"></span>NASM &amp; ACE Certified</div>
+  <div class="chip"><span class="chip-dot"></span>HIPAA Compliant</div>
+  <div class="chip"><span class="chip-dot"></span>HSA / FSA Eligible</div>
+  <div class="chip"><span class="chip-dot"></span>Secure Video Platform</div>
+  <div class="chip"><span class="chip-dot"></span>Cancel Anytime</div>
+  <div class="chip"><span class="chip-dot"></span>Money-back Guarantee</div>
+</div>
+
+<!-- ─── CATEGORIES ─── -->
+<section class="cat-section">
+  <div class="sec-hdr reveal">
+    <h3 class="sec-title">Browse <em>by specialty</em></h3>
+    <a href="#" class="sec-link">All <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+  <div class="cat-scroll">
+    <div class="cat-card active reveal"><div class="cat-icon-wrap ci-fit">💪</div><div class="cat-name">Personal Training</div><div class="cat-count">180 coaches</div></div>
+    <div class="cat-card reveal"><div class="cat-icon-wrap ci-nut">🥗</div><div class="cat-name">Nutrition &amp; Diet</div><div class="cat-count">142 coaches</div></div>
+    <div class="cat-card reveal"><div class="cat-icon-wrap ci-mental">🧠</div><div class="cat-name">Mental Wellness</div><div class="cat-count">68 coaches</div></div>
+    <div class="cat-card reveal"><div class="cat-icon-wrap ci-sport">🏅</div><div class="cat-name">Sports Performance</div><div class="cat-count">54 coaches</div></div>
+    <div class="cat-card reveal"><div class="cat-icon-wrap ci-yoga">🧘</div><div class="cat-name">Yoga &amp; Mindfulness</div><div class="cat-count">76 coaches</div></div>
+    <div class="cat-card reveal"><div class="cat-icon-wrap ci-rehab">🦴</div><div class="cat-name">Physical Therapy</div><div class="cat-count">38 coaches</div></div>
+  </div>
+</section>
+
+<!-- ─── COACHES ─── -->
+<section class="coaches-section">
+  <div class="sec-hdr coaches-hdr reveal">
+    <h3 class="sec-title">Top <em>coaches</em> this week</h3>
+    <a href="#" class="sec-link">All <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+
+  <div class="coaches-scroll">
+    <div class="ccard reveal">
+      <div class="ccard-img ci1">🏋️‍♀️<span class="ctag ctag-f">Featured</span><span class="cert-badge">NASM-CPT</span></div>
+      <div class="ccard-body">
+        <div class="ccard-name">Jessica M.</div>
+        <div class="ccard-spec">Personal Training · Austin, TX</div>
+        <div class="ccard-rating"><span class="stars">★★★★★</span> 4.97 <span class="cnt">(312)</span></div>
+        <div class="ccard-tags"><span class="ctag-sm">Weight Loss</span><span class="ctag-sm">HIIT</span><span class="ctag-sm">Prenatal</span></div>
+        <div class="ccard-foot">
+          <div><div class="cc-price">$9</div><div class="cc-plbl">first session</div></div>
+          <button class="cc-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ccard reveal">
+      <div class="ccard-img ci2">🥗<span class="ctag ctag-t">Top Rated</span><span class="cert-badge">RDN</span></div>
+      <div class="ccard-body">
+        <div class="ccard-name">Marcus R.</div>
+        <div class="ccard-spec">Nutrition &amp; Dietetics · Chicago, IL</div>
+        <div class="ccard-rating"><span class="stars">★★★★★</span> 4.95 <span class="cnt">(489)</span></div>
+        <div class="ccard-tags"><span class="ctag-sm">Macro Coaching</span><span class="ctag-sm">Diabetes</span></div>
+        <div class="ccard-foot">
+          <div><div class="cc-price">$9</div><div class="cc-plbl">first session</div></div>
+          <button class="cc-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ccard reveal">
+      <div class="ccard-img ci3">🧠<span class="ctag ctag-f">Featured</span><span class="cert-badge">NBHWC</span></div>
+      <div class="ccard-body">
+        <div class="ccard-name">Aisha K.</div>
+        <div class="ccard-spec">Mental Wellness · New York, NY</div>
+        <div class="ccard-rating"><span class="stars">★★★★★</span> 4.92 <span class="cnt">(276)</span></div>
+        <div class="ccard-tags"><span class="ctag-sm">Stress</span><span class="ctag-sm">Anxiety</span><span class="ctag-sm">Sleep</span></div>
+        <div class="ccard-foot">
+          <div><div class="cc-price">$9</div><div class="cc-plbl">first session</div></div>
+          <button class="cc-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ccard reveal">
+      <div class="ccard-img ci4">🏃<span class="ctag ctag-t">Top Rated</span><span class="cert-badge">ACE-CPT</span></div>
+      <div class="ccard-body">
+        <div class="ccard-name">Tyler B.</div>
+        <div class="ccard-spec">Sports Performance · Denver, CO</div>
+        <div class="ccard-rating"><span class="stars">★★★★★</span> 4.89 <span class="cnt">(198)</span></div>
+        <div class="ccard-tags"><span class="ctag-sm">Marathon</span><span class="ctag-sm">Cycling</span><span class="ctag-sm">Strength</span></div>
+        <div class="ccard-foot">
+          <div><div class="cc-price">$9</div><div class="cc-plbl">first session</div></div>
+          <button class="cc-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="view-all-wrap reveal">
+    <a href="#" class="btn-view">
+      View all 500+ coaches
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ─── WELLNESS GOALS ─── -->
+<div class="wellness-bar">
+  <div class="wellness-inner">
+    <div class="eyebrow reveal"><span class="eyebrow-line"></span>Built for Your Goals</div>
+    <div class="wellness-grid">
+      <div class="w-card reveal">
+        <div class="w-icon wi-1">🎯</div>
+        <div><div class="w-title">Goal-Setting</div><div class="w-desc">Structured plans built around your life</div></div>
+      </div>
+      <div class="w-card reveal">
+        <div class="w-icon wi-2">📱</div>
+        <div><div class="w-title">Virtual Sessions</div><div class="w-desc">Live 1-on-1 video from anywhere in the US</div></div>
+      </div>
+      <div class="w-card reveal">
+        <div class="w-icon wi-3">📊</div>
+        <div><div class="w-title">Progress Tracking</div><div class="w-desc">Dashboards, check-ins &amp; accountability</div></div>
+      </div>
+      <div class="w-card reveal">
+        <div class="w-icon wi-4">💳</div>
+        <div><div class="w-title">HSA / FSA Accepted</div><div class="w-desc">Use pre-tax dollars for coaching sessions</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── HOW IT WORKS ─── -->
+<section class="how-section" id="how">
+  <div class="how-inner">
+    <div class="reveal">
+      <div class="eyebrow"><span class="eyebrow-line"></span>Get Started in Minutes</div>
+      <h2 class="sh2" style="margin-bottom:0">How it <em>works</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-n sn-1">1</div>
+        <div>
+          <div class="step-title">Browse &amp; Match</div>
+          <p class="step-desc">Filter by specialty, certification, availability, and price. Read verified client reviews.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-n sn-2">2</div>
+        <div>
+          <div class="step-title">Book Your Intro</div>
+          <p class="step-desc">Schedule a session at a time that fits your calendar. First session from just $9.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-n sn-3">3</div>
+        <div>
+          <div class="step-title">Hit Your Goals</div>
+          <p class="step-desc">Connect via live video, get your personalized plan, and start seeing real results.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="testimonials-section">
+  <div class="sec-hdr testi-hdr reveal">
+    <h3 class="sec-title">Real <em>results</em> from real people</h3>
+  </div>
+  <div class="testi-scroll">
+    <div class="tcard reveal">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-quote">Lost 22 lbs in 3 months. My coach was incredibly knowledgeable and kept me accountable every step of the way.</p>
+      <div class="tcard-user">
+        <div class="tcard-av ta1">JW</div>
+        <div class="tcard-info">
+          <div class="name">Jamie W.</div>
+          <div class="meta">Portland, OR · Weight Loss</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard reveal">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-quote">Finally hit my marathon PR after working with Tyler. The training plan was spot-on for my schedule.</p>
+      <div class="tcard-user">
+        <div class="tcard-av ta2">CM</div>
+        <div class="tcard-info">
+          <div class="name">Chris M.</div>
+          <div class="meta">Denver, CO · Sports Performance</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard reveal">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-quote">Aisha completely changed how I manage stress. I sleep better and feel more in control than I have in years.</p>
+      <div class="tcard-user">
+        <div class="tcard-av ta3">SP</div>
+        <div class="tcard-info">
+          <div class="name">Sarah P.</div>
+          <div class="meta">New York, NY · Mental Wellness</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard reveal">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-quote">Used my FSA dollars for 6 sessions. Best health investment I've ever made — totally worth it.</p>
+      <div class="tcard-user">
+        <div class="tcard-av ta4">DL</div>
+        <div class="tcard-info">
+          <div class="name">David L.</div>
+          <div class="meta">Austin, TX · Nutrition</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICE ─── -->
+<section class="price-section">
+  <div class="price-pre reveal">
+    <div class="eyebrow" style="justify-content:center"><span class="eyebrow-line"></span>Simple, Transparent Pricing</div>
+    <h2 class="sh2">Start for just <em>$9</em></h2>
+  </div>
+
+  <div class="price-card reveal">
+    <div class="price-top">
+      <div class="price-badge">Intro Session</div>
+      <div class="price-num"><sup>$</sup>9</div>
+      <div class="price-tag">45 min · Any Coach · Any Specialty</div>
+      <div class="hsa-note">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        HSA &amp; FSA Eligible
+      </div>
+    </div>
+    <div class="price-features">
+      <div class="pf"><div class="pf-check">✓</div>Live 1-on-1 video with a certified coach</div>
+      <div class="pf"><div class="pf-check">✓</div>Personalized action plan &amp; follow-up</div>
+      <div class="pf"><div class="pf-check">✓</div>Any specialty — fitness, nutrition, wellness</div>
+      <div class="pf"><div class="pf-check">✓</div>No subscription required — pay per session</div>
+      <div class="pf"><div class="pf-check">✓</div>Cancel or reschedule up to 24 hrs before</div>
+    </div>
+    <div class="price-cta-wrap">
+      <button class="btn-book">
+        Book My $9 Intro Session
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <p class="price-note">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Secure checkout · 100% money-back guarantee
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BOTTOM CTA ─── -->
+<section class="bottom-cta">
+  <h2 class="reveal">Your healthiest year<br>starts with <em>one session.</em></h2>
+  <p class="reveal">Join 40,000+ Americans who found their coach on Unlimitr. Expert coaching, real results — from $9.</p>
+
+  <div class="bottom-btns reveal">
+    <a href="#" class="btn-cta-green">
+      Browse Coaches
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="#" class="btn-cta-outline">Are you a Coach? Apply →</a>
+  </div>
+  <p class="bottom-note reveal">Starting at $9 · NASM &amp; ACE Certified Coaches · HIPAA Compliant · Cancel Anytime</p>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">u<span>∞</span>limitr</div>
+      <div class="footer-tag">Certified coaching for every American.</div>
+      <div class="footer-links">
+        <a href="#">About</a><a href="#">How It Works</a><a href="#">For Coaches</a>
+        <a href="#">Pricing</a><a href="#">Blog</a><a href="#">Support</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a><a href="#">Terms of Service</a>
+        <a href="#">HIPAA Notice</a><a href="#">Accessibility</a>
+      </div>
+      <p class="footer-legal">
+        © 2025 Unlimitr Inc. · Based in the United States<br>
+        Coaches on Unlimitr hold valid national certifications (NASM, ACE, NBHWC, RDN). Unlimitr is not a medical provider and does not offer clinical services. HSA/FSA eligibility subject to your plan administrator.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Scroll reveals */
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const siblings = [...e.target.parentElement.children].filter(c => c.classList.contains('reveal'));
+    const i = siblings.indexOf(e.target);
+    e.target.style.transitionDelay = `${i * 55}ms`;
+    e.target.classList.add('in');
+    obs.unobserve(e.target);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* Category toggle */
+document.querySelectorAll('.cat-card').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.cat-card').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+  });
+});
+
+/* Quick tag toggle */
+document.querySelectorAll('.qtag').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.qtag').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+  });
+});
+
+/* Counter animation */
+const cObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting || e.target.dataset.done) return;
+    e.target.dataset.done = '1';
+    const el = e.target;
+    const num = parseInt(el.innerText.replace(/\D/g, ''));
+    if (!num) return;
+    let cur = 0;
+    const step = num / 60;
+    const t = setInterval(() => {
+      cur = Math.min(cur + step, num);
+      el.innerHTML = el.innerHTML.replace(/^\d+/, Math.floor(cur));
+      if (cur >= num) clearInterval(t);
+    }, 16);
+  });
+}, { threshold: 0.6 });
+document.querySelectorAll('.stat-n').forEach(el => cObs.observe(el));
+</script>
+
+</body>
+</html>

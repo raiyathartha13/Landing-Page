@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Transformation Assessment - Gemini Powered</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="//fw-cdn.com/901951/1976072.js" chat="false"></script>
+    <style>
+        :root {
+            --primary: #22E58B;
+            --primary-soft: rgba(34, 229, 139, 0.25);
+            --accent-blue: #6FA8FF;
+            --accent-lavender: #B9C6FF;
+            --bg-base: #F6FAFF;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.45);
+            --text-main: #0E1A2B;
+            --text-muted: #5F6C80;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body.unlimitr-bg {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 20% 20%, #22e58b33, transparent 40%),
+                radial-gradient(circle at 80% 30%, #6fa8ff33, transparent 45%),
+                radial-gradient(circle at 50% 80%, #b9c6ff33, transparent 40%),
+                linear-gradient(180deg, #f6faff, #eef3ff);
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text-main);
+            padding: 24px;
+        }
+
+        .glass-wrapper {
+            max-width: 880px;
+            margin: 40px auto;
+            padding: 42px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(22px) saturate(160%);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            box-shadow:
+                0 40px 80px rgba(31, 45, 61, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .logo {
+            height: 44px;
+            margin-bottom: 16px;
+            opacity: 0.9;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+        }
+
+        .ai-pill {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--primary), var(--accent-blue));
+            color: #0b1c14;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .lottie-hero {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 12px;
+        }
+
+        .content {
+            padding: 10px 0 0 0;
+        }
+
+        .api-setup {
+            display: block;
+            margin-bottom: 24px;
+            padding: 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(14, 26, 43, 0.12);
+        }
+
+        .api-setup .help-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 24px 0 6px;
+        }
+
+        .section-note {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .form-section {
+            margin-top: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .required {
+            color: #ff6b6b;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(14, 26, 43, 0.12);
+            border-radius: 14px;
+            color: var(--text-main);
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-soft);
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--primary), var(--accent-blue));
+            outline: none;
+            margin-top: 12px;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+        }
+
+        .range-value {
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .choice input {
+            display: none;
+        }
+
+        .choice label {
+            padding: 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(14, 26, 43, 0.12);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-transform: none;
+            letter-spacing: normal;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        .choice input:checked + label {
+            background: linear-gradient(135deg, var(--primary), #7CFFB2);
+            color: #0b1c14;
+            font-weight: 600;
+            border-color: transparent;
+        }
+
+        .ai-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .section-ai-divider {
+            display: flex;
+            justify-content: center;
+            margin: 24px 0;
+            opacity: 0.8;
+        }
+
+        #aiDividerAnim, #aiDividerAnim2 {
+            width: 80px;
+            height: 80px;
+        }
+
+        .generate-btn {
+            width: 100%;
+            margin-top: 28px;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 18px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--accent-blue));
+            color: #0b1c14;
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(0, 230, 118, 0.35);
+            transition: transform 0.2s ease;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .generate-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        #btnAnim {
+            width: 36px;
+            height: 36px;
+            margin: 0 auto;
+        }
+
+        .preview {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: none;
+        }
+
+        .preview h3 {
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        .report-content {
+            white-space: pre-wrap;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .ai-loading {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        #aiBrainAnim {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 12px;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            font-weight: 600;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-success {
+            background: rgba(0, 230, 118, 0.18);
+            color: #d6ffe9;
+            border: 1px solid rgba(0, 230, 118, 0.4);
+        }
+
+        .alert-error {
+            background: rgba(255, 107, 107, 0.18);
+            color: #ffd6d6;
+            border: 1px solid rgba(255, 107, 107, 0.35);
+        }
+
+        .alert-info {
+            background: rgba(108, 114, 255, 0.18);
+            color: #dfe1ff;
+            border: 1px solid rgba(108, 114, 255, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .glass-wrapper {
+                padding: 28px;
+            }
+            .hero h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body class="unlimitr-bg">
+    <div class="glass-wrapper">
+        <header class="hero">
+            <div id="aiHeroAnim" class="lottie-hero"></div>
+            <img src="https://unlimitr.com/img/hca_logo.svg" class="logo" alt="Unlimitr">
+            <h1>AI Transformation Assessment</h1>
+            <p>Precision-crafted by Unlimitr AI</p>
+            <div class="ai-pill">✨ Real AI Plan · Worth ₹1,300</div>
+        </header>
+
+        <div class="content">
+            <div id="alertBox" class="alert"></div>
+
+            <!-- API Key Setup -->
+            <div class="api-setup">
+                <div class="section-title">API Configuration</div>
+                <div class="section-note">Keys are stored locally for testing only.</div>
+
+                <div class="form-group">
+                    <label>Gemini API Key <span class="required">*</span></label>
+                    <input type="password" id="apiKey" placeholder="Enter your Gemini API Key">
+                    <div class="help-text">
+                        Don't have an API key? Get one free at
+                        <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Gemini Model</label>
+                    <select id="geminiModel">
+                        <option value="gemini-1.5-pro-latest">Gemini 1.5 Pro (Latest) - Best quality, slower</option>
+                        <option value="gemini-1.5-pro">Gemini 1.5 Pro - High quality</option>
+                        <option value="gemini-pro">Gemini Pro - Fast, good quality</option>
+                        <option value="gemini-1.5-flash-latest">Gemini 1.5 Flash (Latest) - Fastest</option>
+                    </select>
+                    <div class="help-text">
+                        Recommendation: Use "Gemini 1.5 Pro" for best results. Flash is faster but less detailed.
+                    </div>
+                </div>
+
+            </div>
+
+            <form id="assessmentForm" method="post" name="freshworks-contact-form">
+                <div class="form-section">
+                    <div class="section-title">Identity &amp; Context</div>
+                    <div class="section-note">Used to personalize your plan and assign the right coach guidance.</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Client Name <span class="required">*</span></label>
+                        <input type="text" id="clientName" name="first_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email <span class="required">*</span></label>
+                        <input type="email" id="clientEmail" name="emails" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="range" id="age" name="cf_age" min="15" max="70" value="28" oninput="ageValue.textContent = this.value">
+                        <div class="range-value"><span id="ageValue">28</span> years</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="gender" name="cf_gender">
+                            <option value="">Select...</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Height</label>
+                    <input type="range" id="height" min="140" max="210" value="170" oninput="heightValue.textContent = this.value">
+                    <div class="range-value"><span id="heightValue">170</span> cm</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Weight</label>
+                    <input type="range" id="weight" min="40" max="160" value="72" oninput="weightValue.textContent = this.value">
+                    <div class="range-value"><span id="weightValue">72</span> kg</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Coach Name <span class="required">*</span></label>
+                    <input type="text" id="coachName" name="cf_coach_name" required>
+                    <div class="ai-hint">AI uses this to personalize coach voice and recommendations.</div>
+                </div>
+
+                <div class="section-ai-divider">
+                    <div id="aiDividerAnim"></div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">Body &amp; Lifestyle Signals</div>
+                    <div class="section-note">These inputs calibrate energy, recovery, and risk flags.</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Current Fitness Level</label>
+                    <div class="choice-grid">
+                        <div class="choice">
+                            <input type="radio" id="fit1" name="cf_have_you_done_yoga_or_fitness_before" value="beginner">
+                            <label for="fit1">Beginner</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" id="fit2" name="cf_have_you_done_yoga_or_fitness_before" value="intermediate">
+                            <label for="fit2">Intermediate</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" id="fit3" name="cf_have_you_done_yoga_or_fitness_before" value="advanced">
+                            <label for="fit3">Advanced</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Activity Level</label>
+                    <select id="activityLevel" name="cf_digestive_issue">
+                        <option value="">Select...</option>
+                        <option value="sedentary">Sedentary (desk job)</option>
+                        <option value="light">Light (some walking)</option>
+                        <option value="moderate">Moderate (active job)</option>
+                        <option value="active">Active (daily exercise)</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Sleep Quality (1-10)</label>
+                    <input type="number" id="sleepQuality" name="cf_sleep_quality" min="1" max="10" placeholder="Rate 1-10">
+                    </div>
+                    <div class="form-group">
+                        <label>Stress Level</label>
+                    <select id="stressLevel" name="cf_fat_distribution">
+                            <option value="">Select...</option>
+                            <option value="low">Low</option>
+                            <option value="moderate">Moderate</option>
+                            <option value="high">High</option>
+                            <option value="very-high">Very High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Health Issues/Injuries</label>
+                    <input type="text" id="healthIssues" name="cf_family_history" placeholder="e.g., knee pain, diabetes, high BP">
+                    <div class="ai-hint">Used to remove risky exercises and adjust recovery.</div>
+                </div>
+
+                <div class="section-ai-divider">
+                    <div id="aiDividerAnim2"></div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">Goals &amp; Preferences</div>
+                    <div class="section-note">Aligns training focus, nutrition approach, and weekly plan.</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Primary Goal <span class="required">*</span></label>
+                    <div class="choice-grid">
+                        <div class="choice">
+                            <input type="radio" id="goal1" name="cf_menstrual_cycle" value="weight-loss" required>
+                            <label for="goal1">Weight Loss</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" id="goal2" name="cf_menstrual_cycle" value="muscle-gain">
+                            <label for="goal2">Muscle Gain</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" id="goal3" name="cf_menstrual_cycle" value="fitness">
+                            <label for="goal3">General Fitness</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" id="goal4" name="cf_menstrual_cycle" value="health">
+                            <label for="goal4">Better Health</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Workout Type</label>
+                    <div class="choice-grid">
+                        <div class="choice">
+                            <input type="radio" id="workout1" name="cf_how_soon_do_you_want_to_get_started_with_us" value="strength">
+                            <label for="workout1">Strength Training</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" id="workout2" name="cf_how_soon_do_you_want_to_get_started_with_us" value="cardio">
+                            <label for="workout2">Cardio</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" id="workout3" name="cf_how_soon_do_you_want_to_get_started_with_us" value="mixed">
+                            <label for="workout3">Mixed/HIIT</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" id="workout4" name="cf_how_soon_do_you_want_to_get_started_with_us" value="yoga">
+                            <label for="workout4">Yoga/Flexibility</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Diet Preferences</label>
+                    <input type="text" id="dietPreferences" name="cf_preferred_diet" placeholder="e.g., vegetarian, no dairy, high protein">
+                </div>
+
+                <div class="form-group">
+                    <label>Weekly Availability</label>
+                    <select id="commitment" name="cf_weekly_availability">
+                        <option value="">Select...</option>
+                        <option value="2-3-days">2-3 days/week</option>
+                        <option value="4-5-days">4-5 days/week</option>
+                        <option value="6-7-days">6-7 days/week</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Specific Goals/Targets</label>
+                    <input type="text" id="specificGoals" name="cf_target_weight" placeholder="e.g., lose 10kg, run 5K, gain muscle">
+                </div>
+
+                <div class="form-group">
+                    <label>Challenges/Obstacles</label>
+                    <textarea id="obstacles" name="cf_goal_concern" placeholder="What challenges do you anticipate? (busy schedule, travel, etc.)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Additional Notes</label>
+                    <textarea id="additionalNotes" name="cf_concern" placeholder="Any other information that would help create a better plan..."></textarea>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">AI Readiness</div>
+                    <div class="section-note">Your data is never shared. It only powers this plan.</div>
+                </div>
+                <button type="submit" class="generate-btn" id="generateBtn">
+                    <span id="btnText">Generate AI Plan</span>
+                    <span id="btnAnim" style="display:none;"></span>
+                </button>
+                <div class="ai-hint">🔒 Data never shared • AI-generated in 30–60 seconds</div>
+            </form>
+
+            <div class="preview" id="previewSection">
+                <h3>🤖 AI-Generated Transformation Plan</h3>
+                <div class="report-content" id="reportContent"></div>
+                <button type="button" class="btn btn-secondary" onclick="downloadReport()">
+                    📥 Download Report
+                </button>
+            </div>
+
+            <div class="container mt-5" id="recommendationSection" style="display:none;">
+                <div class="card shadow-lg p-4 border-0 rounded-4">
+                    <h2 class="text-center mb-4">🎯 Your Recommended Plan</h2>
+
+                    <div id="planResult" class="text-center mb-4"></div>
+
+                    <div class="progress mb-3" style="height:25px;">
+                        <div id="journeyProgress" class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+                             role="progressbar" style="width:0%">
+                            0%
+                        </div>
+                    </div>
+
+                    <div id="journeyStages" class="mt-4"></div>
+
+                    <div class="text-center mt-4">
+                        <button class="btn btn-success btn-lg rounded-pill px-5">
+                            Start My Transformation 🚀
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container mt-5" id="visualTransformation" style="display:none;">
+                <div class="card shadow-lg p-4 border-0 rounded-4 text-center">
+                    <h3 class="mb-4">🔥 Your Transformation Preview</h3>
+
+                    <div class="position-relative d-inline-block" style="width:250px; height:250px;">
+                        <img id="beforeImg" src="https://placehold.co/250x250?text=Before" class="img-fluid position-absolute" alt="Before">
+                        <img id="afterImg" src="https://placehold.co/250x250?text=After" class="img-fluid" alt="After">
+                    </div>
+
+                    <div class="mt-4">
+                        <button class="btn btn-success rounded-pill px-4" onclick="animateBody()">
+                            See My Transformation
+                        </button>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="fw-bold">Body Transformation Slider</label>
+                        <input type="range" min="0" max="100" value="0"
+                               class="form-range" id="morphSlider"
+                               oninput="morphBody(this.value)">
+                    </div>
+
+                    <div class="mt-4" style="perspective:1000px;">
+                        <img id="bodyModel" src="https://placehold.co/220x280?text=Body" style="width:220px; transition: all 0.4s ease;" alt="Body model">
+                    </div>
+                </div>
+            </div>
+
+            <div class="container mt-5" id="coachAvatarSection" style="display:none;">
+                <div class="card shadow-lg p-4 border-0 rounded-4 text-center">
+                    <img src="https://placehold.co/150x150?text=Coach" width="150" class="rounded-circle shadow-lg" alt="Coach avatar">
+                    <h5 id="coachGreeting" class="mt-3"></h5>
+                </div>
+            </div>
+
+            <div class="container mt-5" id="calorieSection" style="display:none;">
+                <div class="card shadow-lg p-4 border-0 rounded-4">
+                    <h3 class="mb-3 text-center">📈 Calorie Prediction Graph</h3>
+                    <canvas id="calorieChart" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Save API key and model to localStorage
+        const apiKeyInput = document.getElementById('apiKey');
+        const modelSelect = document.getElementById('geminiModel');
+        
+        // Load saved API key and model
+        const savedKey = localStorage.getItem('gemini_api_key');
+        const savedModel = localStorage.getItem('gemini_model');
+        
+        if (savedKey) {
+            apiKeyInput.value = savedKey;
+        }
+        
+        if (savedModel) {
+            modelSelect.value = savedModel;
+        }
+
+        if (window.lottie) {
+            const heroEl = document.getElementById('aiHeroAnim');
+            if (heroEl) {
+                lottie.loadAnimation({
+                    container: heroEl,
+                    renderer: 'svg',
+                    loop: true,
+                    autoplay: true,
+                    path: 'https://assets9.lottiefiles.com/packages/lf20_mjlh3hcy.json'
+                });
+            }
+            const dividerEl = document.getElementById('aiDividerAnim');
+            if (dividerEl) {
+                lottie.loadAnimation({
+                    container: dividerEl,
+                    renderer: 'svg',
+                    loop: true,
+                    autoplay: true,
+                    path: 'https://assets2.lottiefiles.com/packages/lf20_touohxv0.json'
+                });
+            }
+            const dividerEl2 = document.getElementById('aiDividerAnim2');
+            if (dividerEl2) {
+                lottie.loadAnimation({
+                    container: dividerEl2,
+                    renderer: 'svg',
+                    loop: true,
+                    autoplay: true,
+                    path: 'https://assets2.lottiefiles.com/packages/lf20_touohxv0.json'
+                });
+            }
+        }
+
+        function startAIButtonAnim() {
+            const btnText = document.getElementById('btnText');
+            const btnAnim = document.getElementById('btnAnim');
+            if (btnText) btnText.style.display = 'none';
+            if (btnAnim) {
+                btnAnim.style.display = 'block';
+                if (window.lottie) {
+                    lottie.loadAnimation({
+                        container: btnAnim,
+                        renderer: 'svg',
+                        loop: true,
+                        autoplay: true,
+                        path: 'https://assets10.lottiefiles.com/packages/lf20_x62chJ.json'
+                    });
+                }
+            }
+        }
+
+        function stopAIButtonAnim() {
+            const btnText = document.getElementById('btnText');
+            const btnAnim = document.getElementById('btnAnim');
+            if (btnText) btnText.style.display = 'inline';
+            if (btnAnim) btnAnim.style.display = 'none';
+        }
+
+        // Save API key when changed
+        apiKeyInput.addEventListener('change', function() {
+            localStorage.setItem('gemini_api_key', this.value);
+        });
+
+        // Save model selection when changed
+        modelSelect.addEventListener('change', function() {
+            localStorage.setItem('gemini_model', this.value);
+        });
+
+        function showAlert(message, type) {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.textContent = message;
+            alertBox.className = `alert alert-${type}`;
+            alertBox.style.display = 'block';
+            
+            setTimeout(() => {
+                alertBox.style.display = 'none';
+            }, 5000);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getFormData() {
+            return {
+                clientName: document.getElementById('clientName').value,
+                clientEmail: document.getElementById('clientEmail').value,
+                age: document.getElementById('age').value,
+                height: document.getElementById('height').value,
+                weight: document.getElementById('weight').value,
+                gender: document.getElementById('gender').value,
+                coachName: document.getElementById('coachName').value,
+                primaryGoal: document.querySelector('input[name="cf_menstrual_cycle"]:checked')?.value,
+                fitnessLevel: document.querySelector('input[name="cf_have_you_done_yoga_or_fitness_before"]:checked')?.value,
+                activityLevel: document.getElementById('activityLevel').value,
+                sleepQuality: document.getElementById('sleepQuality').value,
+                stressLevel: document.getElementById('stressLevel').value,
+                healthIssues: document.getElementById('healthIssues').value,
+                workoutType: document.querySelector('input[name="cf_how_soon_do_you_want_to_get_started_with_us"]:checked')?.value,
+                dietPreferences: document.getElementById('dietPreferences').value,
+                commitment: document.getElementById('commitment').value,
+                specificGoals: document.getElementById('specificGoals').value,
+                obstacles: document.getElementById('obstacles').value,
+                additionalNotes: document.getElementById('additionalNotes').value
+            };
+        }
+
+        function calculateBMI(heightCm, weightKg) {
+            const h = parseFloat(heightCm);
+            const w = parseFloat(weightKg);
+            if (!h || !w) return null;
+            const heightM = h / 100;
+            return +(w / (heightM * heightM)).toFixed(1);
+        }
+
+        function recommendPlan(data) {
+            const issues = (data.healthIssues || '').toLowerCase();
+            let plan = 'Normal Fitness Plan';
+            let tag = 'standard';
+
+            if (issues.includes('diabetes')) {
+                plan = 'Diabetes Management Plan';
+                tag = 'medical';
+            } else if (issues.includes('thyroid')) {
+                plan = 'Thyroid Care Plan';
+                tag = 'medical';
+            } else if (issues.includes('pcos')) {
+                plan = 'PCOS Hormonal Balance Plan';
+                tag = 'medical';
+            } else if (issues.includes('bp') || issues.includes('blood pressure')) {
+                plan = 'Cardiac Safe Weight Plan';
+                tag = 'medical';
+            } else if (issues.includes('knee') || issues.includes('joint')) {
+                plan = 'Joint-Friendly Fat Loss Plan';
+                tag = 'medical';
+            }
+
+            const bmi = calculateBMI(data.height, data.weight);
+            if (bmi && bmi > 30) {
+                plan = 'Medical Weight Loss Plan';
+                tag = 'medical';
+            }
+
+            return { plan, tag, bmi };
+        }
+
+        function startJourney(planData) {
+            const section = document.getElementById('recommendationSection');
+            const planBox = document.getElementById('planResult');
+            const progressBar = document.getElementById('journeyProgress');
+            const stagesBox = document.getElementById('journeyStages');
+            if (!section || !planBox || !progressBar || !stagesBox) return;
+
+            section.style.display = 'block';
+            stagesBox.innerHTML = '';
+
+            const bmiText = planData.bmi ? `<p class="text-muted">BMI: ${planData.bmi}</p>` : '';
+            planBox.innerHTML = `
+                <h3 class="fw-bold text-success">${planData.plan}</h3>
+                <p class="text-muted">${planData.tag === 'medical'
+                    ? '⚕️ Customized medical-supervised transformation plan'
+                    : '🔥 Standard fat-to-fit transformation plan'}</p>
+                ${bmiText}
+            `;
+
+            let progress = 0;
+            let stages = [
+                '📍 Assessment Complete',
+                '🥗 Nutrition Reset Phase',
+                '🏋️ Fat Burn Activation',
+                '💪 Muscle Toning Phase',
+                '🔥 Metabolic Boost Phase',
+                '🏆 Fit Lifestyle Achieved'
+            ];
+
+            let stageIndex = 0;
+            progressBar.style.width = '0%';
+            progressBar.innerHTML = '0%';
+
+            const interval = setInterval(() => {
+                if (progress >= 100) {
+                    clearInterval(interval);
+                } else {
+                    progress += 2;
+                    progressBar.style.width = progress + '%';
+                    progressBar.innerHTML = progress + '%';
+
+                    if (progress % 15 === 0 && stageIndex < stages.length) {
+                        stagesBox.innerHTML += `
+                            <div class="alert alert-success rounded-pill text-center">
+                                ${stages[stageIndex]}
+                            </div>
+                        `;
+                        stageIndex++;
+                    }
+                }
+            }, 100);
+        }
+
+        function animateBody() {
+            const section = document.getElementById('visualTransformation');
+            const before = document.getElementById('beforeImg');
+            if (section) section.style.display = 'block';
+            if (!before) return;
+            before.style.transition = 'opacity 3s ease';
+            before.style.opacity = '0';
+            setTimeout(() => {
+                before.style.display = 'none';
+            }, 3000);
+        }
+
+        function morphBody(value) {
+            const body = document.getElementById('bodyModel');
+            if (!body) return;
+            const scale = 1 - (value / 300);
+            const rotate = value / 20;
+            body.style.transform = `scale(${scale}) rotateY(${rotate}deg)`;
+            if (value > 60) {
+                body.src = 'https://placehold.co/220x280?text=Fit';
+            } else {
+                body.src = 'https://placehold.co/220x280?text=Fat';
+            }
+        }
+
+        function speakCoach(data) {
+            const text = `Hello ${data.clientName}, I am Coach ${data.coachName}. I will personally guide you in your ${data.primaryGoal} journey. Let's transform your body and life.`;
+            const greeting = document.getElementById('coachGreeting');
+            if (greeting) greeting.innerText = text;
+            if (!('speechSynthesis' in window)) return;
+            const speech = new SpeechSynthesisUtterance(text);
+            speech.rate = 0.9;
+            speech.pitch = 1;
+            window.speechSynthesis.speak(speech);
+        }
+
+        function calculateCalories(data) {
+            let base = 2000;
+            if (data.primaryGoal === 'weight-loss') return base - 400;
+            if (data.primaryGoal === 'muscle-gain') return base + 300;
+            return base;
+        }
+
+        function renderCalorieGraph(data) {
+            const section = document.getElementById('calorieSection');
+            const canvas = document.getElementById('calorieChart');
+            if (!canvas) return;
+            if (section) section.style.display = 'block';
+            const targetCalories = calculateCalories(data);
+            const ctx = canvas.getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1','Week 2','Week 3','Week 4','Week 5','Week 6','Week 7','Week 8'],
+                    datasets: [{
+                        label: 'Projected Daily Calories',
+                        data: [
+                            targetCalories + 200,
+                            targetCalories + 150,
+                            targetCalories + 100,
+                            targetCalories,
+                            targetCalories - 50,
+                            targetCalories - 75,
+                            targetCalories - 100,
+                            targetCalories
+                        ],
+                        borderWidth: 3,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: true } }
+                }
+            });
+        }
+
+        async function generateAIReport() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const selectedModel = document.getElementById('geminiModel').value;
+            
+            if (!apiKey) {
+                showAlert('Please enter your Gemini API key first!', 'error');
+                document.getElementById('apiKey').focus();
+                return;
+            }
+
+            const data = getFormData();
+            
+            // Validate required fields
+            if (!data.clientName || !data.clientEmail || !data.coachName || !data.primaryGoal) {
+                showAlert('Please fill in all required fields (marked with *)', 'error');
+                return;
+            }
+
+            const planData = recommendPlan(data);
+            startJourney(planData);
+            const visualSection = document.getElementById('visualTransformation');
+            const coachSection = document.getElementById('coachAvatarSection');
+            if (visualSection) visualSection.style.display = 'block';
+            if (coachSection) coachSection.style.display = 'block';
+            speakCoach(data);
+            renderCalorieGraph(data);
+
+            const btn = document.getElementById('generateBtn');
+            const previewSection = document.getElementById('previewSection');
+            const reportContent = document.getElementById('reportContent');
+            
+            btn.disabled = true;
+            startAIButtonAnim();
+            
+            previewSection.style.display = 'block';
+            reportContent.innerHTML = `
+                <div class="ai-loading">
+                    <div id="aiBrainAnim"></div>
+                    <p><strong>Unlimitr AI is crafting your plan…</strong></p>
+                    <p style="color: #5F6C80; margin-top: 10px;">Using model: ${selectedModel}</p>
+                    <p style="color: #5F6C80;">This may take 30-60 seconds</p>
+                </div>
+            `;
+            if (window.lottie) {
+                const brain = document.getElementById('aiBrainAnim');
+                if (brain) {
+                    lottie.loadAnimation({
+                        container: brain,
+                        renderer: 'svg',
+                        loop: true,
+                        autoplay: true,
+                        path: 'https://assets1.lottiefiles.com/packages/lf20_qp1q7mct.json'
+                    });
+                }
+            }
+
+            previewSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            try {
+                // Create comprehensive prompt for Gemini
+                const prompt = `You are an expert fitness coach and nutritionist. Create a comprehensive, professional transformation plan.
+
+CLIENT PROFILE:
+- Name: ${data.clientName}
+- Age: ${data.age || 'Not specified'}
+- Height: ${data.height ? data.height + ' cm' : 'Not specified'}
+- Weight: ${data.weight ? data.weight + ' kg' : 'Not specified'}
+- Gender: ${data.gender || 'Not specified'}
+- Primary Goal: ${data.primaryGoal}
+- Fitness Level: ${data.fitnessLevel || 'beginner'}
+- Activity Level: ${data.activityLevel || 'moderate'}
+- Sleep Quality: ${data.sleepQuality ? data.sleepQuality + '/10' : 'Not specified'}
+- Stress Level: ${data.stressLevel || 'Not specified'}
+- Health Issues: ${data.healthIssues || 'None mentioned'}
+- Preferred Workout: ${data.workoutType || 'Any'}
+- Diet Preferences: ${data.dietPreferences || 'None'}
+- Weekly Availability: ${data.commitment || '3-4 days'}
+- Specific Goals: ${data.specificGoals || 'General transformation'}
+- Challenges: ${data.obstacles || 'None mentioned'}
+- Additional Notes: ${data.additionalNotes || 'None'}
+
+Create a detailed transformation plan (minimum 2000 words) with these sections:
+
+**1. CLIENT ASSESSMENT SUMMARY**
+Brief overview of their current status and goals.
+
+**2. DETAILED WORKOUT PROGRAM**
+- 8-week progressive plan
+- Specific exercises with sets × reps
+- Weekly schedule (Monday, Wednesday, Friday format)
+- Rest periods and tempo
+- Form cues for safety
+- Modifications for fitness level and health issues
+
+**3. COMPREHENSIVE NUTRITION PLAN**
+- Daily calorie and macro targets
+- Sample meal plan (breakfast, lunch, dinner, snacks)
+- Specific portion sizes
+- Meal timing
+- Hydration guidelines
+- Food examples
+
+**4. WEEK-BY-WEEK MILESTONE ROADMAP**
+- Week 1-2: Goals and what to expect
+- Week 3-4: Progressive adjustments
+- Week 5-8: Advanced training
+- Expected results at each phase
+
+**5. SUCCESS STRATEGIES**
+- Habit formation tips
+- Progress tracking methods
+- Recovery and sleep optimization
+- Stress management
+- Overcoming obstacles
+
+**6. PERSONALIZED COACH RECOMMENDATIONS**
+3-5 specific tips based on their profile
+
+**7. IMMEDIATE ACTION STEPS**
+What to do this week
+
+Format with clear headings, bullet points, and paragraphs. Be specific, detailed, and encouraging. Make it worth ₹1,300.`;
+
+                console.log('Sending request to Gemini API...');
+                console.log('Using model:', selectedModel);
+
+                // Call Gemini API with selected model
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${selectedModel}:generateContent?key=${apiKey}`;
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: prompt
+                            }]
+                        }],
+                        generationConfig: {
+                            temperature: 0.8,
+                            maxOutputTokens: 8000,
+                            topP: 0.95,
+                        },
+                        safetySettings: [
+                            {
+                                category: "HARM_CATEGORY_HARASSMENT",
+                                threshold: "BLOCK_NONE"
+                            },
+                            {
+                                category: "HARM_CATEGORY_HATE_SPEECH",
+                                threshold: "BLOCK_NONE"
+                            },
+                            {
+                                category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                                threshold: "BLOCK_NONE"
+                            },
+                            {
+                                category: "HARM_CATEGORY_DANGEROUS_CONTENT",
+                                threshold: "BLOCK_NONE"
+                            }
+                        ]
+                    })
+                });
+
+                console.log('Response status:', response.status);
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('API Error Response:', errorText);
+                    
+                    let errorMessage = 'API request failed';
+                    try {
+                        const errorData = JSON.parse(errorText);
+                        errorMessage = errorData.error?.message || errorMessage;
+                    } catch (e) {
+                        errorMessage = errorText.substring(0, 200);
+                    }
+                    
+                    throw new Error(errorMessage);
+                }
+
+                const result = await response.json();
+                console.log('API Response:', result);
+                
+                if (!result.candidates || result.candidates.length === 0) {
+                    throw new Error('No response generated. The content might have been blocked by safety filters.');
+                }
+
+                const candidate = result.candidates[0];
+                
+                if (candidate.finishReason === 'SAFETY') {
+                    throw new Error('Content was blocked by safety filters. Please try rephrasing your inputs.');
+                }
+
+                if (!candidate.content || !candidate.content.parts || candidate.content.parts.length === 0) {
+                    throw new Error('Invalid response structure from API');
+                }
+
+                let aiResponse = candidate.content.parts[0].text;
+                
+                // Convert markdown-style formatting to HTML
+                aiResponse = aiResponse
+                    .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
+                    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                    .replace(/^### (.+)$/gm, '<h3 style="color: #2ecc71; margin-top: 20px; margin-bottom: 10px;">$1</h3>')
+                    .replace(/^## (.+)$/gm, '<h2 style="color: #2c3e50; margin-top: 25px; margin-bottom: 15px; border-bottom: 2px solid #2ecc71; padding-bottom: 5px;">$1</h2>')
+                    .replace(/^# (.+)$/gm, '<h1 style="color: #2ecc71;">$1</h1>')
+                    .replace(/^\* (.+)$/gm, '<li>$1</li>')
+                    .replace(/^- (.+)$/gm, '<li>$1</li>')
+                    .replace(/\n\n/g, '</p><p>')
+                    .replace(/<li>/g, '<ul style="margin-left: 20px; margin-bottom: 10px;"><li>')
+                    .replace(/<\/li>\n(?!<li>)/g, '</li></ul>');
+                
+                // Wrap in paragraphs
+                if (!aiResponse.includes('<p>')) {
+                    aiResponse = '<p>' + aiResponse + '</p>';
+                }
+                
+                // Format the response
+                const formattedReport = `
+                    <div style="font-family: Arial, sans-serif; color: #2c3e50; line-height: 1.8;">
+                        <div style="background: #2ecc71; color: white; padding: 20px; text-align: center; margin: -20px -20px 20px -20px; border-radius: 8px 8px 0 0;">
+                            <h2 style="margin: 0; font-size: 24px;">AI-GENERATED TRANSFORMATION PLAN</h2>
+                            <p style="margin: 5px 0 0 0; opacity: 0.9;">Personalized by Google Gemini AI • Total Value: ₹1,300</p>
+                            <p style="margin: 5px 0 0 0; font-size: 12px; opacity: 0.8;">Client: ${data.clientName} | Coach: ${data.coachName}</p>
+                        </div>
+                        <div style="padding: 10px;">
+                            ${aiResponse}
+                        </div>
+                        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; text-align: center; border-radius: 8px; margin-top: 30px;">
+                            <strong style="font-size: 20px; display: block; margin-bottom: 10px;">YOUR TRANSFORMATION STARTS NOW! 💪</strong>
+                            <p style="margin: 5px 0; opacity: 0.9;">Generated by AI on ${new Date().toLocaleDateString()}</p>
+                        </div>
+                    </div>
+                `;
+                
+                reportContent.innerHTML = formattedReport;
+                showAlert('✅ AI-powered transformation plan generated successfully!', 'success');
+
+            } catch (error) {
+                console.error('Error:', error);
+                reportContent.innerHTML = `
+                    <div style="color: #e74c3c; padding: 20px; background: #fee; border-radius: 8px;">
+                        <h3 style="margin-top: 0;">❌ Error Generating Report</h3>
+                        <p><strong>Model Used:</strong> ${selectedModel}</p>
+                        <p><strong>Error Details:</strong> ${error.message}</p>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                            <p><strong>Common Issues:</strong></p>
+                            <ul style="margin-left: 20px;">
+                                <li><strong>Invalid API Key:</strong> Make sure you copied the entire key from Google AI Studio</li>
+                                <li><strong>Model Not Available:</strong> Try a different model from the dropdown (Gemini Pro is most reliable)</li>
+                                <li><strong>API Quota Exceeded:</strong> Free tier has limits. Check your quota at <a href="https://makersuite.google.com/app/apikey" target="_blank">AI Studio</a></li>
+                                <li><strong>Network Issue:</strong> Check your internet connection</li>
+                                <li><strong>CORS Error:</strong> Some browsers block API calls. Try Chrome or Edge</li>
+                            </ul>
+                        </div>
+                        
+                        <p style="margin-top: 15px;">
+                            <strong>Quick Fixes:</strong><br>
+                            • Try selecting "Gemini Pro" model instead<br>
+                            • <a href="https://makersuite.google.com/app/apikey" target="_blank" style="color: #3498db;">Get a new API key</a><br>
+                            • <a href="#" onclick="generateAIReport(); return false;" style="color: #3498db;">Try again</a>
+                        </p>
+                    </div>
+                `;
+                showAlert('Error generating report. See details below.', 'error');
+            } finally {
+                btn.disabled = false;
+                stopAIButtonAnim();
+            }
+        }
+
+        const assessmentForm = document.getElementById('assessmentForm');
+        if (assessmentForm) {
+            assessmentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                generateAIReport();
+            });
+        }
+
+        function downloadReport() {
+            const data = getFormData();
+            const content = document.getElementById('reportContent').innerText;
+            
+            const fullReport = `
+TRANSFORMATION JOURNEY ASSESSMENT REPORT
+════════════════════════════════════════════════════════════
+AI-Generated by Google Gemini • Total Program Value: ₹1,300
+Generated: ${new Date().toLocaleDateString()}
+════════════════════════════════════════════════════════════
+
+CLIENT: ${data.clientName}
+EMAIL: ${data.clientEmail}
+COACH: ${data.coachName}
+
+════════════════════════════════════════════════════════════
+
+${content}
+
+════════════════════════════════════════════════════════════
+YOUR TRANSFORMATION STARTS NOW! 💪
+════════════════════════════════════════════════════════════
+`;
+
+            const blob = new Blob([fullReport], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${data.clientName.replace(/\s+/g, '_')}_AI_Transformation_Plan_${new Date().toISOString().split('T')[0]}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            showAlert('✅ Report downloaded successfully!', 'success');
+        }
+    </script>
+</body>
+</html>
