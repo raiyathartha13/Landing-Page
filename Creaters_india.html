@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlimitr Creator Network — Earn While You Inspire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cabinet+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FAFAF8;
+  --offwhite: #F2F0EB;
+  --green-vivid: #2ECC71;
+  --green-deep: #1A7A44;
+  --green-neon: #00FF87;
+  --green-muted: #E8F5EE;
+  --slate-900: #0F1A14;
+  --slate-700: #2D3D35;
+  --slate-500: #4A6157;
+  --slate-300: #8FA89F;
+  --slate-100: #D4DDD9;
+  --accent-lime: #C8F56A;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Cabinet Grotesk', system-ui, sans-serif;
+  --radius-xl: 24px;
+  --radius-2xl: 36px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--slate-900);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: var(--green-neon);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  mix-blend-mode: multiply;
+}
+.cursor-ring {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--green-deep);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  opacity: 0.5;
+}
+body:hover .cursor { opacity: 1; }
+
+/* Noise overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.4;
+}
+
+/* ─── NAVIGATION ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(250, 250, 248, 0.82);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(46, 204, 113, 0.12);
+}
+
+.nav-logo {
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  color: var(--slate-900);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-mark {
+  width: 32px; height: 32px;
+  background: var(--slate-900);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-mark svg { width: 18px; height: 18px; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--slate-500);
+  text-decoration: none;
+  transition: color 0.2s;
+  letter-spacing: 0.01em;
+}
+.nav-links a:hover { color: var(--slate-900); }
+
+.nav-cta {
+  background: var(--slate-900);
+  color: var(--white) !important;
+  padding: 11px 24px;
+  border-radius: 100px;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  transition: all 0.25s ease !important;
+}
+.nav-cta:hover {
+  background: var(--green-deep) !important;
+  color: var(--white) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(26, 122, 68, 0.3) !important;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  padding: 130px 48px 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(46, 204, 113, 0.18) 0%, transparent 70%);
+  top: -100px; right: -100px;
+}
+.orb-2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(200, 245, 106, 0.15) 0%, transparent 70%);
+  bottom: 50px; left: 10%;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--green-muted);
+  border: 1px solid rgba(46, 204, 113, 0.3);
+  border-radius: 100px;
+  padding: 8px 18px 8px 10px;
+  margin-bottom: 32px;
+  animation: fadeSlideUp 0.7s ease forwards;
+  opacity: 0;
+}
+.eyebrow-badge {
+  background: var(--green-vivid);
+  color: var(--slate-900);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+.eyebrow-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green-deep);
+}
+
+.hero-headline {
+  animation: fadeSlideUp 0.7s 0.1s ease forwards;
+  opacity: 0;
+  margin-bottom: 28px;
+}
+.hero-headline h1 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 5.5vw, 78px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--slate-900);
+  font-weight: 400;
+}
+.hero-headline .highlight {
+  font-style: italic;
+  color: var(--green-deep);
+  position: relative;
+  display: inline-block;
+}
+.hero-headline .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; left: 0; right: 0;
+  height: 3px;
+  background: var(--green-vivid);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: underlineReveal 0.8s 0.9s ease forwards;
+}
+
+@keyframes underlineReveal { to { transform: scaleX(1); } }
+
+.hero-sub {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--slate-500);
+  max-width: 480px;
+  font-weight: 400;
+  margin-bottom: 40px;
+  animation: fadeSlideUp 0.7s 0.2s ease forwards;
+  opacity: 0;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  animation: fadeSlideUp 0.7s 0.3s ease forwards;
+  opacity: 0;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--slate-900);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 16px;
+  padding: 18px 36px;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  letter-spacing: -0.01em;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--green-deep), var(--green-vivid));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary span { position: relative; z-index: 1; }
+.btn-primary svg { position: relative; z-index: 1; transition: transform 0.3s ease; }
+.btn-primary:hover svg { transform: translateX(4px); }
+.btn-primary:hover { box-shadow: 0 20px 60px rgba(15, 26, 20, 0.3); transform: translateY(-2px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--slate-500);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  letter-spacing: -0.01em;
+}
+.btn-ghost:hover { color: var(--slate-900); }
+.btn-ghost .play-icon {
+  width: 40px; height: 40px;
+  border: 1.5px solid var(--slate-100);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s ease;
+}
+.btn-ghost:hover .play-icon { border-color: var(--green-vivid); background: var(--green-muted); }
+
+.hero-stats {
+  display: flex;
+  gap: 0;
+  margin-top: 52px;
+  padding-top: 40px;
+  border-top: 1px solid var(--slate-100);
+  animation: fadeSlideUp 0.7s 0.4s ease forwards;
+  opacity: 0;
+}
+.hero-stat {
+  flex: 1;
+  padding-right: 28px;
+  border-right: 1px solid var(--slate-100);
+  margin-right: 28px;
+}
+.hero-stat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 38px;
+  line-height: 1;
+  color: var(--slate-900);
+  letter-spacing: -1px;
+  margin-bottom: 4px;
+}
+.stat-value em { font-style: italic; color: var(--green-deep); }
+.stat-label {
+  font-size: 13px;
+  color: var(--slate-300);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Hero Visual */
+.hero-visual {
+  position: relative;
+  animation: fadeSlideUp 0.8s 0.2s ease forwards;
+  opacity: 0;
+}
+
+.visual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+  position: relative;
+}
+
+.visual-card {
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+.visual-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vcard-main {
+  grid-column: 1 / 3;
+  height: 320px;
+  background: linear-gradient(135deg, #0a2e1a 0%, #1a5c33 40%, #2ECC71 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 28px;
+}
+
+.vcard-main-inner {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.vcard-creator {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.creator-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C8F56A, #2ECC71);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--slate-900);
+  border: 3px solid rgba(255,255,255,0.3);
+  flex-shrink: 0;
+}
+
+.creator-info { flex: 1; }
+.creator-name {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 16px;
+  color: white;
+  margin-bottom: 2px;
+}
+.creator-handle { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+.earning-badge {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 14px;
+  padding: 14px 20px;
+  text-align: right;
+}
+.earning-label { font-size: 11px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.earning-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-style: italic;
+  color: var(--green-neon);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.vcard-stat {
+  border-radius: 20px;
+  background: var(--green-muted);
+  border: 1px solid rgba(46, 204, 113, 0.2);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vcard-stat-icon { font-size: 28px; margin-bottom: 8px; }
+.vcard-stat-num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-style: italic;
+  color: var(--green-deep);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.vcard-stat-label { font-size: 13px; color: var(--slate-500); font-weight: 500; }
+
+.vcard-food {
+  background: linear-gradient(135deg, #1e4a2e, #2ECC71);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+}
+.food-emoji { font-size: 48px; line-height: 1; }
+.food-label {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.floating-tag {
+  position: absolute;
+  background: white;
+  border-radius: 100px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 40px rgba(15, 26, 20, 0.15);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--slate-900);
+  animation: floatBob 4s ease-in-out infinite;
+}
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.tag-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-vivid); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.5); } }
+
+.ftag-1 { top: -16px; right: 20px; animation-delay: 0s; }
+.ftag-2 { bottom: 60px; left: -20px; animation-delay: 1.5s; }
+
+/* ─── SECTION COMMONS ─── */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--green-deep);
+  margin-bottom: 16px;
+}
+.section-eyebrow::before {
+  content: '';
+  width: 20px;
+  height: 2px;
+  background: var(--green-vivid);
+  border-radius: 1px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  color: var(--slate-900);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+.section-title em { font-style: italic; color: var(--green-deep); }
+.section-subtitle {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--slate-500);
+  font-weight: 400;
+  max-width: 540px;
+}
+
+/* ─── HOW IT WORKS ─── */
+.how-section {
+  padding: 120px 48px;
+  background: var(--slate-900);
+  position: relative;
+  overflow: hidden;
+}
+
+.how-section .section-eyebrow { color: var(--green-vivid); }
+.how-section .section-eyebrow::before { background: var(--green-vivid); }
+.how-section .section-title { color: var(--white); }
+.how-section .section-title em { color: var(--green-vivid); }
+.how-section .section-subtitle { color: rgba(255,255,255,0.5); }
+
+.how-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(46, 204, 113, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 204, 113, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.how-header { margin-bottom: 72px; max-width: 600px; position: relative; z-index: 1; }
+
+.steps-track {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.step-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px;
+  padding: 44px 40px;
+  position: relative;
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+.step-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green-vivid), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.step-card:hover {
+  background: rgba(46, 204, 113, 0.06);
+  border-color: rgba(46, 204, 113, 0.2);
+  transform: translateY(-4px);
+}
+.step-card:hover::before { transform: scaleX(1); }
+
+.step-number {
+  font-family: var(--font-display);
+  font-size: 80px;
+  line-height: 1;
+  color: rgba(255,255,255,0.06);
+  font-weight: 400;
+  font-style: italic;
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  letter-spacing: -4px;
+}
+
+.step-icon-wrap {
+  width: 56px;
+  height: 56px;
+  background: rgba(46, 204, 113, 0.12);
+  border: 1px solid rgba(46, 204, 113, 0.25);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 28px;
+}
+
+.step-card h3 {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--white);
+  letter-spacing: -0.5px;
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+.step-card p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.45);
+  font-weight: 400;
+}
+
+/* ─── VALUE PROPS ─── */
+.values-section { padding: 120px 48px; background: var(--white); }
+.values-header { margin-bottom: 72px; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.values-header .section-subtitle { text-align: right; max-width: 360px; }
+
+.values-bento {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+.value-cell {
+  background: var(--offwhite);
+  border-radius: var(--radius-xl);
+  padding: 44px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s ease;
+  border: 1px solid transparent;
+}
+.value-cell:hover {
+  border-color: rgba(46, 204, 113, 0.25);
+  box-shadow: 0 20px 60px rgba(46, 204, 113, 0.08);
+  transform: translateY(-3px);
+}
+
+.value-cell.dark {
+  background: var(--slate-900);
+  grid-row: span 2;
+}
+.value-cell.dark h3 { color: var(--white); }
+.value-cell.dark p { color: rgba(255,255,255,0.45); }
+
+.value-cell.accent {
+  background: var(--green-vivid);
+}
+.value-cell.accent h3, .value-cell.accent p { color: var(--slate-900); }
+.value-cell.accent p { opacity: 0.75; }
+
+.value-cell .cell-icon { font-size: 36px; margin-bottom: 24px; display: block; }
+.value-cell h3 {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+  color: var(--slate-900);
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+.value-cell p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--slate-500);
+  font-weight: 400;
+}
+
+.cell-decoration {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 120px;
+  font-style: italic;
+  line-height: 1;
+  color: rgba(46, 204, 113, 0.08);
+  bottom: -20px;
+  right: 20px;
+  letter-spacing: -6px;
+  pointer-events: none;
+  user-select: none;
+}
+.value-cell.dark .cell-decoration { color: rgba(46, 204, 113, 0.06); }
+.value-cell.accent .cell-decoration { color: rgba(15, 26, 20, 0.08); }
+
+.commission-display {
+  margin-top: 28px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.commission-pct {
+  font-family: var(--font-display);
+  font-size: 80px;
+  line-height: 1;
+  font-style: italic;
+  letter-spacing: -4px;
+  color: var(--green-vivid);
+}
+.commission-label {
+  font-size: 20px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: -0.5px;
+}
+
+.mini-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.mini-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(46, 204, 113, 0.1);
+  border: 1px solid rgba(46, 204, 113, 0.2);
+  color: var(--green-deep);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 100px;
+  letter-spacing: 0.01em;
+}
+.mini-tag.dark-tag {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.5);
+}
+
+/* ─── CALCULATOR ─── */
+.calc-section {
+  padding: 120px 48px;
+  background: var(--offwhite);
+  position: relative;
+}
+
+.calc-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.calc-header .section-subtitle { margin: 0 auto; }
+
+.calculator-widget {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 32px;
+  box-shadow: 0 4px 0 var(--slate-100), 0 40px 80px rgba(15,26,20,0.08);
+  overflow: hidden;
+}
+
+.calc-body {
+  padding: 56px 56px 0;
+}
+
+.calc-sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.slider-group { display: flex; flex-direction: column; gap: 0; }
+
+.slider-label {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--slate-300);
+  margin-bottom: 12px;
+}
+
+.slider-value-display {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.slider-num {
+  font-family: var(--font-display);
+  font-size: 52px;
+  line-height: 1;
+  font-style: italic;
+  letter-spacing: -2px;
+  color: var(--slate-900);
+}
+.slider-unit {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--slate-300);
+}
+
+.range-wrap {
+  position: relative;
+  padding-bottom: 24px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 3px;
+  background: var(--slate-100);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  background: var(--slate-900);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(15, 26, 20, 0.25);
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: var(--green-deep);
+  box-shadow: 0 4px 16px rgba(26, 122, 68, 0.4), 0 0 0 6px rgba(46, 204, 113, 0.15);
+  transform: scale(1.15);
+}
+
+.range-track-fill {
+  pointer-events: none;
+}
+
+.range-endpoints {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.range-endpoints span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-300);
+}
+
+.calc-assumptions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--slate-300);
+  font-weight: 500;
+  margin-bottom: 40px;
+  padding: 14px 18px;
+  background: var(--offwhite);
+  border-radius: 12px;
+}
+.calc-assumptions svg { flex-shrink: 0; }
+
+/* Result panel */
+.calc-result {
+  background: var(--slate-900);
+  margin: 0 -56px;
+  padding: 48px 56px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 40px;
+}
+
+.result-left { }
+.result-eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--slate-300);
+  margin-bottom: 12px;
+}
+.result-amount-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.result-currency {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-style: italic;
+  color: rgba(255,255,255,0.4);
+}
+.result-amount {
+  font-family: var(--font-display);
+  font-size: 80px;
+  line-height: 1;
+  font-style: italic;
+  letter-spacing: -4px;
+  color: var(--green-neon);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.result-period {
+  font-size: 14px;
+  color: rgba(255,255,255,0.35);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.result-breakdown {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+}
+.breakdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.breakdown-val {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--white);
+}
+.breakdown-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.result-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.btn-result-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--green-vivid);
+  color: var(--slate-900);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 15px;
+  padding: 18px 32px;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+.btn-result-cta:hover {
+  background: var(--green-neon);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 255, 135, 0.3);
+}
+.result-disclaimer {
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  text-align: right;
+  max-width: 200px;
+  line-height: 1.4;
+}
+
+/* ─── TESTIMONIALS ─── */
+.social-section {
+  padding: 120px 48px;
+  background: var(--white);
+}
+.social-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 64px;
+  gap: 40px;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.testimonial-card {
+  background: var(--offwhite);
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  border: 1px solid transparent;
+  transition: all 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+.testimonial-card:hover {
+  background: var(--white);
+  border-color: rgba(46, 204, 113, 0.2);
+  box-shadow: 0 20px 60px rgba(46, 204, 113, 0.08);
+  transform: translateY(-4px);
+}
+
+.card-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 20px;
+}
+.card-stars span {
+  color: var(--green-vivid);
+  font-size: 16px;
+}
+
+.card-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--slate-700);
+  flex: 1;
+  margin-bottom: 28px;
+}
+
+.card-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.author-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-lime), var(--green-vivid));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--slate-900);
+  flex-shrink: 0;
+}
+.author-name {
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--slate-900);
+  letter-spacing: -0.3px;
+  margin-bottom: 2px;
+}
+.author-meta { font-size: 13px; color: var(--slate-300); }
+.author-earning {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green-deep);
+  margin-top: 2px;
+}
+
+/* ─── FINAL CTA ─── */
+.final-cta {
+  padding: 120px 48px;
+  background: var(--slate-900);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-cta-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cta-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+}
+.cta-orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(46, 204, 113, 0.12) 0%, transparent 70%);
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+}
+
+.final-cta-content { position: relative; z-index: 1; }
+.final-cta .section-eyebrow {
+  color: var(--green-vivid);
+  justify-content: center;
+}
+.final-cta .section-eyebrow::before { background: var(--green-vivid); }
+.final-cta .section-title { color: var(--white); margin: 0 auto 24px; max-width: 700px; }
+.final-cta .section-title em { color: var(--green-vivid); }
+.final-cta .section-subtitle { margin: 0 auto 52px; color: rgba(255,255,255,0.45); text-align: center; }
+
+.final-cta .btn-primary {
+  font-size: 18px;
+  padding: 22px 48px;
+  margin-bottom: 24px;
+}
+
+.cta-trust-signals {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+  font-weight: 500;
+}
+.trust-icon {
+  width: 20px; height: 20px;
+  background: rgba(46, 204, 113, 0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 32px 48px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  background: var(--slate-900);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-logo { color: white; font-size: 18px; font-weight: 900; }
+.footer-copy { font-size: 13px; color: rgba(255,255,255,0.2); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── SCROLL ANIMATION TARGETS ─── */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.animate-on-scroll.delay-1 { transition-delay: 0.1s; }
+.animate-on-scroll.delay-2 { transition-delay: 0.2s; }
+.animate-on-scroll.delay-3 { transition-delay: 0.3s; }
+
+/* ─── APPLICATION FORM SECTION ─── */
+.apply-section {
+  padding: 120px 48px;
+  background: var(--slate-900);
+  position: relative;
+  overflow: hidden;
+}
+
+.apply-bg {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.apply-orb-1 {
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46,204,113,0.1) 0%, transparent 65%);
+  top: -200px; right: -200px;
+  filter: blur(60px);
+}
+.apply-orb-2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,245,106,0.06) 0%, transparent 65%);
+  bottom: -100px; left: 5%;
+  filter: blur(60px);
+}
+.apply-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(46,204,113,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46,204,113,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.apply-inner {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Left panel */
+.apply-left { padding-top: 8px; }
+.apply-left .section-eyebrow { color: var(--green-vivid); }
+.apply-left .section-eyebrow::before { background: var(--green-vivid); }
+.apply-left .section-title { color: var(--white); margin-bottom: 20px; }
+.apply-left .section-title em { color: var(--green-vivid); }
+.apply-left .section-subtitle { color: rgba(255,255,255,0.45); margin-bottom: 52px; }
+
+.apply-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.apply-perk {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+.apply-perk:hover {
+  background: rgba(46,204,113,0.07);
+  border-color: rgba(46,204,113,0.2);
+}
+.perk-icon-wrap {
+  width: 44px; height: 44px;
+  background: rgba(46,204,113,0.12);
+  border: 1px solid rgba(46,204,113,0.2);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.perk-text h4 {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--white);
+  letter-spacing: -0.3px;
+  margin-bottom: 4px;
+}
+.perk-text p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.5;
+}
+
+/* Right panel — form card */
+.apply-form-card {
+  background: var(--white);
+  border-radius: 28px;
+  padding: 52px 48px;
+  box-shadow: 0 40px 120px rgba(0,0,0,0.35), 0 4px 0 rgba(46,204,113,0.4);
+  position: relative;
+}
+
+.form-header {
+  margin-bottom: 36px;
+}
+.form-header h3 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 28px;
+  letter-spacing: -0.5px;
+  color: var(--slate-900);
+  margin-bottom: 6px;
+}
+.form-header p {
+  font-size: 14px;
+  color: var(--slate-300);
+}
+
+.form-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--slate-300);
+  transition: color 0.3s;
+}
+.progress-step.active { color: var(--green-deep); }
+.progress-step.done { color: var(--green-vivid); }
+.progress-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--slate-100);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--slate-300);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+.progress-step.active .progress-dot {
+  border-color: var(--green-vivid);
+  background: var(--green-muted);
+  color: var(--green-deep);
+}
+.progress-step.done .progress-dot {
+  border-color: var(--green-vivid);
+  background: var(--green-vivid);
+  color: var(--slate-900);
+}
+.progress-line {
+  flex: 1;
+  height: 2px;
+  background: var(--slate-100);
+  border-radius: 1px;
+  position: relative;
+  overflow: hidden;
+}
+.progress-line-fill {
+  position: absolute; top: 0; left: 0; height: 100%;
+  background: var(--green-vivid);
+  border-radius: 1px;
+  transition: width 0.5s ease;
+}
+
+/* Form steps */
+.form-step { display: none; }
+.form-step.active { display: block; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.form-row.full { grid-template-columns: 1fr; }
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.form-field label {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate-500);
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--slate-900);
+  background: var(--offwhite);
+  border: 1.5px solid var(--slate-100);
+  border-radius: 12px;
+  padding: 14px 16px;
+  outline: none;
+  transition: all 0.25s ease;
+  -webkit-appearance: none;
+  cursor: auto;
+}
+.form-field select { cursor: pointer; }
+.form-field input::placeholder,
+.form-field textarea::placeholder { color: var(--slate-300); font-weight: 400; }
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--green-vivid);
+  background: var(--green-muted);
+  box-shadow: 0 0 0 4px rgba(46,204,113,0.12);
+}
+.form-field input.error,
+.form-field select.error {
+  border-color: #E53E3E;
+  background: #FFF5F5;
+}
+.field-error {
+  font-size: 12px;
+  color: #E53E3E;
+  font-weight: 600;
+  display: none;
+}
+.form-field.has-error .field-error { display: block; }
+.form-field textarea { resize: vertical; min-height: 90px; }
+
+/* Platform checkboxes */
+.platform-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 2px;
+}
+.platform-check {
+  position: relative;
+}
+.platform-check input[type="checkbox"] {
+  position: absolute; opacity: 0; width: 0; height: 0;
+}
+.platform-check label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--offwhite);
+  border: 1.5px solid var(--slate-100);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--slate-700);
+  letter-spacing: 0;
+  text-transform: none;
+  user-select: none;
+}
+.platform-check label:hover {
+  border-color: rgba(46,204,113,0.4);
+  background: var(--green-muted);
+}
+.platform-check input:checked + label {
+  border-color: var(--green-vivid);
+  background: var(--green-muted);
+  color: var(--green-deep);
+}
+.platform-check-icon {
+  width: 20px; height: 20px;
+  border: 2px solid var(--slate-100);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  font-size: 11px;
+}
+.platform-check input:checked + label .platform-check-icon {
+  background: var(--green-vivid);
+  border-color: var(--green-vivid);
+  color: var(--slate-900);
+}
+.platform-emoji { font-size: 16px; }
+
+/* Niche tags */
+.niche-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.niche-chip {
+  position: relative;
+}
+.niche-chip input[type="checkbox"] {
+  position: absolute; opacity: 0; width: 0; height: 0;
+}
+.niche-chip label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--offwhite);
+  border: 1.5px solid var(--slate-100);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--slate-500);
+  text-transform: none;
+  letter-spacing: 0;
+  user-select: none;
+}
+.niche-chip label:hover {
+  border-color: rgba(46,204,113,0.4);
+  color: var(--green-deep);
+}
+.niche-chip input:checked + label {
+  border-color: var(--green-vivid);
+  background: var(--green-muted);
+  color: var(--green-deep);
+}
+
+/* Form nav */
+.form-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+  gap: 12px;
+}
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1.5px solid var(--slate-100);
+  color: var(--slate-500);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 14px 24px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-back:hover {
+  border-color: var(--slate-300);
+  color: var(--slate-900);
+}
+.btn-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--slate-900);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 15px;
+  padding: 16px 32px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  flex: 1;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.btn-next::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--green-deep), var(--green-vivid));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-next:hover::before { opacity: 1; }
+.btn-next span, .btn-next svg { position: relative; z-index: 1; }
+.btn-next:hover { transform: translateY(-1px); box-shadow: 0 12px 40px rgba(15,26,20,0.3); }
+.btn-next:active { transform: translateY(0); }
+
+/* Submit state */
+.btn-submit {
+  background: var(--green-vivid) !important;
+  color: var(--slate-900) !important;
+}
+.btn-submit::before { background: linear-gradient(135deg, var(--green-neon), var(--green-vivid)) !important; }
+
+/* Success state */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+.form-success.visible { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.success-icon {
+  width: 80px; height: 80px;
+  background: var(--green-muted);
+  border: 2px solid var(--green-vivid);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  animation: successPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes successPop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.form-success h3 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 28px;
+  color: var(--slate-900);
+  letter-spacing: -0.5px;
+}
+.form-success p { font-size: 15px; color: var(--slate-500); line-height: 1.6; max-width: 300px; }
+.form-success .review-note {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--green-muted);
+  border: 1px solid rgba(46,204,113,0.25);
+  border-radius: 100px;
+  padding: 10px 20px;
+  font-size: 13px; font-weight: 700;
+  color: var(--green-deep);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  nav { padding: 16px 28px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 100px 28px 64px; gap: 48px; }
+  .hero-visual { order: -1; }
+  .visual-grid { grid-template-columns: 1fr 1fr; }
+  .steps-track { grid-template-columns: 1fr; }
+  .values-bento { grid-template-columns: 1fr 1fr; }
+  .value-cell.dark { grid-row: auto; }
+  .calc-sliders { grid-template-columns: 1fr; gap: 32px; }
+  .calc-result { grid-template-columns: 1fr; }
+  .result-cta { align-items: flex-start; }
+  .result-disclaimer { text-align: left; max-width: none; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  section, .how-section, .values-section, .calc-section, .social-section, .final-cta, .apply-section {
+    padding: 80px 28px;
+  }
+  .calc-body { padding: 36px 36px 0; }
+  .calc-result { margin: 0 -36px; padding: 40px 36px; }
+  .values-header { flex-direction: column; align-items: flex-start; }
+  .values-header .section-subtitle { text-align: left; }
+  .apply-inner { grid-template-columns: 1fr; gap: 48px; }
+  .apply-left .section-subtitle { margin-bottom: 32px; }
+  .apply-form-card { padding: 36px 28px; }
+  .form-row { grid-template-columns: 1fr; }
+  .platform-grid { grid-template-columns: 1fr 1fr; }
+  footer { flex-direction: column; gap: 16px; text-align: center; padding: 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 3L4 7v5c0 4.4 3.4 8.5 8 9.5 4.6-1 8-5.1 8-9.5V7l-8-4z" fill="#2ECC71"/>
+        <path d="M9 12l2 2 4-4" stroke="#0F1A14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    Unlimitr
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#calculator">Calculator</a></li>
+    <li><a href="#creators">Creators</a></li>
+    <li><a href="#join" class="nav-cta">Join Network</a></li>
+  </ul>
+  <a href="#join" class="nav-cta" style="display:none; font-family:var(--font-body); text-decoration:none;" id="mobile-cta">Join →</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg-orb orb-1"></div>
+  <div class="hero-bg-orb orb-2"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-badge">New</span>
+      <span class="eyebrow-text">Creator Network now open</span>
+    </div>
+
+    <div class="hero-headline">
+      <h1>Create once.<br>Earn <span class="highlight">infinitely.</span></h1>
+    </div>
+
+    <p class="hero-sub">
+      Join the Unlimitr Creator Network — we script your content, handle every edit, run your ads, and pay you a 5% commission on every sale. Zero effort. Pure income.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#join" class="btn-primary">
+        <span>Join the Creator Network</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#calculator" class="btn-ghost">
+        <div class="play-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        See your earnings
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-value"><em>5%</em></div>
+        <div class="stat-label">Commission per sale</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-value">₹<em>0</em></div>
+        <div class="stat-label">Your production cost</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-value"><em>3×</em></div>
+        <div class="stat-label">Avg. reach boost</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="visual-grid">
+      <div class="visual-card vcard-main">
+        <div class="vcard-main-inner">
+          <div class="vcard-creator">
+            <div class="creator-avatar">PS</div>
+            <div class="creator-info">
+              <div class="creator-name">Priya Sharma</div>
+              <div class="creator-handle">@priya.fitlife · 180K followers</div>
+            </div>
+          </div>
+          <div class="earning-badge">
+            <div class="earning-label">This month</div>
+            <div class="earning-value">₹42,800</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-card vcard-stat">
+        <div class="vcard-stat-icon">🎬</div>
+        <div class="vcard-stat-num">Zero</div>
+        <div class="vcard-stat-label">Hours of editing required from you</div>
+      </div>
+
+      <div class="visual-card vcard-food">
+        <div class="food-emoji">🥗</div>
+        <div class="food-label">Alkaline nutrition content, scripted for you</div>
+      </div>
+    </div>
+
+    <div class="floating-tag ftag-1">
+      <div class="tag-dot"></div>
+      Ads running now
+    </div>
+    <div class="floating-tag ftag-2">
+      📈 +340% reach
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how-section" id="how">
+  <div class="how-bg-grid"></div>
+  <div class="how-header">
+    <div class="section-eyebrow">How it works</div>
+    <h2 class="section-title">Three steps to <em>passive income</em></h2>
+    <p class="section-subtitle">We engineered a system that turns your existing audience into a revenue machine — without demanding your time.</p>
+  </div>
+
+  <div class="steps-track">
+    <div class="step-card animate-on-scroll">
+      <div class="step-number">01</div>
+      <div class="step-icon-wrap">✍️</div>
+      <h3>We Script Everything</h3>
+      <p>Our content team writes conversion-optimized scripts tailored to your niche — fitness transformation, nutrition coaching, metabolic health, and wellness. Every word tested to drive action.</p>
+    </div>
+    <div class="step-card animate-on-scroll delay-1">
+      <div class="step-number">02</div>
+      <div class="step-icon-wrap">🎥</div>
+      <h3>Pro Production, Handled</h3>
+      <p>You film short, simple clips. We handle colour grading, editing, captions, music, motion graphics — the full production stack. Your content looks ₹10L-budget. You spent 20 minutes.</p>
+    </div>
+    <div class="step-card animate-on-scroll delay-2">
+      <div class="step-number">03</div>
+      <div class="step-icon-wrap">💸</div>
+      <h3>We Run Ads, You Bank</h3>
+      <p>We amplify your content as paid ads across Meta, Instagram, and YouTube — fully funded by us. Every sale tracked transparently. You earn 5% commission, every month, on autopilot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── VALUE PROPS ── -->
+<section class="values-section" id="benefits">
+  <div class="values-header">
+    <div>
+      <div class="section-eyebrow">Why creators choose us</div>
+      <h2 class="section-title">Everything stacked<br><em>in your favor.</em></h2>
+    </div>
+    <p class="section-subtitle">Most brand deals pay once. Unlimitr pays every single month — without you lifting a finger after day one.</p>
+  </div>
+
+  <div class="values-bento">
+    <!-- Large dark card -->
+    <div class="value-cell dark animate-on-scroll">
+      <span class="cell-icon">💸</span>
+      <h3>Real Passive Income</h3>
+      <p>A 5% commission on every order your content generates. Tracked in real-time. Paid monthly. No chasing brands. No renegotiating. Just consistent income that compounds.</p>
+
+      <div class="commission-display">
+        <div class="commission-pct">5%</div>
+        <div class="commission-label">every<br>sale</div>
+      </div>
+
+      <div class="mini-tags">
+        <div class="mini-tag dark-tag">Real-time dashboard</div>
+        <div class="mini-tag dark-tag">Monthly payouts</div>
+        <div class="mini-tag dark-tag">No caps</div>
+      </div>
+      <div class="cell-decoration">₹</div>
+    </div>
+
+    <!-- Top right cards -->
+    <div class="value-cell animate-on-scroll delay-1">
+      <span class="cell-icon">⚡</span>
+      <h3>Zero Effort Production</h3>
+      <p>Scripts delivered to you. Filming takes 20 minutes. We handle everything else. Your name on premium content — without the premium workload.</p>
+      <div class="mini-tags">
+        <div class="mini-tag">Scripts included</div>
+        <div class="mini-tag">Full editing</div>
+      </div>
+      <div class="cell-decoration">✦</div>
+    </div>
+
+    <div class="value-cell accent animate-on-scroll delay-2">
+      <span class="cell-icon">📡</span>
+      <h3>Amplified Reach — At No Cost</h3>
+      <p>We invest real ad spend to put your content in front of millions. Your audience grows. Your brand explodes. Our budget, not yours.</p>
+      <div class="mini-tags">
+        <div class="mini-tag" style="background:rgba(15,26,20,0.08); border-color:rgba(15,26,20,0.15); color:var(--slate-700);">Paid ads, funded by us</div>
+        <div class="mini-tag" style="background:rgba(15,26,20,0.08); border-color:rgba(15,26,20,0.15); color:var(--slate-700);">3× avg. reach boost</div>
+      </div>
+      <div class="cell-decoration" style="color:rgba(15,26,20,0.06);">∞</div>
+    </div>
+
+    <!-- Bottom right cards -->
+    <div class="value-cell animate-on-scroll delay-1">
+      <span class="cell-icon">🤝</span>
+      <h3>A True Partnership</h3>
+      <p>You're not a one-off deal. You're a long-term partner. Access your dedicated dashboard, creator support team, and performance analytics any time.</p>
+      <div class="cell-decoration">→</div>
+    </div>
+
+    <div class="value-cell animate-on-scroll delay-2">
+      <span class="cell-icon">🌿</span>
+      <h3>Content You're Proud Of</h3>
+      <p>Everything we create aligns with the alkaline, clean-living values your audience follows you for. Authentic. Premium. On-brand.</p>
+      <div class="cell-decoration">✿</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EARNINGS CALCULATOR ── -->
+<section class="calc-section" id="calculator">
+  <div class="calc-header animate-on-scroll">
+    <div class="section-eyebrow" style="justify-content:center;">Earnings Calculator</div>
+    <h2 class="section-title" style="margin:0 auto 16px;">What could you <em>actually earn?</em></h2>
+    <p class="section-subtitle">Drag the sliders to estimate your monthly passive income. Based on a ₹2,500 average order value and your 5% commission.</p>
+  </div>
+
+  <div class="calculator-widget animate-on-scroll delay-1">
+    <div class="calc-body">
+      <div class="calc-sliders">
+        <div class="slider-group">
+          <div class="slider-label">Estimated Monthly Views</div>
+          <div class="slider-value-display">
+            <div class="slider-num" id="views-display">100K</div>
+            <div class="slider-unit">views</div>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="views-slider" min="10000" max="5000000" step="10000" value="100000">
+            <div class="range-endpoints">
+              <span>10K</span>
+              <span>1M</span>
+              <span>5M</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">Estimated Conversion Rate</div>
+          <div class="slider-value-display">
+            <div class="slider-num" id="conv-display">2.0</div>
+            <div class="slider-unit">%</div>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="conv-slider" min="0.5" max="10" step="0.1" value="2">
+            <div class="range-endpoints">
+              <span>0.5%</span>
+              <span>5%</span>
+              <span>10%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-assumptions">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Assumptions: ₹2,500 avg. order value · 5% commission rate · Estimates only — actual results vary
+      </div>
+    </div>
+
+    <div class="calc-result">
+      <div class="result-left">
+        <div class="result-eyebrow">Your estimated monthly commission</div>
+        <div class="result-amount-wrap">
+          <div class="result-currency">₹</div>
+          <div class="result-amount" id="result-amount">12,500</div>
+        </div>
+        <div class="result-period">per month, on autopilot</div>
+        <div class="result-breakdown">
+          <div class="breakdown-item">
+            <div class="breakdown-val" id="bd-sales">200</div>
+            <div class="breakdown-label">Est. sales</div>
+          </div>
+          <div class="breakdown-item">
+            <div class="breakdown-val" id="bd-revenue">₹5L</div>
+            <div class="breakdown-label">Revenue generated</div>
+          </div>
+          <div class="breakdown-item">
+            <div class="breakdown-val">5%</div>
+            <div class="breakdown-label">Your cut</div>
+          </div>
+        </div>
+      </div>
+      <div class="result-cta">
+        <a href="#join" class="btn-result-cta">
+          Claim this income
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <div class="result-disclaimer">Estimates based on inputs above. Results vary by niche and audience quality.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOCIAL PROOF ── -->
+<section class="social-section" id="creators">
+  <div class="social-header">
+    <div>
+      <div class="section-eyebrow">Creator stories</div>
+      <h2 class="section-title">Real creators.<br><em>Real commissions.</em></h2>
+    </div>
+    <p class="section-subtitle" style="max-width:320px; text-align:right;">Fitness and nutrition creators across India are already building income streams on Unlimitr.</p>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card animate-on-scroll">
+      <div class="card-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="card-quote">"I was skeptical — passive income is usually a lie. But within my first month, Unlimitr had content running as ads and commissions landing in my account. I did 20 minutes of filming. That's it."</p>
+      <div class="card-author">
+        <div class="author-avatar">PS</div>
+        <div>
+          <div class="author-name">Priya Sharma</div>
+          <div class="author-meta">@priya.fitlife · 180K followers</div>
+          <div class="author-earning">Earning ₹38,200/mo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card animate-on-scroll delay-1">
+      <div class="card-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="card-quote">"The scripts are incredible — better than what I'd write myself, honestly. And the editing? My audience thinks I hired a production studio. Unlimitr is the smartest thing I've done for my brand."</p>
+      <div class="card-author">
+        <div class="author-avatar">RK</div>
+        <div>
+          <div class="author-name">Rahul Kapoor</div>
+          <div class="author-meta">@nutriwithrahul · 95K followers</div>
+          <div class="author-earning">Earning ₹21,500/mo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card animate-on-scroll delay-2">
+      <div class="card-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="card-quote">"My reach tripled in two months. Unlimitr runs ads I'd never be able to afford. My follower count, my credibility, my income — all of it went up. And I spend less time on content than before."</p>
+      <div class="card-author">
+        <div class="author-avatar">AN</div>
+        <div>
+          <div class="author-name">Aisha Nair</div>
+          <div class="author-meta">@aisha.wellness · 320K followers</div>
+          <div class="author-earning">Earning ₹67,400/mo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── APPLICATION FORM ── -->
+<section class="apply-section" id="join">
+  <div class="apply-bg">
+    <div class="apply-grid-bg"></div>
+    <div class="apply-orb-1"></div>
+    <div class="apply-orb-2"></div>
+  </div>
+
+  <div class="apply-inner">
+    <!-- Left: context -->
+    <div class="apply-left animate-on-scroll">
+      <div class="section-eyebrow">Limited spots · Rolling applications</div>
+      <h2 class="section-title">Apply to the<br><em>Creator Network</em></h2>
+      <p class="section-subtitle">Takes 2 minutes. We review every application personally and get back within 48 hours.</p>
+
+      <div class="apply-perks">
+        <div class="apply-perk">
+          <div class="perk-icon-wrap">✍️</div>
+          <div class="perk-text">
+            <h4>Scripts delivered to you</h4>
+            <p>Our team writes everything — you just show up and film.</p>
+          </div>
+        </div>
+        <div class="apply-perk">
+          <div class="perk-icon-wrap">🎬</div>
+          <div class="perk-text">
+            <h4>Full production included</h4>
+            <p>Editing, captions, music — professional finish every time.</p>
+          </div>
+        </div>
+        <div class="apply-perk">
+          <div class="perk-icon-wrap">📡</div>
+          <div class="perk-text">
+            <h4>Paid ads, fully funded by us</h4>
+            <p>We run your content as ads across Meta and YouTube. Free reach.</p>
+          </div>
+        </div>
+        <div class="apply-perk">
+          <div class="perk-icon-wrap">💸</div>
+          <div class="perk-text">
+            <h4>5% commission, every sale</h4>
+            <p>Tracked transparently. Paid monthly. No caps, ever.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: form card -->
+    <div class="apply-form-card animate-on-scroll delay-1">
+
+      <!-- Progress indicator -->
+      <div class="form-progress" id="formProgress">
+        <div class="progress-step active" id="step-ind-1">
+          <div class="progress-dot">1</div>
+          <span>You</span>
+        </div>
+        <div class="progress-line"><div class="progress-line-fill" id="pline1" style="width:0%"></div></div>
+        <div class="progress-step" id="step-ind-2">
+          <div class="progress-dot">2</div>
+          <span>Channels</span>
+        </div>
+        <div class="progress-line"><div class="progress-line-fill" id="pline2" style="width:0%"></div></div>
+        <div class="progress-step" id="step-ind-3">
+          <div class="progress-dot">3</div>
+          <span>Confirm</span>
+        </div>
+      </div>
+
+      <!-- STEP 1: Personal info -->
+      <div class="form-step active" id="step1">
+        <div class="form-header">
+          <h3>About you</h3>
+          <p>Tell us who you are — we review every application personally.</p>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field" id="field-firstName">
+            <label>First Name *</label>
+            <input type="text" id="firstName" placeholder="Priya" autocomplete="given-name">
+            <span class="field-error">Please enter your first name</span>
+          </div>
+          <div class="form-field" id="field-lastName">
+            <label>Last Name *</label>
+            <input type="text" id="lastName" placeholder="Sharma" autocomplete="family-name">
+            <span class="field-error">Please enter your last name</span>
+          </div>
+        </div>
+
+        <div class="form-field" id="field-email">
+          <label>Email Address *</label>
+          <input type="email" id="email" placeholder="priya@email.com" autocomplete="email">
+          <span class="field-error">Please enter a valid email</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field" id="field-phone">
+            <label>Phone Number *</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210" autocomplete="tel">
+            <span class="field-error">Please enter your phone number</span>
+          </div>
+          <div class="form-field" id="field-city">
+            <label>City</label>
+            <input type="text" id="city" placeholder="Mumbai" autocomplete="address-level2">
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-next" onclick="goToStep(2)" id="btn-next-1">
+            <span>Continue</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Creator info -->
+      <div class="form-step" id="step2">
+        <div class="form-header">
+          <h3>Your creator profile</h3>
+          <p>Help us understand your audience and content style.</p>
+        </div>
+
+        <div class="form-field" id="field-handle">
+          <label>Primary Social Handle *</label>
+          <input type="text" id="handle" placeholder="@priya.fitlife">
+          <span class="field-error">Please enter your main handle</span>
+        </div>
+
+        <div class="form-field" id="field-platforms">
+          <label>Platforms you're active on *</label>
+          <div class="platform-grid">
+            <div class="platform-check">
+              <input type="checkbox" id="plat-instagram" name="platform" value="Instagram">
+              <label for="plat-instagram">
+                <span class="platform-emoji">📸</span>
+                <span>Instagram</span>
+                <div class="platform-check-icon">✓</div>
+              </label>
+            </div>
+            <div class="platform-check">
+              <input type="checkbox" id="plat-youtube" name="platform" value="YouTube">
+              <label for="plat-youtube">
+                <span class="platform-emoji">▶️</span>
+                <span>YouTube</span>
+                <div class="platform-check-icon">✓</div>
+              </label>
+            </div>
+            <div class="platform-check">
+              <input type="checkbox" id="plat-tiktok" name="platform" value="TikTok">
+              <label for="plat-tiktok">
+                <span class="platform-emoji">🎵</span>
+                <span>TikTok</span>
+                <div class="platform-check-icon">✓</div>
+              </label>
+            </div>
+            <div class="platform-check">
+              <input type="checkbox" id="plat-twitter" name="platform" value="X / Twitter">
+              <label for="plat-twitter">
+                <span class="platform-emoji">𝕏</span>
+                <span>X / Twitter</span>
+                <div class="platform-check-icon">✓</div>
+              </label>
+            </div>
+          </div>
+          <span class="field-error" id="platform-error" style="display:none; margin-top:8px;">Please select at least one platform</span>
+        </div>
+
+        <div class="form-field" id="field-followers">
+          <label>Total Followers / Subscribers *</label>
+          <select id="followers">
+            <option value="" disabled selected>Select your reach</option>
+            <option value="1k-10k">1K – 10K</option>
+            <option value="10k-50k">10K – 50K</option>
+            <option value="50k-100k">50K – 100K</option>
+            <option value="100k-500k">100K – 500K</option>
+            <option value="500k-1m">500K – 1M</option>
+            <option value="1m+">1M+</option>
+          </select>
+          <span class="field-error">Please select your follower range</span>
+        </div>
+
+        <div class="form-field">
+          <label>Content Niche(s)</label>
+          <div class="niche-grid">
+            <div class="niche-chip"><input type="checkbox" id="niche-fitness" value="Fitness"><label for="niche-fitness">💪 Fitness</label></div>
+            <div class="niche-chip"><input type="checkbox" id="niche-nutrition" value="Nutrition"><label for="niche-nutrition">🥗 Nutrition</label></div>
+            <div class="niche-chip"><input type="checkbox" id="niche-weight" value="Weight Loss"><label for="niche-weight">⚖️ Weight Loss</label></div>
+            <div class="niche-chip"><input type="checkbox" id="niche-yoga" value="Yoga"><label for="niche-yoga">🧘 Yoga</label></div>
+            <div class="niche-chip"><input type="checkbox" id="niche-wellness" value="Wellness"><label for="niche-wellness">🌿 Wellness</label></div>
+            <div class="niche-chip"><input type="checkbox" id="niche-recipes" value="Recipes"><label for="niche-recipes">🍳 Recipes</label></div>
+            <div class="niche-chip"><input type="checkbox" id="niche-mental" value="Mental Health"><label for="niche-mental">🧠 Mental Health</label></div>
+            <div class="niche-chip"><input type="checkbox" id="niche-other" value="Other"><label for="niche-other">✦ Other</label></div>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-back" onclick="goToStep(1)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back
+          </button>
+          <button class="btn-next" onclick="goToStep(3)">
+            <span>Continue</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Final details -->
+      <div class="form-step" id="step3">
+        <div class="form-header">
+          <h3>Almost done!</h3>
+          <p>Last few details and we'll review your application.</p>
+        </div>
+
+        <div class="form-field" id="field-motivation">
+          <label>Why do you want to join? *</label>
+          <textarea id="motivation" placeholder="Tell us about your goals and why Unlimitr is the right fit for your creator journey..."></textarea>
+          <span class="field-error">Please tell us a little about yourself</span>
+        </div>
+
+        <div class="form-field" id="field-hearAbout">
+          <label>How did you hear about us?</label>
+          <select id="hearAbout">
+            <option value="" disabled selected>Select an option</option>
+            <option value="instagram">Instagram</option>
+            <option value="youtube">YouTube</option>
+            <option value="friend">Friend / Creator referral</option>
+            <option value="google">Google Search</option>
+            <option value="event">Event / Webinar</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label style="flex-direction:row; align-items:flex-start; gap:12px; text-transform:none; font-size:13px; font-weight:500; color:var(--slate-500); cursor:pointer; line-height:1.5;">
+            <input type="checkbox" id="agreeTerms" style="margin-top:2px; width:auto; height:auto; border-radius:4px; padding:0; background:var(--offwhite); flex-shrink:0; cursor:pointer; accent-color:var(--green-vivid);">
+            I agree to the <a href="#" style="color:var(--green-deep); font-weight:700;">Terms & Conditions</a> and <a href="#" style="color:var(--green-deep); font-weight:700;">Privacy Policy</a>. I understand this is an application and not a guaranteed acceptance.
+          </label>
+          <span class="field-error" id="terms-error" style="display:none;">Please agree to the terms to continue</span>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-back" onclick="goToStep(2)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back
+          </button>
+          <button class="btn-next btn-submit" onclick="submitForm()" id="btn-submit">
+            <span>Submit Application</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Success state -->
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon">🎉</div>
+        <h3>Application submitted!</h3>
+        <p>We've received your application and will review it personally within 48 hours.</p>
+        <div class="review-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Review time: 24–48 hours
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">unlimitr.</div>
+  <div class="footer-copy">© 2025 Unlimitr Health Technologies Pvt. Ltd. All rights reserved.</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── Custom cursor ──
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, input').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '6px';
+    cursor.style.height = '6px';
+    cursorRing.style.width = '56px';
+    cursorRing.style.height = '56px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px';
+    cursor.style.height = '12px';
+    cursorRing.style.width = '40px';
+    cursorRing.style.height = '40px';
+  });
+});
+
+// ── Mobile nav CTA ──
+const mobileCTA = document.getElementById('mobile-cta');
+if (window.innerWidth <= 1024) mobileCTA.style.display = 'block';
+
+// ── Scroll animations ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+// ── Range slider dynamic fill ──
+function updateSliderFill(slider) {
+  const min = parseFloat(slider.min);
+  const max = parseFloat(slider.max);
+  const val = parseFloat(slider.value);
+  const pct = ((val - min) / (max - min)) * 100;
+  slider.style.background = `linear-gradient(to right, var(--green-vivid) 0%, var(--green-vivid) ${pct}%, var(--slate-100) ${pct}%, var(--slate-100) 100%)`;
+}
+
+// ── Calculator ──
+const viewsSlider = document.getElementById('views-slider');
+const convSlider = document.getElementById('conv-slider');
+const viewsDisplay = document.getElementById('views-display');
+const convDisplay = document.getElementById('conv-display');
+const resultAmount = document.getElementById('result-amount');
+const bdSales = document.getElementById('bd-sales');
+const bdRevenue = document.getElementById('bd-revenue');
+
+const AVG_ORDER = 2500;
+const COMMISSION_RATE = 0.05;
+
+function formatViews(v) {
+  if (v >= 1000000) return (v / 1000000).toFixed(1) + 'M';
+  return Math.round(v / 1000) + 'K';
+}
+
+function formatAmount(n) {
+  if (n >= 10000000) return (n / 10000000).toFixed(1) + 'Cr';
+  if (n >= 100000) return (n / 100000).toFixed(1) + 'L';
+  if (n >= 1000) {
+    const thousands = Math.floor(n / 1000);
+    const remainder = Math.round((n % 1000) / 100);
+    return remainder > 0 ? `${thousands},${remainder}00` : `${thousands},000`;
+  }
+  return Math.round(n).toString();
+}
+
+function formatRevenue(n) {
+  if (n >= 10000000) return '₹' + (n / 10000000).toFixed(1) + 'Cr';
+  if (n >= 100000) return '₹' + (n / 100000).toFixed(1) + 'L';
+  if (n >= 1000) return '₹' + Math.round(n / 1000) + 'K';
+  return '₹' + Math.round(n);
+}
+
+function animateValue(element, newText) {
+  element.style.transform = 'translateY(-8px) scale(1.04)';
+  element.style.opacity = '0.7';
+  setTimeout(() => {
+    element.textContent = newText;
+    element.style.transform = 'translateY(0) scale(1)';
+    element.style.opacity = '1';
+  }, 150);
+}
+
+function calculate() {
+  const views = parseInt(viewsSlider.value);
+  const convRate = parseFloat(convSlider.value);
+  const sales = Math.round(views * (convRate / 100));
+  const revenue = sales * AVG_ORDER;
+  const commission = revenue * COMMISSION_RATE;
+
+  viewsDisplay.textContent = formatViews(views);
+  convDisplay.textContent = convRate.toFixed(1);
+  animateValue(resultAmount, formatAmount(commission));
+  bdSales.textContent = sales.toLocaleString('en-IN');
+  bdRevenue.textContent = formatRevenue(revenue);
+
+  updateSliderFill(viewsSlider);
+  updateSliderFill(convSlider);
+}
+
+viewsSlider.addEventListener('input', calculate);
+convSlider.addEventListener('input', calculate);
+
+// Initial state
+updateSliderFill(viewsSlider);
+updateSliderFill(convSlider);
+calculate();
+
+// ── Multi-step form ──
+let currentStep = 1;
+
+function goToStep(step) {
+  if (step > currentStep && !validateStep(currentStep)) return;
+
+  const prev = document.getElementById('step' + currentStep);
+  const next = document.getElementById('step' + step);
+  const dir = step > currentStep ? 1 : -1;
+
+  prev.style.cssText = 'opacity:0;transform:translateX(' + (-dir*30) + 'px);transition:opacity 0.25s ease,transform 0.25s ease;';
+  setTimeout(() => {
+    prev.classList.remove('active');
+    prev.style.cssText = '';
+    next.classList.add('active');
+    next.style.cssText = 'opacity:0;transform:translateX(' + (dir*30) + 'px);transition:none;';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      next.style.cssText = 'opacity:1;transform:translateX(0);transition:opacity 0.3s ease,transform 0.3s ease;';
+    }));
+    currentStep = step;
+    updateProgress();
+  }, 250);
+}
+
+function updateProgress() {
+  for (let i = 1; i <= 3; i++) {
+    const ind = document.getElementById('step-ind-' + i);
+    ind.classList.remove('active','done');
+    if (i < currentStep) ind.classList.add('done');
+    else if (i === currentStep) ind.classList.add('active');
+    const dot = ind.querySelector('.progress-dot');
+    dot.textContent = i < currentStep ? '✓' : i;
+  }
+  document.getElementById('pline1').style.width = currentStep > 1 ? '100%' : '0%';
+  document.getElementById('pline2').style.width = currentStep > 2 ? '100%' : '0%';
+}
+
+function validateStep(step) {
+  let valid = true;
+
+  function setErr(id, show) {
+    const field = document.getElementById('field-' + id);
+    if (!field) return;
+    const el = field.querySelector('input,select,textarea');
+    if (show) { field.classList.add('has-error'); if(el) el.classList.add('error'); valid = false; }
+    else { field.classList.remove('has-error'); if(el) el.classList.remove('error'); }
+  }
+
+  if (step === 1) {
+    setErr('firstName', !document.getElementById('firstName').value.trim());
+    setErr('lastName', !document.getElementById('lastName').value.trim());
+    const em = document.getElementById('email').value.trim();
+    setErr('email', !em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em));
+    setErr('phone', !document.getElementById('phone').value.trim());
+  }
+  if (step === 2) {
+    setErr('handle', !document.getElementById('handle').value.trim());
+    setErr('followers', !document.getElementById('followers').value);
+    const checked = document.querySelectorAll('input[name="platform"]:checked');
+    const pe = document.getElementById('platform-error');
+    if (checked.length === 0) { pe.style.display = 'block'; valid = false; } else { pe.style.display = 'none'; }
+  }
+  if (step === 3) {
+    setErr('motivation', document.getElementById('motivation').value.trim().length < 10);
+    const te = document.getElementById('terms-error');
+    if (!document.getElementById('agreeTerms').checked) { te.style.display = 'block'; valid = false; } else { te.style.display = 'none'; }
+  }
+  return valid;
+}
+
+document.addEventListener('input', function(e) {
+  const field = e.target.closest('.form-field');
+  if (field) { field.classList.remove('has-error'); e.target.classList.remove('error'); }
+});
+
+function submitForm() {
+  if (!validateStep(3)) return;
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+  btn.querySelector('span').textContent = 'Submitting…';
+  btn.style.opacity = '0.7';
+  setTimeout(() => {
+    document.getElementById('formProgress').style.display = 'none';
+    document.getElementById('step3').classList.remove('active');
+    document.getElementById('formSuccess').classList.add('visible');
+  }, 1400);
+}
+</script>
+</body>
+</html>

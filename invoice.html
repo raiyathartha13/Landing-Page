@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unlimitr Invoice Generator</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-muted: #64748b;
+      --ink-subtle: #94a3b8;
+      --border: #e2e8f0;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --accent: #0f172a;
+      --accent-hover: #1e293b;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+      min-height: 100vh;
+      background: var(--surface-2);
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .site-header .logo {
+      height: 40px;
+      display: block;
+    }
+    .site-header .company {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      text-align: right;
+    }
+    .site-header .company strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-bottom: 0;
+    }
+    .card-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 20px 0;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+    .field:last-child { margin-bottom: 0; }
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .field-input {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field-input::placeholder { color: var(--ink-subtle); }
+    .field-input:focus {
+      outline: none;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .total-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .total-bar .amount {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .total-bar .amount-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .total-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--success);
+      background: var(--success-bg);
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+    .btn-primary {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .invoice-preview {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .invoice-preview .inv-header {
+      background: var(--surface-2);
+      padding: 16px 24px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      border-bottom: 1px solid var(--border);
+    }
+    .invoice-preview .inv-header .inv-company {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .invoice-preview .inv-meta {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .invoice-preview .inv-meta .inv-paid { color: var(--success); font-weight: 500; }
+    .invoice-preview .inv-billed {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .invoice-preview .inv-billed .inv-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .invoice-preview .inv-table-wrap {
+      padding: 0 24px;
+      overflow-x: auto;
+    }
+    .invoice-preview .inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .invoice-preview .inv-table th {
+      text-align: left;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .invoice-preview .inv-table td {
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .invoice-preview .inv-table tr:last-child td { border-bottom: none; }
+    .invoice-preview .inv-totals {
+      padding: 16px 24px;
+      text-align: right;
+      font-size: 12px;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .invoice-preview .inv-totals .inv-grand {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .invoice-preview .inv-footer {
+      padding: 12px 24px;
+      font-size: 11px;
+      color: var(--ink-subtle);
+      border-top: 1px solid var(--border);
+    }
+
+    .input-group { display: flex; }
+    .input-group .field-input { border-radius: 0 6px 6px 0; }
+    .input-group .field-input:first-child { border-radius: 6px 0 0 6px; border-right: 0; }
+    .input-group-addon {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+    }
+    .input-group-addon:first-child { border-radius: 6px 0 0 6px; border-right: 0; }
+    .input-group-addon:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+    .input-group:focus-within .input-group-addon { border-color: var(--ink); }
+
+    .main { padding: 40px 0 48px; }
+    .text-muted { color: var(--ink-muted); }
+    @media (max-width: 991.98px) {
+      .site-header .company { text-align: center; margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-4 text-md-start text-center mb-3 mb-md-0">
+          <img src="https://healthclickaway.com/new_cms/uploads/media_files/1767703992_695d05b8088f2.png" alt="Unlimitr" class="logo">
+        </div>
+        <div class="col-md-8 text-md-end text-center company">
+          <strong>Health Click Away Private Limited</strong><br>
+          Unit 1054–55, 10th Floor, Tower B2<br>
+          Spaze iTech Park, Sohna Road, Gurugram – 122018<br>
+          GST: 06AADCH4746B1ZW · CIN: U72100DL2013PTC261615<br>
+          +91 8040363328 · info@healthclickaway.com
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="card" id="userCard">
+          <h2 class="card-title">User Details</h2>
+          <div class="field">
+            <label class="field-label" for="clientName">Full Name</label>
+            <input type="text" class="field-input" id="clientName" placeholder="Client name" oninput="updatePreview()">
+          </div>
+          <div class="field">
+            <label class="field-label" for="clientEmail">Email</label>
+            <input type="email" class="field-input" id="clientEmail" placeholder="email@example.com" oninput="updatePreview()">
+          </div>
+          <div class="field">
+            <label class="field-label" for="clientMobile">Mobile</label>
+            <input type="tel" class="field-input" id="clientMobile" placeholder="+91" oninput="updatePreview()">
+          </div>
+          <div class="field">
+            <label class="field-label" for="clientAddress">Address</label>
+            <input type="text" class="field-input" id="clientAddress" placeholder="Street address" oninput="updatePreview()">
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="field">
+                <label class="field-label" for="clientCity">City</label>
+                <input type="text" class="field-input" id="clientCity" placeholder="City" oninput="updatePreview()">
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="field">
+                <label class="field-label" for="clientState">State</label>
+                <input type="text" class="field-input" id="clientState" placeholder="State" oninput="updatePreview()">
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="clientZip">Zipcode</label>
+            <input type="text" class="field-input" id="clientZip" placeholder="Zipcode" oninput="updatePreview()">
+          </div>
+          <div class="field">
+            <label class="field-label" for="purchaseDate">Date of Purchase</label>
+            <input type="date" class="field-input" id="purchaseDate" onchange="updatePreview()">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card" id="productCard">
+          <h2 class="card-title">Product & Billing</h2>
+          <div class="field">
+            <label class="field-label" for="productName">Product Name</label>
+            <input type="text" class="field-input" id="productName" placeholder="Product or service" oninput="updatePreview()">
+          </div>
+          <div class="field">
+            <label class="field-label" for="qty">Quantity</label>
+            <input type="number" class="field-input" id="qty" min="0" step="1" placeholder="0" oninput="calculateTotal(); updatePreview();">
+          </div>
+          <div class="field">
+            <label class="field-label" for="rate">Rate (Inclusive of GST)</label>
+            <div class="input-group">
+              <span class="input-group-addon">₹</span>
+              <input type="number" class="field-input" id="rate" min="0" step="0.01" placeholder="0.00" oninput="calculateTotal(); updatePreview();">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="discount">Discount %</label>
+            <div class="input-group">
+              <input type="number" class="field-input" id="discount" min="0" max="100" step="0.01" placeholder="0" oninput="calculateTotal(); updatePreview();">
+              <span class="input-group-addon">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="invoice-preview mt-4" id="livePreview">
+          <div class="inv-header">
+            <div class="inv-company">Health Click Away Private Limited</div>
+            <div>Unit 1054–55, 10th Floor, Tower B2 · Spaze iTech Park, Sohna Road, Gurugram – 122018 · GST: 06AADCH4746B1ZW</div>
+          </div>
+          <div class="inv-meta" id="previewMeta">
+            <span><strong>Invoice No:</strong> <span id="previewInvNo">—</span></span>
+            <span><strong>Date:</strong> <span id="previewDate">—</span></span>
+            <span class="inv-paid">Status: PAID</span>
+          </div>
+          <div class="inv-billed">
+            <div class="inv-label">Billed To</div>
+            <div id="previewBilledTo"><span class="text-muted">Client details will appear here.</span></div>
+          </div>
+          <div class="inv-table-wrap">
+            <table class="inv-table">
+              <thead>
+                <tr><th>Product</th><th>Qty</th><th>Rate</th><th>Discount %</th><th>Total</th></tr>
+              </thead>
+              <tbody id="previewTableBody">
+                <tr><td colspan="5" class="text-muted text-center">Product details will appear here.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="inv-totals">
+            <div>Taxable Value: <span id="previewTaxable">₹0.00</span></div>
+            <div id="previewGstRow">IGST (18%): <span id="previewGst">₹0.00</span></div>
+            <div class="inv-grand" id="previewGrand">₹0.00</div>
+            <small class="text-muted">Inclusive of GST (18%)</small>
+          </div>
+          <div class="inv-footer">
+            Thank you for choosing Unlimitr. · For support: info@healthclickaway.com | +91 8040363328 · Terms & Conditions Apply.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-4">
+      <div class="col-12">
+        <div class="total-bar">
+          <div>
+            <div class="amount" id="grandTotal">₹0.00</div>
+            <div class="amount-note">Inclusive of GST (18%)</div>
+          </div>
+          <div class="total-bar-actions">
+            <span class="badge">PAID</span>
+            <button type="button" class="btn-primary" id="btnDownload" onclick="generatePDF()">Download Invoice</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function initPurchaseDate() {
+      var el = document.getElementById('purchaseDate');
+      if (el && !el.value) {
+        var d = new Date();
+        el.value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+    })();
+
+    function generateInvoiceNumber() {
+      var counter = parseInt(localStorage.getItem('unlimitr_invoice_counter') || '1', 10);
+      var today = new Date();
+      var dd = String(today.getDate()).padStart(2, '0');
+      var mm = String(today.getMonth() + 1).padStart(2, '0');
+      var invoiceNo = 'U' + dd + mm + String(counter).padStart(3, '0');
+      localStorage.setItem('unlimitr_invoice_counter', String(counter + 1));
+      return invoiceNo;
+    }
+
+    function formatRupee(amount) { return '₹' + Number(amount).toFixed(2); }
+    function formatRupeePdf(amount) { return 'Rs. ' + Number(amount).toFixed(2); }
+
+    function isSameState(state) {
+      return String(state || '').trim().toLowerCase() === 'haryana';
+    }
+
+    function getTotals() {
+      var qtyEl = document.getElementById('qty');
+      var rateEl = document.getElementById('rate');
+      var discountEl = document.getElementById('discount');
+      var stateEl = document.getElementById('clientState');
+      var stateVal = (stateEl && stateEl.value) ? String(stateEl.value).trim() : '';
+      var qtyVal = parseFloat(qtyEl && qtyEl.value ? qtyEl.value : 0) || 0;
+      var rateVal = parseFloat(rateEl && rateEl.value ? rateEl.value : 0) || 0;
+      var discountPercent = parseFloat(discountEl && discountEl.value ? discountEl.value : 0) || 0;
+      var subtotal = qtyVal * rateVal;
+      var discountAmount = subtotal * (discountPercent / 100);
+      var afterDiscount = subtotal - discountAmount;
+      var taxable = afterDiscount / 1.18;
+      var gst = afterDiscount - taxable;
+      var sameState = isSameState(stateVal);
+      var cgst = sameState ? gst / 2 : 0;
+      var sgst = sameState ? gst / 2 : 0;
+      var igst = sameState ? 0 : gst;
+      return { subtotal: subtotal, discountAmount: discountAmount, afterDiscount: afterDiscount, taxable: taxable, gst: gst, cgst: cgst, sgst: sgst, igst: igst, sameState: sameState, qtyVal: qtyVal, rateVal: rateVal, discountPercent: discountPercent };
+    }
+
+    function calculateTotal() {
+      var t = getTotals();
+      var grandEl = document.getElementById('grandTotal');
+      if (grandEl) {
+        grandEl.innerText = formatRupee(t.afterDiscount);
+        if (typeof gsap !== 'undefined') {
+          gsap.fromTo(grandEl, { scale: 0.95, opacity: 0.7 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(1.7)' });
+        }
+      }
+    }
+
+    function updatePreview() {
+      var name = (document.getElementById('clientName') && document.getElementById('clientName').value) || '';
+      var email = (document.getElementById('clientEmail') && document.getElementById('clientEmail').value) || '';
+      var mobile = (document.getElementById('clientMobile') && document.getElementById('clientMobile').value) || '';
+      var address = (document.getElementById('clientAddress') && document.getElementById('clientAddress').value) || '';
+      var city = (document.getElementById('clientCity') && document.getElementById('clientCity').value) || '';
+      var state = (document.getElementById('clientState') && document.getElementById('clientState').value) || '';
+      var zip = (document.getElementById('clientZip') && document.getElementById('clientZip').value) || '';
+      var purchaseDateEl = document.getElementById('purchaseDate');
+      var dateVal = (purchaseDateEl && purchaseDateEl.value) ? purchaseDateEl.value : '—';
+      var product = (document.getElementById('productName') && document.getElementById('productName').value) || '';
+      var t = getTotals();
+
+      var invNoEl = document.getElementById('previewInvNo');
+      var dateEl = document.getElementById('previewDate');
+      if (invNoEl) invNoEl.textContent = 'Next';
+      if (dateEl) dateEl.textContent = dateVal;
+
+      var billedEl = document.getElementById('previewBilledTo');
+      if (billedEl) {
+        if (!name && !email && !mobile) {
+          billedEl.innerHTML = '<span class="text-muted">Client details will appear here.</span>';
+        } else {
+          var lines = [];
+          if (name) lines.push(escapeHtml(name));
+          if (email) lines.push(escapeHtml(email));
+          if (mobile) lines.push(escapeHtml(mobile));
+          var addrLine = [address, city, state, zip].filter(Boolean).join(', ');
+          if (addrLine) lines.push(escapeHtml(addrLine));
+          billedEl.innerHTML = lines.join('<br>') || '—';
+        }
+      }
+
+      var tbody = document.getElementById('previewTableBody');
+      if (tbody) {
+        if (!product && !t.qtyVal && !t.rateVal) {
+          tbody.innerHTML = '<tr><td colspan="5" class="text-muted text-center">Product details will appear here.</td></tr>';
+        } else {
+          tbody.innerHTML = '<tr><td>' + escapeHtml(product || '—') + '</td><td>' + t.qtyVal + '</td><td>' + formatRupee(t.rateVal) + '</td><td>' + t.discountPercent + '%</td><td>' + formatRupee(t.afterDiscount) + '</td></tr>';
+        }
+      }
+
+      var taxableEl = document.getElementById('previewTaxable');
+      var gstRowEl = document.getElementById('previewGstRow');
+      var grandEl = document.getElementById('previewGrand');
+      if (taxableEl) taxableEl.textContent = formatRupee(t.taxable);
+      if (gstRowEl) {
+        if (t.sameState) {
+          gstRowEl.innerHTML = 'CGST (9%): ' + formatRupee(t.cgst) + ' &nbsp;|&nbsp; SGST (9%): ' + formatRupee(t.sgst);
+        } else {
+          gstRowEl.innerHTML = 'IGST (18%): <span id="previewGst">' + formatRupee(t.igst) + '</span>';
+        }
+      }
+      if (grandEl) grandEl.textContent = formatRupee(t.afterDiscount);
+    }
+
+    function escapeHtml(s) {
+      var div = document.createElement('div');
+      div.textContent = s;
+      return div.innerHTML;
+    }
+
+    function generatePDF() {
+      var btn = document.getElementById('btnDownload');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Generating…';
+      }
+
+      var invoiceNo = generateInvoiceNumber();
+
+      var name = (document.getElementById('clientName') && document.getElementById('clientName').value) || '';
+      var email = (document.getElementById('clientEmail') && document.getElementById('clientEmail').value) || '';
+      var mobile = (document.getElementById('clientMobile') && document.getElementById('clientMobile').value) || '';
+      var address = (document.getElementById('clientAddress') && document.getElementById('clientAddress').value) || '';
+      var city = (document.getElementById('clientCity') && document.getElementById('clientCity').value) || '';
+      var state = (document.getElementById('clientState') && document.getElementById('clientState').value) || '';
+      var zip = (document.getElementById('clientZip') && document.getElementById('clientZip').value) || '';
+      var purchaseDateEl = document.getElementById('purchaseDate');
+      var purchaseDateVal = purchaseDateEl ? purchaseDateEl.value : new Date().toISOString().slice(0, 10);
+
+      var productNameEl = document.getElementById('productName');
+      var productVal = (productNameEl && productNameEl.value) ? productNameEl.value : '';
+      var t = getTotals();
+      var qtyVal = t.qtyVal;
+      var rateVal = t.rateVal;
+      var discountPercent = t.discountPercent;
+      var afterDiscount = t.afterDiscount;
+      var taxable = t.taxable;
+      var sameState = t.sameState;
+      var cgst = t.cgst;
+      var sgst = t.sgst;
+      var igst = t.igst;
+
+      var jsPDF = window.jspdf.jsPDF;
+      var doc = new jsPDF();
+
+      doc.setFillColor(11, 31, 58);
+      doc.rect(0, 0, 210, 40, 'F');
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(14);
+      doc.text('Health Click Away Private Limited', 20, 18);
+      doc.setFontSize(10);
+      doc.text('Unit 1054–55, 10th Floor, Tower B2', 20, 24);
+      doc.text('Spaze iTech Park, Sohna Road, Gurugram – 122018', 20, 30);
+      doc.text('GST: 06AADCH4746B1ZW | CIN: U72100DL2013PTC261615', 20, 36);
+      doc.text('Contact: +91 8040363328', 140, 24);
+      doc.text('info@healthclickaway.com', 140, 30);
+
+      doc.setTextColor(0, 0, 0);
+      doc.setFontSize(11);
+      doc.text('Invoice No: ' + invoiceNo, 20, 50);
+      doc.text('Date: ' + purchaseDateVal, 20, 56);
+      doc.setTextColor(39, 174, 96);
+      doc.text('Status: PAID', 20, 62);
+      doc.setTextColor(0, 0, 0);
+
+      doc.setFontSize(12);
+      doc.text('Billed To:', 20, 72);
+      doc.setFontSize(10);
+      var leftMargin = 20;
+      var maxTextWidth = 170;
+      var lineHeight = 5;
+      var billedY = 78;
+      function drawWrapped(text, x, y) {
+        var lines = doc.splitTextToSize(text || '—', maxTextWidth);
+        lines.forEach(function(line) {
+          doc.text(line, x, y);
+          y += lineHeight;
+        });
+        return y;
+      }
+      billedY = drawWrapped(name, leftMargin, billedY);
+      billedY = drawWrapped(email, leftMargin, billedY);
+      billedY = drawWrapped(mobile, leftMargin, billedY);
+      billedY = drawWrapped([address, city, state, zip].filter(Boolean).join(', '), leftMargin, billedY);
+      var tableStartY = billedY + 10;
+
+      doc.autoTable({
+        startY: tableStartY,
+        head: [['Product', 'Qty', 'Rate', 'Discount %', 'Total']],
+        body: [[productVal || '—', qtyVal, formatRupeePdf(rateVal), discountPercent + '%', formatRupeePdf(afterDiscount)]],
+        theme: 'grid',
+        headStyles: { fillColor: [47, 128, 237] }
+      });
+
+      var finalY = doc.lastAutoTable.finalY + 12;
+      doc.setFontSize(10);
+      doc.text('Taxable Value: ' + formatRupeePdf(taxable), 140, finalY);
+      if (sameState) {
+        doc.text('CGST (9%): ' + formatRupeePdf(cgst), 140, finalY + 6);
+        doc.text('SGST (9%): ' + formatRupeePdf(sgst), 140, finalY + 12);
+        finalY = finalY + 12;
+      } else {
+        doc.text('IGST (18%): ' + formatRupeePdf(igst), 140, finalY + 6);
+        finalY = finalY + 6;
+      }
+      doc.setFontSize(14);
+      doc.setTextColor(47, 128, 237);
+      doc.text('Grand Total: ' + formatRupeePdf(afterDiscount), 140, finalY + 9);
+      doc.setTextColor(0, 0, 0);
+
+      doc.setFontSize(9);
+      doc.text('Thank you for choosing Unlimitr.', 20, 275);
+      doc.text('For support contact: info@healthclickaway.com | +91 8040363328', 20, 281);
+      doc.text('Terms & Conditions Apply.', 20, 287);
+
+      doc.save(invoiceNo + '.pdf');
+
+      if (btn) {
+        btn.textContent = 'Download Invoice';
+        btn.disabled = false;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      calculateTotal();
+      updatePreview();
+      if (typeof gsap !== 'undefined') {
+        gsap.from('.card', { opacity: 0, y: 16, duration: 0.5, stagger: 0.1, ease: 'power2.out' });
+        gsap.from('.invoice-preview', { opacity: 0, y: 16, duration: 0.5, delay: 0.2, ease: 'power2.out' });
+        gsap.utils.toArray('.btn-primary').forEach(function(btn) {
+          btn.addEventListener('mouseenter', function() { gsap.to(btn, { scale: 1.02, duration: 0.15 }); });
+          btn.addEventListener('mouseleave', function() { gsap.to(btn, { scale: 1, duration: 0.15 }); });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
