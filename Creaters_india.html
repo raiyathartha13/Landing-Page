@@ -4,9 +4,82 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unlimitr Creator Network — Earn While You Inspire</title>
+
+<!-- UTM / session: capture and persist tracking params (same as Indian_Paid_Landing) -->
+<script>
+(function() {
+  function resolveStorage() {
+    try {
+      var s = window.localStorage;
+      s.setItem('__unlimitr_test', '1');
+      s.removeItem('__unlimitr_test');
+      return s;
+    } catch (e) {
+      return window.sessionStorage;
+    }
+  }
+  var storage = resolveStorage();
+  window.UNLIMITR_STORAGE = storage;
+  var params = new URLSearchParams(window.location.search);
+  var allowedKeys = ["gclid", "fbclid"];
+  var obj = {};
+  params.forEach(function(value, key) {
+    var k = key.toLowerCase();
+    if (k.indexOf("utm_") === 0 || allowedKeys.indexOf(k) !== -1) obj[key] = value;
+  });
+  var isFirstPage = !storage.getItem("visited");
+  if (Object.keys(obj).length > 0) storage.setItem("tracking_params", JSON.stringify(obj));
+  else if (isFirstPage) storage.removeItem("tracking_params");
+  storage.setItem("visited", "1");
+  var tracking = storage.getItem("tracking_params");
+  if (tracking) {
+    var utmObj = JSON.parse(tracking);
+    var url = new URL(window.location.href);
+    var changed = false;
+    Object.keys(utmObj).forEach(function(key) {
+      if (!url.searchParams.has(key)) { url.searchParams.set(key, utmObj[key]); changed = true; }
+    });
+    if (changed) window.history.replaceState({}, "", url.toString());
+  }
+})();
+</script>
+
+<!-- GTM, Clarity, Meta Pixel: load AFTER page load (same as Indian_Paid_Landing) -->
+<script>
+function loadThirdPartyAfterLoad() {
+  var w = window, d = document;
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  var g = d.createElement('script'); g.async = true;
+  g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PCWCPZJS';
+  d.body.appendChild(g);
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(w,d,"clarity","script","su0mrtxrtc");
+  !function(f,b,e,v,n,t,s){
+    if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];
+    t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);
+  }(w,d,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init","343772743533423");fbq("track","PageView");
+}
+function scheduleThirdParty() {
+  if (window.requestIdleCallback) {
+    requestIdleCallback(loadThirdPartyAfterLoad, { timeout: 2000 });
+  } else {
+    setTimeout(loadThirdPartyAfterLoad, 500);
+  }
+}
+if (document.readyState === "complete") scheduleThirdParty();
+else window.addEventListener("load", scheduleThirdParty);
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=343772743533423&amp;ev=PageView&amp;noscript=1" /></noscript>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cabinet+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
   --white: #FAFAF8;
@@ -21,49 +94,54 @@
   --slate-300: #8FA89F;
   --slate-100: #D4DDD9;
   --accent-lime: #C8F56A;
-  --font-display: 'Instrument Serif', Georgia, serif;
-  --font-body: 'Cabinet Grotesk', system-ui, sans-serif;
+  --font: 'Outfit', system-ui, sans-serif;
   --radius-xl: 24px;
   --radius-2xl: 36px;
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+  --space-2xl: 64px;
+  --space-3xl: 80px;
+  --space-4xl: 120px;
+  --section-padding: clamp(48px, 6vw, 80px) clamp(16px, 3vw, 40px);
+  --section-padding-lg: clamp(80px, 10vw, 120px) clamp(16px, 3vw, 40px);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
+html { scroll-behavior: smooth; font-size: 16px; font-family: var(--font); }
 
+/* Outfit everywhere - no other fonts */
+body, body *, input, button, select, textarea, .nav-logo, .section-title, .stat-value, .result-amount, .slider-num {
+  font-family: var(--font) !important;
+}
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+}
 body {
-  font-family: var(--font-body);
+  font-family: var(--font);
+  font-weight: 400;
   background: var(--white);
   color: var(--slate-900);
-  overflow-x: hidden;
-  cursor: none;
+  max-width: 100vw;
+}
+body > div,
+body > section {
+  padding-left: clamp(20px, 4vw, 48px);
+  padding-right: clamp(20px, 4vw, 48px);
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1400px;
 }
 
-/* Custom cursor */
-.cursor {
-  position: fixed;
-  width: 12px;
-  height: 12px;
-  background: var(--green-neon);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
-  mix-blend-mode: multiply;
+/* No italic anywhere - override browser default for em/i */
+em, i, cite {
+  font-style: normal !important;
 }
-.cursor-ring {
-  position: fixed;
-  width: 40px;
-  height: 40px;
-  border: 1.5px solid var(--green-deep);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-  transform: translate(-50%, -50%);
-  transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
-  opacity: 0.5;
-}
-body:hover .cursor { opacity: 1; }
 
 /* Noise overlay */
 body::before {
@@ -81,74 +159,98 @@ nav {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
-  padding: 20px 48px;
+  padding: var(--space-md) var(--space-xl);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(250, 250, 248, 0.82);
+  background: rgba(250, 250, 248, 0.88);
   backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid rgba(46, 204, 113, 0.12);
+  transition: padding 0.3s ease, box-shadow 0.3s ease;
 }
 
 .nav-logo {
-  font-family: var(--font-body);
-  font-weight: 900;
-  font-size: 22px;
+  font-family: var(--font) !important;
+  font-weight: 400;
+  font-size: 0;
   letter-spacing: -0.5px;
   color: var(--slate-900);
   text-decoration: none;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs);
+  line-height: 1;
 }
 
-.logo-mark {
-  width: 32px; height: 32px;
-  background: var(--slate-900);
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
+.nav-logo img {
+  height: 36px;
+  width: auto;
+  max-width: 140px;
+  display: block;
+  object-fit: contain;
 }
-.logo-mark svg { width: 18px; height: 18px; }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: var(--space-lg);
   list-style: none;
 }
 .nav-links a {
+  font-family: var(--font);
   font-size: 14px;
   font-weight: 500;
   color: var(--slate-500);
   text-decoration: none;
-  transition: color 0.2s;
+  transition: color 0.2s ease;
   letter-spacing: 0.01em;
 }
 .nav-links a:hover { color: var(--slate-900); }
 
-.nav-cta {
-  background: var(--slate-900);
-  color: var(--white) !important;
-  padding: 11px 24px;
-  border-radius: 100px;
+/* Unified CTA / Primary button — same look & feel */
+.nav-cta,
+.btn-primary,
+.btn-result-cta,
+.final-cta .btn-primary,
+.btn-next,
+.btn-submit {
+  font-family: var(--font) !important;
   font-weight: 700 !important;
+  border-radius: 100px !important;
+  text-decoration: none !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.2, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  letter-spacing: -0.01em !important;
+  border: none !important;
+  cursor: pointer !important;
+}
+
+.nav-cta {
+  background: var(--green-vivid) !important;
+  color: var(--slate-900) !important;
+  padding: 12px 24px !important;
   font-size: 14px !important;
-  transition: all 0.25s ease !important;
 }
 .nav-cta:hover {
-  background: var(--green-deep) !important;
-  color: var(--white) !important;
-  transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(26, 122, 68, 0.3) !important;
+  background: var(--accent-lime) !important;
+  color: var(--slate-900) !important;
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 12px 32px rgba(46, 204, 113, 0.35) !important;
 }
+
+/* Hide mobile CTA on desktop */
+.mobile-cta { display: none !important; }
 
 /* ─── HERO ─── */
 .hero {
   min-height: 100vh;
-  padding: 130px 48px 80px;
+  padding: clamp(100px, 12vw, 140px) var(--space-xl) var(--space-3xl);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  gap: clamp(40px, 5vw, 72px);
   align-items: center;
   position: relative;
   overflow: hidden;
@@ -205,32 +307,17 @@ nav {
   margin-bottom: 28px;
 }
 .hero-headline h1 {
-  font-family: var(--font-display);
-  font-size: clamp(48px, 5.5vw, 78px);
-  line-height: 1.05;
+  font-family: var(--font);
+  font-size: clamp(42px, 5.5vw, 72px);
+  font-weight: 700;
+  line-height: 1.08;
   letter-spacing: -2px;
   color: var(--slate-900);
-  font-weight: 400;
 }
 .hero-headline .highlight {
-  font-style: italic;
+  font-weight: 700;
   color: var(--green-deep);
-  position: relative;
-  display: inline-block;
 }
-.hero-headline .highlight::after {
-  content: '';
-  position: absolute;
-  bottom: 4px; left: 0; right: 0;
-  height: 3px;
-  background: var(--green-vivid);
-  border-radius: 2px;
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: underlineReveal 0.8s 0.9s ease forwards;
-}
-
-@keyframes underlineReveal { to { transform: scaleX(1); } }
 
 .hero-sub {
   font-size: 18px;
@@ -252,19 +339,10 @@ nav {
 }
 
 .btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--slate-900);
-  color: var(--white);
-  font-family: var(--font-body);
-  font-weight: 800;
-  font-size: 16px;
-  padding: 18px 36px;
-  border-radius: 100px;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  letter-spacing: -0.01em;
+  background: var(--green-vivid) !important;
+  color: var(--slate-900) !important;
+  font-size: 16px !important;
+  padding: 18px 36px !important;
   position: relative;
   overflow: hidden;
 }
@@ -272,7 +350,7 @@ nav {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, var(--green-deep), var(--green-vivid));
+  background: linear-gradient(135deg, var(--accent-lime), var(--green-vivid));
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -280,20 +358,23 @@ nav {
 .btn-primary span { position: relative; z-index: 1; }
 .btn-primary svg { position: relative; z-index: 1; transition: transform 0.3s ease; }
 .btn-primary:hover svg { transform: translateX(4px); }
-.btn-primary:hover { box-shadow: 0 20px 60px rgba(15, 26, 20, 0.3); transform: translateY(-2px); }
+.btn-primary:hover {
+  box-shadow: 0 20px 60px rgba(15, 26, 20, 0.3) !important;
+  transform: translateY(-2px) scale(1.02) !important;
+}
 
 .btn-ghost {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs);
   color: var(--slate-500);
+  font-family: var(--font);
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
   letter-spacing: -0.01em;
 }
-.btn-ghost:hover { color: var(--slate-900); }
 .btn-ghost .play-icon {
   width: 40px; height: 40px;
   border: 1.5px solid var(--slate-100);
@@ -301,6 +382,7 @@ nav {
   display: flex; align-items: center; justify-content: center;
   transition: all 0.25s ease;
 }
+.btn-ghost:hover { color: var(--slate-900); transform: translateY(-1px); }
 .btn-ghost:hover .play-icon { border-color: var(--green-vivid); background: var(--green-muted); }
 
 .hero-stats {
@@ -320,19 +402,27 @@ nav {
 }
 .hero-stat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
 .stat-value {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 38px;
+  font-weight: 700;
   line-height: 1;
   color: var(--slate-900);
   letter-spacing: -1px;
   margin-bottom: 4px;
 }
-.stat-value em { font-style: italic; color: var(--green-deep); }
+.stat-value em { font-weight: 700; color: var(--green-deep); }
 .stat-label {
   font-size: 13px;
   color: var(--slate-300);
   font-weight: 500;
   letter-spacing: 0.01em;
+}
+.hero-stats-note {
+  font-family: var(--font);
+  font-size: 11px;
+  color: var(--slate-300);
+  margin-top: var(--space-sm);
+  font-weight: 500;
 }
 
 /* Hero Visual */
@@ -340,6 +430,7 @@ nav {
   position: relative;
   animation: fadeSlideUp 0.8s 0.2s ease forwards;
   opacity: 0;
+  overflow: visible;
 }
 
 .visual-grid {
@@ -364,19 +455,66 @@ nav {
 
 .vcard-main {
   grid-column: 1 / 3;
-  height: 320px;
+  aspect-ratio: 9 / 16;
+  max-width: 380px;
+  width: 100%;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 24px;
+  position: relative;
+  height: auto;
+  min-height: 0;
   background: linear-gradient(135deg, #0a2e1a 0%, #1a5c33 40%, #2ECC71 100%);
   display: flex;
   align-items: flex-end;
   padding: 28px;
 }
 
+.hero-reel-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #0a0a0a;
+}
+.hero-reel-wrap,
+.hero-reel-video {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.hero-reel-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.hero-reel-video {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-reel-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.35), transparent);
+  pointer-events: none;
+}
+
 .vcard-main-inner {
   width: 100%;
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 16px;
+  padding: 20px 10px;
+  position: relative;
+  z-index: 2;
 }
 
 .vcard-creator {
@@ -393,7 +531,7 @@ nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-weight: 900;
   font-size: 18px;
   color: var(--slate-900);
@@ -403,7 +541,7 @@ nav {
 
 .creator-info { flex: 1; }
 .creator-name {
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-weight: 800;
   font-size: 16px;
   color: white;
@@ -417,13 +555,13 @@ nav {
   border: 1px solid rgba(255,255,255,0.2);
   border-radius: 14px;
   padding: 14px 20px;
-  text-align: right;
+  text-align: left;
 }
 .earning-label { font-size: 11px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
 .earning-value {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-style: italic;
+  font-family: var(--font);
+  font-size: 20px;
+  font-weight: 700;
   color: var(--green-neon);
   letter-spacing: -0.5px;
   line-height: 1;
@@ -440,9 +578,9 @@ nav {
 }
 .vcard-stat-icon { font-size: 28px; margin-bottom: 8px; }
 .vcard-stat-num {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 32px;
-  font-style: italic;
+  font-weight: 700;
   color: var(--green-deep);
   letter-spacing: -1px;
   line-height: 1;
@@ -460,7 +598,7 @@ nav {
 }
 .food-emoji { font-size: 48px; line-height: 1; }
 .food-label {
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-weight: 700;
   font-size: 13px;
   color: rgba(255,255,255,0.8);
@@ -489,8 +627,8 @@ nav {
 .tag-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-vivid); animation: pulse 2s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.5); } }
 
-.ftag-1 { top: -16px; right: 20px; animation-delay: 0s; }
-.ftag-2 { bottom: 60px; left: -20px; animation-delay: 1.5s; }
+.ftag-1 { top: -16px; right: 10px; animation-delay: 0s; }
+.ftag-2 { bottom: -20px; left: -10px; animation-delay: 1.5s; }
 
 /* ─── SECTION COMMONS ─── */
 .section-eyebrow {
@@ -513,15 +651,15 @@ nav {
 }
 
 .section-title {
-  font-family: var(--font-display);
-  font-size: clamp(36px, 4vw, 58px);
-  line-height: 1.08;
+  font-family: var(--font);
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
   letter-spacing: -1.5px;
   color: var(--slate-900);
-  font-weight: 400;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-md);
 }
-.section-title em { font-style: italic; color: var(--green-deep); }
+.section-title em { font-weight: 700; color: var(--green-deep); }
 .section-subtitle {
   font-size: 17px;
   line-height: 1.65;
@@ -532,24 +670,24 @@ nav {
 
 /* ─── HOW IT WORKS ─── */
 .how-section {
-  padding: 120px 48px;
-  background: var(--slate-900);
+  padding: var(--section-padding-lg);
+  background: var(--offwhite);
   position: relative;
   overflow: hidden;
 }
 
 .how-section .section-eyebrow { color: var(--green-vivid); }
 .how-section .section-eyebrow::before { background: var(--green-vivid); }
-.how-section .section-title { color: var(--white); }
+.how-section .section-title { color: var(--slate-900); }
 .how-section .section-title em { color: var(--green-vivid); }
-.how-section .section-subtitle { color: rgba(255,255,255,0.5); }
+.how-section .section-subtitle { color: var(--slate-500); }
 
 .how-bg-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(46, 204, 113, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(46, 204, 113, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(46, 204, 113, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 204, 113, 0.06) 1px, transparent 1px);
   background-size: 60px 60px;
   pointer-events: none;
 }
@@ -565,15 +703,17 @@ nav {
 }
 
 .step-card {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.07);
+  background: var(--white);
+  border: 1px solid var(--slate-100);
   border-radius: 20px;
   padding: 44px 40px;
   position: relative;
   transition: all 0.4s ease;
   overflow: hidden;
+  box-shadow: 0 4px 20px rgba(15, 26, 20, 0.06);
 }
 .step-card::before {
+  display: none;
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
@@ -584,19 +724,19 @@ nav {
   transition: transform 0.4s ease;
 }
 .step-card:hover {
-  background: rgba(46, 204, 113, 0.06);
-  border-color: rgba(46, 204, 113, 0.2);
+  background: var(--white);
+  border-color: rgba(46, 204, 113, 0.25);
+  box-shadow: 0 12px 40px rgba(46, 204, 113, 0.12);
   transform: translateY(-4px);
 }
 .step-card:hover::before { transform: scaleX(1); }
 
 .step-number {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 80px;
   line-height: 1;
-  color: rgba(255,255,255,0.06);
+  color: var(--slate-100);
   font-weight: 400;
-  font-style: italic;
   position: absolute;
   top: 20px;
   right: 24px;
@@ -617,10 +757,10 @@ nav {
 }
 
 .step-card h3 {
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-weight: 800;
   font-size: 22px;
-  color: var(--white);
+  color: var(--slate-900);
   letter-spacing: -0.5px;
   margin-bottom: 14px;
   line-height: 1.2;
@@ -628,12 +768,12 @@ nav {
 .step-card p {
   font-size: 15px;
   line-height: 1.7;
-  color: rgba(255,255,255,0.45);
+  color: var(--slate-500);
   font-weight: 400;
 }
 
 /* ─── VALUE PROPS ─── */
-.values-section { padding: 120px 48px; background: var(--white); }
+.values-section { padding: var(--section-padding-lg); background: var(--white); }
 .values-header { margin-bottom: 72px; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
 .values-header .section-subtitle { text-align: right; max-width: 360px; }
 
@@ -647,7 +787,7 @@ nav {
 .value-cell {
   background: var(--offwhite);
   border-radius: var(--radius-xl);
-  padding: 44px;
+  padding: 20px;
   position: relative;
   overflow: hidden;
   transition: all 0.35s ease;
@@ -660,11 +800,12 @@ nav {
 }
 
 .value-cell.dark {
-  background: var(--slate-900);
+  background: var(--offwhite);
   grid-row: span 2;
+  border: 1px solid var(--slate-100);
 }
-.value-cell.dark h3 { color: var(--white); }
-.value-cell.dark p { color: rgba(255,255,255,0.45); }
+.value-cell.dark h3 { color: var(--slate-900); }
+.value-cell.dark p { color: var(--slate-500); }
 
 .value-cell.accent {
   background: var(--green-vivid);
@@ -674,7 +815,7 @@ nav {
 
 .value-cell .cell-icon { font-size: 36px; margin-bottom: 24px; display: block; }
 .value-cell h3 {
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-weight: 800;
   font-size: 24px;
   letter-spacing: -0.5px;
@@ -690,39 +831,30 @@ nav {
 }
 
 .cell-decoration {
-  position: absolute;
-  font-family: var(--font-display);
-  font-size: 120px;
-  font-style: italic;
-  line-height: 1;
-  color: rgba(46, 204, 113, 0.08);
-  bottom: -20px;
-  right: 20px;
-  letter-spacing: -6px;
-  pointer-events: none;
-  user-select: none;
+  display: none !important;
 }
-.value-cell.dark .cell-decoration { color: rgba(46, 204, 113, 0.06); }
-.value-cell.accent .cell-decoration { color: rgba(15, 26, 20, 0.08); }
 
 .commission-display {
   margin-top: 28px;
   display: flex;
-  align-items: baseline;
-  gap: 6px;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: nowrap;
+  flex-direction: row;
 }
+
 .commission-pct {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 80px;
   line-height: 1;
-  font-style: italic;
+  font-weight: 700;
   letter-spacing: -4px;
   color: var(--green-vivid);
 }
 .commission-label {
   font-size: 20px;
   font-weight: 800;
-  color: rgba(255,255,255,0.5);
+  color: rgb(8, 8, 8);
   letter-spacing: -0.5px;
 }
 
@@ -746,82 +878,98 @@ nav {
   letter-spacing: 0.01em;
 }
 .mini-tag.dark-tag {
-  background: rgba(255,255,255,0.07);
-  border-color: rgba(255,255,255,0.1);
-  color: rgba(255,255,255,0.5);
+  background: var(--slate-100);
+  border-color: var(--slate-100);
+  color: var(--slate-500);
 }
 
 /* ─── CALCULATOR ─── */
 .calc-section {
-  padding: 120px 48px;
+  padding: var(--section-padding-lg);
   background: var(--offwhite);
   position: relative;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 .calc-header {
   text-align: center;
-  margin-bottom: 64px;
+  margin-bottom: var(--space-2xl);
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
 }
+.calc-header .section-eyebrow--center { justify-content: center; }
+.calc-header .section-title { margin-bottom: var(--space-sm); }
 .calc-header .section-subtitle { margin: 0 auto; }
 
 .calculator-widget {
-  max-width: 900px;
+  max-width: 880px;
+  width: 100%;
   margin: 0 auto;
   background: var(--white);
-  border-radius: 32px;
-  box-shadow: 0 4px 0 var(--slate-100), 0 40px 80px rgba(15,26,20,0.08);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 4px 0 var(--slate-100), 0 32px 64px rgba(15,26,20,0.06);
   overflow: hidden;
+  border: 1px solid rgba(15,26,20,0.06);
 }
 
 .calc-body {
-  padding: 56px 56px 0;
+  padding: var(--space-2xl) var(--space-xl);
 }
 
 .calc-sliders {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  margin-bottom: 48px;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-lg);
 }
 
-.slider-group { display: flex; flex-direction: column; gap: 0; }
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
 
 .slider-label {
-  font-size: 12px;
-  font-weight: 800;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: var(--slate-300);
-  margin-bottom: 12px;
+  margin-bottom: var(--space-xs);
 }
 
 .slider-value-display {
   display: flex;
   align-items: baseline;
-  gap: 6px;
-  margin-bottom: 20px;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
 }
 .slider-num {
-  font-family: var(--font-display);
-  font-size: 52px;
+  font-family: var(--font);
+  font-size: clamp(40px, 4.5vw, 52px);
+  font-weight: 700;
   line-height: 1;
-  font-style: italic;
   letter-spacing: -2px;
   color: var(--slate-900);
 }
 .slider-unit {
-  font-size: 20px;
-  font-weight: 700;
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 600;
   color: var(--slate-300);
 }
 
 .range-wrap {
   position: relative;
-  padding-bottom: 24px;
+  padding-bottom: var(--space-md);
 }
 
 input[type="range"] {
   -webkit-appearance: none;
+  appearance: none;
   width: 100%;
   height: 3px;
   background: var(--slate-100);
@@ -831,17 +979,18 @@ input[type="range"] {
 }
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
+  appearance: none;
   width: 24px;
   height: 24px;
-  background: var(--slate-900);
+  background: var(--green-vivid);
   border-radius: 50%;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 2px 8px rgba(15, 26, 20, 0.25);
+  box-shadow: 0 2px 8px rgba(46, 204, 113, 0.35);
 }
 input[type="range"]::-webkit-slider-thumb:hover {
-  background: var(--green-deep);
-  box-shadow: 0 4px 16px rgba(26, 122, 68, 0.4), 0 0 0 6px rgba(46, 204, 113, 0.15);
+  background: var(--accent-lime);
+  box-shadow: 0 4px 16px rgba(46, 204, 113, 0.4), 0 0 0 6px rgba(46, 204, 113, 0.15);
   transform: scale(1.15);
 }
 
@@ -852,10 +1001,11 @@ input[type="range"]::-webkit-slider-thumb:hover {
 .range-endpoints {
   display: flex;
   justify-content: space-between;
-  margin-top: 10px;
+  margin-top: var(--space-xs);
 }
 .range-endpoints span {
-  font-size: 12px;
+  font-family: var(--font);
+  font-size: 11px;
   font-weight: 600;
   color: var(--slate-300);
 }
@@ -863,69 +1013,91 @@ input[type="range"]::-webkit-slider-thumb:hover {
 .calc-assumptions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-xs);
+  font-family: var(--font);
   font-size: 13px;
-  color: var(--slate-300);
+  color: var(--slate-500);
   font-weight: 500;
-  margin-bottom: 40px;
-  padding: 14px 18px;
+  margin-bottom: 0;
+  padding: var(--space-md) var(--space-lg);
   background: var(--offwhite);
-  border-radius: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--slate-100);
 }
-.calc-assumptions svg { flex-shrink: 0; }
+.calc-assumptions svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
 
-/* Result panel */
+/* Result panel - stacks on smaller widths to avoid side-by-side cut-off */
 .calc-result {
-  background: var(--slate-900);
-  margin: 0 -56px;
-  padding: 48px 56px;
+  background: var(--offwhite);
+  border: 1px solid var(--slate-100);
+  border-radius: var(--radius-xl);
+  margin: 0 calc(-1 * var(--space-xl));
+  padding: var(--space-xl) var(--space-3xl);
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 40px;
+  gap: var(--space-xl);
+  min-height: 0;
+  overflow: hidden;
 }
 
-.result-left { }
-.result-eyebrow {
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--slate-300);
-  margin-bottom: 12px;
+.result-left {
+  min-width: 0;
+  overflow: hidden;
 }
+
 .result-amount-wrap {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.result-eyebrow {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--slate-500);
+  margin-bottom: var(--space-xs);
 }
 .result-currency {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-style: italic;
-  color: rgba(255,255,255,0.4);
+  font-family: var(--font);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--slate-500);
 }
 .result-amount {
-  font-family: var(--font-display);
-  font-size: 80px;
+  font-family: var(--font) !important;
+  font-size: clamp(40px, 5.5vw, 72px);
+  font-weight: 700;
   line-height: 1;
-  font-style: italic;
-  letter-spacing: -4px;
-  color: var(--green-neon);
+  letter-spacing: -3px;
+  color: var(--green-vivid);
   transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  min-width: 0;
+  word-break: break-word;
 }
 .result-period {
+  font-family: var(--font);
   font-size: 14px;
-  color: rgba(255,255,255,0.35);
+  color: var(--slate-500);
   font-weight: 500;
   letter-spacing: 0.02em;
+  margin-bottom: var(--space-md);
 }
 
 .result-breakdown {
   display: flex;
-  gap: 24px;
-  margin-top: 16px;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  margin-top: 0;
 }
 .breakdown-item {
   display: flex;
@@ -933,14 +1105,15 @@ input[type="range"]::-webkit-slider-thumb:hover {
   gap: 2px;
 }
 .breakdown-val {
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-weight: 700;
-  font-size: 18px;
-  color: var(--white);
+  font-size: 17px;
+  color: var(--slate-900);
 }
 .breakdown-label {
-  font-size: 11px;
-  color: rgba(255,255,255,0.35);
+  font-family: var(--font);
+  font-size: 10px;
+  color: var(--slate-500);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 600;
@@ -950,41 +1123,38 @@ input[type="range"]::-webkit-slider-thumb:hover {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 12px;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
 }
 
 .btn-result-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--green-vivid);
-  color: var(--slate-900);
-  font-family: var(--font-body);
-  font-weight: 800;
-  font-size: 15px;
-  padding: 18px 32px;
-  border-radius: 100px;
-  text-decoration: none;
-  transition: all 0.25s ease;
+  background: var(--green-vivid) !important;
+  color: var(--slate-900) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  padding: 16px 28px !important;
   white-space: nowrap;
-  letter-spacing: -0.01em;
+  border-radius: 100px !important;
+  box-shadow: 0 4px 20px rgba(46, 204, 113, 0.25);
 }
 .btn-result-cta:hover {
-  background: var(--green-neon);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(0, 255, 135, 0.3);
+  background: var(--green-neon) !important;
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 12px 40px rgba(0, 255, 135, 0.35) !important;
 }
 .result-disclaimer {
+  font-family: var(--font);
   font-size: 11px;
-  color: rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.3);
   text-align: right;
-  max-width: 200px;
-  line-height: 1.4;
+  max-width: 220px;
+  line-height: 1.45;
 }
 
 /* ─── TESTIMONIALS ─── */
 .social-section {
-  padding: 120px 48px;
+  padding: var(--section-padding-lg);
   background: var(--white);
 }
 .social-header {
@@ -995,10 +1165,37 @@ input[type="range"]::-webkit-slider-thumb:hover {
   gap: 40px;
 }
 
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+/* Creator Stories: horizontal auto-scroll carousel */
+.testimonials-carousel {
+  width: 100%;
+  overflow: hidden;
+  -webkit-overflow-scrolling: touch;
+  container-type: inline-size;
+  container-name: testimonials-carousel;
+}
+.testimonials-carousel::-webkit-scrollbar { display: none; }
+.testimonials-carousel { scrollbar-width: none; }
+
+.testimonials-track {
+  display: flex;
+  flex-direction: row;
   gap: 20px;
+  width: max-content;
+  will-change: transform;
+}
+@container testimonials-carousel (min-width: 200px) {
+  .testimonials-track .testimonial-card {
+    flex-shrink: 0;
+    min-width: 200px;
+    box-sizing: border-box;
+  }
+}
+@container testimonials-carousel (max-width: 200px) {
+  .testimonials-track .testimonial-card {
+    flex-shrink: 0;
+    min-width: 200px;
+    box-sizing: border-box;
+  }
 }
 
 .testimonial-card {
@@ -1006,9 +1203,12 @@ input[type="range"]::-webkit-slider-thumb:hover {
   border-radius: var(--radius-xl);
   padding: 36px;
   border: 1px solid transparent;
+  box-shadow: 0 4px 20px rgba(15, 26, 20, 0.06);
   transition: all 0.35s ease;
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
+  max-width: 400px;
 }
 .testimonial-card:hover {
   background: var(--white);
@@ -1028,8 +1228,8 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 .card-quote {
-  font-family: var(--font-display);
-  font-style: italic;
+  font-family: var(--font);
+  font-weight: 500;
   font-size: 17px;
   line-height: 1.65;
   color: var(--slate-700);
@@ -1052,7 +1252,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
   justify-content: center;
   font-weight: 900;
   font-size: 16px;
-  color: var(--slate-900);
+  color: #fff;
   flex-shrink: 0;
 }
 .author-name {
@@ -1066,14 +1266,14 @@ input[type="range"]::-webkit-slider-thumb:hover {
 .author-earning {
   font-size: 13px;
   font-weight: 700;
-  color: var(--green-deep);
+  color: var(--green-vivid);
   margin-top: 2px;
 }
 
 /* ─── FINAL CTA ─── */
 .final-cta {
-  padding: 120px 48px;
-  background: var(--slate-900);
+  padding: var(--section-padding-lg);
+  background: var(--offwhite);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -1102,14 +1302,14 @@ input[type="range"]::-webkit-slider-thumb:hover {
   justify-content: center;
 }
 .final-cta .section-eyebrow::before { background: var(--green-vivid); }
-.final-cta .section-title { color: var(--white); margin: 0 auto 24px; max-width: 700px; }
+.final-cta .section-title { color: var(--slate-900); margin: 0 auto 24px; max-width: 700px; }
 .final-cta .section-title em { color: var(--green-vivid); }
-.final-cta .section-subtitle { margin: 0 auto 52px; color: rgba(255,255,255,0.45); text-align: center; }
+.final-cta .section-subtitle { margin: 0 auto 52px; color: var(--slate-500); text-align: center; }
 
 .final-cta .btn-primary {
-  font-size: 18px;
-  padding: 22px 48px;
-  margin-bottom: 24px;
+  font-size: 18px !important;
+  padding: 20px 44px !important;
+  margin-bottom: var(--space-md);
 }
 
 .cta-trust-signals {
@@ -1124,53 +1324,139 @@ input[type="range"]::-webkit-slider-thumb:hover {
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: rgba(255,255,255,0.3);
+  color: var(--slate-500);
   font-weight: 500;
 }
 .trust-icon {
   width: 20px; height: 20px;
-  background: rgba(46, 204, 113, 0.15);
+  background: var(--green-muted);
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-size: 10px;
+  color: var(--green-vivid);
 }
 
 /* ─── FOOTER ─── */
 footer {
-  padding: 32px 48px;
-  border-top: 1px solid rgba(255,255,255,0.06);
-  background: var(--slate-900);
+  padding: var(--space-lg) var(--space-xl);
+  border-top: 1px solid var(--slate-100);
+  background: var(--white);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
 }
-.footer-logo { color: white; font-size: 18px; font-weight: 900; }
-.footer-copy { font-size: 13px; color: rgba(255,255,255,0.2); }
+.footer-logo {
+  display: flex;
+  align-items: center;
+}
+.footer-logo img {
+  height: 28px;
+  width: auto;
+  filter: brightness(1) invert(0);
+  opacity: 0.9;
+}
+.footer-copy { font-family: var(--font); font-size: 13px; color: var(--slate-500); font-weight: 400; }
+
+/* ─── FAQ ─── */
+.faq-section {
+  padding: var(--section-padding-lg);
+  background: var(--white);
+}
+.faq-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.faq-item {
+  border-bottom: 1px solid var(--slate-100);
+  font-family: var(--font);
+}
+.faq-item:first-child { border-top: 1px solid var(--slate-100); }
+.faq-question {
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--slate-900);
+  padding: var(--space-lg) 0;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.faq-question::-webkit-details-marker { display: none; }
+.faq-question::after {
+  content: '+';
+  font-size: 24px;
+  color: var(--green-deep);
+  flex-shrink: 0;
+}
+.faq-item[open] .faq-question::after { content: '−'; }
+.faq-answer {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--slate-500);
+  padding-bottom: var(--space-lg);
+  margin: 0;
+  font-weight: 400;
+}
 
 /* ─── ANIMATIONS ─── */
 @keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(30px); }
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideUpStagger {
+  from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 /* ─── SCROLL ANIMATION TARGETS ─── */
 .animate-on-scroll {
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(36px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .animate-on-scroll.visible {
   opacity: 1;
   transform: translateY(0);
 }
-.animate-on-scroll.delay-1 { transition-delay: 0.1s; }
-.animate-on-scroll.delay-2 { transition-delay: 0.2s; }
-.animate-on-scroll.delay-3 { transition-delay: 0.3s; }
+.animate-on-scroll.delay-1 { transition-delay: 0.08s; }
+.animate-on-scroll.delay-2 { transition-delay: 0.16s; }
+.animate-on-scroll.delay-3 { transition-delay: 0.24s; }
+
+/* Hero staggered reveal — start hidden */
+.hero-eyebrow,
+.hero-headline,
+.hero-sub,
+.hero-actions,
+.hero-stats { opacity: 0; }
+.hero-eyebrow { animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards; }
+.hero-headline { animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards; }
+.hero-sub { animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards; }
+.hero-actions { animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards; }
+.hero-stats { animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards; }
+.hero-visual { opacity: 0; animation: scaleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
 
 /* ─── APPLICATION FORM SECTION ─── */
 .apply-section {
-  padding: 120px 48px;
-  background: var(--slate-900);
+  padding: var(--section-padding-lg);
+  background: var(--offwhite);
+  overflow-x: hidden;
   position: relative;
   overflow: hidden;
 }
@@ -1210,15 +1496,16 @@ footer {
   align-items: start;
   max-width: 1200px;
   margin: 0 auto;
+  min-width: 0;
 }
 
 /* Left panel */
 .apply-left { padding-top: 8px; }
 .apply-left .section-eyebrow { color: var(--green-vivid); }
 .apply-left .section-eyebrow::before { background: var(--green-vivid); }
-.apply-left .section-title { color: var(--white); margin-bottom: 20px; }
+.apply-left .section-title { color: var(--slate-900); margin-bottom: 20px; }
 .apply-left .section-title em { color: var(--green-vivid); }
-.apply-left .section-subtitle { color: rgba(255,255,255,0.45); margin-bottom: 52px; }
+.apply-left .section-subtitle { color: var(--slate-500); margin-bottom: 52px; }
 
 .apply-perks {
   display: flex;
@@ -1230,35 +1517,37 @@ footer {
   align-items: flex-start;
   gap: 16px;
   padding: 20px 24px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.07);
+  background: var(--white);
+  border: 1px solid var(--slate-100);
   border-radius: 16px;
   transition: all 0.3s ease;
+  box-shadow: 0 2px 12px rgba(15, 26, 20, 0.04);
 }
 .apply-perk:hover {
-  background: rgba(46,204,113,0.07);
-  border-color: rgba(46,204,113,0.2);
+  background: var(--white);
+  border-color: rgba(46,204,113,0.25);
+  box-shadow: 0 8px 28px rgba(46, 204, 113, 0.1);
 }
 .perk-icon-wrap {
   width: 44px; height: 44px;
-  background: rgba(46,204,113,0.12);
-  border: 1px solid rgba(46,204,113,0.2);
+  background: var(--green-muted);
+  border: 1px solid rgba(46,204,113,0.25);
   border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
   font-size: 20px;
   flex-shrink: 0;
 }
 .perk-text h4 {
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-weight: 800;
   font-size: 15px;
-  color: var(--white);
+  color: var(--slate-900);
   letter-spacing: -0.3px;
   margin-bottom: 4px;
 }
 .perk-text p {
   font-size: 13px;
-  color: rgba(255,255,255,0.4);
+  color: var(--slate-500);
   line-height: 1.5;
 }
 
@@ -1269,14 +1558,16 @@ footer {
   padding: 52px 48px;
   box-shadow: 0 40px 120px rgba(0,0,0,0.35), 0 4px 0 rgba(46,204,113,0.4);
   position: relative;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .form-header {
   margin-bottom: 36px;
 }
 .form-header h3 {
-  font-family: var(--font-display);
-  font-style: italic;
+  font-family: var(--font);
+  font-weight: 700;
   font-size: 28px;
   letter-spacing: -0.5px;
   color: var(--slate-900);
@@ -1370,7 +1661,7 @@ footer {
 .form-field input,
 .form-field select,
 .form-field textarea {
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-size: 15px;
   font-weight: 500;
   color: var(--slate-900);
@@ -1381,9 +1672,23 @@ footer {
   outline: none;
   transition: all 0.25s ease;
   -webkit-appearance: none;
+  appearance: none;
   cursor: auto;
 }
-.form-field select { cursor: pointer; }
+.form-field select {
+  cursor: pointer;
+  padding-right: 44px;
+  background-color: var(--offwhite);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234A6157' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+.form-field select option {
+  background: var(--white);
+  color: var(--slate-900);
+  padding: 12px;
+}
 .form-field input::placeholder,
 .form-field textarea::placeholder { color: var(--slate-300); font-weight: 400; }
 .form-field input:focus,
@@ -1406,6 +1711,196 @@ footer {
 }
 .form-field.has-error .field-error { display: block; }
 .form-field textarea { resize: vertical; min-height: 90px; }
+
+.phone-verify-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+.phone-country-code {
+  width: 90px;
+  min-width: 90px;
+  flex-shrink: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--slate-900) !important;
+  -webkit-text-fill-color: var(--slate-900);
+  background: var(--offwhite);
+  border: 1.5px solid var(--slate-100);
+  border-radius: 12px;
+  padding: 14px 28px 14px 14px;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234A6157' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+  box-sizing: border-box;
+}
+.phone-country-code:focus { border-color: var(--green-vivid); }
+.phone-country-code option {
+  color: var(--slate-900);
+  background: var(--white);
+}
+.phone-verify-row input { flex: 1; min-width: 0; }
+.form-label-checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--slate-500);
+  cursor: pointer;
+  line-height: 1.5;
+  text-transform: none;
+}
+.form-label-checkbox .terms-checkbox {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  margin-top: 2px;
+  cursor: pointer;
+  border-radius: 4px;
+  border: 1.5px solid var(--slate-100);
+  background: var(--offwhite);
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  box-sizing: border-box;
+}
+.form-label-checkbox .terms-checkbox:checked {
+  background: var(--green-vivid);
+  border-color: var(--green-vivid);
+}
+.form-label-checkbox .terms-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 10px;
+  margin-left: -3px;
+  margin-top: -6px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  box-sizing: border-box;
+}
+.form-label-checkbox .terms-checkbox:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.25);
+}
+.form-label-checkbox span { flex: 1; }
+.form-field-reminder { margin-bottom: 8px; }
+.form-reminder-text { font-size: 12px; color: var(--slate-500); margin: 0; }
+.btn-verify-phone {
+  flex-shrink: 0;
+  padding: 14px 20px;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--slate-900);
+  background: var(--green-muted);
+  border: 1.5px solid rgba(46, 204, 113, 0.4);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.btn-verify-phone:hover { background: rgba(46, 204, 113, 0.2); border-color: var(--green-vivid); }
+.btn-verify-phone:disabled { opacity: 0.7; cursor: not-allowed; }
+.field-success { font-size: 12px; font-weight: 600; color: var(--green-deep); display: none; }
+
+/* OTP Modal */
+body.creator-otp-open { overflow: hidden; }
+.creator-otp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 26, 20, 0.4);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.creator-otp-modal {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: 0 24px 64px rgba(15, 26, 20, 0.2);
+}
+.creator-otp-title {
+  font-family: var(--font);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--slate-900);
+  margin-bottom: 8px;
+}
+.creator-otp-sub {
+  font-size: 14px;
+  color: var(--slate-500);
+  margin-bottom: 20px;
+}
+.creator-pinview {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.creator-pinview input {
+  width: 52px;
+  height: 52px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  font-family: var(--font);
+  border: 2px solid var(--slate-100);
+  border-radius: 12px;
+  background: var(--offwhite);
+  color: var(--slate-900);
+  -moz-appearance: textfield;
+  appearance: none;
+}
+.creator-pinview input:focus {
+  border-color: var(--green-vivid);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+}
+.creator-pinview input::-webkit-outer-spin-button,
+.creator-pinview input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.creator-otp-timer-row {
+  text-align: center;
+  font-size: 13px;
+  color: var(--slate-500);
+  margin-bottom: 20px;
+}
+.creator-otp-resend-btn {
+  background: none;
+  border: none;
+  color: var(--green-vivid);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+.creator-otp-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.creator-otp-actions .btn-next,
+.creator-otp-actions .btn-back { flex: 1; max-width: 140px; }
 
 /* Platform checkboxes */
 .platform-grid {
@@ -1517,7 +2012,7 @@ footer {
   background: none;
   border: 1.5px solid var(--slate-100);
   color: var(--slate-500);
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-weight: 700;
   font-size: 14px;
   padding: 14px 24px;
@@ -1530,19 +2025,10 @@ footer {
   color: var(--slate-900);
 }
 .btn-next {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--slate-900);
-  color: var(--white);
-  font-family: var(--font-body);
-  font-weight: 800;
-  font-size: 15px;
-  padding: 16px 32px;
-  border-radius: 100px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.25s ease;
+  background: var(--green-vivid) !important;
+  color: var(--slate-900) !important;
+  font-size: 15px !important;
+  padding: 16px 32px !important;
   flex: 1;
   justify-content: center;
   position: relative;
@@ -1551,14 +2037,14 @@ footer {
 .btn-next::before {
   content: '';
   position: absolute; inset: 0;
-  background: linear-gradient(135deg, var(--green-deep), var(--green-vivid));
+  background: linear-gradient(135deg, var(--accent-lime), var(--green-vivid));
   opacity: 0;
   transition: opacity 0.3s;
 }
 .btn-next:hover::before { opacity: 1; }
 .btn-next span, .btn-next svg { position: relative; z-index: 1; }
-.btn-next:hover { transform: translateY(-1px); box-shadow: 0 12px 40px rgba(15,26,20,0.3); }
-.btn-next:active { transform: translateY(0); }
+.btn-next:hover { transform: translateY(-2px) scale(1.02) !important; box-shadow: 0 12px 40px rgba(46, 204, 113, 0.3) !important; }
+.btn-next:active { transform: translateY(0) scale(1) !important; }
 
 /* Submit state */
 .btn-submit {
@@ -1588,8 +2074,8 @@ footer {
   to { transform: scale(1); opacity: 1; }
 }
 .form-success h3 {
-  font-family: var(--font-display);
-  font-style: italic;
+  font-family: var(--font);
+  font-weight: 700;
   font-size: 28px;
   color: var(--slate-900);
   letter-spacing: -0.5px;
@@ -1606,61 +2092,223 @@ footer {
 }
 
 /* ─── RESPONSIVE ─── */
-@media (max-width: 1024px) {
-  nav { padding: 16px 28px; }
-  .nav-links { display: none; }
-  .hero { grid-template-columns: 1fr; padding: 100px 28px 64px; gap: 48px; }
-  .hero-visual { order: -1; }
-  .visual-grid { grid-template-columns: 1fr 1fr; }
-  .steps-track { grid-template-columns: 1fr; }
-  .values-bento { grid-template-columns: 1fr 1fr; }
-  .value-cell.dark { grid-row: auto; }
-  .calc-sliders { grid-template-columns: 1fr; gap: 32px; }
-  .calc-result { grid-template-columns: 1fr; }
-  .result-cta { align-items: flex-start; }
-  .result-disclaimer { text-align: left; max-width: none; }
-  .testimonials-grid { grid-template-columns: 1fr; }
-  section, .how-section, .values-section, .calc-section, .social-section, .final-cta, .apply-section {
-    padding: 80px 28px;
+
+/* Stack calculator result earlier so it never gets cut side-by-side */
+@media (max-width: 900px) {
+  .calc-result {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto auto;
+    gap: var(--space-lg);
+    text-align: left;
   }
-  .calc-body { padding: 36px 36px 0; }
-  .calc-result { margin: 0 -36px; padding: 40px 36px; }
-  .values-header { flex-direction: column; align-items: flex-start; }
+  .result-left { order: 1; }
+  .result-cta {
+    order: 2;
+    align-items: flex-start;
+  }
+  .btn-result-cta { width: 100%; justify-content: center; }
+  .result-disclaimer { text-align: left; max-width: none; }
+}
+
+@media (max-width: 1024px) {
+  nav { padding: var(--space-sm) var(--space-md); }
+  .nav-logo img { height: 30px; }
+  .nav-links { display: none; }
+  .mobile-cta { display: inline-flex !important; min-height: 44px; min-width: 44px; align-items: center; justify-content: center; }
+  .hero {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(88px, 12vw, 110px) var(--space-md) var(--space-2xl);
+    gap: var(--space-xl);
+  }
+  .hero-left { display: contents; }
+  .hero-headline {
+    order: 1;
+    margin-bottom: 20px;
+  }
+  .hero-headline h1 br { display: none; }
+  .hero-headline h1 { font-size: clamp(28px, 7vw, 42px); line-height: 1.15; letter-spacing: -1px; }
+  .hero-sub {
+    order: 2;
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: none;
+  }
+  .hero-visual { order: 3; }
+  .hero-actions { order: 4; flex-wrap: wrap; gap: var(--space-sm); }
+  .hero-stats { order: 5; }
+  .hero-stats-note { order: 6; }
+  .hero .visual-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .hero .vcard-main { grid-column: 1; }
+  .btn-primary { padding: 16px 28px !important; font-size: 15px !important; min-height: 48px; }
+  .btn-ghost .play-icon { width: 44px; height: 44px; }
+  .hero-stats { flex-direction: column; gap: var(--space-md); padding-top: var(--space-lg); border-top: 1px solid var(--slate-100); }
+  .hero-stat { border-right: none; border-bottom: 1px solid var(--slate-100); padding-right: 0; margin-right: 0; padding-bottom: var(--space-sm); margin-bottom: var(--space-xs); }
+  .hero-stat:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .visual-grid { grid-template-columns: 1fr; gap: var(--space-sm); min-width: 0; }
+  .hero-visual { min-width: 0; overflow-x: hidden; }
+  .vcard-main { width: 100%; max-width: min(420px, 100%); aspect-ratio: 9 / 16; height: auto; padding: var(--space-md); box-sizing: border-box; }
+  .steps-track { grid-template-columns: 1fr; gap: var(--space-sm); }
+  .step-card { padding: var(--space-lg) var(--space-md); }
+  .values-bento { grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+  .value-cell { padding: var(--space-lg); }
+  .value-cell.dark { grid-row: auto; }
+  .calc-sliders { grid-template-columns: 1fr; gap: var(--space-lg); }
+  .calc-result { grid-template-columns: 1fr; gap: var(--space-lg); }
+  .result-cta { align-items: flex-start; }
+  .btn-result-cta { width: 100%; justify-content: center; min-height: 48px; }
+  .result-disclaimer { text-align: left; max-width: none; }
+  .testimonials-grid { grid-template-columns: 1fr; gap: var(--space-md); }
+  .section, .how-section, .values-section, .calc-section, .social-section, .final-cta, .apply-section, .faq-section {
+    padding: var(--space-3xl) var(--space-md);
+  }
+  .calc-body { padding: var(--space-2xl) var(--space-lg) var(--space-md); }
+  .calc-result { margin: 0 calc(-1 * var(--space-lg)); padding: var(--space-lg) var(--space-xl); gap: var(--space-md); }
+  .calc-assumptions { margin-bottom: var(--space-md); }
+  .range-endpoints { padding: 0 4px; }
+  .values-header { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
   .values-header .section-subtitle { text-align: left; }
-  .apply-inner { grid-template-columns: 1fr; gap: 48px; }
-  .apply-left .section-subtitle { margin-bottom: 32px; }
-  .apply-form-card { padding: 36px 28px; }
+  .apply-inner { grid-template-columns: 1fr; gap: var(--space-xl); min-width: 0; }
+  .apply-left .section-subtitle { margin-bottom: var(--space-lg); }
+  .apply-form-card { padding: var(--space-lg) var(--space-md); min-width: 0; overflow-x: hidden; }
   .form-row { grid-template-columns: 1fr; }
   .platform-grid { grid-template-columns: 1fr 1fr; }
-  footer { flex-direction: column; gap: 16px; text-align: center; padding: 28px; }
+  .btn-next, .btn-back { min-height: 48px; padding: 14px 24px !important; }
+  footer { flex-direction: column; gap: var(--space-sm); text-align: center; padding: var(--space-md); }
+  .footer-logo img { height: 24px; }
+}
+
+@media (max-width: 640px) {
+  nav { padding: var(--space-sm) var(--space-md); box-sizing: border-box; }
+  .nav-logo img { height: 26px; max-width: 120px; }
+  .nav-cta.mobile-cta { padding: 10px 16px !important; font-size: 13px !important; white-space: nowrap; }
+  .hero { padding-top: 72px; padding-bottom: var(--space-2xl); gap: var(--space-md); }
+  .hero-headline { margin-bottom: 16px; }
+  .hero-headline h1 { font-size: 32px; letter-spacing: -0.5px; }
+  .hero-sub { font-size: 16px; margin-bottom: 20px; line-height: 1.65; }
+  .hero-actions { gap: 12px; flex-wrap: wrap; }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-ghost { min-height: 48px; flex: 1 1 100%; justify-content: center; }
+  .hero-stats { padding-top: var(--space-md); gap: var(--space-sm); }
+  .hero-stat { padding-bottom: var(--space-sm); margin-bottom: var(--space-xs); }
+  .visual-grid { grid-template-columns: 1fr; min-width: 0; }
+  .hero-visual { min-width: 0; overflow-x: hidden; }
+  .vcard-main { width: 100%; max-width: min(420px, 100%); aspect-ratio: 9 / 16; height: auto; padding: var(--space-md); box-sizing: border-box; }
+  .values-bento { grid-template-columns: 1fr; }
+  .section-title { font-size: 26px; line-height: 1.2; }
+  .section-subtitle { font-size: 15px; line-height: 1.6; }
+  /* Calculator: consistent card and content padding on mobile */
+  .calc-section { padding: var(--space-2xl) var(--space-md); }
+  .calc-body { padding: var(--space-lg) var(--space-md) var(--space-md); }
+  .calc-sliders { margin-bottom: var(--space-md); gap: var(--space-md); }
+  .slider-group { gap: 0; }
+  .range-wrap { padding-bottom: var(--space-sm); }
+  .range-endpoints { margin-top: var(--space-xs); padding: 0 4px; }
+  .calc-assumptions { margin-top: 0; margin-bottom: var(--space-md); padding: var(--space-md) var(--space-lg); }
+  .calc-result {
+    margin: 0;
+    margin-top: var(--space-sm);
+    padding: var(--space-lg) var(--space-md) var(--space-sm);
+    gap: var(--space-md);
+  }
+  .result-amount-wrap { margin-bottom: var(--space-xs); }
+  .result-period { margin-bottom: var(--space-sm); }
+  .result-breakdown {
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+  }
+  .breakdown-item { min-width: 0; }
+  .result-cta { gap: var(--space-xs); }
+  .btn-result-cta { margin: 0; }
+  .result-disclaimer { margin-top: var(--space-xs); padding-bottom: 0; }
+  .result-amount { font-size: 38px; }
+  .breakdown-val { font-size: 15px; }
+  .section, .how-section, .values-section, .social-section, .final-cta, .apply-section, .faq-section {
+    padding: var(--space-2xl) var(--space-sm);
+  }
+  .how-header { margin-bottom: var(--space-2xl); }
+  .steps-track { gap: var(--space-sm); }
+  .step-card { padding: var(--space-md); }
+  .step-card h3 { font-size: 20px; }
+  .step-card p { font-size: 14px; }
+  .values-header { margin-bottom: var(--space-xl); }
+  .social-header { margin-bottom: var(--space-xl); flex-direction: column; align-items: flex-start; gap: var(--space-md); }
+  .final-cta .section-title { font-size: 28px; }
+  /* Apply form: prevent right-side cut-off, reduce space below button */
+  .apply-section { padding: var(--space-2xl) var(--space-md) var(--space-md); overflow-x: hidden; box-sizing: border-box; }
+  .apply-inner { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .apply-form-card {
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+  .form-nav { margin-top: 12px; margin-bottom: 0; }
+  .phone-verify-row { flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .phone-verify-row .phone-country-code {
+    width: 96px;
+    min-width: 96px;
+    padding: 12px 28px 12px 14px;
+    background-position: right 10px center;
+    font-size: 15px;
+    color: var(--slate-900) !important;
+    -webkit-text-fill-color: var(--slate-900);
+  }
+  .phone-verify-row input { min-width: 0; }
+  .btn-verify-phone { padding: 12px 14px; font-size: 13px; }
+  .form-header h3 { font-size: 24px; }
+  .floating-tag { font-size: 11px; padding: 6px 12px; }
+  .ftag-1 { right: 8px; top: -10px; }
+  .ftag-2 { left: -8px; bottom: -12px; }
+  .creator-otp-modal { padding: 24px 20px; margin: 0 var(--space-sm); }
+  .creator-pinview input { width: 48px; height: 48px; font-size: 18px; }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero-visual { overflow: visible; }
+  .vcard-main {
+    max-width: 320px;
+    margin: auto;
+  }
+  .ftag-1 {
+    top: -10px;
+    right: 10px;
+  }
+  .ftag-2 {
+    bottom: -20px;
+    left: -10px;
+  }
 }
 </style>
 </head>
 <body>
-
-<!-- Custom Cursor -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PCWCPZJS" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <!-- ── NAV ── -->
 <nav>
-  <a href="#" class="nav-logo">
-    <div class="logo-mark">
-      <svg viewBox="0 0 24 24" fill="none">
-        <path d="M12 3L4 7v5c0 4.4 3.4 8.5 8 9.5 4.6-1 8-5.1 8-9.5V7l-8-4z" fill="#2ECC71"/>
-        <path d="M9 12l2 2 4-4" stroke="#0F1A14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
-    Unlimitr
+  <a href="#" class="nav-logo" aria-label="Home">
+    <img src="https://unlimitr.com/img/hca_logo.svg" alt="HCA Unlimitr" />
   </a>
   <ul class="nav-links">
     <li><a href="#how">How It Works</a></li>
     <li><a href="#benefits">Benefits</a></li>
-    <li><a href="#calculator">Calculator</a></li>
-    <li><a href="#creators">Creators</a></li>
-    <li><a href="#join" class="nav-cta">Join Network</a></li>
+    <li><a href="#calculator">Earnings Calculator</a></li>
+    <li><a href="#creators">Creator Stories</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#join" class="nav-cta">Join Our Network</a></li>
   </ul>
-  <a href="#join" class="nav-cta" style="display:none; font-family:var(--font-body); text-decoration:none;" id="mobile-cta">Join →</a>
+  <a href="#join" class="nav-cta mobile-cta" id="mobile-cta">Join Our Network</a>
 </nav>
 
 <!-- ── HERO ── -->
@@ -1669,17 +2317,12 @@ footer {
   <div class="hero-bg-orb orb-2"></div>
 
   <div class="hero-left">
-    <div class="hero-eyebrow">
-      <span class="eyebrow-badge">New</span>
-      <span class="eyebrow-text">Creator Network now open</span>
-    </div>
-
     <div class="hero-headline">
-      <h1>Create once.<br>Earn <span class="highlight">infinitely.</span></h1>
+      <h1>Create Once.<br>Earn <span class="highlight">Infinitely.</span></h1>
     </div>
 
     <p class="hero-sub">
-      Join the Unlimitr Creator Network — we script your content, handle every edit, run your ads, and pay you a 5% commission on every sale. Zero effort. Pure income.
+      Join the Unlimitr Creator Network. We'll script your content, edit every video, fund your ads, and pay you 5% commission on every sale. You focus on filming. We handle the rest.
     </p>
 
     <div class="hero-actions">
@@ -1691,53 +2334,48 @@ footer {
         <div class="play-icon">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         </div>
-        See your earnings
+        See Your Earnings
       </a>
     </div>
 
     <div class="hero-stats">
       <div class="hero-stat">
         <div class="stat-value"><em>5%</em></div>
-        <div class="stat-label">Commission per sale</div>
+        <div class="stat-label">Commission on every sale</div>
       </div>
       <div class="hero-stat">
-        <div class="stat-value">₹<em>0</em></div>
-        <div class="stat-label">Your production cost</div>
+        <div class="stat-value"><em>Zero</em></div>
+        <div class="stat-label">Editing Required — You focus on shooting, we'll focus on everything else</div>
       </div>
       <div class="hero-stat">
-        <div class="stat-value"><em>3×</em></div>
-        <div class="stat-label">Avg. reach boost</div>
+        <div class="stat-value"><em>3.4×</em></div>
+        <div class="stat-label">Avg. Reach Boost — Gain followers through fully funded post boosts upon sharing a collab with Unlimitr</div>
       </div>
     </div>
+    <p class="hero-stats-note">*Subject to internal content approval and business needs</p>
   </div>
 
   <div class="hero-visual">
     <div class="visual-grid">
       <div class="visual-card vcard-main">
+        <div class="hero-reel-wrap" aria-label="Creator reel video">
+          <video class="hero-reel-video" autoplay loop controls playsinline>
+            <source src="https://healthclickaway.com/new_cms/uploads/media_files/1772688239_69a9136f16ce4.mp4" type="video/mp4">
+          </video>
+        </div>
         <div class="vcard-main-inner">
           <div class="vcard-creator">
-            <div class="creator-avatar">PS</div>
+            <div class="creator-avatar">V</div>
             <div class="creator-info">
-              <div class="creator-name">Priya Sharma</div>
-              <div class="creator-handle">@priya.fitlife · 180K followers</div>
+              <div class="creator-name">Vijay</div>
+              <div class="creator-handle">@vijay_fitness_nation · 369K followers</div>
             </div>
           </div>
           <div class="earning-badge">
-            <div class="earning-label">This month</div>
-            <div class="earning-value">₹42,800</div>
+            <div class="earning-label">This Month</div>
+            <div class="earning-value">₹2,42,800</div>
           </div>
         </div>
-      </div>
-
-      <div class="visual-card vcard-stat">
-        <div class="vcard-stat-icon">🎬</div>
-        <div class="vcard-stat-num">Zero</div>
-        <div class="vcard-stat-label">Hours of editing required from you</div>
-      </div>
-
-      <div class="visual-card vcard-food">
-        <div class="food-emoji">🥗</div>
-        <div class="food-label">Alkaline nutrition content, scripted for you</div>
       </div>
     </div>
 
@@ -1756,8 +2394,8 @@ footer {
   <div class="how-bg-grid"></div>
   <div class="how-header">
     <div class="section-eyebrow">How it works</div>
-    <h2 class="section-title">Three steps to <em>passive income</em></h2>
-    <p class="section-subtitle">We engineered a system that turns your existing audience into a revenue machine — without demanding your time.</p>
+    <h2 class="section-title">Three Steps to <em>Passive Income</em></h2>
+    <p class="section-subtitle">We've engineered a performance system that turns your audience into recurring revenue — without demanding your time.</p>
   </div>
 
   <div class="steps-track">
@@ -1765,19 +2403,19 @@ footer {
       <div class="step-number">01</div>
       <div class="step-icon-wrap">✍️</div>
       <h3>We Script Everything</h3>
-      <p>Our content team writes conversion-optimized scripts tailored to your niche — fitness transformation, nutrition coaching, metabolic health, and wellness. Every word tested to drive action.</p>
+      <p>Our in-house content team writes conversion-focused scripts tailored to your niche: Fitness, Health, Nutrition, Wellness & clean living, and more. Every script is optimized for engagement, retention, and sales. You don't think about content ideas. We deliver them to you.</p>
     </div>
     <div class="step-card animate-on-scroll delay-1">
       <div class="step-number">02</div>
       <div class="step-icon-wrap">🎥</div>
-      <h3>Pro Production, Handled</h3>
-      <p>You film short, simple clips. We handle colour grading, editing, captions, music, motion graphics — the full production stack. Your content looks ₹10L-budget. You spent 20 minutes.</p>
+      <h3>You Film. We Handle Production.</h3>
+      <p>You record simple, short clips (usually under 2 minutes). We handle: Professional editing, Captions & motion graphics, Music & color grading, Format optimization for Reels, Shorts & Ads. Your content looks premium — without any effort.</p>
     </div>
     <div class="step-card animate-on-scroll delay-2">
       <div class="step-number">03</div>
       <div class="step-icon-wrap">💸</div>
-      <h3>We Run Ads, You Bank</h3>
-      <p>We amplify your content as paid ads across Meta, Instagram, and YouTube — fully funded by us. Every sale tracked transparently. You earn 5% commission, every month, on autopilot.</p>
+      <h3>We Run Ads. You Earn.</h3>
+      <p>We amplify your content with paid ads across Meta, Instagram, and YouTube. We fund the ad spend, and if you need that boost for your own following, just share a collaboration request. Every sale is tracked in your dashboard. You earn 5% commission on every order. Paid monthly. No caps.</p>
     </div>
   </div>
 </section>
@@ -1786,24 +2424,21 @@ footer {
 <section class="values-section" id="benefits">
   <div class="values-header">
     <div>
-      <div class="section-eyebrow">Why creators choose us</div>
-      <h2 class="section-title">Everything stacked<br><em>in your favor.</em></h2>
+      <div class="section-eyebrow">Why creators choose Unlimitr</div>
+      <h2 class="section-title">Everything is stacked <em>in your favor.</em></h2>
     </div>
-    <p class="section-subtitle">Most brand deals pay once. Unlimitr pays every single month — without you lifting a finger after day one.</p>
+    <p class="section-subtitle">Most brand deals pay once. Unlimitr pays you every month.</p>
   </div>
 
   <div class="values-bento">
-    <!-- Large dark card -->
     <div class="value-cell dark animate-on-scroll">
       <span class="cell-icon">💸</span>
       <h3>Real Passive Income</h3>
-      <p>A 5% commission on every order your content generates. Tracked in real-time. Paid monthly. No chasing brands. No renegotiating. Just consistent income that compounds.</p>
-
+      <p>5% commission on every sale through your content. Real-time tracking dashboard. Monthly payouts. No commission cap. Your income compounds as ads scale.</p>
       <div class="commission-display">
         <div class="commission-pct">5%</div>
         <div class="commission-label">every<br>sale</div>
       </div>
-
       <div class="mini-tags">
         <div class="mini-tag dark-tag">Real-time dashboard</div>
         <div class="mini-tag dark-tag">Monthly payouts</div>
@@ -1812,11 +2447,10 @@ footer {
       <div class="cell-decoration">₹</div>
     </div>
 
-    <!-- Top right cards -->
     <div class="value-cell animate-on-scroll delay-1">
       <span class="cell-icon">⚡</span>
       <h3>Zero Effort Production</h3>
-      <p>Scripts delivered to you. Filming takes 20 minutes. We handle everything else. Your name on premium content — without the premium workload.</p>
+      <p>Scripts are sent. You shoot. We handle the editing. Your brand. Our execution.</p>
       <div class="mini-tags">
         <div class="mini-tag">Scripts included</div>
         <div class="mini-tag">Full editing</div>
@@ -1827,26 +2461,25 @@ footer {
     <div class="value-cell accent animate-on-scroll delay-2">
       <span class="cell-icon">📡</span>
       <h3>Amplified Reach — At No Cost</h3>
-      <p>We invest real ad spend to put your content in front of millions. Your audience grows. Your brand explodes. Our budget, not yours.</p>
+      <p>Upon collaborations, we'll invest real promotional spends to grow your reach, your authority, and your audience. Your personal brand grows alongside your earnings.</p>
       <div class="mini-tags">
         <div class="mini-tag" style="background:rgba(15,26,20,0.08); border-color:rgba(15,26,20,0.15); color:var(--slate-700);">Paid ads, funded by us</div>
-        <div class="mini-tag" style="background:rgba(15,26,20,0.08); border-color:rgba(15,26,20,0.15); color:var(--slate-700);">3× avg. reach boost</div>
+        <div class="mini-tag" style="background:rgba(15,26,20,0.08); border-color:rgba(15,26,20,0.15); color:var(--slate-700);">Reach boost</div>
       </div>
       <div class="cell-decoration" style="color:rgba(15,26,20,0.06);">∞</div>
     </div>
 
-    <!-- Bottom right cards -->
     <div class="value-cell animate-on-scroll delay-1">
       <span class="cell-icon">🤝</span>
-      <h3>A True Partnership</h3>
-      <p>You're not a one-off deal. You're a long-term partner. Access your dedicated dashboard, creator support team, and performance analytics any time.</p>
+      <h3>A True Long-Term Partnership</h3>
+      <p>Dedicated support. Creator dashboard. Performance analytics. Ongoing campaign optimization. This is not a one-off collaboration. This is infrastructure.</p>
       <div class="cell-decoration">→</div>
     </div>
 
     <div class="value-cell animate-on-scroll delay-2">
       <span class="cell-icon">🌿</span>
-      <h3>Content You're Proud Of</h3>
-      <p>Everything we create aligns with the alkaline, clean-living values your audience follows you for. Authentic. Premium. On-brand.</p>
+      <h3>Aligned, Premium Content</h3>
+      <p>Everything is aligned with clean living, fitness, health and nutrition, and science-backed wellness. No random sponsorships. Only on-brand content.</p>
       <div class="cell-decoration">✿</div>
     </div>
   </div>
@@ -1855,9 +2488,9 @@ footer {
 <!-- ── EARNINGS CALCULATOR ── -->
 <section class="calc-section" id="calculator">
   <div class="calc-header animate-on-scroll">
-    <div class="section-eyebrow" style="justify-content:center;">Earnings Calculator</div>
-    <h2 class="section-title" style="margin:0 auto 16px;">What could you <em>actually earn?</em></h2>
-    <p class="section-subtitle">Drag the sliders to estimate your monthly passive income. Based on a ₹2,500 average order value and your 5% commission.</p>
+    <div class="section-eyebrow section-eyebrow--center">Earnings Calculator</div>
+    <h2 class="section-title">What Could You <em>Earn?</em></h2>
+    <p class="section-subtitle">Estimate your potential monthly income.</p>
   </div>
 
   <div class="calculator-widget animate-on-scroll delay-1">
@@ -1886,11 +2519,11 @@ footer {
             <div class="slider-unit">%</div>
           </div>
           <div class="range-wrap">
-            <input type="range" id="conv-slider" min="0.5" max="10" step="0.1" value="2">
+            <input type="range" id="conv-slider" min="0.05" max="7" step="0.05" value="2">
             <div class="range-endpoints">
-              <span>0.5%</span>
-              <span>5%</span>
-              <span>10%</span>
+              <span>0.05%</span>
+              <span>3.5%</span>
+              <span>7%</span>
             </div>
           </div>
         </div>
@@ -1898,7 +2531,7 @@ footer {
 
       <div class="calc-assumptions">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        Assumptions: ₹2,500 avg. order value · 5% commission rate · Estimates only — actual results vary
+        Assumptions: ₹2,500 Average Order Value · 5% Commission
       </div>
     </div>
 
@@ -1909,81 +2542,174 @@ footer {
           <div class="result-currency">₹</div>
           <div class="result-amount" id="result-amount">12,500</div>
         </div>
-        <div class="result-period">per month, on autopilot</div>
+        <div class="result-period">per month</div>
         <div class="result-breakdown">
           <div class="breakdown-item">
             <div class="breakdown-val" id="bd-sales">200</div>
-            <div class="breakdown-label">Est. sales</div>
+            <div class="breakdown-label">Estimated Sales</div>
           </div>
           <div class="breakdown-item">
             <div class="breakdown-val" id="bd-revenue">₹5L</div>
-            <div class="breakdown-label">Revenue generated</div>
+            <div class="breakdown-label">Total Revenue Generated</div>
           </div>
           <div class="breakdown-item">
             <div class="breakdown-val">5%</div>
-            <div class="breakdown-label">Your cut</div>
+            <div class="breakdown-label">Your 5% Cut</div>
           </div>
         </div>
       </div>
       <div class="result-cta">
         <a href="#join" class="btn-result-cta">
-          Claim this income
+          Claim This Income
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <div class="result-disclaimer">Estimates based on inputs above. Results vary by niche and audience quality.</div>
+        <div class="result-disclaimer">Estimates only. Results vary by niche, audience quality, and engagement.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── SOCIAL PROOF ── -->
+<!-- ── CREATOR STORIES ── -->
 <section class="social-section" id="creators">
   <div class="social-header">
     <div>
       <div class="section-eyebrow">Creator stories</div>
-      <h2 class="section-title">Real creators.<br><em>Real commissions.</em></h2>
+      <h2 class="section-title">Real Creators. <em>Real Performance.</em></h2>
     </div>
-    <p class="section-subtitle" style="max-width:320px; text-align:right;">Fitness and nutrition creators across India are already building income streams on Unlimitr.</p>
+    <p class="section-subtitle" style="max-width:360px; text-align:right;">Fitness and nutrition creators across India are already building income streams on Unlimitr.</p>
   </div>
 
-  <div class="testimonials-grid">
+  <div class="testimonials-carousel" id="testimonialsCarousel" aria-label="Creator testimonials carousel">
+    <div class="testimonials-track" id="testimonialsTrack">
     <div class="testimonial-card animate-on-scroll">
       <div class="card-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-      <p class="card-quote">"I was skeptical — passive income is usually a lie. But within my first month, Unlimitr had content running as ads and commissions landing in my account. I did 20 minutes of filming. That's it."</p>
+      <p class="card-quote">"The campaign hit strong reach immediately, averaging 30K views with solid engagement. The structured scripting made the content feel natural and authoritative."</p>
       <div class="card-author">
-        <div class="author-avatar">PS</div>
+        <div class="author-avatar">A</div>
         <div>
-          <div class="author-name">Priya Sharma</div>
-          <div class="author-meta">@priya.fitlife · 180K followers</div>
-          <div class="author-earning">Earning ₹38,200/mo</div>
+          <div class="author-name">Amisha</div>
+          <div class="author-meta">@pocketdiets · 97K followers · Nutritionist</div>
+          <div class="author-earning">Live Campaign · Avg. 30,000 plays per reel</div>
         </div>
       </div>
     </div>
 
     <div class="testimonial-card animate-on-scroll delay-1">
       <div class="card-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-      <p class="card-quote">"The scripts are incredible — better than what I'd write myself, honestly. And the editing? My audience thinks I hired a production studio. Unlimitr is the smartest thing I've done for my brand."</p>
+      <p class="card-quote">"With a 6%+ engagement rate and consistent 20K views, the collaboration blended perfectly with my audience. Execution was seamless from briefing to final upload."</p>
       <div class="card-author">
-        <div class="author-avatar">RK</div>
+        <div class="author-avatar">SP</div>
         <div>
-          <div class="author-name">Rahul Kapoor</div>
-          <div class="author-meta">@nutriwithrahul · 95K followers</div>
-          <div class="author-earning">Earning ₹21,500/mo</div>
+          <div class="author-name">Shivam Pandey</div>
+          <div class="author-meta">@broccolixbeatz · 92K followers · Fitness</div>
+          <div class="author-earning">Live Campaign · 20,000 avg plays · 6.15% engagement rate</div>
         </div>
       </div>
     </div>
 
     <div class="testimonial-card animate-on-scroll delay-2">
       <div class="card-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-      <p class="card-quote">"My reach tripled in two months. Unlimitr runs ads I'd never be able to afford. My follower count, my credibility, my income — all of it went up. And I spend less time on content than before."</p>
+      <p class="card-quote">"The campaign maintained a 7.5% engagement rate, which is strong for my niche. The messaging stayed authentic and performance-driven."</p>
       <div class="card-author">
-        <div class="author-avatar">AN</div>
+        <div class="author-avatar">V</div>
         <div>
-          <div class="author-name">Aisha Nair</div>
-          <div class="author-meta">@aisha.wellness · 320K followers</div>
-          <div class="author-earning">Earning ₹67,400/mo</div>
+          <div class="author-name">Vijay</div>
+          <div class="author-meta">@vijay_fitness_nation · 34K followers · Fitness & Nutrition</div>
+          <div class="author-earning">Live Campaign · 10,000 avg plays · 7.56% engagement rate</div>
         </div>
       </div>
+    </div>
+
+    <div class="testimonial-card animate-on-scroll">
+      <div class="card-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="card-quote">"The reel crossed 25K average plays and generated strong saves and shares. The production quality genuinely elevated my content."</p>
+      <div class="card-author">
+        <div class="author-avatar">KV</div>
+        <div>
+          <div class="author-name">Komal Verma</div>
+          <div class="author-meta">@beauty_of_yoga · 47K followers · Yoga</div>
+          <div class="author-earning">Delivered · 25,771 avg plays · 521 likes · 19 shares</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card animate-on-scroll delay-1">
+      <div class="card-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="card-quote">"This campaign significantly outperformed my usual reels — crossing 41K average plays. The audience interaction was noticeably higher."</p>
+      <div class="card-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <div class="author-name">Anu</div>
+          <div class="author-meta">@dranuchaudhary · 16K followers · Yoga</div>
+          <div class="author-earning">Delivered · 41,466 avg plays · 290 likes · 60 comments</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card animate-on-scroll delay-2">
+      <div class="card-stars"><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="card-quote">"The reel drove strong engagement relative to my audience size. Clear scripting and structured delivery made a difference."</p>
+      <div class="card-author">
+        <div class="author-avatar">MS</div>
+        <div>
+          <div class="author-name">Meghna Shrivastava</div>
+          <div class="author-meta">@poweryogawithmeghna · 8K followers · Yoga</div>
+          <div class="author-earning">Delivered · 8,670 avg plays · 316 likes · 36 comments · 21 shares</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card animate-on-scroll">
+      <div class="card-stars"><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="card-quote">"The campaign maintained steady engagement and authentic audience interaction. Communication and execution were highly professional."</p>
+      <div class="card-author">
+        <div class="author-avatar">AG</div>
+        <div>
+          <div class="author-name">Aakash Goel</div>
+          <div class="author-meta">@trainwithaakash · 10K followers · Fitness</div>
+          <div class="author-earning">Delivered · 4,291 avg plays · 132 likes · 23 comments</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card animate-on-scroll delay-1">
+      <div class="card-stars"><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="card-quote">"The collaboration aligned well with my wellness audience. The backend support made the process smooth and structured."</p>
+      <div class="card-author">
+        <div class="author-avatar">GB</div>
+        <div>
+          <div class="author-name">Gagan Bhandari</div>
+          <div class="author-meta">@_gaganyoga · 7K followers · Yoga</div>
+          <div class="author-earning">Delivered · 998 avg plays · 3.4% engagement rate</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card animate-on-scroll delay-2">
+      <div class="card-stars"><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="card-quote">"The editing quality elevated the reel while maintaining audience authenticity. Engagement stayed consistent."</p>
+      <div class="card-author">
+        <div class="author-avatar">IK</div>
+        <div>
+          <div class="author-name">Imran Khan</div>
+          <div class="author-meta">@imran_khan_fitness_official · 7K followers · Fitness</div>
+          <div class="author-earning">Delivered · 3,213 avg plays · 117 likes · 10 comments · 11 shares</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card animate-on-scroll">
+      <div class="card-stars"><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="card-quote">"The reel generated strong interaction compared to my typical content. The collaboration process was organized and clear."</p>
+      <div class="card-author">
+        <div class="author-avatar">NG</div>
+        <div>
+          <div class="author-name">Nidhi Gandhi</div>
+          <div class="author-meta">@train_with_nidhigandhi · 11K followers · Fitness & Lifestyle</div>
+          <div class="author-earning">Delivered · 14,714 avg plays · 3,473 likes</div>
+        </div>
+      </div>
+    </div>
     </div>
   </div>
 </section>
@@ -1999,9 +2725,9 @@ footer {
   <div class="apply-inner">
     <!-- Left: context -->
     <div class="apply-left animate-on-scroll">
-      <div class="section-eyebrow">Limited spots · Rolling applications</div>
+      <div class="section-eyebrow">Limited Spots. Rolling Applications.</div>
       <h2 class="section-title">Apply to the<br><em>Creator Network</em></h2>
-      <p class="section-subtitle">Takes 2 minutes. We review every application personally and get back within 48 hours.</p>
+      <p class="section-subtitle">We review every application personally. You'll hear back within 48 hours.</p>
 
       <div class="apply-perks">
         <div class="apply-perk">
@@ -2014,21 +2740,21 @@ footer {
         <div class="apply-perk">
           <div class="perk-icon-wrap">🎬</div>
           <div class="perk-text">
-            <h4>Full production included</h4>
+            <h4>Full professional production</h4>
             <p>Editing, captions, music — professional finish every time.</p>
           </div>
         </div>
         <div class="apply-perk">
           <div class="perk-icon-wrap">📡</div>
           <div class="perk-text">
-            <h4>Paid ads, fully funded by us</h4>
+            <h4>Paid ads and promotions funded by us</h4>
             <p>We run your content as ads across Meta and YouTube. Free reach.</p>
           </div>
         </div>
         <div class="apply-perk">
           <div class="perk-icon-wrap">💸</div>
           <div class="perk-text">
-            <h4>5% commission, every sale</h4>
+            <h4>5% commission on every sale</h4>
             <p>Tracked transparently. Paid monthly. No caps, ever.</p>
           </div>
         </div>
@@ -2059,38 +2785,62 @@ footer {
       <!-- STEP 1: Personal info -->
       <div class="form-step active" id="step1">
         <div class="form-header">
-          <h3>About you</h3>
-          <p>Tell us who you are — we review every application personally.</p>
+          <h3>About You</h3>
+          <p>Tell us about yourself. We review every creator personally.</p>
         </div>
 
         <div class="form-row">
           <div class="form-field" id="field-firstName">
             <label>First Name *</label>
-            <input type="text" id="firstName" placeholder="Priya" autocomplete="given-name">
+            <input type="text" id="firstName" placeholder="First name" autocomplete="given-name">
             <span class="field-error">Please enter your first name</span>
           </div>
           <div class="form-field" id="field-lastName">
             <label>Last Name *</label>
-            <input type="text" id="lastName" placeholder="Sharma" autocomplete="family-name">
+            <input type="text" id="lastName" placeholder="Last name" autocomplete="family-name">
             <span class="field-error">Please enter your last name</span>
           </div>
         </div>
 
         <div class="form-field" id="field-email">
-          <label>Email Address *</label>
-          <input type="email" id="email" placeholder="priya@email.com" autocomplete="email">
+          <label>Email *</label>
+          <input type="email" id="email" placeholder="you@email.com" autocomplete="email">
           <span class="field-error">Please enter a valid email</span>
+        </div>
+
+        <div class="form-field" id="field-address">
+          <label>Address</label>
+          <input type="text" id="address" placeholder="Address" autocomplete="street-address">
         </div>
 
         <div class="form-row">
           <div class="form-field" id="field-phone">
-            <label>Phone Number *</label>
-            <input type="tel" id="phone" placeholder="+91 98765 43210" autocomplete="tel">
-            <span class="field-error">Please enter your phone number</span>
+            <label>Phone *</label>
+            <div class="phone-verify-row">
+              <select id="phoneCountryCode" class="phone-country-code" aria-label="Country code">
+                <option value="+91" selected>+91</option>
+                <option value="+1">+1</option>
+                <option value="+44">+44</option>
+                <option value="+61">+61</option>
+                <option value="+81">+81</option>
+                <option value="+86">+86</option>
+                <option value="+33">+33</option>
+                <option value="+49">+49</option>
+                <option value="+971">+971</option>
+                <option value="+65">+65</option>
+                <option value="+92">+92</option>
+                <option value="+88">+88</option>
+              </select>
+              <input type="tel" id="phone" placeholder="98765 43210" autocomplete="tel">
+              <button type="button" class="btn-verify-phone" id="phoneVerifyBtn">Verify</button>
+            </div>
+            <span class="field-error" id="phoneError">Please enter your phone number</span>
+            <span class="field-error" id="phoneVerifyError" style="display:none;">Please verify your phone with OTP</span>
+            <span class="field-success" id="phoneVerifiedLabel" style="display:none;">✓ Phone verified</span>
           </div>
           <div class="form-field" id="field-city">
             <label>City</label>
-            <input type="text" id="city" placeholder="Mumbai" autocomplete="address-level2">
+            <input type="text" id="city" placeholder="City" autocomplete="address-level2">
           </div>
         </div>
 
@@ -2110,13 +2860,27 @@ footer {
         </div>
 
         <div class="form-field" id="field-handle">
-          <label>Primary Social Handle *</label>
-          <input type="text" id="handle" placeholder="@priya.fitlife">
+          <label>Instagram Handle *</label>
+          <input type="text" id="handle" placeholder="@yourhandle">
           <span class="field-error">Please enter your main handle</span>
         </div>
 
+        <div class="form-field" id="field-followers">
+          <label>Follower Count *</label>
+          <select id="followers">
+            <option value="" disabled selected>Select your reach</option>
+            <option value="1k-10k">1K – 10K</option>
+            <option value="10k-50k">10K – 50K</option>
+            <option value="50k-100k">50K – 100K</option>
+            <option value="100k-500k">100K – 500K</option>
+            <option value="500k-1m">500K – 1M</option>
+            <option value="1m+">1M+</option>
+          </select>
+          <span class="field-error">Please select your follower range</span>
+        </div>
+
         <div class="form-field" id="field-platforms">
-          <label>Platforms you're active on *</label>
+          <label>Platforms Active On *</label>
           <div class="platform-grid">
             <div class="platform-check">
               <input type="checkbox" id="plat-instagram" name="platform" value="Instagram">
@@ -2154,22 +2918,8 @@ footer {
           <span class="field-error" id="platform-error" style="display:none; margin-top:8px;">Please select at least one platform</span>
         </div>
 
-        <div class="form-field" id="field-followers">
-          <label>Total Followers / Subscribers *</label>
-          <select id="followers">
-            <option value="" disabled selected>Select your reach</option>
-            <option value="1k-10k">1K – 10K</option>
-            <option value="10k-50k">10K – 50K</option>
-            <option value="50k-100k">50K – 100K</option>
-            <option value="100k-500k">100K – 500K</option>
-            <option value="500k-1m">500K – 1M</option>
-            <option value="1m+">1M+</option>
-          </select>
-          <span class="field-error">Please select your follower range</span>
-        </div>
-
         <div class="form-field">
-          <label>Content Niche(s)</label>
+          <label>Your Niche</label>
           <div class="niche-grid">
             <div class="niche-chip"><input type="checkbox" id="niche-fitness" value="Fitness"><label for="niche-fitness">💪 Fitness</label></div>
             <div class="niche-chip"><input type="checkbox" id="niche-nutrition" value="Nutrition"><label for="niche-nutrition">🥗 Nutrition</label></div>
@@ -2220,12 +2970,12 @@ footer {
           </select>
         </div>
 
-        <div class="form-field">
-          <label style="flex-direction:row; align-items:flex-start; gap:12px; text-transform:none; font-size:13px; font-weight:500; color:var(--slate-500); cursor:pointer; line-height:1.5;">
-            <input type="checkbox" id="agreeTerms" style="margin-top:2px; width:auto; height:auto; border-radius:4px; padding:0; background:var(--offwhite); flex-shrink:0; cursor:pointer; accent-color:var(--green-vivid);">
-            I agree to the <a href="#" style="color:var(--green-deep); font-weight:700;">Terms & Conditions</a> and <a href="#" style="color:var(--green-deep); font-weight:700;">Privacy Policy</a>. I understand this is an application and not a guaranteed acceptance.
+        <div class="form-field" id="field-agreeTerms">
+          <label class="form-label-checkbox" for="agreeTerms">
+            <input type="checkbox" id="agreeTerms" class="terms-checkbox" aria-label="I agree to the Terms & Conditions and Privacy Policy">
+            <span>I agree to the <a href="https://unlimitr.com/terms-conditions" target="_blank" rel="noopener noreferrer" style="color:var(--green-deep); font-weight:700;">Terms & Conditions</a> and <a href="https://unlimitr.com/privacy-policy" target="_blank" rel="noopener noreferrer" style="color:var(--green-deep); font-weight:700;">Privacy Policy</a>. I understand this is an application and not a guaranteed acceptance.</span>
           </label>
-          <span class="field-error" id="terms-error" style="display:none;">Please agree to the terms to continue</span>
+          <span class="field-error" id="terms-error" style="display:none;">Please agree to the Terms & Conditions and Privacy Policy to continue.</span>
         </div>
 
         <div class="form-nav">
@@ -2252,56 +3002,65 @@ footer {
       </div>
     </div>
   </div>
+
+  <!-- OTP Modal -->
+  <div id="creatorOtpContainer" class="creator-otp-overlay" style="display:none;" aria-modal="true" role="dialog" aria-label="OTP Verification">
+    <div class="creator-otp-modal">
+      <h3 class="creator-otp-title">OTP Verification</h3>
+      <p class="creator-otp-sub">Enter the OTP sent to <strong id="creatorShowNum"></strong></p>
+      <div class="creator-pinview">
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="OTP digit 1" data-otp-idx="0">
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="OTP digit 2" data-otp-idx="1">
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="OTP digit 3" data-otp-idx="2">
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="OTP digit 4" data-otp-idx="3">
+      </div>
+      <p class="creator-otp-timer-row">
+        <span id="creatorOtpTimer">00:30 Sec</span>
+        <span id="creatorOtpResend" style="display:none;">Didn't receive? <button type="button" class="creator-otp-resend-btn">Re-send</button></span>
+      </p>
+      <div class="creator-otp-actions">
+        <button type="button" class="btn-next creator-otp-verify-btn">Verify</button>
+        <button type="button" class="btn-back creator-otp-cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq-section" id="faq">
+  <div class="faq-inner">
+    <div class="section-eyebrow section-eyebrow--center">FAQ</div>
+    <h2 class="section-title" style="text-align:center; margin-bottom: 2rem;">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary class="faq-question">Do I need a minimum follower count?</summary>
+        <p class="faq-answer">We review every application personally and consider engagement, niche, and content quality — not just follower count. Creators of various sizes are part of our network.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">When do payouts happen?</summary>
+        <p class="faq-answer">Payouts are processed monthly. You can track your earnings in real time in your creator dashboard.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">Is there a contract lock-in?</summary>
+        <p class="faq-answer">We believe in partnerships that work for both sides. Terms are clear and transparent — no surprise lock-ins.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">How are sales tracked?</summary>
+        <p class="faq-answer">Every sale generated through your content is tracked in your dedicated creator dashboard. You get full visibility into performance and commissions.</p>
+      </details>
+    </div>
+  </div>
 </section>
 
 <!-- ── FOOTER ── -->
 <footer>
-  <div class="footer-logo">unlimitr.</div>
+  <a href="#" class="footer-logo" aria-label="Home">
+    <img src="https://unlimitr.com/img/hca_logo.svg" alt="HCA Unlimitr" />
+  </a>
   <div class="footer-copy">© 2025 Unlimitr Health Technologies Pvt. Ltd. All rights reserved.</div>
 </footer>
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-// ── Custom cursor ──
-const cursor = document.getElementById('cursor');
-const cursorRing = document.getElementById('cursorRing');
-let mouseX = 0, mouseY = 0;
-let ringX = 0, ringY = 0;
-
-document.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-  cursor.style.left = mouseX + 'px';
-  cursor.style.top = mouseY + 'px';
-});
-
-function animateRing() {
-  ringX += (mouseX - ringX) * 0.12;
-  ringY += (mouseY - ringY) * 0.12;
-  cursorRing.style.left = ringX + 'px';
-  cursorRing.style.top = ringY + 'px';
-  requestAnimationFrame(animateRing);
-}
-animateRing();
-
-document.querySelectorAll('a, button, input').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    cursor.style.width = '6px';
-    cursor.style.height = '6px';
-    cursorRing.style.width = '56px';
-    cursorRing.style.height = '56px';
-  });
-  el.addEventListener('mouseleave', () => {
-    cursor.style.width = '12px';
-    cursor.style.height = '12px';
-    cursorRing.style.width = '40px';
-    cursorRing.style.height = '40px';
-  });
-});
-
-// ── Mobile nav CTA ──
-const mobileCTA = document.getElementById('mobile-cta');
-if (window.innerWidth <= 1024) mobileCTA.style.display = 'block';
-
 // ── Scroll animations ──
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -2375,7 +3134,7 @@ function calculate() {
   const commission = revenue * COMMISSION_RATE;
 
   viewsDisplay.textContent = formatViews(views);
-  convDisplay.textContent = convRate.toFixed(1);
+  convDisplay.textContent = convRate >= 1 ? convRate.toFixed(1) : convRate.toFixed(2);
   animateValue(resultAmount, formatAmount(commission));
   bdSales.textContent = sales.toLocaleString('en-IN');
   bdRevenue.textContent = formatRevenue(revenue);
@@ -2466,19 +3225,378 @@ document.addEventListener('input', function(e) {
   const field = e.target.closest('.form-field');
   if (field) { field.classList.remove('has-error'); e.target.classList.remove('error'); }
 });
+document.getElementById('agreeTerms') && document.getElementById('agreeTerms').addEventListener('change', function() {
+  var te = document.getElementById('terms-error');
+  var fieldTerms = document.getElementById('field-agreeTerms');
+  if (this.checked) {
+    if (te) te.style.display = 'none';
+    if (fieldTerms) fieldTerms.classList.remove('has-error');
+  }
+});
+
+// ── Creator form: OTP verification + API submit (same as Indian_Paid_Landing) ──
+(function() {
+  const DOMAIN_URL = 'https://healthclickaway.com';
+  const API_ENDPOINT = DOMAIN_URL + '/user-web-service/V6/utilities/save_campaign_form_data';
+
+  let is_mobileNumber_verify = false;
+  let verifiedPhoneFull = '';
+  let otpTimer = 30;
+  let otpInterval = null;
+
+  const phoneInput = document.getElementById('phone');
+  const countryCodeEl = document.getElementById('phoneCountryCode');
+  const phoneVerifyBtn = document.getElementById('phoneVerifyBtn');
+  const phoneError = document.getElementById('phoneError');
+  const phoneVerifyError = document.getElementById('phoneVerifyError');
+  const phoneVerifiedLabel = document.getElementById('phoneVerifiedLabel');
+  const otpContainer = document.getElementById('creatorOtpContainer');
+  const showNumEl = document.getElementById('creatorShowNum');
+  const timerEl = document.getElementById('creatorOtpTimer');
+  const resendWrap = document.getElementById('creatorOtpResend');
+  const pinviewInputs = document.querySelectorAll('.creator-pinview input');
+
+  function getCountryCode() {
+    return (countryCodeEl && countryCodeEl.value) ? countryCodeEl.value : '+91';
+  }
+
+  function showPhoneErr(id, msg) {
+    if (id === 'phoneError') { phoneError.textContent = msg || ''; phoneError.style.display = msg ? 'block' : 'none'; }
+    if (id === 'phoneVerifyError') { phoneVerifyError.style.display = msg ? 'block' : 'none'; }
+  }
+  function hidePhoneVerified() {
+    if (phoneVerifiedLabel) phoneVerifiedLabel.style.display = 'none';
+  }
+  function showPhoneVerified() {
+    if (phoneError) phoneError.style.display = 'none';
+    if (phoneVerifyError) phoneVerifyError.style.display = 'none';
+    if (phoneVerifiedLabel) phoneVerifiedLabel.style.display = 'block';
+    if (phoneVerifyBtn) { phoneVerifyBtn.textContent = 'Verified'; phoneVerifyBtn.disabled = true; }
+    if (phoneInput) { phoneInput.readOnly = true; phoneInput.classList.add('is-verified'); }
+    if (countryCodeEl) { countryCodeEl.disabled = true; countryCodeEl.classList.add('is-verified'); }
+  }
+
+  function validatePhone(val) {
+    const digits = String(val).replace(/\D/g, '');
+    return digits.length === 10;
+  }
+  function getPhoneDigits() {
+    return (phoneInput && phoneInput.value) ? String(phoneInput.value).replace(/\D/g, '') : '';
+  }
+  function getPhoneFull() {
+    const d = getPhoneDigits();
+    return d ? getCountryCode() + d : '';
+  }
+
+  function sendOtp(phone) {
+    const fd = new FormData();
+    fd.append('phone_number', phone);
+    return fetch(DOMAIN_URL + '/user-web-service/V6/users/send_otp', { method: 'POST', body: fd }).then(function(r) { return r.json(); });
+  }
+  function verifyOtp(phone, otp) {
+    const fd = new FormData();
+    fd.append('phone_number', phone);
+    fd.append('otp', otp);
+    return fetch(DOMAIN_URL + '/user-web-service/V6/users/verify_otp', { method: 'POST', body: fd }).then(function(r) { return r.json(); });
+  }
+
+  function startOtpTimer() {
+    otpTimer = 30;
+    if (timerEl) { timerEl.textContent = '00:30 Sec'; timerEl.style.display = 'inline'; }
+    if (resendWrap) resendWrap.style.display = 'none';
+    clearInterval(otpInterval);
+    otpInterval = setInterval(function() {
+      otpTimer--;
+      if (timerEl) timerEl.textContent = '00:' + (otpTimer < 10 ? '0' : '') + otpTimer + ' Sec';
+      if (otpTimer <= 0) {
+        clearInterval(otpInterval);
+        if (timerEl) timerEl.style.display = 'none';
+        if (resendWrap) resendWrap.style.display = 'inline';
+      }
+    }, 1000);
+  }
+
+  if (phoneVerifyBtn) {
+    phoneVerifyBtn.addEventListener('click', function() {
+      const digits = getPhoneDigits();
+      if (!validatePhone(digits)) {
+        showPhoneErr('phoneError', 'Enter a valid 10-digit mobile number.');
+        return;
+      }
+      showPhoneErr('phoneError', '');
+      showPhoneErr('phoneVerifyError', '');
+      document.body.classList.add('creator-otp-open');
+      sendOtp(getPhoneFull()).then(function(res) {
+        if (res && res.code === 200) {
+          if (showNumEl) showNumEl.textContent = getPhoneFull();
+          if (otpContainer) otpContainer.style.display = 'flex';
+          startOtpTimer();
+          pinviewInputs.forEach(function(i) { i.value = ''; });
+          if (pinviewInputs[0]) pinviewInputs[0].focus();
+        } else {
+          document.body.classList.remove('creator-otp-open');
+          showPhoneErr('phoneError', 'Failed to send OTP. Please try again.');
+        }
+      }).catch(function() {
+        document.body.classList.remove('creator-otp-open');
+        showPhoneErr('phoneError', 'Failed to send OTP. Please try again.');
+      });
+    });
+  }
+
+  document.querySelectorAll('.creator-otp-cancel-btn').forEach(function(b) {
+    b.addEventListener('click', function() {
+      if (otpContainer) otpContainer.style.display = 'none';
+      document.body.classList.remove('creator-otp-open');
+      clearInterval(otpInterval);
+    });
+  });
+  document.querySelectorAll('.creator-otp-verify-btn').forEach(function(b) {
+    b.addEventListener('click', function() {
+      const otp = Array.prototype.map.call(pinviewInputs, function(i) { return i.value; }).join('');
+      if (otp.length !== 4) { alert('Enter 4-digit OTP.'); return; }
+      const phone = showNumEl ? showNumEl.textContent : '';
+      verifyOtp(phone, otp).then(function(r) {
+        if (r && r.code === 200) {
+          if (otpContainer) otpContainer.style.display = 'none';
+          document.body.classList.remove('creator-otp-open');
+          clearInterval(otpInterval);
+          verifiedPhoneFull = phone;
+          is_mobileNumber_verify = true;
+          showPhoneVerified();
+        } else alert('Verification failed. Please try again.');
+      }).catch(function() { alert('Verification failed.'); });
+    });
+  });
+  document.querySelectorAll('.creator-otp-resend-btn').forEach(function(b) {
+    b.addEventListener('click', function() {
+      const phone = showNumEl ? showNumEl.textContent : '';
+      if (!phone) return;
+      sendOtp(phone).then(function(r) {
+        if (r && r.code === 200) { startOtpTimer(); pinviewInputs.forEach(function(i) { i.value = ''; }); if (pinviewInputs[0]) pinviewInputs[0].focus(); }
+      });
+    });
+  });
+  pinviewInputs.forEach(function(inp, i, arr) {
+    inp.addEventListener('input', function() {
+      var v = this.value.replace(/\D/g, '').slice(0, 1);
+      this.value = v;
+      if (v.length >= 1 && arr[i + 1]) arr[i + 1].focus();
+    });
+    inp.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault();
+      if (e.key === 'Backspace' && this.value.length === 0 && arr[i - 1]) {
+        arr[i - 1].focus();
+        arr[i - 1].value = '';
+      }
+    });
+    inp.addEventListener('paste', function(e) {
+      e.preventDefault();
+      var pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 4);
+      for (var p = 0; p < pasted.length && p < arr.length; p++) arr[p].value = pasted[p];
+      var nextIdx = pasted.length < arr.length ? pasted.length : arr.length - 1;
+      arr[nextIdx].focus();
+    });
+  });
+
+  function getTrackingParam(name) {
+    var params = new URLSearchParams(window.location.search);
+    var val = params.get(name);
+    if (val) return val;
+    try {
+      var storage = window.UNLIMITR_STORAGE;
+      var raw = storage && storage.getItem('tracking_params');
+      if (raw) {
+        var obj = JSON.parse(raw);
+        if (obj[name] != null) return obj[name];
+        var lower = name.toLowerCase();
+        if (obj[lower] != null) return obj[lower];
+        for (var k in obj) { if (k.toLowerCase() === lower) return obj[k]; }
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function buildCreatorBody() {
+    const platforms = Array.from(document.querySelectorAll('input[name="platform"]:checked')).map(function(c) { return c.value; });
+    const niches = Array.from(document.querySelectorAll('.niche-chip input:checked')).map(function(c) { return c.value; });
+    const phoneDigits = getPhoneDigits();
+    return {
+      first_name: (document.getElementById('firstName') && document.getElementById('firstName').value) ? document.getElementById('firstName').value.trim() : '',
+      last_name: (document.getElementById('lastName') && document.getElementById('lastName').value) ? document.getElementById('lastName').value.trim() : '',
+      emails: (document.getElementById('email') && document.getElementById('email').value) ? document.getElementById('email').value.trim() : '',
+      country_code: getCountryCode(),
+      mobile_number: phoneDigits,
+      address: (document.getElementById('address') && document.getElementById('address').value) ? document.getElementById('address').value.trim() : '',
+      city: (document.getElementById('city') && document.getElementById('city').value) ? document.getElementById('city').value.trim() : '',
+      cf_instagram: (document.getElementById('handle') && document.getElementById('handle').value) ? document.getElementById('handle').value.trim() : '',
+      cf_followers: (document.getElementById('followers') && document.getElementById('followers').value) ? document.getElementById('followers').value : '',
+      cf_platforms: platforms.join(','),
+      cf_niches: niches.join(','),
+      cf_motivation: (document.getElementById('motivation') && document.getElementById('motivation').value) ? document.getElementById('motivation').value.trim() : '',
+      latest_campaign: (document.getElementById('hearAbout') && document.getElementById('hearAbout').value) ? document.getElementById('hearAbout').value : '',
+      landing_page: window.location.href,
+      cf_lead_source: 'Creator Network India',
+      cf_gclid: getTrackingParam('gclid'),
+      cf_fbclid: getTrackingParam('fbclid'),
+      latest_source: getTrackingParam('utm_source'),
+      latest_medium: getTrackingParam('utm_medium'),
+      first_campaign: getTrackingParam('utm_campaign'),
+      medium: getTrackingParam('utm_term'),
+      keyword: getTrackingParam('utm_content')
+    };
+  }
+
+  window.submitCreatorForm = async function() {
+    if (!validateStep(3)) return;
+    var agreeEl = document.getElementById('agreeTerms');
+    var termsErr = document.getElementById('terms-error');
+    var fieldTerms = document.getElementById('field-agreeTerms');
+    if (!agreeEl || !agreeEl.checked) {
+      if (termsErr) { termsErr.style.display = 'block'; termsErr.textContent = 'Please agree to the Terms & Conditions and Privacy Policy to continue.'; }
+      if (fieldTerms) fieldTerms.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+    if (termsErr) termsErr.style.display = 'none';
+    if (!is_mobileNumber_verify) {
+      phoneVerifyError.style.display = 'block';
+      phoneVerifyError.textContent = 'Please verify your phone number first.';
+      document.getElementById('field-phone').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+    const btn = document.getElementById('btn-submit');
+    const origHtml = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.querySelector('span').textContent = 'Submitting…'; btn.style.opacity = '0.7'; }
+    try {
+      const body = buildCreatorBody();
+      const fd = new URLSearchParams();
+      fd.append('is_freshwork_acct_from_script', '0');
+      Object.keys(body).forEach(function(k) {
+        const v = body[k];
+        if (v != null && v !== '') {
+          if (Array.isArray(v)) v.forEach(function(x) { if (x) fd.append(k, x); });
+          else fd.append(k, v);
+        }
+      });
+      const resp = await fetch(API_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: fd });
+      if (resp.ok || (resp.status >= 200 && resp.status < 303)) {
+        document.getElementById('formProgress').style.display = 'none';
+        document.getElementById('step3').classList.remove('active');
+        document.getElementById('formSuccess').classList.add('visible');
+        return;
+      }
+      if (btn) { btn.disabled = false; btn.innerHTML = origHtml; btn.style.opacity = '1'; }
+      alert('Failed to submit. Please try again.');
+    } catch (err) {
+      if (btn) { btn.disabled = false; btn.innerHTML = origHtml; btn.style.opacity = '1'; }
+      alert('An error occurred. Please try again.');
+    }
+  };
+})();
 
 function submitForm() {
-  if (!validateStep(3)) return;
-  const btn = document.getElementById('btn-submit');
-  btn.disabled = true;
-  btn.querySelector('span').textContent = 'Submitting…';
-  btn.style.opacity = '0.7';
-  setTimeout(() => {
-    document.getElementById('formProgress').style.display = 'none';
-    document.getElementById('step3').classList.remove('active');
-    document.getElementById('formSuccess').classList.add('visible');
-  }, 1400);
+  if (window.submitCreatorForm) window.submitCreatorForm();
+  else {
+    if (!validateStep(3)) return;
+    const btn = document.getElementById('btn-submit');
+    btn.disabled = true;
+    btn.querySelector('span').textContent = 'Submitting…';
+    btn.style.opacity = '0.7';
+    setTimeout(function() {
+      document.getElementById('formProgress').style.display = 'none';
+      document.getElementById('step3').classList.remove('active');
+      document.getElementById('formSuccess').classList.add('visible');
+    }, 1400);
+  }
 }
+
+// ── Creator Stories testimonial carousel: infinite auto-scroll, pause on hover, touch swipe ──
+(function() {
+  const GAP = 20;
+  const CYCLE_SEC = 52;
+  const carousel = document.getElementById('testimonialsCarousel');
+  const track = document.getElementById('testimonialsTrack');
+  if (!carousel || !track) return;
+
+  const cards = Array.from(track.querySelectorAll('.testimonial-card'));
+  const count = cards.length;
+  if (count === 0) return;
+
+  function cloneCards() {
+    cards.forEach(card => {
+      const clone = card.cloneNode(true);
+      clone.classList.remove('animate-on-scroll', 'delay-1', 'delay-2');
+      track.appendChild(clone);
+    });
+  }
+  cloneCards();
+
+  const allCards = track.querySelectorAll('.testimonial-card');
+  function getSetWidth() {
+    let w = 0;
+    for (let i = 0; i < count; i++) {
+      w += allCards[i].offsetWidth + (i < count - 1 ? GAP : 0);
+    }
+    return w;
+  }
+
+  let setWidth = 0;
+  function initWidth() {
+    setWidth = getSetWidth();
+  }
+  initWidth();
+  requestAnimationFrame(initWidth);
+  let scrollOffset = 0;
+  let paused = false;
+  let rafId = null;
+  let lastTime = 0;
+
+  function tick(now) {
+    if (!lastTime) lastTime = now;
+    const dt = (now - lastTime) / 1000;
+    lastTime = now;
+    if (!paused && setWidth > 0) {
+      scrollOffset += (setWidth / CYCLE_SEC) * dt;
+      if (scrollOffset >= setWidth) scrollOffset -= setWidth;
+      track.style.transform = 'translate3d(-' + scrollOffset + 'px, 0, 0)';
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+  rafId = requestAnimationFrame(tick);
+
+  carousel.addEventListener('mouseenter', () => { paused = true; });
+  carousel.addEventListener('mouseleave', () => { paused = false; lastTime = 0; });
+
+  let touchStartX = 0, touchStartOffset = 0;
+  carousel.addEventListener('touchstart', (e) => {
+    if (e.target.closest('a, button')) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartOffset = scrollOffset;
+    paused = true;
+  }, { passive: true });
+  carousel.addEventListener('touchmove', (e) => {
+    if (e.target.closest('a, button')) return;
+    const dx = e.touches[0].clientX - touchStartX;
+    let next = touchStartOffset - dx;
+    while (next < 0) next += setWidth;
+    while (next >= setWidth) next -= setWidth;
+    scrollOffset = next;
+    track.style.transform = 'translate3d(-' + scrollOffset + 'px, 0, 0)';
+  }, { passive: true });
+  carousel.addEventListener('touchend', () => {
+    if (setWidth > 0) scrollOffset = ((scrollOffset % setWidth) + setWidth) % setWidth;
+    paused = false;
+    lastTime = performance.now();
+  }, { passive: true });
+
+  let resizeT = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(() => {
+      setWidth = getSetWidth();
+    }, 150);
+  });
+})();
 </script>
 </body>
 </html>

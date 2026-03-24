@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PayRecon Pro · Master Reconciliation Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ── RESET + VARS ─────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#09090b; --ink2:#3f3f46; --ink3:#71717a; --ink4:#a1a1aa; --ink5:#d4d4d8;
+  --paper:#ffffff; --canvas:#f4f4f5; --lift:#fafafa;
+  --blue:#2563eb; --blue-d:#1d4ed8; --blue-l:#eff6ff; --blue-m:#dbeafe;
+  --green:#16a34a; --green-l:#f0fdf4; --green-m:#dcfce7; --green-d:#15803d;
+  --amber:#b45309; --amber-l:#fffbeb; --amber-m:#fef3c7; --amber-r:#d97706;
+  --red:#dc2626; --red-l:#fef2f2;
+  --violet:#7c3aed; --violet-l:#f5f3ff; --violet-m:#ede9fe;
+  --teal:#0d9488; --teal-l:#f0fdfa;
+  --border:#e4e4e7; --border2:#d1d1d6;
+  --sh1:0 1px 2px rgba(0,0,0,.05); --sh2:0 4px 12px rgba(0,0,0,.08); --sh3:0 12px 40px rgba(0,0,0,.12);
+  --r4:4px; --r6:6px; --r8:8px; --r12:12px; --r16:16px; --r20:20px;
+  --font:'Outfit',sans-serif
+}
+html,body{font-family:var(--font);background:var(--canvas);color:var(--ink);min-height:100vh;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+
+/* ── SCROLLBARS ───────────────────────────────────────── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--ink5);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--ink4)}
+
+/* ── LAYOUT ───────────────────────────────────────────── */
+.shell{display:flex;min-height:100vh}
+.sidebar{width:248px;min-width:248px;background:var(--paper);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:60;box-shadow:var(--sh1)}
+.body{margin-left:248px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topnav{background:var(--paper);border-bottom:1px solid var(--border);height:60px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:var(--sh1)}
+.main{padding:24px 28px;flex:1;display:flex;flex-direction:column;gap:20px}
+
+/* ── SIDEBAR INTERNALS ────────────────────────────────── */
+.sb-brand{padding:18px 16px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:11px;user-select:none}
+.sb-logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2563eb 0%,#7c3aed 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(37,99,235,.3)}
+.sb-logo svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sb-title{font-size:15px;font-weight:800;letter-spacing:-.4px;color:var(--ink)}
+.sb-ver{font-size:10px;color:var(--ink4);font-weight:500;margin-top:1px}
+
+.sb-group{padding:16px 10px 4px}
+.sb-grouplabel{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);padding:0 8px 6px}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--r8);cursor:pointer;font-size:13px;font-weight:500;color:var(--ink2);margin-bottom:1px;transition:background .15s,color .15s;position:relative;user-select:none}
+.sb-item:hover{background:var(--canvas);color:var(--ink)}
+.sb-item.on{background:var(--blue-l);color:var(--blue);font-weight:600}
+.sb-item.on .sb-dot{background:var(--blue)}
+.sb-item .sb-icon{width:28px;height:28px;border-radius:var(--r6);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sb-item.on .sb-icon{background:var(--blue);color:#fff}
+.sb-item:not(.on) .sb-icon{background:var(--canvas)}
+.sb-chip{margin-left:auto;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:700;background:var(--blue);color:#fff}
+.sb-chip.g{background:var(--green)}.sb-chip.a{background:var(--amber-r)}.sb-chip.hide{display:none}
+
+.sb-status{margin:auto 10px 10px;background:var(--canvas);border:1px solid var(--border);border-radius:var(--r12);padding:12px}
+.sb-status-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink4);margin-bottom:9px}
+.sb-srow{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:12px}
+.sb-srow:last-child{margin-bottom:0}
+.sb-slabel{color:var(--ink2);font-weight:500}
+.sb-sval{display:flex;align-items:center;gap:5px;font-weight:600}
+.st-dot{width:7px;height:7px;border-radius:50%;background:var(--ink5);flex-shrink:0}
+.st-dot.g{background:var(--green)}.st-dot.b{background:var(--blue)}.st-dot.a{background:var(--amber-r)}.st-dot.r{background:var(--red)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.st-dot.pulse{animation:blink 1.6s infinite}
+
+/* ── TOP NAV ──────────────────────────────────────────── */
+.tn-left{display:flex;align-items:center;gap:12px}
+.tn-title{font-size:17px;font-weight:800;letter-spacing:-.4px;color:var(--ink)}
+.tn-crumb{font-size:11px;color:var(--ink4);margin-top:1px}
+.tn-crumb b{color:var(--ink2);font-weight:600}
+.tn-right{display:flex;align-items:center;gap:8px}
+button{font-family:var(--font);cursor:pointer;border:none;transition:all .15s}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--r8);font-size:13px;font-weight:600;white-space:nowrap}
+.btn-outline{background:transparent;border:1px solid var(--border2);color:var(--ink2)}
+.btn-outline:hover{border-color:var(--border);background:var(--canvas);color:var(--ink)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 1px 3px rgba(37,99,235,.25)}
+.btn-primary:hover:not(:disabled){background:var(--blue-d);box-shadow:0 4px 14px rgba(37,99,235,.3);transform:translateY(-1px)}
+.btn-primary:disabled{background:#93c5fd;cursor:not-allowed;box-shadow:none}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 1px 3px rgba(22,163,74,.2);display:none}
+.btn-green:hover{background:var(--green-d);transform:translateY(-1px);box-shadow:0 4px 14px rgba(22,163,74,.25)}
+.btn-green.show{display:inline-flex}
+
+/* ── KPI GRID ─────────────────────────────────────────── */
+.kpi-grid{display:none;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi-grid.show{display:grid}
+@media(max-width:1300px){.kpi-grid.show{grid-template-columns:repeat(3,1fr)}}
+.kpi{background:var(--paper);border:1px solid var(--border);border-radius:var(--r12);padding:16px 18px;box-shadow:var(--sh1);transition:box-shadow .2s,transform .2s;position:relative;overflow:hidden}
+.kpi:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.kpi.k-blue::before{background:var(--blue)}
+.kpi.k-green::before{background:var(--green)}
+.kpi.k-violet::before{background:var(--violet)}
+.kpi.k-amber::before{background:var(--amber-r)}
+.kpi.k-teal::before{background:var(--teal)}
+.kpi.k-red::before{background:var(--red)}
+.kpi-icon{font-size:20px;margin-bottom:8px;display:block}
+.kpi-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:4px}
+.kpi-val{font-size:26px;font-weight:900;letter-spacing:-.8px;line-height:1}
+.kpi.k-blue .kpi-val{color:var(--blue)}
+.kpi.k-green .kpi-val{color:var(--green)}
+.kpi.k-violet .kpi-val{color:var(--violet)}
+.kpi.k-amber .kpi-val{color:var(--amber-r)}
+.kpi.k-teal .kpi-val{color:var(--teal)}
+.kpi.k-red .kpi-val{color:var(--red)}
+.kpi-sub{font-size:11px;color:var(--ink4);margin-top:4px}
+
+/* ── UPLOAD SECTION ───────────────────────────────────── */
+.upload-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.upload-row{grid-template-columns:1fr}}
+.upload-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--r16);padding:22px;box-shadow:var(--sh1);transition:border-color .2s,box-shadow .2s}
+.upload-card:hover{box-shadow:var(--sh2)}
+.upload-card.loaded.crm{border-color:#86efac;background:#fdfffe}
+.upload-card.loaded.gw{border-color:#93c5fd;background:#fdfaff}
+.uc-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.uc-badge{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;box-shadow:var(--sh1)}
+.uc-badge.crm{background:var(--green-l);border:1px solid var(--green-m)}
+.uc-badge.gw{background:var(--blue-l);border:1px solid var(--blue-m)}
+.uc-meta .uc-tag{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink4);margin-bottom:3px}
+.uc-meta .uc-name{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+.uc-meta .uc-desc{font-size:12px;color:var(--ink3);margin-top:2px}
+.dropzone{border:2px dashed var(--border2);border-radius:var(--r12);padding:24px 16px;text-align:center;cursor:pointer;transition:all .2s;position:relative;background:var(--lift)}
+.dropzone:hover,.dropzone.hover{border-color:var(--blue);background:var(--blue-l)}
+.dropzone.loaded{border-style:solid;border-color:var(--green);background:var(--green-l)}
+.dropzone.loaded.gw{border-color:var(--blue);background:var(--blue-l)}
+.dropzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.dz-icon{font-size:24px;margin-bottom:6px;display:block}
+.dz-primary{font-size:13px;font-weight:600;color:var(--ink2)}.dz-primary span{color:var(--blue)}
+.dz-hint{font-size:11px;color:var(--ink4);margin-top:3px}
+.file-info{margin-top:10px;padding:8px 12px;border-radius:var(--r8);display:none;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+.file-info.crm{background:var(--green-m);color:var(--green-d)}.file-info.gw{background:var(--blue-m);color:var(--blue-d)}.file-info.show{display:flex}
+.fi-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.fi-count{font-size:11px;opacity:.75;white-space:nowrap}
+
+/* ── MAPPING CARD ─────────────────────────────────────── */
+.card{background:var(--paper);border:1px solid var(--border);border-radius:var(--r16);padding:22px;box-shadow:var(--sh1)}
+.card.hidden{display:none}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.card-icon{width:34px;height:34px;border-radius:var(--r8);display:flex;align-items:center;justify-content:center;font-size:16px}
+.card-icon.violet{background:var(--violet-m);border:1px solid #c4b5fd}
+.card-icon.blue{background:var(--blue-m);border:1px solid #93c5fd}
+.card-htitle{font-size:15px;font-weight:700;letter-spacing:-.3px;color:var(--ink)}
+.card-hsub{font-size:12px;color:var(--ink3);margin-top:2px;margin-bottom:18px}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.map-field{display:flex;flex-direction:column;min-width:0}
+.mf-label{font-size:11px;font-weight:700;color:var(--ink3);margin-bottom:8px;display:flex;align-items:center;gap:5px;text-transform:uppercase;letter-spacing:.05em}
+.map-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.map-pair{grid-template-columns:1fr}}
+.mf-col{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mf-src{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink4)}
+.mf-src.crm{color:var(--green-d)}
+.mf-src.gw{color:var(--blue-d)}
+.map-pair select{font-size:12.5px;padding:7px 28px 7px 8px}
+.mf-key{background:var(--blue-m);color:var(--blue);border-radius:4px;padding:1px 6px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+select{width:100%;background:var(--lift);border:1px solid var(--border2);color:var(--ink);padding:8px 32px 8px 10px;border-radius:var(--r8);font-size:13px;font-family:var(--font);font-weight:500;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' width='14' height='14'%3E%3Cpath fill='%2371717a' d='M8 10.5L3 5.5h10L8 10.5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;transition:border-color .15s,box-shadow .15s}
+select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+select.auto{border-color:#86efac;background-color:#fafffe}
+
+/* ── ACTION BAR ───────────────────────────────────────── */
+.actionbar{background:var(--paper);border:1px solid var(--border);border-radius:var(--r12);padding:14px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:var(--sh1)}
+.ab-sep{width:1px;height:26px;background:var(--border);margin:0 4px}
+.match-section{display:flex;align-items:center;gap:10px;margin-left:auto}
+.ms-label{font-size:12px;font-weight:600;color:var(--ink3);white-space:nowrap}
+.toggle-group{display:flex;gap:5px}
+.tgl{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border2);background:var(--canvas);color:var(--ink3);transition:all .15s;user-select:none}
+.tgl.on{background:var(--blue-l);border-color:var(--blue);color:var(--blue)}
+.tgl input{display:none}
+
+/* ── PROGRESS ─────────────────────────────────────────── */
+.prog-shell{height:3px;background:var(--border);border-radius:2px;overflow:hidden;display:none}
+.prog-shell.show{display:block}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width .25s ease;border-radius:2px}
+
+/* ── TABLE SECTION ────────────────────────────────────── */
+.table-section{display:none}
+.table-section.show{display:block}
+.tbl-header{background:var(--paper);border:1px solid var(--border);border-radius:var(--r16) var(--r16) 0 0;border-bottom:none;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filter-row{display:flex;gap:5px;flex-wrap:wrap}
+.fchip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border2);background:var(--canvas);color:var(--ink3);transition:all .15s;user-select:none}
+.fchip.all.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fchip.mat.on{background:var(--green-m);color:var(--green-d);border-color:#86efac}
+.fchip.par.on{background:var(--blue-m);color:var(--blue-d);border-color:#93c5fd}
+.fchip.unm.on{background:var(--amber-m);color:var(--amber);border-color:#fcd34d}
+.fchip.gwo.on{background:var(--violet-m);color:var(--violet);border-color:#c4b5fd}
+.fchip-count{min-width:18px;height:18px;border-radius:9px;background:currentColor;opacity:.15;display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;padding:0 3px}
+.fchip-count::after{content:attr(data-n);opacity:1;color:currentColor;filter:brightness(0.3)}
+
+.search-area{margin-left:auto;display:flex;align-items:center;gap:8px}
+.search-wrap{position:relative}
+.search-icon{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:12px;pointer-events:none;color:var(--ink4)}
+.tbl-search{background:var(--canvas);border:1px solid var(--border2);color:var(--ink);padding:7px 10px 7px 30px;border-radius:var(--r8);font-size:13px;font-family:var(--font);width:210px;font-weight:400;transition:border-color .15s}
+.tbl-search:focus{outline:none;border-color:var(--blue);background:var(--paper)}
+.tbl-search::placeholder{color:var(--ink4)}
+.per-page{background:var(--canvas);border:1px solid var(--border2);color:var(--ink2);padding:7px 8px;border-radius:var(--r8);font-size:12.5px;font-family:var(--font);font-weight:500;cursor:pointer}
+
+.tbl-frame{border:1px solid var(--border);border-top:none;border-radius:0 0 var(--r16) var(--r16);overflow:hidden}
+.tbl-scroll{overflow-x:auto;max-height:520px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;min-width:2100px;font-size:12.5px}
+thead th{background:#f9fafb;padding:9px 13px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);white-space:nowrap;position:sticky;top:0;z-index:5;border-bottom:2px solid var(--border);cursor:pointer;user-select:none;font-family:var(--font);transition:background .15s}
+thead th:hover{background:#f3f4f6;color:var(--ink2)}
+thead th.sorted{color:var(--blue);background:#f0f5ff}
+.sort-ic{margin-left:4px;opacity:.35;font-size:9.5px}
+thead th.sorted .sort-ic{opacity:1;color:var(--blue)}
+tbody tr{border-bottom:1px solid #f3f4f6;transition:background .1s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:#f9fafb}
+tbody tr.tr-mat:hover{background:#f0fdf4}
+tbody tr.tr-par:hover{background:var(--blue-l)}
+tbody tr.tr-unm:hover{background:#fffbeb}
+tbody tr.tr-gwo{background:#faf5ff}
+tbody tr.tr-gwo:hover{background:#f3e8ff}
+tbody td{padding:9px 13px;color:var(--ink2);vertical-align:middle}
+.td-name{font-weight:600;color:var(--ink)!important}
+.td-amt{font-weight:700;color:var(--green)!important}
+.td-dim{color:var(--ink4)!important;font-size:11.5px}
+
+.status-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:700;white-space:nowrap;letter-spacing:.01em}
+.sb-mat{background:var(--green-m);color:var(--green-d)}
+.sb-par{background:var(--blue-m);color:var(--blue-d)}
+.sb-unm{background:var(--amber-m);color:var(--amber)}
+.sb-gwo{background:var(--violet-m);color:var(--violet)}
+
+.conf-cell{display:inline-flex;align-items:center;gap:5px}
+.conf-track{width:36px;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.conf-fill{height:100%;border-radius:2px}
+
+/* ── PAGINATION ───────────────────────────────────────── */
+.pag-bar{background:var(--paper);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--r16) var(--r16);padding:11px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.pag-info{font-size:12px;color:var(--ink3);font-weight:500}
+.pag-btns{display:flex;gap:3px}
+.pb{min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:var(--r6);border:1px solid var(--border2);background:var(--canvas);font-size:12px;font-family:var(--font);color:var(--ink2);cursor:pointer;transition:all .15s;font-weight:500}
+.pb:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-l)}
+.pb.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+.pb:disabled{opacity:.3;cursor:not-allowed;pointer-events:none}
+
+/* ── EMPTY STATE ──────────────────────────────────────── */
+.empty-state{padding:56px 20px;text-align:center}
+.es-ico{font-size:40px;opacity:.25;display:block;margin-bottom:12px}
+.es-text{font-size:13.5px;color:var(--ink4);font-weight:500}
+
+/* ── LOG TERMINAL ─────────────────────────────────────── */
+.log-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--r16);overflow:hidden;box-shadow:var(--sh1)}
+.log-header{background:#18181b;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.log-dots{display:flex;gap:5px}
+.ld{width:10px;height:10px;border-radius:50%}
+.log-title{font-size:11px;font-weight:600;color:#52525b;font-family:'Courier New',monospace;letter-spacing:.05em}
+.log-body{background:#09090b;padding:12px 16px;max-height:130px;overflow-y:auto;font-family:'Courier New',monospace;font-size:11px;line-height:1.9}
+.log-body::-webkit-scrollbar{width:3px}.log-body::-webkit-scrollbar-thumb{background:#27272a}
+.le{color:#52525b}.le.ok{color:#4ade80}.le.wn{color:#fbbf24}.le.er{color:#f87171}.le.hi{color:#e4e4e7}.le.inf{color:#71717a}
+
+/* ── TOAST ────────────────────────────────────────────── */
+.toast-zone{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:7px}
+.toast{padding:11px 16px;border-radius:var(--r12);font-size:13px;font-weight:600;box-shadow:var(--sh3);display:flex;align-items:center;gap:8px;animation:toastIn .3s cubic-bezier(.175,.885,.32,1.275);min-width:260px;max-width:360px;background:var(--paper)}
+@keyframes toastIn{from{opacity:0;transform:translateX(30px) scale(.9)}to{opacity:1;transform:translateX(0) scale(1)}}
+.toast.s{border-left:3px solid var(--green)}
+.toast.e{border-left:3px solid var(--red)}
+.toast.i{border-left:3px solid var(--blue)}
+.toast.w{border-left:3px solid var(--amber-r)}
+
+/* ── MODAL ────────────────────────────────────────────── */
+.modal-bg{position:fixed;inset:0;background:rgba(9,9,11,.5);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal-box{background:var(--paper);border-radius:var(--r20);box-shadow:var(--sh3);width:680px;max-width:94vw;max-height:88vh;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--border)}
+.modal-head{padding:20px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-htitle{font-size:16px;font-weight:700;letter-spacing:-.3px}
+.modal-close{width:28px;height:28px;border-radius:var(--r6);border:1px solid var(--border2);background:transparent;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--ink3)}
+.modal-close:hover{background:var(--red-l);border-color:var(--red);color:var(--red)}
+.modal-body{padding:22px;overflow-y:auto;font-size:13px;color:var(--ink2);line-height:1.75}
+.guide-item{border-radius:var(--r8);padding:12px 14px;margin-bottom:8px;font-size:13px;line-height:1.6}
+.gi-match{background:var(--green-l);border-left:3px solid var(--green)}
+.gi-partial{background:var(--blue-l);border-left:3px solid var(--blue)}
+.gi-unmatch{background:var(--amber-l);border-left:3px solid var(--amber-r)}
+.gi-gwonly{background:var(--violet-l);border-left:3px solid var(--violet)}
+.mdivider{height:1px;background:var(--border);margin:16px 0}
+
+/* ── MISC ─────────────────────────────────────────────── */
+.section-intro{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.si-title{font-size:13px;font-weight:600;color:var(--ink2)}
+.si-hint{font-size:11.5px;color:var(--ink4)}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ═══ SIDEBAR ══════════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    </div>
+    <div><div class="sb-title">PayRecon Pro</div><div class="sb-ver">v3.0 · CA-Grade Engine</div></div>
+  </div>
+
+  <div class="sb-group">
+    <div class="sb-grouplabel">Workflow</div>
+    <div class="sb-item on" id="ni-upload" onclick="navClick('upload',this)">
+      <div class="sb-icon">📤</div>Upload Files
+    </div>
+    <div class="sb-item" id="ni-mapping" onclick="navClick('mapping',this)">
+      <div class="sb-icon">🗂</div>Column Mapping
+    </div>
+    <div class="sb-item" id="ni-results" onclick="navClick('results',this)">
+      <div class="sb-icon">📊</div>Master Table
+      <span class="sb-chip hide" id="chip-count">0</span>
+    </div>
+  </div>
+
+  <div class="sb-group">
+    <div class="sb-grouplabel">Actions</div>
+    <div class="sb-item" id="ni-export" style="display:none" onclick="downloadCSV()">
+      <div class="sb-icon">⬇️</div>Export CSV
+      <span class="sb-chip g">Ready</span>
+    </div>
+    <div class="sb-item" onclick="resetAll()"><div class="sb-icon">↺</div>Reset Session</div>
+    <div class="sb-item" onclick="showHelp()"><div class="sb-icon">❓</div>Guide</div>
+  </div>
+
+  <div class="sb-status">
+    <div class="sb-status-title">Live Status</div>
+    <div class="sb-srow">
+      <span class="sb-slabel">Freshsales</span>
+      <span class="sb-sval"><span class="st-dot pulse" id="sd-crm"></span><span id="st-crm">Pending</span></span>
+    </div>
+    <div class="sb-srow">
+      <span class="sb-slabel">Razorpay</span>
+      <span class="sb-sval"><span class="st-dot pulse" id="sd-gw"></span><span id="st-gw">Pending</span></span>
+    </div>
+    <div class="sb-srow">
+      <span class="sb-slabel">Engine</span>
+      <span class="sb-sval"><span class="st-dot pulse" id="sd-eng"></span><span id="st-eng">Idle</span></span>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN BODY ═════════════════════════════════════════ -->
+<div class="body">
+
+  <!-- TOP NAV -->
+  <div class="topnav">
+    <div class="tn-left">
+      <div class="tn-pageinfo">
+        <div class="tn-title" id="tn-title">Upload & Configure</div>
+        <div class="tn-crumb">PayRecon Pro › <b id="tn-crumb">Upload Files</b></div>
+      </div>
+    </div>
+    <div class="tn-right">
+      <button class="btn btn-outline" onclick="showHelp()">📖 Guide</button>
+      <button class="btn btn-primary" id="btn-run" onclick="runEngine()" disabled>⚡ Run Reconciliation</button>
+      <button class="btn btn-green" id="btn-dl" onclick="downloadCSV()">⬇ Export Master CSV</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- KPI GRID -->
+    <div class="kpi-grid" id="kpi-grid">
+      <div class="kpi k-blue"><span class="kpi-icon">📋</span><div class="kpi-label">Total Records</div><div class="kpi-val" id="kv-tot">0</div><div class="kpi-sub">After merge</div></div>
+      <div class="kpi k-green"><span class="kpi-icon">✅</span><div class="kpi-label">Matched</div><div class="kpi-val" id="kv-mat">0</div><div class="kpi-sub">High confidence</div></div>
+      <div class="kpi k-violet"><span class="kpi-icon">📈</span><div class="kpi-label">Match Rate</div><div class="kpi-val" id="kv-par" style="font-size:20px">—</div><div class="kpi-sub">% of CRM matched</div></div>
+      <div class="kpi k-amber"><span class="kpi-icon">⚠️</span><div class="kpi-label">Unmatched</div><div class="kpi-val" id="kv-unm">0</div><div class="kpi-sub">Needs review</div></div>
+      <div class="kpi k-teal"><span class="kpi-icon">💰</span><div class="kpi-label">Verified Amt</div><div class="kpi-val" id="kv-va">₹0</div><div class="kpi-sub">Matched total</div></div>
+      <div class="kpi k-red"><span class="kpi-icon">🔮</span><div class="kpi-label">GW-Only Rows</div><div class="kpi-val" id="kv-gwo">0</div><div class="kpi-sub">New GW entries</div></div>
+    </div>
+
+    <!-- UPLOAD AREA -->
+    <div class="upload-row" id="upload-area">
+      <!-- Freshsales -->
+      <div class="upload-card crm" id="uc-crm">
+        <div class="uc-head">
+          <div class="uc-badge crm">📋</div>
+          <div class="uc-meta">
+            <div class="uc-tag">Source 01 · CRM Base</div>
+            <div class="uc-name">Freshsales Export</div>
+            <div class="uc-desc">Deals, contacts, owners, pipeline stages</div>
+          </div>
+        </div>
+        <div class="dropzone" id="dz-crm">
+          <input type="file" accept=".csv" id="fi-crm" onchange="loadFile('crm',this)">
+          <span class="dz-icon">📂</span>
+          <div class="dz-primary"><span>Browse file</span> or drag & drop here</div>
+          <div class="dz-hint">Freshsales CSV export · .csv only</div>
+        </div>
+        <div class="file-info crm" id="info-crm">
+          <span>✅</span><span class="fi-name" id="fi-crm-name">—</span><span class="fi-count" id="fi-crm-cnt"></span>
+        </div>
+      </div>
+
+      <!-- Razorpay -->
+      <div class="upload-card gw" id="uc-gw">
+        <div class="uc-head">
+          <div class="uc-badge gw">💳</div>
+          <div class="uc-meta">
+            <div class="uc-tag">Source 02 · Payment Gateway</div>
+            <div class="uc-name">Razorpay Export</div>
+            <div class="uc-desc">Transactions, RRN, amounts, statuses</div>
+          </div>
+        </div>
+        <div class="dropzone gw" id="dz-gw">
+          <input type="file" accept=".csv" id="fi-gw" onchange="loadFile('gw',this)">
+          <span class="dz-icon">💳</span>
+          <div class="dz-primary"><span>Browse file</span> or drag & drop here</div>
+          <div class="dz-hint">Razorpay payment / settlement CSV · .csv only</div>
+        </div>
+        <div class="file-info gw" id="info-gw">
+          <span>🔵</span><span class="fi-name" id="fi-gw-name">—</span><span class="fi-count" id="fi-gw-cnt"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAPPING CARD -->
+    <div class="card hidden" id="map-card">
+      <div class="card-head">
+        <div class="card-icon violet">🗂</div>
+        <div>
+          <div class="card-htitle">Column Mapping</div>
+        </div>
+      </div>
+      <div class="card-hsub">Map each logical field to a <strong>Freshsales</strong> column and a <strong>Razorpay</strong> column separately—exports often use different header names. Green borders mean a column is selected (including auto-detect).</div>
+      <div class="map-grid" id="map-grid"></div>
+    </div>
+
+    <!-- ACTION BAR -->
+    <div class="actionbar">
+      <button class="btn btn-primary" id="btn-run2" onclick="runEngine()" disabled>⚡ Run Reconciliation</button>
+      <button class="btn btn-outline" onclick="resetAll()">↺ Reset</button>
+      <div class="ab-sep"></div>
+      <div class="match-section">
+        <span class="ms-label">Match by:</span>
+        <div class="toggle-group">
+          <label class="tgl on" id="tgl-mob"><input type="checkbox" id="chk-mob" checked> 📱 Mobile</label>
+          <label class="tgl on" id="tgl-em"><input type="checkbox" id="chk-em" checked> 📧 Email</label>
+        </div>
+        <span style="font-size:11px;color:var(--ink4);font-style:italic">Match if mobile OR email matches</span>
+      </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="prog-shell" id="prog-shell">
+      <div class="prog-fill" id="prog-fill"></div>
+    </div>
+
+    <!-- TABLE SECTION -->
+    <div class="table-section" id="tbl-section">
+      <div class="tbl-header">
+        <div class="filter-row">
+          <div class="fchip all on" onclick="filterSet('all',this)">All<span class="fchip-count" id="fc-all" data-n="0"></span></div>
+          <div class="fchip mat" onclick="filterSet('MATCHED',this)">✅ Matched<span class="fchip-count" id="fc-mat" data-n="0"></span></div>
+          <div class="fchip unm" onclick="filterSet('UNMATCHED',this)">⚠️ Unmatched<span class="fchip-count" id="fc-unm" data-n="0"></span></div>
+          <div class="fchip gwo" onclick="filterSet('GW_ONLY',this)">🔮 GW Only<span class="fchip-count" id="fc-gwo" data-n="0"></span></div>
+        </div>
+        <div class="search-area">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="tbl-search" id="tbl-search" placeholder="Search name, mobile, amount…" oninput="searchDebounce()">
+          </div>
+          <select class="per-page" onchange="G.ps=+this.value;G.pg=0;renderTable()">
+            <option value="25">25 / page</option>
+            <option value="50" selected>50 / page</option>
+            <option value="100">100 / page</option>
+            <option value="250">250 / page</option>
+          </select>
+        </div>
+      </div>
+      <div class="tbl-frame">
+        <div class="tbl-scroll">
+          <table>
+            <thead id="t-head"></thead>
+            <tbody id="t-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="pag-bar" id="pag-bar"></div>
+    </div>
+
+    <!-- LOG TERMINAL -->
+    <div class="log-card">
+      <div class="log-header">
+        <div class="log-dots">
+          <div class="ld" style="background:#ff5f57"></div>
+          <div class="ld" style="background:#febc2e"></div>
+          <div class="ld" style="background:#28c840"></div>
+        </div>
+        <div class="log-title">~ reconciliation.log · PayRecon Engine v3.0</div>
+      </div>
+      <div class="log-body" id="log-body">
+        <div class="le inf">[init] PayRecon Pro v3.0 ready. Awaiting file upload…</div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /body -->
+</div><!-- /shell -->
+
+<!-- TOAST ZONE -->
+<div class="toast-zone" id="toast-zone"></div>
+
+<!-- HELP MODAL -->
+<div class="modal-bg" id="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-htitle">📖 Reconciliation Guide</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-weight:700;margin-bottom:12px;font-size:14px">Column mapping</p>
+      <p style="margin-bottom:12px;line-height:1.65">Freshsales and Razorpay each have their own dropdown per field. Matching uses <strong>CRM mobile/email</strong> from your Freshsales map and <strong>gateway mobile/email</strong> from your Razorpay map. Enrichment and GW-only rows always read gateway data via the Razorpay map. On a <strong>match</strong>, <strong>Subscription / Payment Link</strong> is replaced by the gateway’s Razorpay payment id column when found (e.g. <code>razorpay_payment_id</code>), then your mapped link column if needed—so bad CRM text is not kept.</p>
+      <p style="font-weight:700;margin-bottom:12px;font-size:14px">Match Logic — Mobile OR Email</p>
+      <div class="guide-item gi-match"><strong>✅ MATCHED (100%)</strong> — Mobile number AND Email both match. Strongest possible match.</div>
+      <div class="guide-item gi-match" style="border-left-color:#059669"><strong>✅ MATCHED (90%)</strong> — Mobile number matches. Gateway record enriched with RRN, date, and status.</div>
+      <div class="guide-item gi-match" style="border-left-color:#34d399"><strong>✅ MATCHED (85%)</strong> — Email address matches. Useful when mobile is missing or changed.</div>
+      <div class="guide-item gi-unmatch"><strong>⚠️ UNMATCHED (0%)</strong> — CRM record with no gateway counterpart via mobile or email. Payment pending, failed, or not yet captured.</div>
+      <div class="guide-item gi-gwonly"><strong>🔮 GW ONLY</strong> — Razorpay transaction with NO CRM record. Appended as new rows with the same 15-column Freshsales structure, highlighted purple. If Freshsales has 58 rows and Razorpay has 120, you get 120+ rows total.</div>
+      <div class="mdivider"></div>
+      <p style="font-weight:600;margin-bottom:6px">Data Normalisation</p>
+      <p style="margin-bottom:6px"><strong>Mobile:</strong> Strips +91, country codes, spaces, dashes → 10-digit exact match</p>
+      <p><strong>Email:</strong> Lowercase + whitespace stripped → exact match</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT ENGINE
+═══════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ── GLOBAL STATE ──────────────────────────────────────── */
+const G = {
+  crmH:[], crmR:[],     // Freshsales headers / rows
+  gwH:[],  gwR:[],      // Razorpay headers / rows
+  mapCrm:{},            // schema key → Freshsales CSV header
+  mapGw:{},             // schema key → Razorpay CSV header
+  master:[], filtered:[],
+  filter:'all', sortCol:-1, sortDir:1,
+  pg:0, ps:50
+};
+
+/* ── SCHEMA ─────────────────────────────────────────────── */
+const SCHEMA = [
+  {k:'payment_captured_date', l:'Payment Captured Date'},
+  {k:'freshsales_id',         l:'Freshsales ID'},
+  {k:'name',                  l:'Name'},
+  {k:'sales_owner',           l:'Sales Owner'},
+  {k:'deal_stage',            l:'Deal Stage'},
+  {k:'contact_first_name',    l:'Contact First Name'},
+  {k:'contact_mobile',        l:'Contact Mobile'},
+  {k:'contact_email',         l:'Contact Email IDs'},
+  {k:'contact_city',          l:'Contact City'},
+  {k:'deal_type',             l:'Deal Type'},
+  {k:'plan_expiry_date',      l:'Plan Expiry Date'},
+  {k:'subscription_link',     l:'Subscription / Payment Link'},
+  {k:'bank_rrn',              l:'Bank RRN'},
+  {k:'verification_status',   l:'Verification Status'},
+  {k:'deal_value',            l:'Deal Value'},
+];
+
+const ALIASES = {
+  payment_captured_date: ['payment captured','captured at','capture date','payment date','transaction date','created at','date','paid at','settled at','payment captured at','capture_date','payment_date'],
+  freshsales_id:         ['freshsales id','deal id','id','crm id','fs id','deal_id','freshsales_deal_id'],
+  name:                  ['deal name','name','title','deal title','lead name','opportunity name','contact name'],
+  sales_owner:           ['owner','sales owner','assigned to','account owner','rep','sales rep','assigned','deal owner'],
+  deal_stage:            ['stage','deal stage','pipeline stage','deal status','pipeline_stage'],
+  contact_first_name:    ['contact first name','first name','firstname','contact name','first_name'],
+  contact_mobile:        ['mobile','phone','contact mobile','contact number','mobile number','phone number','customer mobile','customer phone','mobile no','phone no','contact_mobile','mobile_number'],
+  contact_email:         ['email','contact email','email id','email ids','contact email ids','customer email','emailid','email_id','contact_email'],
+  contact_city:          ['city','contact city','location','customer city','city name','contact_city'],
+  deal_type:             ['deal type','type','category','plan type','deal_type','product type'],
+  plan_expiry_date:      ['expiry','plan expiry','expiry date','expires on','valid till','validity','plan_expiry','expiry_date'],
+  subscription_link:     ['razorpay_payment_id','razorpay payment id','rzp payment id','payment id','subscription','payment link','link','subscription link','order url','order id','payment_link','subscription_link'],
+  bank_rrn:              ['rrn','bank rrn','reference number','utr','bank reference','payment id','transaction id','razorpay payment id','bank_rrn','reference_no','utr_number','txn id','txnid','razorpay_payment_id','transaction_id'],
+  verification_status:   ['verification status','payment status','transaction status','status','payment_status','txn_status'],
+  deal_value:            ['amount','deal value','value','payment amount','total amount','order amount','captured amount','paid amount','deal_value','amount_paid','order_amount'],
+};
+
+/* Prefer these headers on Razorpay rows for Subscription / Payment Link on matched deals (overwrites CRM). */
+const GW_RAZORPAY_PAYMENT_ID_ALIASES = [
+  'razorpay_payment_id','razorpay payment id','rzp payment id','rzp_payment_id',
+  'razorpay order id','razorpay_order_id','payment id','order id','order_id'
+];
+
+const KEY_FIELDS = new Set(['contact_mobile','deal_value','bank_rrn']);
+
+/* ── LOGGING ────────────────────────────────────────────── */
+function log(msg, type='inf') {
+  const el = document.createElement('div');
+  el.className = 'le ' + type;
+  const t = new Date().toLocaleTimeString('en-IN', {hour12:false});
+  el.textContent = `[${t}] ${msg}`;
+  const body = document.getElementById('log-body');
+  body.appendChild(el);
+  body.scrollTop = body.scrollHeight;
+}
+
+/* ── TOAST ──────────────────────────────────────────────── */
+function toast(msg, type='i', dur=3500) {
+  const icons = {s:'✅',e:'❌',i:'ℹ️',w:'⚠️'};
+  const zone = document.getElementById('toast-zone');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span>${icons[type]||'ℹ️'}</span><span style="flex:1">${msg}</span>`;
+  zone.appendChild(el);
+  setTimeout(() => {
+    el.style.transition = 'opacity .3s, transform .3s';
+    el.style.opacity = '0'; el.style.transform = 'translateX(20px)';
+    setTimeout(() => el.remove(), 300);
+  }, dur);
+}
+
+/* ── STATUS DOTS ────────────────────────────────────────── */
+function setStatus(id, cls, text) {
+  const d = document.getElementById('sd-'+id);
+  const t = document.getElementById('st-'+id);
+  d.className = 'st-dot ' + (cls||'pulse');
+  t.textContent = text;
+}
+
+/* ── CSV PARSER — production-grade ─────────────────────── */
+function parseCSV(raw) {
+  // Strip BOM
+  if (raw.charCodeAt(0) === 0xFEFF) raw = raw.slice(1);
+  // Normalize line endings
+  raw = raw.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+
+  // Parse rows handling quoted fields and embedded newlines
+  const parseRow = str => {
+    const cols = []; let cell = '', q = false;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === '"') {
+        if (q && str[i+1] === '"') { cell += '"'; i++; }
+        else q = !q;
+      } else if (ch === ',' && !q) {
+        cols.push(cell.trim()); cell = '';
+      } else {
+        cell += ch;
+      }
+    }
+    cols.push(cell.trim());
+    return cols;
+  };
+
+  // Split respecting quoted newlines
+  const lines = []; let buf = '', inQ = false;
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i];
+    if (ch === '"') inQ = !inQ;
+    if (ch === '\n' && !inQ) { lines.push(buf); buf = ''; }
+    else buf += ch;
+  }
+  if (buf.trim()) lines.push(buf);
+
+  const nonEmpty = lines.filter(l => l.trim());
+  if (!nonEmpty.length) return { headers:[], rows:[] };
+
+  const headers = parseRow(nonEmpty[0]);
+  const rows = [];
+  for (let i = 1; i < nonEmpty.length; i++) {
+    const vals = parseRow(nonEmpty[i]);
+    if (vals.every(v => !v)) continue;
+    const row = {};
+    headers.forEach((h, j) => { row[h] = (vals[j] || '').trim(); });
+    rows.push(row);
+  }
+  return { headers, rows };
+}
+
+/* ── DATA NORMALISATION ─────────────────────────────────── */
+function cleanAmount(v) {
+  if (v === null || v === undefined || v === '') return 0;
+  const s = String(v).replace(/[₹₨,\s]/g, '').replace(/^Rs\.?/i,'').trim();
+  const n = parseFloat(s);
+  return isNaN(n) ? 0 : n;
+}
+
+function formatAmount(n) {
+  if (!n && n !== 0) return '—';
+  return '₹' + Number(n).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function normMobile(v) {
+  if (!v) return '';
+  let s = String(v).replace(/[\s\-\(\)\.+]/g, '').replace(/^0+/,'');
+  s = s.replace(/\D/g, '');
+  // Strip country code 91
+  if (s.length === 12 && s.startsWith('91')) s = s.slice(2);
+  if (s.length === 11 && s.startsWith('0')) s = s.slice(1);
+  return s.slice(-10);
+}
+
+function normEmail(v) {
+  return String(v || '').toLowerCase().replace(/\s+/g,'');
+}
+
+/* ── AUTO-DETECT COLUMN ─────────────────────────────────── */
+function autoDetect(headers, aliases) {
+  const lc = h => h.toLowerCase().trim();
+  // Exact match first
+  for (const alias of aliases) {
+    const found = headers.find(h => lc(h) === alias);
+    if (found) return found;
+  }
+  // Partial match
+  for (const alias of aliases) {
+    const found = headers.find(h => lc(h).includes(alias) || alias.includes(lc(h)));
+    if (found) return found;
+  }
+  return '';
+}
+
+/* ── FILE HANDLER ───────────────────────────────────────── */
+function loadFile(src, inp) {
+  const file = inp.files[0];
+  if (!file) return;
+  if (!file.name.toLowerCase().endsWith('.csv')) {
+    toast('Please upload a .csv file only', 'e');
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    const { headers, rows } = parseCSV(e.target.result);
+    if (!headers.length || !rows.length) {
+      toast('CSV appears empty or unreadable — check encoding', 'e');
+      log(`[ERROR] ${src.toUpperCase()} CSV parse failed`, 'er');
+      return;
+    }
+
+    if (src === 'crm') {
+      G.crmH = headers; G.crmR = rows;
+      document.getElementById('fi-crm-name').textContent = file.name;
+      document.getElementById('fi-crm-cnt').textContent = rows.length + ' records';
+      document.getElementById('info-crm').classList.add('show');
+      document.getElementById('uc-crm').classList.add('loaded');
+      document.getElementById('dz-crm').classList.add('loaded');
+      setStatus('crm', 'g', `${rows.length} rows`);
+      log(`Freshsales CSV loaded — ${rows.length} records, ${headers.length} columns`, 'ok');
+      toast(`Freshsales: ${rows.length} records loaded`, 's');
+    } else {
+      G.gwH = headers; G.gwR = rows;
+      document.getElementById('fi-gw-name').textContent = file.name;
+      document.getElementById('fi-gw-cnt').textContent = rows.length + ' records';
+      document.getElementById('info-gw').classList.add('show');
+      document.getElementById('uc-gw').classList.add('loaded');
+      document.getElementById('dz-gw').classList.add('loaded');
+      setStatus('gw', 'b', `${rows.length} rows`);
+      log(`Razorpay CSV loaded — ${rows.length} records, ${headers.length} columns`, 'ok');
+      toast(`Razorpay: ${rows.length} records loaded`, 's');
+    }
+
+    buildMapping();
+    checkReady();
+  };
+  reader.onerror = () => toast('Failed to read file', 'e');
+  reader.readAsText(file, 'UTF-8');
+}
+
+/* ── COLUMN MAPPING UI ──────────────────────────────────── */
+function buildMapping() {
+  if (!G.crmH.length && !G.gwH.length) return;
+  const prevCrm = Object.assign({}, G.mapCrm);
+  const prevGw = Object.assign({}, G.mapGw);
+  SCHEMA.forEach(c => {
+    const ec = document.getElementById('ms-crm-' + c.k);
+    const eg = document.getElementById('ms-gw-' + c.k);
+    if (ec) prevCrm[c.k] = ec.value;
+    if (eg) prevGw[c.k] = eg.value;
+  });
+
+  const grid = document.getElementById('map-grid');
+  grid.innerHTML = '';
+  document.getElementById('map-card').classList.remove('hidden');
+
+  let autoCrm = 0, autoGw = 0;
+  SCHEMA.forEach(col => {
+    const aliases = ALIASES[col.k] || [];
+    const guessCrm = autoDetect(G.crmH, aliases);
+    const guessGw = autoDetect(G.gwH, aliases);
+    if (guessCrm) autoCrm++;
+    if (guessGw) autoGw++;
+
+    const selCrm = (prevCrm[col.k] && G.crmH.includes(prevCrm[col.k])) ? prevCrm[col.k] : (guessCrm || '');
+    const selGw = (prevGw[col.k] && G.gwH.includes(prevGw[col.k])) ? prevGw[col.k] : (guessGw || '');
+
+    G.mapCrm[col.k] = selCrm;
+    G.mapGw[col.k] = selGw;
+
+    const optsCrm = G.crmH.map(h =>
+      `<option value="${escH(h)}"${h === selCrm ? ' selected' : ''}>${escH(h)}</option>`
+    ).join('');
+    const optsGw = G.gwH.map(h =>
+      `<option value="${escH(h)}"${h === selGw ? ' selected' : ''}>${escH(h)}</option>`
+    ).join('');
+
+    const wrap = document.createElement('div');
+    wrap.className = 'map-field';
+    wrap.innerHTML = `
+      <div class="mf-label">
+        ${escH(col.l)}
+        ${KEY_FIELDS.has(col.k) ? '<span class="mf-key">KEY</span>' : ''}
+      </div>
+      <div class="map-pair">
+        <div class="mf-col">
+          <div class="mf-src crm">Freshsales</div>
+          <select id="ms-crm-${col.k}" class="${selCrm ? 'auto' : ''}"
+            onchange="G.mapCrm['${col.k}']=this.value;this.className=this.value?'auto':''">
+            <option value="">— skip —</option>
+            ${optsCrm}
+          </select>
+        </div>
+        <div class="mf-col">
+          <div class="mf-src gw">Razorpay</div>
+          <select id="ms-gw-${col.k}" class="${selGw ? 'auto' : ''}"
+            onchange="G.mapGw['${col.k}']=this.value;this.className=this.value?'auto':''">
+            <option value="">— skip —</option>
+            ${optsGw}
+          </select>
+        </div>
+      </div>`;
+    grid.appendChild(wrap);
+  });
+
+  log(`Column mapping — Freshsales ${autoCrm}/${SCHEMA.length} · Razorpay ${autoGw}/${SCHEMA.length} headers auto-detected`, 'ok');
+}
+
+/* ── READY CHECK ────────────────────────────────────────── */
+function checkReady() {
+  const ok = G.crmR.length > 0 && G.gwR.length > 0;
+  document.getElementById('btn-run').disabled = !ok;
+  document.getElementById('btn-run2').disabled = !ok;
+  if (ok) {
+    setStatus('eng', 'a', 'Ready');
+    log('Both sources loaded — configure mapping and run reconciliation', 'hi');
+    toast('Both files ready. Configure mapping and run!', 'i');
+  }
+}
+
+/* ── TOGGLE HANDLERS ────────────────────────────────────── */
+['mob','em'].forEach(id => {
+  const lbl = document.getElementById('tgl-'+id);
+  const chk = document.getElementById('chk-'+id);
+  if (lbl) lbl.addEventListener('click', () => {
+    chk.checked = !chk.checked;
+    lbl.classList.toggle('on', chk.checked);
+  });
+});
+
+/* ── RECONCILIATION ENGINE ──────────────────────────────── */
+function runEngine() {
+  SCHEMA.forEach(c => {
+    const elc = document.getElementById('ms-crm-' + c.k);
+    const elg = document.getElementById('ms-gw-' + c.k);
+    if (elc) G.mapCrm[c.k] = elc.value;
+    if (elg) G.mapGw[c.k] = elg.value;
+  });
+
+  const useMob   = document.getElementById('chk-mob').checked;
+  const useEmail = document.getElementById('chk-em').checked;
+
+  if (!useMob && !useEmail) {
+    toast('Enable at least one match criterion (Mobile or Email)', 'w');
+    return;
+  }
+
+  if (useMob) {
+    if (!G.mapCrm.contact_mobile || !G.mapGw.contact_mobile) {
+      toast('Mobile matching requires Contact Mobile mapped on both Freshsales and Razorpay.', 'w');
+      log('[ERROR] Mobile match on but contact_mobile not mapped on CRM and/or gateway', 'er');
+      return;
+    }
+  }
+  if (useEmail) {
+    if (!G.mapCrm.contact_email || !G.mapGw.contact_email) {
+      toast('Email matching requires Contact Email IDs mapped on both Freshsales and Razorpay.', 'w');
+      log('[ERROR] Email match on but contact_email not mapped on CRM and/or gateway', 'er');
+      return;
+    }
+  }
+
+  const mobKeyGw  = G.mapGw.contact_mobile;
+  const emKeyGw   = G.mapGw.contact_email;
+  const amtKeyGw  = G.mapGw.deal_value;
+  const rrnKeyGw  = G.mapGw.bank_rrn;
+  const dateKeyGw = G.mapGw.payment_captured_date;
+  const statKeyGw = G.mapGw.verification_status;
+  const linkKeyGw = G.mapGw.subscription_link;
+
+  log('══════ Starting Reconciliation Engine (Mobile OR Email) ══════', 'hi');
+  setStatus('eng', 'b', 'Running…');
+
+  // Animate progress bar
+  const shell = document.getElementById('prog-shell');
+  const fill  = document.getElementById('prog-fill');
+  shell.classList.add('show'); fill.style.width = '0%';
+  let pct = 0;
+  const tick = setInterval(() => {
+    pct = Math.min(pct + 1.5, 88);
+    fill.style.width = pct + '%';
+  }, 25);
+
+  setTimeout(() => {
+    try {
+
+    const rzPayIdHdr = autoDetect(G.gwH, GW_RAZORPAY_PAYMENT_ID_ALIASES);
+
+    /* ─ Build GW indexes ─────────────────────────────── */
+    const idxMob = new Map();   // normalised mobile → [gwRow]
+    const idxEm  = new Map();   // normalised email  → [gwRow]
+
+    G.gwR.forEach(row => {
+      if (useMob && mobKeyGw) {
+        const m = normMobile(row[mobKeyGw]);
+        if (m) { if (!idxMob.has(m)) idxMob.set(m, []); idxMob.get(m).push(row); }
+      }
+      if (useEmail && emKeyGw) {
+        const em = normEmail(row[emKeyGw]);
+        if (em) { if (!idxEm.has(em)) idxEm.set(em, []); idxEm.get(em).push(row); }
+      }
+    });
+
+    const usedGW = new Set();
+    const master = [];
+    let cntMat=0, cntPar=0, cntUnm=0;
+
+    /* ─ Process every CRM row ────────────────────────── */
+    G.crmR.forEach((crmRow, idx) => {
+      const rec = {};
+      SCHEMA.forEach(c => {
+        const mapped = G.mapCrm[c.k];
+        rec[c.k] = mapped ? (crmRow[mapped] || '') : '';
+      });
+
+      const mob = useMob   ? normMobile(rec.contact_mobile) : '';
+      const em  = useEmail ? normEmail(rec.contact_email)   : '';
+
+      let gwHit = null, status = 'UNMATCHED', conf = 0;
+
+      // Priority 1: Mobile AND Email both match → MATCHED 100%
+      if (!gwHit && useMob && useEmail && mob && em) {
+        const cands = (idxMob.get(mob) || []).filter(r => !usedGW.has(r));
+        const hit = cands.find(r => emKeyGw && normEmail(r[emKeyGw]) === em);
+        if (hit) { gwHit = hit; status = 'MATCHED'; conf = 100; }
+      }
+
+      // Priority 2: Mobile matches → MATCHED 90%
+      if (!gwHit && useMob && mob) {
+        const cands = (idxMob.get(mob) || []).filter(r => !usedGW.has(r));
+        if (cands.length) { gwHit = cands[0]; status = 'MATCHED'; conf = 90; }
+      }
+
+      // Priority 3: Email matches → MATCHED 85%
+      if (!gwHit && useEmail && em) {
+        const cands = (idxEm.get(em) || []).filter(r => !usedGW.has(r));
+        if (cands.length) { gwHit = cands[0]; status = 'MATCHED'; conf = 85; }
+      }
+
+      if (gwHit) {
+        usedGW.add(gwHit);
+        if (rrnKeyGw  && gwHit[rrnKeyGw])  rec.bank_rrn = gwHit[rrnKeyGw];
+        /* Subscription / Payment Link: always prefer real Razorpay payment id from gateway (not CRM agent text). */
+        let gwPayId = '';
+        if (rzPayIdHdr) gwPayId = String(gwHit[rzPayIdHdr] || '').trim();
+        if (!gwPayId && linkKeyGw) gwPayId = String(gwHit[linkKeyGw] || '').trim();
+        if (gwPayId) rec.subscription_link = gwPayId;
+        if (dateKeyGw && gwHit[dateKeyGw] && !rec.payment_captured_date) rec.payment_captured_date = gwHit[dateKeyGw];
+        if (statKeyGw && gwHit[statKeyGw] && !rec.verification_status)   rec.verification_status   = gwHit[statKeyGw];
+        if (amtKeyGw  && gwHit[amtKeyGw]  && !rec.deal_value)            rec.deal_value            = gwHit[amtKeyGw];
+        if (mobKeyGw  && gwHit[mobKeyGw]  && !rec.contact_mobile)        rec.contact_mobile        = gwHit[mobKeyGw];
+        if (emKeyGw   && gwHit[emKeyGw]   && !rec.contact_email)         rec.contact_email         = gwHit[emKeyGw];
+        cntMat++;
+      } else {
+        cntUnm++;
+      }
+
+      rec._status = status; rec._conf = conf; rec._src = 'CRM'; rec._idx = idx;
+      master.push(rec);
+    });
+
+    /* ─ Append GW orphan rows (same column structure) ── */
+    let orphans = 0;
+    G.gwR.forEach((gwRow, idx) => {
+      if (usedGW.has(gwRow)) return;
+
+      const rec = {};
+      SCHEMA.forEach(c => {
+        const mapped = G.mapGw[c.k];
+        if (mapped && G.gwH.includes(mapped)) {
+          rec[c.k] = gwRow[mapped] || '';
+        } else {
+          const detected = autoDetect(G.gwH, ALIASES[c.k] || []);
+          rec[c.k] = detected ? (gwRow[detected] || '') : '';
+        }
+      });
+
+      rec._status = 'GW_ONLY'; rec._conf = 0; rec._src = 'GATEWAY'; rec._idx = 1e6 + idx;
+      master.push(rec);
+      orphans++;
+    });
+
+    // ── Finalise ──────────────────────────────────────
+    G.master = master;
+    fill.style.width = '100%';
+    setTimeout(() => shell.classList.remove('show'), 1000);
+
+    // Compute financials
+    let verAmt = 0, unverAmt = 0;
+    master.forEach(r => {
+      const a = cleanAmount(r.deal_value);
+      if (r._status === 'MATCHED') verAmt += a; else unverAmt += a;
+    });
+
+    // Update KPIs
+    const $ = id => document.getElementById(id);
+    $('kv-tot').textContent  = master.length;
+    $('kv-mat').textContent  = cntMat;
+    $('kv-par').textContent  = G.crmR.length ? Math.round(cntMat/G.crmR.length*100)+'%' : '—';
+    $('kv-unm').textContent  = cntUnm;
+    $('kv-va').textContent   = formatAmount(verAmt);
+    $('kv-gwo').textContent  = orphans;
+    $('kpi-grid').classList.add('show');
+
+    // Update filter chips (no fc-par: Partial filter not in UI)
+    $('fc-all').dataset.n  = master.length;
+    $('fc-mat').dataset.n  = cntMat;
+    $('fc-unm').dataset.n  = cntUnm;
+    $('fc-gwo').dataset.n  = orphans;
+
+    // Show elements
+    $('tbl-section').classList.add('show');
+    $('btn-dl').classList.add('show');
+    $('ni-export').style.display = 'flex';
+    $('chip-count').textContent = master.length;
+    $('chip-count').classList.remove('hide');
+
+    setStatus('eng', 'g', 'Done ✓');
+
+    log(`MATCHED: ${cntMat}  UNMATCHED: ${cntUnm}  GW_ONLY: ${orphans}`, 'ok');
+    log(`Verified: ${formatAmount(verAmt)}  ·  Unverified: ${formatAmount(unverAmt)}`, 'ok');
+    if (orphans) log(`${orphans} Razorpay orphan transactions appended as new GW_ONLY rows`, 'wn');
+    log(`Total master table rows: ${master.length} (${G.crmR.length} CRM + ${orphans} GW-only)`, 'hi');
+    toast(`Done! ${cntMat} matched · ${orphans} new GW rows added`, 's', 6000);
+
+    G.filter = 'all'; G.pg = 0;
+    renderTable();
+
+    } catch (err) {
+      console.error(err);
+      log('[ERROR] Reconciliation failed: ' + (err && err.message ? err.message : String(err)), 'er');
+      toast('Reconciliation failed — see log below', 'e');
+      setStatus('eng', 'r', 'Error');
+      document.getElementById('prog-shell').classList.remove('show');
+      document.getElementById('prog-fill').style.width = '0%';
+    } finally {
+      clearInterval(tick);
+    }
+
+  }, 150);
+}
+
+/* ── TABLE RENDERER ─────────────────────────────────────── */
+let searchTimer;
+function searchDebounce() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(renderTable, 220);
+}
+
+function renderTable() {
+  const q = document.getElementById('tbl-search').value.toLowerCase().trim();
+
+  // Filter
+  let data = G.master;
+  if (G.filter !== 'all') data = data.filter(r => r._status === G.filter);
+  if (q) {
+    data = data.filter(r =>
+      SCHEMA.some(c => String(r[c.k] || '').toLowerCase().includes(q))
+    );
+  }
+
+  // Sort
+  if (G.sortCol >= 0) {
+    const key = SCHEMA[G.sortCol].k;
+    const isAmt = key === 'deal_value';
+    data = [...data].sort((a, b) => {
+      const va = isAmt ? cleanAmount(a[key]) : String(a[key]||'').toLowerCase();
+      const vb = isAmt ? cleanAmount(b[key]) : String(b[key]||'').toLowerCase();
+      return va < vb ? -G.sortDir : va > vb ? G.sortDir : 0;
+    });
+  }
+
+  G.filtered = data;
+  const total = data.length;
+  const pages = Math.max(1, Math.ceil(total / G.ps));
+  if (G.pg >= pages) G.pg = 0;
+  const start = G.pg * G.ps;
+  const slice = data.slice(start, start + G.ps);
+
+  // ── Render header ──────────────────────────────────
+  const thead = document.getElementById('t-head');
+  thead.innerHTML = '<tr>' +
+    '<th style="min-width:112px;width:112px">Status</th>' +
+    '<th style="min-width:76px;width:76px">Conf.</th>' +
+    SCHEMA.map((c, i) => {
+      const sorted = G.sortCol === i;
+      return `<th class="${sorted?'sorted':''}" onclick="tableSort(${i})">${escH(c.l)}<span class="sort-ic">${sorted?(G.sortDir===1?'↑':'↓'):'↕'}</span></th>`;
+    }).join('') +
+  '</tr>';
+
+  // ── Render body ────────────────────────────────────
+  const tbody = document.getElementById('t-body');
+  if (!slice.length) {
+    tbody.innerHTML = `<tr><td colspan="${SCHEMA.length+2}"><div class="empty-state"><span class="es-ico">🔍</span><div class="es-text">No records match the current filter or search.</div></div></td></tr>`;
+  } else {
+    const BADGES = {
+      MATCHED:   '<span class="status-badge sb-mat">✅ MATCHED</span>',
+      PARTIAL:   '<span class="status-badge sb-par">🔵 PARTIAL</span>',
+      UNMATCHED: '<span class="status-badge sb-unm">⚠️ UNMATCHED</span>',
+      GW_ONLY:   '<span class="status-badge sb-gwo">🔮 GW ONLY</span>',
+    };
+    const ROW_CLS = {
+      MATCHED:'tr-mat', PARTIAL:'tr-par', UNMATCHED:'tr-unm', GW_ONLY:'tr-gwo'
+    };
+
+    tbody.innerHTML = slice.map(row => {
+      const c = row._conf || 0;
+      const fillColor = c >= 80 ? 'var(--green)' : c >= 50 ? 'var(--amber-r)' : 'var(--red)';
+      const confHTML = c
+        ? `<div class="conf-cell"><div class="conf-track"><div class="conf-fill" style="width:${c}%;background:${fillColor}"></div></div><span style="font-size:10px;font-weight:700;color:${fillColor}">${c}%</span></div>`
+        : `<span style="color:var(--ink4);font-size:11px">—</span>`;
+
+      return `<tr class="${ROW_CLS[row._status]||''}">
+        <td>${BADGES[row._status] || row._status}</td>
+        <td>${confHTML}</td>
+        ${SCHEMA.map(col => {
+          let v = row[col.k] || '';
+          const cls = col.k==='name'?'td-name':col.k==='deal_value'?'td-amt':(col.k==='bank_rrn'||col.k==='freshsales_id')?'td-dim':'';
+          if (col.k === 'deal_value' && v) v = formatAmount(cleanAmount(v));
+          const title = v.length > 42 ? ` title="${escH(v)}"` : '';
+          const disp  = v.length > 40 ? v.slice(0,40)+'…' : (v || '<span style="color:var(--ink5)">—</span>');
+          return `<td class="${cls}"${title}>${disp}</td>`;
+        }).join('')}
+      </tr>`;
+    }).join('');
+  }
+
+  // ── Pagination ─────────────────────────────────────
+  const pagBar = document.getElementById('pag-bar');
+  const maxBtns = 7;
+  let s = Math.max(0, G.pg - 3), e = Math.min(pages - 1, s + maxBtns - 1);
+  if (e - s < maxBtns - 1) s = Math.max(0, e - maxBtns + 1);
+  let btns = '';
+  for (let i = s; i <= e; i++) {
+    btns += `<button class="pb${i===G.pg?' on':''}" onclick="goPage(${i})">${i+1}</button>`;
+  }
+  pagBar.innerHTML = `
+    <span class="pag-info">Showing ${start+1}–${Math.min(start+G.ps,total)} of ${total} records</span>
+    <div class="pag-btns">
+      <button class="pb" onclick="goPage(0)" ${G.pg===0?'disabled':''}>«</button>
+      <button class="pb" onclick="goPage(${G.pg-1})" ${G.pg===0?'disabled':''}>‹</button>
+      ${btns}
+      <button class="pb" onclick="goPage(${G.pg+1})" ${G.pg>=pages-1?'disabled':''}>›</button>
+      <button class="pb" onclick="goPage(${pages-1})" ${G.pg>=pages-1?'disabled':''}>»</button>
+    </div>`;
+}
+
+function goPage(p) {
+  const pages = Math.ceil(G.filtered.length / G.ps);
+  if (p < 0 || p >= pages) return;
+  G.pg = p; renderTable();
+}
+
+function filterSet(f, el) {
+  G.filter = f; G.pg = 0;
+  document.querySelectorAll('.fchip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  renderTable();
+}
+
+function tableSort(col) {
+  if (G.sortCol === col) G.sortDir *= -1;
+  else { G.sortCol = col; G.sortDir = 1; }
+  G.pg = 0; renderTable();
+}
+
+/* ── CSV EXPORT ─────────────────────────────────────────── */
+function downloadCSV() {
+  if (!G.master.length) { toast('No data to export yet', 'w'); return; }
+
+  const esc = v => {
+    const s = String(v || '');
+    return (s.includes(',') || s.includes('"') || s.includes('\n'))
+      ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+
+  const headers = ['Match Status', 'Source', 'Confidence %', ...SCHEMA.map(c => c.l)];
+  const rows = G.master.map(r => [
+    r._status,
+    r._src || 'CRM',
+    r._conf || 0,
+    ...SCHEMA.map(c => {
+      let v = r[c.k] || '';
+      if (c.k === 'deal_value' && v) v = cleanAmount(v).toFixed(2);
+      return v;
+    })
+  ].map(esc).join(','));
+
+  const csv = [headers.join(','), ...rows].join('\r\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url;
+  a.download = `PayRecon_Master_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  log('Master CSV exported successfully', 'ok');
+  toast('Master CSV downloaded!', 's');
+}
+
+/* ── DRAG & DROP ────────────────────────────────────────── */
+['crm','gw'].forEach(id => {
+  const zone = document.getElementById('dz-'+id);
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('hover'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('hover'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); zone.classList.remove('hover');
+    const file = e.dataTransfer.files[0];
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith('.csv')) {
+      toast('Only .csv files are accepted', 'e'); return;
+    }
+    const input = document.getElementById('fi-'+id);
+    const dt = new DataTransfer(); dt.items.add(file); input.files = dt.files;
+    loadFile(id, input);
+  });
+});
+
+/* ── NAV ─────────────────────────────────────────────────── */
+const NAV_LABELS = {
+  upload: ['Upload & Configure','Upload Files'],
+  mapping:['Column Mapping','Column Mapping'],
+  results:['Master Table','Results'],
+};
+function navClick(tab, el) {
+  document.querySelectorAll('.sb-item').forEach(n => n.classList.remove('on'));
+  if (el) el.classList.add('on');
+  const [title, crumb] = NAV_LABELS[tab] || [tab, tab];
+  document.getElementById('tn-title').textContent = title;
+  document.getElementById('tn-crumb').textContent = crumb;
+}
+
+/* ── RESET ───────────────────────────────────────────────── */
+function resetAll() {
+  Object.assign(G, {
+    crmH:[], crmR:[], gwH:[], gwR:[], mapCrm:{}, mapGw:{},
+    master:[], filtered:[],
+    filter:'all', sortCol:-1, sortDir:1, pg:0
+  });
+  ['crm','gw'].forEach(id => {
+    document.getElementById('fi-'+id).value = '';
+    document.getElementById('info-'+id).classList.remove('show');
+    document.getElementById('uc-'+id).classList.remove('loaded');
+    document.getElementById('dz-'+id).classList.remove('loaded','hover');
+  });
+  document.getElementById('map-card').classList.add('hidden');
+  document.getElementById('tbl-section').classList.remove('show');
+  document.getElementById('kpi-grid').classList.remove('show');
+  document.getElementById('btn-dl').classList.remove('show');
+  document.getElementById('ni-export').style.display = 'none';
+  document.getElementById('chip-count').classList.add('hide');
+  document.getElementById('btn-run').disabled = true;
+  document.getElementById('btn-run2').disabled = true;
+  document.getElementById('map-grid').innerHTML = '';
+  ['crm','gw','eng'].forEach(id => setStatus(id, 'pulse', 'Pending'));
+  const lb = document.getElementById('log-body');
+  lb.innerHTML = '<div class="le inf">[reset] Session cleared. Upload files to begin fresh.</div>';
+  toast('Session reset', 'i');
+}
+
+/* ── MODAL ───────────────────────────────────────────────── */
+function showHelp() { document.getElementById('modal').classList.add('show'); }
+function closeModal() { document.getElementById('modal').classList.remove('show'); }
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+/* ── ESCAPE HTML ─────────────────────────────────────────── */
+function escH(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>

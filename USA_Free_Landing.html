@@ -601,6 +601,52 @@
             border-color: #dc2626 !important;
             box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.15);
         }
+        body.scrollBlock { overflow: hidden; }
+
+        /* OTP Modal */
+        .booking-otp-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .booking-otp-modal {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            max-width: 360px;
+            width: 100%;
+        }
+        .booking-pinview {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .booking-pinview input {
+            width: 52px;
+            height: 52px;
+            text-align: center;
+            font-size: 1.25rem;
+            border: 2px solid #e5e5e5;
+            border-radius: 0.5rem;
+            -moz-appearance: textfield;
+            appearance: none;
+        }
+        .booking-pinview input::-webkit-outer-spin-button,
+        .booking-pinview input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            appearance: none;
+            margin: 0;
+        }
+
         #bookingDate {
             text-transform: uppercase;
         }
@@ -1860,6 +1906,7 @@
                                     </select>
                                     <input type="tel" id="bookingMobileInput" name="mobile_number" class="form-control form-control-lg border-0" placeholder="(555) 123-4567" maxlength="15" aria-required="true">
                                 </div>
+                                <button type="button" id="bookingNumVerifyBtn" class="btn btn-success btn-lg px-4 rounded-xl">Verify</button>
                             </div>
                             <div class="small text-danger mt-1" id="bookingMobileError"></div>
                         </div>
@@ -1932,6 +1979,28 @@
             </div>
         </div>
     </section>
+
+        <!-- OTP Modal -->
+        <div id="bookingOtpContainer" class="booking-otp-overlay" style="display: none;">
+            <div class="booking-otp-modal">
+                <h3 class="mb-3 text-neutral-900">OTP Verification</h3>
+                <p class="small text-secondary">Enter the OTP sent to – <strong id="bookingShowNum"></strong></p>
+                <div class="booking-pinview">
+                    <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 1">
+                    <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 2">
+                    <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 3">
+                    <input type="number" maxlength="1" inputmode="numeric" aria-label="OTP digit 4">
+                </div>
+                <p class="small text-center mb-2">
+                    <span id="bookingOtpTimer">00:30 Sec</span>
+                    <span id="bookingOtpResend" style="display: none;">Didn't receive? <button type="button" class="btn btn-link p-0 booking-otp-resend-btn">Re-send</button></span>
+                </p>
+                <div class="d-flex gap-2 justify-content-center">
+                    <button type="button" class="btn btn-success booking-otp-verify-btn">Verify</button>
+                    <button type="button" class="btn btn-outline-secondary booking-otp-cancel-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
 
     <!-- Mobile Sticky CTA (same as Landing.html – visible only on mobile) -->
     <div class="mobile-sticky-cta sticky-cta-bar glass-effect" id="stickyCtaBar">
@@ -2159,6 +2228,9 @@
             var API_ENDPOINT = DOMAIN_URL + '/user-web-service/V6/utilities/save_campaign_form_data';
             var THANK_YOU_PAGE = 'https://unlimitr.com/weight-loss/us-thank-you'; // USA Free Consultation Thank You Page
             function getCountryCode() { var el = document.getElementById('bookingCountryCode'); return (el && el.value) ? el.value : '+1'; }
+            var is_mobileNumber_verify = false;
+            var otpTimer = 30;
+            var otpInterval;
 
             var bookingForm = document.getElementById('bookingForm');
             if (!bookingForm) return;
@@ -2238,6 +2310,114 @@
 
             var mobileInput = document.getElementById('bookingMobileInput');
             var countrySelect = document.getElementById('bookingCountryCode');
+            var verifyBtn = document.getElementById('bookingNumVerifyBtn');
+            var otpContainer = document.getElementById('bookingOtpContainer');
+            var showNum = document.getElementById('bookingShowNum');
+            var timerEl = document.getElementById('bookingOtpTimer');
+            var resendWrap = document.getElementById('bookingOtpResend');
+            var pinviewInputs = document.querySelectorAll('.booking-pinview input');
+
+            function startOtpTimer() {
+                otpTimer = 30;
+                if (timerEl) { timerEl.textContent = '00:30 Sec'; timerEl.style.display = 'inline'; }
+                if (resendWrap) resendWrap.style.display = 'none';
+                clearInterval(otpInterval);
+                otpInterval = setInterval(function() {
+                    otpTimer--;
+                    if (timerEl) timerEl.textContent = '00:' + (otpTimer < 10 ? '0' : '') + otpTimer + ' Sec';
+                    if (otpTimer <= 0) {
+                        clearInterval(otpInterval);
+                        if (timerEl) timerEl.style.display = 'none';
+                        if (resendWrap) resendWrap.style.display = 'inline';
+                    }
+                }, 1000);
+            }
+
+            function sendOtp(n) {
+                var fd = new FormData();
+                fd.append('phone_number', n);
+                return fetch(DOMAIN_URL + '/user-web-service/V6/users/send_otp', { method: 'POST', body: fd }).then(function(r) { return r.json(); });
+            }
+            function verifyOtp(phone, otp) {
+                var fd = new FormData();
+                fd.append('phone_number', phone);
+                fd.append('otp', otp);
+                return fetch(DOMAIN_URL + '/user-web-service/V6/users/verify_otp', { method: 'POST', body: fd }).then(function(r) { return r.json(); });
+            }
+
+            if (verifyBtn) verifyBtn.addEventListener('click', function() {
+                var val = (mobileInput && mobileInput.value) ? String(mobileInput.value).trim().replace(/\D/g, '') : '';
+                if (!validatePhone(mobileInput ? mobileInput.value : '')) {
+                    showError('bookingMobileError', 'Please enter a valid 10-digit phone number.');
+                    return;
+                }
+                document.body.classList.add('scrollBlock');
+                sendOtp(getCountryCode() + val).then(function(res) {
+                    if (res && res.code === 200) {
+                        hideError('bookingMobileError');
+                        if (showNum) showNum.textContent = getCountryCode() + val;
+                        if (otpContainer) otpContainer.style.display = 'flex';
+                        startOtpTimer();
+                        pinviewInputs.forEach(function(i) { i.value = ''; });
+                        if (pinviewInputs[0]) pinviewInputs[0].focus();
+                    } else {
+                        document.body.classList.remove('scrollBlock');
+                        showError('bookingMobileError', 'Failed to send OTP. Please try again.');
+                    }
+                }).catch(function() {
+                    document.body.classList.remove('scrollBlock');
+                    showError('bookingMobileError', 'Failed to send OTP. Please try again.');
+                });
+            });
+
+            document.querySelectorAll('.booking-otp-cancel-btn').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    if (otpContainer) otpContainer.style.display = 'none';
+                    document.body.classList.remove('scrollBlock');
+                    clearInterval(otpInterval);
+                });
+            });
+            document.querySelectorAll('.booking-otp-verify-btn').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    var otp = Array.prototype.map.call(pinviewInputs, function(i) { return i.value; }).join('');
+                    if (otp.length !== 4) { alert('Enter 4-digit OTP.'); return; }
+                    var phone = showNum ? showNum.textContent : '';
+                    verifyOtp(phone, otp).then(function(r) {
+                        if (r && r.code === 200) {
+                            if (otpContainer) otpContainer.style.display = 'none';
+                            document.body.classList.remove('scrollBlock');
+                            clearInterval(otpInterval);
+                            if (verifyBtn) { verifyBtn.textContent = 'Verified'; verifyBtn.disabled = true; }
+                            if (mobileInput) { mobileInput.readOnly = true; mobileInput.classList.add('is-verified'); }
+                            if (countrySelect) { countrySelect.disabled = true; countrySelect.classList.add('is-verified'); }
+                            is_mobileNumber_verify = true;
+                        } else alert('Verification failed.');
+                    }).catch(function() { alert('Verification failed.'); });
+                });
+            });
+            document.querySelectorAll('.booking-otp-resend-btn').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    var phone = showNum ? showNum.textContent : '';
+                    if (!phone) return;
+                    sendOtp(phone).then(function(r) {
+                        if (r && r.code === 200) {
+                            startOtpTimer();
+                            pinviewInputs.forEach(function(i) { i.value = ''; });
+                            if (pinviewInputs[0]) pinviewInputs[0].focus();
+                        }
+                    });
+                });
+            });
+            pinviewInputs.forEach(function(inp, i, arr) {
+                inp.addEventListener('input', function() {
+                    if (this.value.length >= 1 && arr[i + 1]) arr[i + 1].focus();
+                });
+                inp.addEventListener('keydown', function(e) {
+                    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault();
+                    if (e.key === 'Backspace' && this.value.length === 0 && arr[i - 1]) arr[i - 1].focus();
+                });
+                inp.addEventListener('wheel', function(e) { e.preventDefault(); }, { passive: false });
+            });
 
             var nameInput = document.getElementById('bookingName');
             var emailInput = document.getElementById('bookingEmail');
@@ -2473,6 +2653,12 @@
                     }
                     var first = bookingForm.querySelector('.form-group.has-error');
                     if (first) first.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    return;
+                }
+                if (!is_mobileNumber_verify) {
+                    setFieldError('mobile', 'Please verify your mobile number first.');
+                    showError('bookingFormSummaryError', 'Please verify your mobile number first.');
+                    if (summaryErrorEl) summaryErrorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                     return;
                 }
                 await submitForm();
