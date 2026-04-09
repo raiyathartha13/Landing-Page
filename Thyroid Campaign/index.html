@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+(function () {
+  window.dataLayer = window.dataLayer || [];
+  window.unlimitrTrack = function (eventName, payload) {
+    window.dataLayer = window.dataLayer || [];
+    var o = { event: eventName, unlimitr_event: true };
+    if (payload && typeof payload === "object") {
+      for (var k in payload) {
+        if (Object.prototype.hasOwnProperty.call(payload, k)) o[k] = payload[k];
+      }
+    }
+    window.dataLayer.push(o);
+    if (typeof window.fbq === "function") {
+      if (eventName === "unlimitr_lead_success") {
+        window.fbq("track", "Lead", { content_name: "Thyroid Care Landing", status: true });
+      }
+      if (eventName === "unlimitr_otp_verified") {
+        window.fbq("track", "CompleteRegistration", { content_name: "Phone verified" });
+      }
+    }
+  };
+})();
+</script>
+<title>Thyroid Care Program | Unlimitr — Expert Nutrition Coaching for Thyroid Wellness</title>
+<meta name="description" content="Struggling with hypothyroidism, Hashimoto's, or unexplained weight gain? Unlimitr's Thyroid Care Program pairs you with a certified nutrition coach for personalized, science-backed thyroid support.">
+<meta name="keywords" content="thyroid health program, thyroid nutritionist, hypothyroidism diet plan, Hashimoto's nutrition, thyroid coaching, thyroid weight loss, personalized thyroid plan, online thyroid coach India">
+<link rel="icon" type="image/x-icon" href="https://unlimitr.com/favicon.ico?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="https://unlimitr.com/img/favicon-192x192.png?v=3">
+<link rel="icon" type="image/svg+xml" href="https://unlimitr.com/img/favicon.svg?v=3">
+<link rel="dns-prefetch" href="https://healthclickaway.com">
+<link rel="preconnect" href="https://healthclickaway.com" crossorigin>
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://connect.facebook.net">
+<link rel="preconnect" href="https://connect.facebook.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function () {
+  function resolveStorage() {
+    try { var s = window.localStorage; s.setItem("__unlimitr_test","1"); s.removeItem("__unlimitr_test"); return s; } catch(e) { return window.sessionStorage; }
+  }
+  var storage = resolveStorage();
+  window.UNLIMITR_STORAGE = storage;
+  var params = new URLSearchParams(window.location.search);
+  var allowedKeys = ["gclid","fbclid","msclkid","ttclid","wbraid","gbraid","li_fat_id"];
+  var obj = {};
+  params.forEach(function(value,key){ var k=key.toLowerCase(); if(k.indexOf("utm_")===0||allowedKeys.indexOf(k)!==-1) obj[key]=value; });
+  var isFirstPage = !storage.getItem("visited");
+  if(Object.keys(obj).length>0) storage.setItem("tracking_params",JSON.stringify(obj));
+  else if(isFirstPage) storage.removeItem("tracking_params");
+  storage.setItem("visited","1");
+  var tracking = storage.getItem("tracking_params");
+  if(tracking){
+    var utmObj=JSON.parse(tracking); var url=new URL(window.location.href); var changed=false;
+    Object.keys(utmObj).forEach(function(key){ if(!url.searchParams.has(key)){url.searchParams.set(key,utmObj[key]);changed=true;} });
+    if(changed) window.history.replaceState({},"",url.toString());
+  }
+  window.UNLIMITR_RESOLVE_UTM_PARAM = function(sp,name){
+    var fromUrl=sp.get(name); if(fromUrl) return fromUrl;
+    try{ var raw=storage.getItem("tracking_params"); if(!raw) return ""; var o=JSON.parse(raw); var want=name.toLowerCase(); for(var k in o){ if(k.toLowerCase()===want) return o[k]; } } catch(e){}
+    return "";
+  };
+})();
+</script>
+<script>
+function loadThirdPartyAfterLoad(){var w=window,d=document;w.dataLayer=w.dataLayer||[];w.dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});
+var g=d.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtm.js?id=GTM-PCWCPZJS";d.body.appendChild(g);
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(w,d,"clarity","script","su0mrtxrtc");
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(w,d,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq("init","343772743533423");fbq("track","PageView");}
+function scheduleThirdParty(){if(window.requestIdleCallback)requestIdleCallback(loadThirdPartyAfterLoad,{timeout:2000});else setTimeout(loadThirdPartyAfterLoad,500);}
+if(document.readyState==="complete")scheduleThirdParty();else window.addEventListener("load",scheduleThirdParty);
+</script>
+
+<style>
+/* === Reset === */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* === Design tokens — aligned with Gut Health landing (green / navy / blue) === */
+:root{
+  --font-sans:'Outfit',system-ui,sans-serif;
+
+  --green:#1D9D00;--green-dark:#157300;--green-deep:#0e5500;
+  --green-light:#eaf8e5;--green-glow:#3dd621;
+  --blue:#1a3a6b;--blue-mid:#2550a0;--blue-light:#e8edf6;--blue-pale:#f3f5fb;
+  --navy:#131d33;--navy-mid:#1b2b4d;
+  --white:#fff;--off-white:#f5f7f2;--cream:#fafbf7;
+  --gray-100:#eef0ea;--gray-200:#dde0d6;--gray-300:#c0c5b8;
+  --gray-500:#636b58;--gray-600:#4d5444;--gray-800:#2a3023;
+  --text:#242b1f;--text-secondary:#525a48;
+  --coral:#dc5050;--coral-bg:#fdf0ef;
+  --amber:#d97706;--amber-light:#fef3c7;--amber-glow:#f59e0b;
+  --indigo:#3730a3;--indigo-mid:#4f46e5;--indigo-light:#eef2ff;
+  --teal:#0d7377;--teal-light:#e6f5f5;--teal-pale:#f0fafa;
+  --teal-mid:var(--green);--teal-dark:var(--green-dark);--teal-deep:var(--green-deep);--teal-glow:var(--green-glow);
+
+  --shadow-xs:0 1px 2px rgba(0,0,0,.04);--shadow-sm:0 4px 14px rgba(19,29,51,.06);
+  --shadow-md:0 10px 30px rgba(19,29,51,.08);--shadow-lg:0 20px 48px rgba(19,29,51,.1);
+  --shadow-xl:0 28px 64px rgba(26,58,107,.12);--shadow-green:0 8px 28px rgba(29,157,0,.2);
+  --shadow-teal:var(--shadow-green);--shadow-amber:0 8px 24px rgba(217,119,6,.2);
+
+  --r:14px;--rl:20px;--rxl:28px;
+  --ring-focus:0 0 0 3px rgba(37,80,160,.12);
+}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--font-sans);color:var(--text);line-height:1.7;background:linear-gradient(180deg,var(--cream) 0%,var(--white) 35%,var(--white) 100%);overflow-x:hidden;-webkit-font-smoothing:antialiased;font-size:15px;min-width:0}
+body.scrollBlock{overflow:hidden;touch-action:none}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{font-family:var(--font-sans);color:var(--navy);line-height:1.12;font-weight:600;letter-spacing:-.02em}
+h4,h5{font-family:var(--font-sans);color:var(--navy)}
+p{color:var(--text-secondary);line-height:1.78}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right));min-width:0}
+@media(max-width:767px){.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}}
+@media(min-width:768px){.wrap{padding:0 max(32px,env(safe-area-inset-left)) 0 max(32px,env(safe-area-inset-right))}}
+
+/* === Keyframes === */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes floatSlow{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(10px,-10px) rotate(1.5deg)}}
+@keyframes floatSlow2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-14px,8px) scale(1.02)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shimmer{0%{background-position:-600px 0}100%{background-position:600px 0}}
+@keyframes ripple{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.2);opacity:0}}
+@keyframes slideRight{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes ctaGlow{0%,100%{box-shadow:var(--shadow-green)}50%{box-shadow:0 12px 40px rgba(29,157,0,.42)}}
+@keyframes meshShift{0%{opacity:.45}50%{opacity:.65}100%{opacity:.45}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flPop{0%{opacity:0;transform:translateX(-50%) translateY(24px) scale(.92)}70%{transform:translateX(-50%) translateY(-4px) scale(1.02)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes flDesk{0%{opacity:0;transform:translateY(26px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes hbImgFloat{0%,100%{transform:perspective(1000px) rotateY(-6deg) rotateX(2deg) scale(1.02) translateY(0)}50%{transform:perspective(1000px) rotateY(-4deg) rotateX(1deg) scale(1.03) translateY(-8px)}}
+@keyframes lineGlow{0%,100%{opacity:.35}50%{opacity:.9}}
+@keyframes particleDrift{0%{transform:translateY(0) rotate(0deg);opacity:.7}100%{transform:translateY(-120px) rotate(180deg);opacity:0}}
+@keyframes thyroidPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px rgba(61,214,33,.4))}50%{transform:scale(1.04);filter:drop-shadow(0 0 18px rgba(61,214,33,.7))}}
+@keyframes waveBar{0%,100%{height:8px}50%{height:22px}}
+@keyframes badgePop{0%{opacity:0;transform:scale(.6) translateY(10px)}80%{transform:scale(1.06) translateY(-2px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+
+/* === Reveal on scroll === */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rv1{transition-delay:.1s}.rv2{transition-delay:.2s}.rv3{transition-delay:.3s}.rv4{transition-delay:.4s}
+
+/* === Shared UI === */
+.tag{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--blue-light),#fff);color:var(--blue);font-size:11.5px;font-weight:700;padding:7px 18px;border-radius:100px;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(37,80,160,.12);box-shadow:var(--shadow-xs)}
+.tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue-mid)}
+.tag.tag-teal,.tag.tag-green{background:var(--green-light);color:var(--green);border:1px solid rgba(29,157,0,.14)}.tag.tag-teal::before,.tag.tag-green::before{background:var(--green)}
+.tag.tag-amber{background:var(--amber-light);color:var(--amber);border-color:rgba(217,119,6,.15)}.tag.tag-amber::before{background:var(--amber)}
+.tag.tag-indigo{background:var(--indigo-light);color:var(--indigo);border:1px solid rgba(55,48,163,.12)}.tag.tag-indigo::before{background:var(--indigo)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 34px;border-radius:var(--r);font-family:var(--font-sans);font-weight:600;font-size:15px;cursor:pointer;border:none;transition:all .35s cubic-bezier(.34,1.56,.64,1);letter-spacing:.01em}
+.btn-teal,.btn-green{background:linear-gradient(165deg,var(--green-glow) 0%,var(--green) 45%,var(--green-dark) 100%);color:#fff;box-shadow:var(--shadow-green);animation:ctaGlow 3.2s ease-in-out infinite}
+.btn-teal:hover,.btn-green:hover{background:linear-gradient(165deg,#4ae028 0%,var(--green) 50%,var(--green-deep) 100%);transform:translateY(-3px);box-shadow:0 14px 36px rgba(29,157,0,.32)}
+.btn-white{background:#fff;color:var(--blue);box-shadow:var(--shadow-md);font-weight:700;position:relative;overflow:hidden}
+.btn-white:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.btn-white::after{content:'';position:absolute;inset:-50%;background:linear-gradient(105deg,transparent 40%,rgba(37,80,160,.1) 50%,transparent 60%);transform:translateX(-100%);transition:transform .6s}
+.btn-white:hover::after{transform:translateX(100%)}
+.btn-outline{background:transparent;color:var(--blue);border:2px solid var(--gray-300);font-weight:600}
+.btn-outline:hover{border-color:var(--blue);background:var(--blue-pale)}
+.btn svg{width:17px;height:17px;flex-shrink:0}
+
+.sec-head{text-align:center;max-width:640px;margin:0 auto 52px}
+.sec-head .tag{margin-bottom:16px}
+.sec-head h2{font-size:clamp(1.7rem,4.5vw,2.6rem);margin-bottom:16px;letter-spacing:-.025em}
+.sec-head h2::after{content:'';display:block;width:52px;height:3px;margin:18px auto 0;border-radius:2px;background:linear-gradient(90deg,var(--green),var(--blue-mid));opacity:.88}
+.sec-head p{font-size:15.5px;color:var(--text-secondary);max-width:520px;margin:0 auto}
+
+/* === NAV === */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:14px 0;transition:background .35s,box-shadow .35s,padding .35s,backdrop-filter .35s;background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.78) 100%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(19,29,51,.06)}
+.nav.solid{background:rgba(255,255,255,.98);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 1px 0 rgba(19,29,51,.06),0 12px 40px rgba(19,29,51,.08);padding:10px 0;border-bottom-color:rgba(19,29,51,.08)}
+.nav .wrap.nav-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.nav-logo{height:36px;flex:0 1 auto;display:flex;align-items:center;min-width:0}
+.nav-logo img{height:100%;width:auto;max-width:min(200px,48vw);object-fit:contain;object-position:left center}
+.nav-cta{flex-shrink:0}
+.nav-cta .btn{padding:10px 22px;font-size:13px;border-radius:12px;animation:none;white-space:nowrap}
+@media(max-width:380px){.nav-cta .btn{padding:9px 12px;font-size:11px;gap:4px}.nav-cta .btn .nav-cta-long{display:none}}
+@media(min-width:381px){.nav-cta .btn .nav-cta-short{display:none}}
+@media(min-width:768px){.nav-logo{height:40px}.nav-logo img{max-width:220px}}
+
+/* === HERO BANNER — dark mesh (Gut Health tone) === */
+.hb{position:relative;margin-top:56px;overflow:hidden;background:#060f1c;min-height:min(72vh,620px)}
+@media(min-width:768px){.hb{margin-top:62px;min-height:560px}}
+@media(max-width:767px){.hb{min-height:auto}}
+.hb-bg{position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,#060f1c 0%,#0b1e10 45%,#071810 100%)}
+.hb-pattern{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 60% 80% at 0% 50%,rgba(29,157,0,.2) 0%,transparent 55%),radial-gradient(ellipse 50% 60% at 100% 10%,rgba(37,80,160,.18) 0%,transparent 55%),radial-gradient(ellipse 45% 45% at 55% 100%,rgba(61,214,33,.1) 0%,transparent 55%);animation:meshShift 8s ease-in-out infinite}
+.hb::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.055) 1px,transparent 1px);background-size:34px 34px;opacity:.85}
+.hb::before{content:'';position:absolute;left:0;top:18%;bottom:18%;width:2px;z-index:2;background:linear-gradient(180deg,transparent 0%,#3dd621 40%,#3dd621 60%,transparent 100%);box-shadow:0 0 16px rgba(61,214,33,.7),0 0 48px rgba(61,214,33,.3);animation:lineGlow 4s ease-in-out infinite}
+/* Particle orbs */
+.hb-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:2}
+.hb-orb-1{width:380px;height:380px;top:-80px;right:5%;background:radial-gradient(circle,rgba(61,214,33,.18) 0%,rgba(29,157,0,.08) 45%,transparent 70%);animation:floatSlow 18s ease-in-out infinite}
+.hb-orb-2{width:260px;height:260px;bottom:-60px;left:10%;background:radial-gradient(circle,rgba(79,70,229,.16) 0%,rgba(55,48,163,.07) 50%,transparent 72%);animation:floatSlow2 22s ease-in-out infinite}
+.hb-orb-3{width:120px;height:120px;top:20%;left:30%;background:radial-gradient(circle,rgba(245,158,11,.12) 0%,transparent 70%);animation:floatY 12s ease-in-out infinite}
+
+.hb-content{position:relative;z-index:3;max-width:1140px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-left)) 44px max(20px,env(safe-area-inset-right));display:flex;flex-direction:column;align-items:stretch;gap:24px;min-height:320px;box-sizing:border-box}
+@media(min-width:768px){.hb-content{flex-direction:row;align-items:center;justify-content:space-between;gap:40px 56px;padding:72px max(32px,env(safe-area-inset-left)) 64px max(32px,env(safe-area-inset-right));min-height:480px}}
+
+.hb-text-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.hb-lead{width:100%}
+.hb-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(61,214,33,.1);border:1px solid rgba(61,214,33,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#3dd621;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px 7px 12px;border-radius:100px;margin-bottom:18px;animation:fadeUp .55s ease both}
+.hb-eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;flex-shrink:0;background:#3dd621;box-shadow:0 0 10px rgba(61,214,33,1),0 0 20px rgba(61,214,33,.5);animation:pulse 1.5s ease-in-out infinite}
+
+.hb-title{font-family:var(--font-sans);font-size:clamp(2rem,5.5vw,3.35rem);font-weight:800;color:#fff;line-height:1.06;letter-spacing:-.04em;margin-bottom:16px;animation:fadeUp .65s ease .1s both}
+.hb-title-accent{color:#3dd621;text-shadow:0 0 48px rgba(61,214,33,.45),0 0 14px rgba(61,214,33,.3)}
+.hb-sub{font-size:clamp(14px,2vw,16px);color:rgba(255,255,255,.58);line-height:1.72;max-width:460px;margin-bottom:24px;text-shadow:0 1px 4px rgba(0,0,0,.5);animation:fadeUp .75s ease .18s both}
+.hb-badges{display:flex;flex-wrap:wrap;gap:10px;animation:fadeUp .85s ease .26s both;width:100%}
+.hb-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(235,245,240,.88);font-size:12px;font-weight:600;padding:7px 14px;border-radius:100px;transition:transform .35s,background .35s,border-color .35s}
+.hb-badge:hover{transform:translateY(-2px);background:rgba(255,255,255,.11);border-color:rgba(61,214,33,.25)}
+.hb-badge svg{width:13px;height:13px;color:#3dd621;flex-shrink:0}
+
+.hb-visual{flex:0 0 auto;width:100%;max-width:420px;position:relative;align-self:stretch}
+@media(min-width:768px){.hb-visual{max-width:min(460px,44vw);align-self:center}}
+
+/* Thyroid SVG icon animation in banner */
+.hb-thyroid-icon{position:absolute;top:50%;right:-20px;transform:translateY(-50%);width:140px;height:140px;z-index:3;display:none}
+@media(min-width:768px){.hb-thyroid-icon{display:block}}
+.hb-thyroid-icon svg{width:100%;height:100%;animation:thyroidPulse 3s ease-in-out infinite}
+
+.hb-img-wrap{position:relative;z-index:1}
+.hb-img-wrap::before{content:'';position:absolute;inset:-18%;background:radial-gradient(ellipse 75% 70% at 55% 48%,rgba(61,214,33,.28) 0%,rgba(29,157,0,.12) 38%,transparent 68%);border-radius:50%;pointer-events:none;z-index:0;animation:meshShift 5s ease-in-out infinite}
+.hb-abstract{position:absolute;inset:-12%;z-index:0;pointer-events:none}
+.hb-abstract svg{width:100%;height:100%}
+.hb-banner-img{position:relative;z-index:2;width:100%;border-radius:22px;object-fit:cover;object-position:center 28%;aspect-ratio:4/3;max-height:300px;border:1px solid rgba(61,214,33,.22);box-shadow:0 0 0 1px rgba(61,214,33,.12),0 4px 24px rgba(0,0,0,.45),0 24px 56px rgba(0,0,0,.35),0 0 70px rgba(61,214,33,.12),inset 0 1px 0 rgba(255,255,255,.08);transform:perspective(1000px) rotateY(-6deg) rotateX(2deg) scale(1.02);transition:transform .65s cubic-bezier(.34,1.56,.64,1),box-shadow .5s;-webkit-backface-visibility:hidden;backface-visibility:hidden;animation:hbImgFloat 5.5s ease-in-out infinite}
+.hb-visual:hover .hb-banner-img{transform:perspective(1000px) rotateY(-2deg) rotateX(1deg) scale(1.04);box-shadow:0 0 0 1px rgba(61,214,33,.28),0 12px 40px rgba(0,0,0,.5),0 0 100px rgba(61,214,33,.18)}
+@media(max-width:767px){.hb-banner-img{border-radius:16px;max-height:none;aspect-ratio:16/10;transform:none;animation:none;box-shadow:0 8px 32px rgba(0,0,0,.35),0 0 0 1px rgba(61,214,33,.15);border:1px solid rgba(61,214,33,.2)}}
+
+/* Floating stat badge on image */
+.hb-stat-badge{position:absolute;bottom:12px;left:12px;right:12px;max-width:calc(100% - 24px);z-index:4;background:rgba(255,255,255,.97);border-radius:14px;padding:8px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);border:1px solid rgba(61,214,33,.2);animation:badgePop .8s cubic-bezier(.34,1.56,.64,1) 1.2s both}
+@media(min-width:768px){.hb-stat-badge{bottom:18px;left:18px;right:auto;max-width:none;padding:10px 16px;gap:10px}}
+.hb-stat-badge .icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal-glow),var(--teal-mid));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hb-stat-badge .icon svg{width:16px;height:16px;color:#fff}
+.hb-stat-badge .num{font-size:18px;font-weight:800;color:var(--navy);line-height:1}
+.hb-stat-badge .lbl{font-size:10.5px;color:var(--gray-500);line-height:1.3;font-weight:500}
+
+/* === HERO + FORM === */
+.hero{position:relative;background:var(--cream)}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 70% 20%,rgba(61,214,33,.06) 0%,transparent 50%),radial-gradient(circle at 20% 80%,rgba(37,80,160,.06) 0%,transparent 50%);pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.45;pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.hero-g{display:grid;grid-template-columns:1fr;gap:40px;padding:56px 0 64px;min-width:0}
+.hero-left{min-width:0}
+@media(min-width:900px){.hero-g{grid-template-columns:1fr minmax(0,420px);gap:64px;align-items:start}}
+@media(min-width:1050px){.hero-g{grid-template-columns:1fr minmax(0,460px)}}
+
+.hero-left{display:flex;flex-direction:column;gap:32px}
+.hero-txt-lead .tag{margin-bottom:14px}
+.hero-txt-lead .lead{font-size:clamp(15px,2.2vw,17px);color:var(--text-secondary);line-height:1.8;margin-top:12px}
+.hero-txt-lead .lead strong{color:var(--teal-dark);font-weight:700}
+
+/* Thyroid illustration / side photo */
+.hero-photo-wrap{position:relative;border-radius:24px;overflow:visible}
+.hero-side-frame{position:relative;border-radius:24px;isolation:isolate}
+/* Photo must stack above decorative blobs (blur layers were painting over the face in some cases) */
+.hero-side-img{position:relative;z-index:1;width:100%;border-radius:24px;object-fit:cover;height:auto;object-position:center 20%;box-shadow:0 24px 60px rgba(29,157,0,.14),0 4px 16px rgba(29,157,0,.08)}
+.hero-photo-blob{position:absolute;inset:-8%;z-index:0;pointer-events:none;opacity:.55}
+.hero-photo-blob svg{width:100%;height:100%}
+
+/* Floating badges on hero side photo */
+.hero-float-badge{position:absolute;z-index:5;background:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 28px rgba(29,157,0,.12);border:1px solid rgba(29,157,0,.1);animation:floatY 4s ease-in-out infinite}
+.hero-float-badge.fb1{top:20px;right:-16px;animation-delay:0s}
+.hero-float-badge.fb2{bottom:40px;left:-16px;animation-delay:1.5s}
+@media(max-width:767px){.hero-float-badge.fb1{right:10px;top:10px}.hero-float-badge.fb2{left:10px}}
+.hero-float-badge .fbi{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero-float-badge.fb1 .fbi{background:var(--teal-light)}.hero-float-badge.fb1 .fbi svg{color:var(--teal-mid)}
+.hero-float-badge.fb2 .fbi{background:var(--amber-light)}.hero-float-badge.fb2 .fbi svg{color:var(--amber)}
+.hero-float-badge .fbi svg{width:16px;height:16px}
+.hero-float-badge .fbt{font-size:13px;font-weight:700;color:var(--navy);line-height:1.2}
+.hero-float-badge .fbsub{font-size:11px;color:var(--gray-500)}
+
+.hero-acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px}
+.tp{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gray-600);font-weight:500}
+.tp svg{width:14px;height:14px;color:var(--teal-mid);flex-shrink:0}
+
+/* === FORM CARD === */
+.fc{background:linear-gradient(180deg,#fff 0%,#fafdfb 100%);border-radius:var(--rxl);box-shadow:0 4px 6px rgba(19,29,51,.03),0 22px 48px rgba(19,29,51,.08);border:1px solid rgba(19,29,51,.07);overflow:visible;position:sticky;top:86px;min-width:0;max-width:100%}
+.fc-kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-dark);background:rgba(29,157,0,.1);border:1px solid rgba(29,157,0,.14);padding:6px 12px;border-radius:100px;margin-bottom:14px}
+.fc-kicker svg{width:12px;height:12px;flex-shrink:0;opacity:.85}
+.fc-head{padding:26px 28px 22px;background:linear-gradient(165deg,rgba(234,248,229,.85) 0%,#fff 55%,#f8faf8 100%);border-bottom:1px solid rgba(19,29,51,.06)}
+.fc-head h3{font-family:var(--font-sans);font-size:clamp(1.35rem,3.5vw,1.65rem);color:var(--navy);margin-bottom:8px;letter-spacing:-.02em;font-weight:600}
+.fc-head p{font-size:14px;color:var(--text-secondary);margin:0;line-height:1.55;max-width:36ch}
+.fc-body{padding:26px 28px 30px;position:relative;overflow:visible}
+.form-stack{margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--gray-100)}
+.form-stack:last-of-type{border-bottom:none;padding-bottom:0;margin-bottom:0}
+.form-stack-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500);margin-bottom:14px}
+
+/* Form fields */
+.fd{margin-bottom:16px}
+.fd:last-child{margin-bottom:0}
+.fd label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:8px;letter-spacing:.01em}
+/* Shared field chrome — do NOT set width here (phone row lives inside .fd and must not be 100% of form) */
+.fd input,.fd select,.fd textarea{padding:13px 16px;border:1px solid var(--gray-200);border-radius:12px;font-family:var(--font-sans);font-size:15px;color:var(--text);background:#fafbfa;transition:border-color .2s,box-shadow .2s,background .2s;outline:none;line-height:1.45;box-sizing:border-box}
+.fd input:hover,.fd select:hover,.fd textarea:hover{border-color:var(--gray-300);background:#fff}
+/* Full-width fields only (exclude phone row: those inputs are not direct children of .fd) */
+.fd.form-group > input,
+.fd.form-group > select,
+.fd.form-group > textarea{width:100%}
+.fd .date-input-wrap input[type=date]{width:100%}
+.fd input:focus,.fd select:focus,.fd textarea:focus{border-color:var(--teal-mid);box-shadow:var(--ring-focus)}
+.fd textarea{min-height:80px;resize:vertical}
+.fd select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%231D9D00' stroke-width='2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px;padding-right:38px}
+.fd-err{font-size:12px;color:var(--coral);margin-top:5px;min-height:16px;display:flex;align-items:center;gap:5px}
+.form-group.has-error input,.form-group.has-error select,.form-group.has-error textarea{border-color:var(--coral)!important;box-shadow:0 0 0 3px rgba(225,29,72,.08)}
+.booking-form-summary-error{font-size:13px;color:var(--coral);background:var(--coral-bg);border:1px solid rgba(225,29,72,.15);padding:10px 14px;border-radius:10px;margin-bottom:16px;display:none}
+.booking-form-summary-error:not(:empty){display:flex;align-items:center;gap:8px}
+
+/* Phone: country + compact mobile + Verify (one row; min-width:0 prevents clip inside .fc) */
+.phone-row-wrap{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:8px;width:100%;min-width:0;box-sizing:border-box}
+.cc-select{width:5rem;min-width:4.75rem;flex-shrink:0;padding:0 18px 0 12px;min-height:48px;border:1px solid var(--gray-200);border-radius:12px;font-size:14px;font-weight:600;font-family:var(--font-sans);color:var(--navy);background:#fafbfa;appearance:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%231D9D00' stroke-width='2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;background-size:14px;cursor:pointer;transition:border-color .2s,background .2s;box-sizing:border-box}
+.cc-select:hover{background:#fff}
+.cc-select:focus{outline:none;border-color:var(--teal-mid);box-shadow:var(--ring-focus);background:#fff}
+.phone-row-wrap input[type=tel]{flex:1 1 0;min-width:0;max-width:11rem;padding:0 12px;min-height:48px;font-size:15px;letter-spacing:.02em;box-sizing:border-box;margin:0}
+.verify-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:0;max-width:none;padding:0 12px;min-height:48px;background:linear-gradient(145deg,var(--teal-glow) 0%,var(--teal-mid) 50%,var(--teal-dark) 100%);color:#fff!important;border:none;border-radius:12px;font-size:12px;font-weight:700;letter-spacing:.01em;cursor:pointer;font-family:var(--font-sans);transition:transform .2s,box-shadow .2s,filter .2s;line-height:1.2;-webkit-appearance:none;appearance:none;white-space:nowrap;text-align:center;box-shadow:0 4px 14px rgba(29,157,0,.28)}
+.verify-btn:hover{filter:brightness(1.05);transform:translateY(-1px);box-shadow:0 6px 18px rgba(29,157,0,.35)}
+.verify-btn:disabled{opacity:.65;cursor:not-allowed;transform:none;filter:none;box-shadow:none}
+
+/* Date row */
+.booking-dt-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:480px){.booking-dt-row{grid-template-columns:1fr}}
+.date-input-wrap{position:relative}
+.date-input-wrap input[type="date"]{padding-right:16px}
+.date-placeholder{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--gray-300);pointer-events:none;display:none}
+
+/* Submit button */
+.fb{width:100%;padding:16px 20px;background:linear-gradient(150deg,var(--teal-glow) 0%,var(--teal-mid) 45%,var(--teal-dark) 100%);color:#fff;border:none;border-radius:14px;font-family:var(--font-sans);font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;box-shadow:0 6px 22px rgba(29,157,0,.32);margin-top:10px;letter-spacing:.01em;position:relative;overflow:hidden}
+.fb::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transform:translateX(-100%);transition:transform .6s}
+.fb:hover::before{transform:translateX(100%)}
+.fb:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(29,157,0,.38)}
+.fb:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+/* Slot indicator */
+.fslot{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gray-600);margin-top:14px;padding-top:14px;border-top:1px solid var(--gray-100)}
+.fslot .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0;animation:pulse 1.4s infinite}
+
+/* OTP — full-viewport layer (never clipped by card overflow) */
+.booking-otp-overlay{position:fixed;inset:0;background:rgba(6,15,28,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:10060;padding:20px;box-sizing:border-box}
+.booking-otp-modal{background:#fff;border-radius:22px;padding:clamp(24px,5vw,36px) clamp(22px,4vw,32px);width:min(380px,100%);box-shadow:0 28px 80px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.08);text-align:center;animation:fadeInUp .4s cubic-bezier(.22,1,.36,1) both}
+.booking-otp-modal h3{font-family:var(--font-sans);font-size:1.35rem;color:var(--navy);margin-bottom:8px;font-weight:600}
+.booking-otp-modal p.sub{font-size:14px;color:var(--text-secondary);margin-bottom:22px;line-height:1.55}
+.booking-otp-modal p.sub strong{color:var(--navy);font-weight:600}
+.booking-pinview{display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.otp-digit{width:48px;height:54px;text-align:center;font-size:20px;font-weight:700;color:var(--navy);border:1px solid var(--gray-200);border-radius:12px;font-family:var(--font-sans);transition:border-color .2s,box-shadow .2s,background .2s;outline:none;background:#fafbfa}
+.otp-digit:focus{border-color:var(--teal-mid);box-shadow:var(--ring-focus);background:#fff}
+.otp-timer-row{font-size:13px;color:var(--gray-500);margin-bottom:18px;min-height:1.4em}
+.otp-msg{font-size:13px;color:var(--coral);min-height:1.2em;margin-bottom:10px;text-align:center}
+.resend-link{background:none;border:none;color:var(--green-dark);font-weight:600;cursor:pointer;font-size:13px;font-family:var(--font-sans);text-decoration:underline;text-underline-offset:2px}
+.otp-actions{display:flex;gap:10px;flex-direction:column-reverse}
+@media(min-width:400px){.otp-actions{flex-direction:row}}
+.btn-otp-v{flex:1;padding:14px 16px;background:linear-gradient(145deg,var(--teal-glow) 0%,var(--teal-mid) 50%,var(--teal-dark) 100%);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--font-sans);transition:transform .2s,filter .2s;box-shadow:0 4px 16px rgba(29,157,0,.25)}
+.btn-otp-v:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
+.btn-otp-v:disabled{opacity:.7;cursor:wait}
+.btn-otp-x{flex:1;padding:14px 16px;background:var(--gray-100);color:var(--gray-600);border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--font-sans);transition:background .2s}
+.btn-otp-x:hover{background:var(--gray-200)}
+.fc-body{border-radius:0 0 var(--rxl) var(--rxl)}
+.fc-head{border-radius:var(--rxl) var(--rxl) 0 0}
+
+/* === TRUST BAR === */
+.trust{padding:28px 0;background:linear-gradient(90deg,var(--green-deep) 0%,#0b1e10 32%,#131d33 68%,var(--green-deep) 100%);position:relative;overflow:hidden}
+.trust::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(61,214,33,.07) 0%,transparent 70%);pointer-events:none}
+.trust-g{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+@media(min-width:600px){.trust-g{grid-template-columns:repeat(4,1fr)}}
+.trust-i{text-align:center;padding:20px 16px;border-right:1px solid rgba(255,255,255,.07);position:relative}
+.trust-i:last-child{border-right:none}
+@media(max-width:599px){.trust-i:nth-child(2){border-right:none}.trust-i:nth-child(3){border-right:none;border-top:1px solid rgba(255,255,255,.07)}.trust-i:nth-child(4){border-top:1px solid rgba(255,255,255,.07)}}
+.tn{font-family:var(--font-sans);font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700;color:#fff;line-height:1;margin-bottom:6px;letter-spacing:-.02em}
+.stat-num--light{color:var(--teal-glow)}
+.tl{font-size:12px;color:rgba(180,220,218,.6);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+
+/* === SYMPTOMS === */
+.symptoms{padding:80px 0;background:#fff}
+.sym-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:600px){.sym-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.sym-grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+.sym-card{background:linear-gradient(135deg,#f8faf7 0%,var(--green-light) 100%);border:1px solid rgba(29,157,0,.1);border-radius:var(--rl);padding:22px 20px;display:flex;flex-direction:column;gap:14px;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s,border-color .35s;cursor:default}
+.sym-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(29,157,0,.2)}
+.sym-ico{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--teal-light),#fff);border:1px solid rgba(29,157,0,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--shadow-xs)}
+.sym-ico svg{width:22px;height:22px;color:var(--teal-mid)}
+.sym-card h4{font-size:14.5px;font-weight:700;color:var(--navy);margin-bottom:4px;font-family:var(--font-sans)}
+.sym-card p{font-size:13px;color:var(--text-secondary);line-height:1.65;margin:0}
+
+/* === HOW IT WORKS === */
+.how{padding:80px 0;background:linear-gradient(180deg,var(--off-white) 0%,var(--cream) 100%)}
+.steps-grid{display:grid;gap:24px}
+@media(min-width:700px){.steps-grid{grid-template-columns:repeat(3,1fr)}}
+.step-card{background:#fff;border-radius:var(--rl);padding:28px 24px;border:1px solid rgba(29,157,0,.08);box-shadow:var(--shadow-sm);position:relative;overflow:hidden;transition:all .35s}
+.step-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:rgba(29,157,0,.18)}
+.step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--blue-mid))}
+.step-num{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--teal-light),#fff);border:2px solid rgba(29,157,0,.15);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--teal);font-family:var(--font-sans);margin-bottom:18px}
+.step-card h4{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.step-card p{font-size:13.5px;color:var(--text-secondary);line-height:1.7;margin:0}
+.step-connector{display:none}
+@media(min-width:700px){
+  .steps-grid{position:relative}
+  .steps-grid::before,.steps-grid::after{content:'';position:absolute;top:52px;height:2px;background:linear-gradient(90deg,var(--green-light),var(--blue-light));z-index:0}
+  .steps-grid::before{left:calc(33.33% + 12px);width:calc(33.33% - 24px)}
+  .steps-grid::after{left:calc(66.66% + 12px);width:calc(33.33% - 24px)}
+}
+
+/* === WHAT WE ADDRESS === */
+.address{padding:80px 0;background:#fff;overflow:hidden}
+.address-g{display:grid;gap:48px;align-items:center}
+@media(min-width:900px){.address-g{grid-template-columns:1fr 1fr;gap:72px}}
+.address-list{display:flex;flex-direction:column;gap:16px}
+.address-item{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;background:var(--teal-pale);border-radius:var(--r);border:1px solid rgba(29,157,0,.1);transition:all .3s}
+.address-item:hover{background:var(--teal-light);border-color:rgba(29,157,0,.2);transform:translateX(4px)}
+.address-item-ico{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--teal-mid),var(--teal-dark));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(29,157,0,.2)}
+.address-item-ico svg{width:18px;height:18px;color:#fff}
+.address-item h4{font-size:14.5px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.address-item p{font-size:13px;color:var(--text-secondary);margin:0;line-height:1.6}
+
+/* Conditions section — side media (GIF) */
+.thyroid-visual{position:relative;text-align:center}
+.thyroid-address-media{position:relative;max-width:min(560px,100%);margin:0 auto}
+.thyroid-address-media img{display:block;width:100%;height:auto;border-radius:var(--rl);border:1px solid rgba(29,157,0,.12);box-shadow:var(--shadow-md)}
+.thyroid-visual-caption{text-align:center;font-size:13px;color:var(--gray-500);margin-top:24px;font-style:italic;line-height:1.55;margin-bottom:0}
+
+/* === SUCCESS STORIES === */
+.stories{padding:80px 0;background:linear-gradient(180deg,var(--cream) 0%,#fff 100%)}
+.stories-grid{display:grid;gap:20px}
+@media(min-width:600px){.stories-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.stories-grid{grid-template-columns:repeat(3,1fr)}}
+.story-card{background:#fff;border-radius:var(--rl);padding:24px;border:1px solid rgba(29,157,0,.09);box-shadow:var(--shadow-sm);transition:all .35s;position:relative;overflow:hidden}
+.story-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal-light),var(--teal-mid));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.story-card:hover::before{transform:scaleX(1)}
+.story-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.story-quote{font-size:28px;color:var(--green-light);font-family:var(--font-sans);font-weight:800;line-height:1;margin-bottom:10px}
+.story-card p{font-size:13.5px;color:var(--text-secondary);line-height:1.75;margin-bottom:18px;font-style:italic}
+.story-author{display:flex;align-items:center;gap:10px}
+.story-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--teal-mid),var(--teal-dark));display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;flex-shrink:0}
+.story-name{font-size:13px;font-weight:700;color:var(--navy)}
+.story-detail{font-size:11.5px;color:var(--gray-500)}
+.story-stars{color:var(--amber);font-size:12px;letter-spacing:2px;margin-bottom:12px}
+
+/* === NUTRITION FOCUS === */
+.nutrition{padding:80px 0;background:#fff}
+.nutrition-g{display:grid;gap:48px;align-items:center}
+@media(min-width:900px){.nutrition-g{grid-template-columns:1fr 1fr;gap:64px}}
+.nutrition-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.nutri-card{border-radius:var(--r);padding:18px 16px;transition:all .3s;cursor:default}
+.nutri-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.nutri-card.good{background:linear-gradient(135deg,var(--teal-pale),#e6f7f6);border:1px solid rgba(29,157,0,.12)}
+.nutri-card.avoid{background:linear-gradient(135deg,#fff5f5,#fff0f0);border:1px solid rgba(225,29,72,.1)}
+.nutri-card h5{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.nutri-card.good h5{color:var(--teal-dark)}
+.nutri-card.avoid h5{color:var(--coral)}
+.nutri-card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.nutri-card li{font-size:12.5px;color:var(--text-secondary);display:flex;align-items:flex-start;gap:6px;line-height:1.5}
+.nutri-card.good li::before{content:'✓';color:var(--teal-mid);font-weight:700;font-size:11px;flex-shrink:0;margin-top:2px}
+.nutri-card.avoid li::before{content:'✗';color:var(--coral);font-weight:700;font-size:11px;flex-shrink:0;margin-top:2px}
+
+/* === FAQ === */
+.faq{padding:80px 0;background:linear-gradient(180deg,var(--off-white) 0%,var(--cream) 100%)}
+.faq-l{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.fi{background:#fff;border-radius:var(--r);border:1px solid rgba(29,157,0,.1);overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.fi.open{border-color:rgba(29,157,0,.22);box-shadow:var(--shadow-sm)}
+.fq{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;cursor:pointer;font-size:15px;font-weight:600;color:var(--navy);transition:background .2s;-webkit-tap-highlight-color:transparent;user-select:none}
+.fq:hover{background:var(--teal-pale)}
+.fi.open .fq{background:var(--teal-pale)}
+.fq-icon{width:28px;height:28px;border-radius:50%;background:var(--teal-light);border:1px solid rgba(29,157,0,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .35s}
+.fi.open .fq-icon{background:var(--teal-mid);transform:rotate(45deg)}
+.fq-icon svg{width:14px;height:14px;color:var(--teal-mid);transition:color .35s}
+.fi.open .fq-icon svg{color:#fff}
+.fa{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,1,.36,1)}
+.fa-inner{padding:0 22px 20px;font-size:14.5px;color:var(--text-secondary);line-height:1.75;border-top:1px solid rgba(29,157,0,.08)}
+
+/* === CLOSING CTA === */
+.cta-f{padding:80px 0;background:linear-gradient(145deg,#060f1c 0%,#131d33 40%,#0b1e10 100%);text-align:center;position:relative;overflow:hidden}
+.cta-f::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 100% 30%,rgba(61,214,33,.12) 0%,transparent 55%),radial-gradient(ellipse 60% 40% at 0% 80%,rgba(37,80,160,.14) 0%,transparent 50%);animation:meshShift 8s ease-in-out infinite;pointer-events:none}
+.cta-deco-orb{position:absolute;border-radius:50%;pointer-events:none}
+.cta-orb1{width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(61,214,33,.12) 0%,transparent 68%)}
+.cta-orb2{width:300px;height:300px;top:-80px;right:-60px;background:radial-gradient(circle,rgba(245,158,11,.08) 0%,transparent 65%);animation:floatSlow 20s ease-in-out infinite}
+.cta-orb3{width:200px;height:200px;bottom:-40px;left:-30px;background:radial-gradient(circle,rgba(37,80,160,.14) 0%,transparent 65%);animation:floatSlow2 16s ease-in-out infinite}
+.cta-f .wrap{position:relative;z-index:2;max-width:680px}
+.cta-f h2{font-family:var(--font-sans);font-size:clamp(1.8rem,4.5vw,2.7rem);color:#fff;margin-bottom:14px;letter-spacing:-.03em;font-weight:800;animation:fadeInUp .85s ease backwards}
+.cta-f h2 span{color:#3dd621;text-shadow:0 0 40px rgba(61,214,33,.35)}
+.cta-f p{font-size:clamp(14px,2.5vw,16.5px);color:rgba(230,235,240,.72);margin-bottom:32px;line-height:1.75;animation:fadeInUp .85s ease .08s backwards}
+.cta-f .btn{animation:fadeInUp .85s ease .16s backwards}
+.cta-st{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:24px;animation:fadeInUp .85s ease .24s backwards}
+.cta-st-item{display:flex;align-items:center;gap:7px;font-size:13px;color:rgba(220,230,225,.65);font-weight:500}
+.cta-st-item svg{width:15px;height:15px;color:#3dd621}
+
+/* === FOOTER === */
+.foot{padding:24px 0 28px;background:linear-gradient(180deg,#06080f,#030509);border-top:1px solid rgba(61,214,33,.12)}
+.foot-in{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.foot-in p{font-size:12px;color:rgba(180,210,210,.4);letter-spacing:.02em}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.foot-links a{font-size:12px;color:rgba(180,210,210,.4);transition:color .2s}
+.foot-links a:hover{color:rgba(180,210,210,.8)}
+
+/* === FLOATING CTA === */
+.fl{position:fixed;bottom:max(12px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%) translateY(80px);z-index:999;opacity:0;transition:opacity .45s,transform .55s cubic-bezier(0.34,1.56,0.64,1);pointer-events:none;filter:drop-shadow(0 8px 24px rgba(29,157,0,.35));width:calc(100vw - 32px);max-width:min(420px,100vw - 32px);box-sizing:border-box;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fl.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:all;animation:flPop .55s cubic-bezier(0.34,1.56,0.64,1) both}
+.fl a{display:flex;align-items:center;justify-content:center;width:100%;padding:14px 24px;background:linear-gradient(165deg,var(--green-glow) 0%,var(--green) 45%,var(--green-dark) 100%);color:#fff;border-radius:60px;font-weight:700;font-size:13.5px;box-shadow:0 6px 28px rgba(29,157,0,.35);text-decoration:none;transition:transform .2s,box-shadow .2s;white-space:nowrap;box-sizing:border-box}
+.fl a:hover{transform:scale(1.03);box-shadow:0 10px 36px rgba(29,157,0,.45)}
+@media(min-width:768px){.fl{left:auto;right:20px;width:auto;max-width:none;transform:translateX(0) translateY(80px)}.fl.show{transform:translateX(0) translateY(0);animation:flDesk .5s cubic-bezier(0.34,1.56,0.64,1) both}.fl a{font-size:14px;padding:13px 28px;width:auto}}
+@media(prefers-reduced-motion:reduce){.fl.show{animation:none!important}}
+
+/* === WAVE DIVIDER === */
+.wave-div{overflow:hidden;line-height:0;position:relative}
+.wave-div svg{display:block;width:100%;height:auto}
+
+/* === RESPONSIVE === */
+@media(max-width:767px){
+  .hb-content{padding:32px max(20px,env(safe-area-inset-left)) 36px max(20px,env(safe-area-inset-right));gap:22px;min-height:0}
+  /* Headline → image → badges (desktop keeps copy + badges in left column) */
+  .hb-text-col{display:contents}
+  .hb-lead{order:1}
+  .hb-visual{order:2;width:100%;max-width:none}
+  .hb-badges{order:3}
+  .hb-stat-badge .num{font-size:16px}
+  .hb-stat-badge .lbl{font-size:10px}
+  .hero-g{padding:36px 0 44px;gap:32px}
+  .hero-acts{flex-direction:column;align-items:stretch}
+  .hero-acts .btn{width:100%;justify-content:center;box-sizing:border-box}
+  .hero-trust{flex-direction:column;align-items:flex-start;gap:10px}
+  #lead-form{width:100%;min-width:0}
+  .fc{position:static;top:auto;border-radius:18px;margin:0}
+  .fc-head,.fc-body{padding:20px 18px}
+  .fc-head h3{font-size:clamp(1.2rem,5vw,1.5rem)}
+  .fd input,.fd select,.fd textarea{font-size:16px;-webkit-text-size-adjust:100%}
+  .phone-row-wrap{flex-wrap:nowrap;gap:6px}
+  .cc-select{
+    width:4.5rem;min-width:4.25rem;flex-shrink:0;
+    padding:0 20px 0 8px;min-height:48px;
+    font-size:15px;font-weight:700;
+    background-position:right 5px center;background-size:12px;
+  }
+  .phone-row-wrap input[type=tel]{flex:1 1 0;min-width:0;max-width:none;font-size:16px;min-height:48px;padding:0 8px}
+  .verify-btn{flex:0 0 auto;min-height:48px;min-width:4.75rem;font-size:11px;font-weight:700;padding:0 8px;letter-spacing:0}
+  .fb{font-size:16px;padding:17px 18px;min-height:52px}
+  .booking-otp-overlay{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  .otp-digit{width:min(48px,20vw);height:50px;font-size:18px}
+  .symptoms,.address,.nutrition,.faq,.how,.stories{padding:56px 0}
+  .cta-f{padding:64px 0}
+  .cta-st{gap:12px 16px}
+  .sec-head{margin-bottom:40px}
+  .hero-float-badge{display:none}
+  .trust-i:nth-child(odd){border-right:1px solid rgba(255,255,255,.07)}
+  .trust-i:nth-child(even){border-right:none}
+  .trust-i:nth-child(n+3){border-top:1px solid rgba(255,255,255,.07)}
+  .trust-i{padding:18px 12px}
+  .tl{font-size:10.5px}
+}
+@media(max-width:360px){
+  .phone-row-wrap{gap:4px}
+  .cc-select{width:3.9rem;min-width:3.75rem;padding:0 16px 0 5px;font-size:14px}
+  .phone-row-wrap input[type=tel]{padding:0 6px}
+  .verify-btn{font-size:10px;padding:0 6px;min-width:4.4rem}
+}
+@media(min-width:900px){
+  .fc{position:sticky;top:86px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hb-pattern,.cta-f::before,.hb-img-wrap::before,.hb::before{animation:none!important}
+  .hb-banner-img{animation:none!important;transform:none!important}
+  .fl.show{animation:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<header>
+  <nav class="nav" id="nav">
+    <div class="wrap nav-in">
+      <div class="nav-logo">
+        <img src="https://healthclickaway.com/new_cms/uploads/media_files/1767703992_695d05b8088f2.png" alt="Unlimitr" width="160" height="40">
+      </div>
+      <div class="nav-cta">
+        <a href="#lead-form" class="btn btn-green"><span class="nav-cta-short">Book free</span><span class="nav-cta-long">Book Free Consultation →</span></a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main" role="main">
+
+<!-- HERO BANNER -->
+<section class="hb">
+  <div class="hb-bg"></div>
+  <div class="hb-pattern"></div>
+  <div class="hb-orb hb-orb-1"></div>
+  <div class="hb-orb hb-orb-2"></div>
+  <div class="hb-orb hb-orb-3"></div>
+  <div class="hb-content">
+    <div class="hb-text-col">
+      <div class="hb-lead">
+        <div class="hb-eyebrow">Thyroid Care Program</div>
+        <h1 class="hb-title">The Complete <span class="hb-title-accent">Thyroid Care</span><br>Nutrition Program</h1>
+        <p class="hb-sub">Personalized nutrition coaching to balance your thyroid, restore energy, and reclaim your life — naturally and sustainably.</p>
+      </div>
+      <div class="hb-badges">
+        <div class="hb-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Science-Backed</div>
+        <div class="hb-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Certified Coaches</div>
+        <div class="hb-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Flexible Scheduling</div>
+      </div>
+    </div>
+    <div class="hb-visual">
+      <div class="hb-img-wrap">
+        <div class="hb-abstract" aria-hidden="true">
+          <svg viewBox="0 0 460 340" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <radialGradient id="tBlobG1" cx="45%" cy="42%" r="55%"><stop offset="0%" stop-color="#3dd621" stop-opacity="0.5"/><stop offset="60%" stop-color="#1D9D00" stop-opacity="0.28"/><stop offset="100%" stop-color="#0e5500" stop-opacity="0"/></radialGradient>
+              <radialGradient id="tBlobG2" cx="62%" cy="65%" r="50%"><stop offset="0%" stop-color="#2550a0" stop-opacity="0.38"/><stop offset="55%" stop-color="#1a3a6b" stop-opacity="0.2"/><stop offset="100%" stop-color="#131d33" stop-opacity="0"/></radialGradient>
+              <radialGradient id="tBlobG3" cx="50%" cy="50%" r="48%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+              <filter id="tBlobBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+            </defs>
+            <ellipse cx="160" cy="120" rx="200" ry="155" fill="url(#tBlobG1)" filter="url(#tBlobBlur)" transform="rotate(-18 160 120)"/>
+            <ellipse cx="300" cy="230" rx="180" ry="140" fill="url(#tBlobG2)" filter="url(#tBlobBlur)" transform="rotate(12 300 230)"/>
+            <ellipse cx="228" cy="170" rx="145" ry="120" fill="url(#tBlobG3)" filter="url(#tBlobBlur)"/>
+          </svg>
+        </div>
+        <img class="hb-banner-img" src="https://healthclickaway.com/new_cms/uploads/media_files/1775733144_69d78998e2e4d.png" width="800" height="500" alt="Thyroid care nutrition coaching with Unlimitr" loading="eager">
+        <div class="hb-stat-badge">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <div>
+            <div class="num">92%</div>
+            <div class="lbl">Reported Energy Improvement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HERO + FORM -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-g">
+      <div class="hero-left">
+
+        <div class="hero-txt-lead">
+          <div class="tag tag-teal rv">Thyroid Care Program</div>
+          <p class="lead rv rv1">Unexplained weight gain, chronic fatigue, hair thinning, mood swings... when your thyroid is out of balance, it can feel like your body is working against you. <strong>Unlimitr's Thyroid Care Program</strong> connects you with a <strong>certified nutrition coach</strong> who builds a personalized plan around your thyroid type, symptoms, and lifestyle — so you can regain your energy, manage your weight, and feel like yourself again.</p>
+        </div>
+
+        <div class="hero-photo-wrap rv rv2">
+          <div class="hero-side-frame">
+            <div class="hero-photo-blob" aria-hidden="true">
+              <!-- Edge-only glow — no center fill so the portrait stays crisp -->
+              <svg viewBox="0 0 400 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <radialGradient id="hTBlobG1" cx="0%" cy="0%" r="75%"><stop offset="0%" stop-color="#3dd621" stop-opacity="0.22"/><stop offset="55%" stop-color="#1D9D00" stop-opacity="0.08"/><stop offset="100%" stop-color="#0e5500" stop-opacity="0"/></radialGradient>
+                  <radialGradient id="hTBlobG2" cx="100%" cy="100%" r="70%"><stop offset="0%" stop-color="#2550a0" stop-opacity="0.18"/><stop offset="60%" stop-color="#1a3a6b" stop-opacity="0.06"/><stop offset="100%" stop-color="#131d33" stop-opacity="0"/></radialGradient>
+                  <filter id="hTBlobBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="28"/></filter>
+                </defs>
+                <ellipse cx="72" cy="88" rx="200" ry="220" fill="url(#hTBlobG1)" filter="url(#hTBlobBlur)" transform="rotate(-18 72 88)"/>
+                <ellipse cx="348" cy="412" rx="190" ry="200" fill="url(#hTBlobG2)" filter="url(#hTBlobBlur)" transform="rotate(12 348 412)"/>
+              </svg>
+            </div>
+            <img class="hero-side-img" src="https://healthclickaway.com/new_cms/uploads/media_files/1775733161_69d789a97536d.png" width="560" height="700" alt="Certified nutrition coach for thyroid care">
+            <div class="hero-float-badge fb1">
+              <div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div>
+                <div class="fbt">Hormone-Friendly</div>
+                <div class="fbsub">Personalized meal plans</div>
+              </div>
+            </div>
+            <div class="hero-float-badge fb2">
+              <div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+              <div>
+                <div class="fbt">TSH Normalized</div>
+                <div class="fbsub">In 87% of clients</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-acts rv rv3">
+          <a href="#lead-form" class="btn btn-green" data-track="hero_primary">Start My Thyroid Recovery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="#lead-form" class="btn btn-outline" data-track="hero_secondary">Book A Free Consultation</a>
+        </div>
+
+        <div class="hero-trust rv rv4">
+          <div class="tp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> 4.7★ App Rating</div>
+          <div class="tp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 103,600+ Users</div>
+          <div class="tp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Evidence-Based</div>
+        </div>
+
+      </div>
+
+      <!-- LEAD FORM -->
+      <div id="lead-form">
+        <div class="fc rv">
+          <div class="fc-head">
+            <div class="fc-kicker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Free · No payment now</div>
+            <h3>Book Your Free Thyroid Consultation</h3>
+            <p>Tell us how to reach you. A certified counselor will call at the time you pick.</p>
+          </div>
+          <div class="fc-body">
+            <form id="bookingForm" novalidate>
+              <div id="bookingFormSummaryError" class="booking-form-summary-error" role="alert" aria-live="polite"></div>
+              <input type="hidden" id="hiddenUTM_source" name="utm_source" />
+              <input type="hidden" id="hiddenUTM_medium" name="utm_medium" />
+              <input type="hidden" id="hiddenUTM_campaign" name="utm_campaign" />
+              <input type="hidden" id="hiddenLandingPage" name="landing_page" />
+              <input type="hidden" id="hiddenReferrer" name="referrer" />
+              <input type="hidden" id="hiddenDevice" name="device_type" />
+              <input type="hidden" id="hiddenFormVersion" name="form_version" value="Thyroid Care Landing" />
+
+              <div class="form-stack">
+              <p class="form-stack-title">About you</p>
+              <div class="fd form-group" data-field="name">
+                <label for="bookingName">Full Name</label>
+                <input type="text" id="bookingName" name="name" placeholder="Your full name" autocomplete="name" required />
+                <div class="fd-err" id="bookingNameError" role="alert"></div>
+              </div>
+              </div>
+
+              <div class="form-stack">
+              <p class="form-stack-title">Phone &amp; email</p>
+              <div class="fd form-group" data-field="mobile">
+                <label for="bookingMobileInput">Mobile number</label>
+                <div class="phone-row-wrap">
+                  <select id="bookingCountryCode" class="cc-select" aria-label="Country code">
+                    <option value="+91">+91</option>
+                    <option value="+1">+1</option>
+                    <option value="+44">+44</option>
+                    <option value="+61">+61</option>
+                    <option value="+971">+971</option>
+                  </select>
+                  <input type="tel" id="bookingMobileInput" name="mobile_number" placeholder="10-digit number" maxlength="10" inputmode="numeric" autocomplete="tel-national" required />
+                  <button type="button" class="verify-btn" id="bookingNumVerifyBtn">Get OTP</button>
+                </div>
+                <div class="fd-err" id="bookingMobileError"></div>
+              </div>
+              <div class="fd form-group" data-field="email">
+                <label for="bookingEmail">Email <span style="font-weight:500;color:var(--gray-600)">(optional)</span></label>
+                <input type="email" id="bookingEmail" name="email" placeholder="you@email.com" autocomplete="email" />
+                <div class="fd-err" id="bookingEmailError" role="alert"></div>
+              </div>
+              </div>
+
+              <div class="form-stack">
+              <p class="form-stack-title">Health focus</p>
+              <div class="fd form-group" data-field="goal">
+                <label for="bookingGoal">Thyroid Concern</label>
+                <select id="bookingGoal" name="primary_concern" required>
+                  <option value="" disabled selected>What are you experiencing?</option>
+                  <option>Hypothyroidism (Underactive Thyroid)</option>
+                  <option>Hyperthyroidism (Overactive Thyroid)</option>
+                  <option>Hashimoto's Thyroiditis</option>
+                  <option>Graves' Disease</option>
+                  <option>Unexplained Weight Gain</option>
+                  <option>Fatigue &amp; Low Energy</option>
+                  <option>Hair Thinning / Hair Loss</option>
+                  <option>Mood Swings &amp; Brain Fog</option>
+                  <option>Managing Thyroid Medication</option>
+                  <option>General Thyroid Health</option>
+                  <option>Others</option>
+                </select>
+                <div class="fd-err" id="bookingGoalError" role="alert"></div>
+              </div>
+
+              <div class="fd form-group" data-field="medical">
+                <label for="bookingMedical">Any Additional Condition?</label>
+                <select id="bookingMedical" name="medical_condition">
+                  <option value="None" selected>None</option>
+                  <option>PCOD / PCOS</option>
+                  <option>Diabetes / Insulin Resistance</option>
+                  <option>Autoimmune Condition</option>
+                  <option>Gut / Digestive Issues</option>
+                  <option>High Cholesterol</option>
+                  <option>Osteoporosis</option>
+                  <option>Others</option>
+                </select>
+                <div class="fd-err" id="bookingMedicalError" role="alert"></div>
+              </div>
+
+              <div class="fd form-group" data-field="notes">
+                <label for="bookingNotes">Anything we should know? <span style="font-weight:500;color:var(--gray-600)">(optional)</span></label>
+                <textarea id="bookingNotes" name="notes" placeholder="Current TSH levels, medications, symptoms, dietary habits, how long you've had the condition..."></textarea>
+                <div class="fd-err" id="bookingNotesError" role="alert"></div>
+              </div>
+              </div>
+
+              <div class="form-stack">
+              <p class="form-stack-title">Schedule</p>
+              <div class="booking-dt-row">
+                <div class="fd form-group" data-field="date">
+                  <label for="bookingDate">Preferred consultation day</label>
+                  <div class="date-input-wrap">
+                    <input type="date" id="bookingDate" name="preferred_day" aria-required="true" />
+                    <span class="date-placeholder">DD/MM/YYYY</span>
+                  </div>
+                  <div class="fd-err" id="bookingDateError" role="alert"></div>
+                </div>
+                <div class="fd form-group" data-field="time">
+                  <label for="bookingTime">Preferred time</label>
+                  <select id="bookingTime" name="preferred_time" aria-required="true">
+                    <option value="">HH:MM (24HR)</option>
+                  </select>
+                  <div class="fd-err" id="bookingTimeError" role="alert"></div>
+                </div>
+              </div>
+              </div>
+
+              <button type="submit" class="fb" id="bookingSubmitBtn">Book My Free Thyroid Consultation →</button>
+            </form>
+
+            <div class="fslot"><span class="dot"></span> Limited coaching slots — we will confirm yours by phone</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="trust" aria-label="Program statistics">
+  <div class="wrap">
+    <div class="trust-g">
+      <div class="trust-i rv"><div class="tn"><span class="stat-num" data-target="103600" data-suffix="+">0</span></div><div class="tl">Users Worldwide</div></div>
+      <div class="trust-i rv rv1"><div class="tn"><span class="stat-num" data-target="7900" data-suffix="+">0</span></div><div class="tl">Expert Coaches</div></div>
+      <div class="trust-i rv rv2"><div class="tn"><span class="stat-num" data-target="40" data-suffix="+">0</span></div><div class="tl">Countries Trust Us</div></div>
+      <div class="trust-i rv rv3"><div class="tn"><span class="stat-num stat-num--static stat-num--light">4.7 ★</span></div><div class="tl">App Store Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SYMPTOMS -->
+<section class="symptoms">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="tag tag-amber">Recognize the Signs</div>
+      <h2>Is Your Thyroid Trying to Tell You Something?</h2>
+      <p>These symptoms are often dismissed — but they're all connected to your thyroid. Identifying them is the first step to healing.</p>
+    </div>
+    <div class="sym-grid">
+      <div class="sym-card rv">
+        <div class="sym-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></div>
+        <div><h4>Constant Fatigue</h4><p>Feeling exhausted even after a full night's sleep, drained before your day even begins.</p></div>
+      </div>
+      <div class="sym-card rv rv1">
+        <div class="sym-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <div><h4>Stubborn Weight Gain</h4><p>Gaining weight despite eating well, or unable to lose weight no matter how hard you try.</p></div>
+      </div>
+      <div class="sym-card rv rv2">
+        <div class="sym-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l2 2"/></svg></div>
+        <div><h4>Hair Thinning &amp; Loss</h4><p>Noticeably thinner hair, dry brittle strands, or hair falling out in alarming amounts.</p></div>
+      </div>
+      <div class="sym-card rv">
+        <div class="sym-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <div><h4>Brain Fog &amp; Memory Issues</h4><p>Difficulty concentrating, forgetting things easily, or feeling mentally slow and fuzzy.</p></div>
+      </div>
+      <div class="sym-card rv rv1">
+        <div class="sym-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div><h4>Mood Swings &amp; Anxiety</h4><p>Feeling unusually anxious, irritable, or depressed without a clear reason.</p></div>
+      </div>
+      <div class="sym-card rv rv2">
+        <div class="sym-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg></div>
+        <div><h4>Cold Sensitivity</h4><p>Always feeling cold while others are comfortable, especially in hands and feet.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="tag tag-teal">The Process</div>
+      <h2>Your Path to Thyroid Balance in 3 Steps</h2>
+      <p>We don't just give you a diet plan — we guide you through a complete thyroid wellness transformation.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card rv">
+        <div class="step-num">1</div>
+        <h4>Free Consultation Call</h4>
+        <p>A certified health counselor reviews your thyroid history, current medications, lifestyle, and goals in a 30-minute deep-dive session.</p>
+      </div>
+      <div class="step-card rv rv1">
+        <div class="step-num">2</div>
+        <h4>Personalized Thyroid Plan</h4>
+        <p>Your coach builds a custom nutrition protocol targeting your specific thyroid type — with iodine, selenium, and anti-inflammatory foods calibrated to your needs.</p>
+      </div>
+      <div class="step-card rv rv2">
+        <div class="step-num">3</div>
+        <h4>Ongoing Support &amp; Tracking</h4>
+        <p>Weekly check-ins, lab result reviews, and plan adjustments keep you on track as your hormones start to rebalance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE ADDRESS -->
+<section class="address">
+  <div class="wrap">
+    <div class="address-g">
+      <div class="rv">
+        <div class="sec-head" style="text-align:left;margin:0 0 32px">
+          <div class="tag tag-indigo">What We Target</div>
+          <h2>Conditions Our Coaches Specialize In</h2>
+          <p>Whether you're newly diagnosed or have been managing your thyroid for years, we have a coach who understands your exact situation.</p>
+        </div>
+        <div class="address-list">
+          <div class="address-item rv">
+            <div class="address-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <div><h4>Hypothyroidism</h4><p>Underactive thyroid causing weight gain, fatigue, and sluggishness — we address root-cause nutrition.</p></div>
+          </div>
+          <div class="address-item rv rv1">
+            <div class="address-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <div><h4>Hyperthyroidism</h4><p>Overactive thyroid with anxiety, rapid heartbeat, and weight loss — calming nutrition protocols.</p></div>
+          </div>
+          <div class="address-item rv rv2">
+            <div class="address-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><h4>Hashimoto's Thyroiditis</h4><p>Autoimmune thyroid condition — anti-inflammatory gut healing and immune-modulating diet plans.</p></div>
+          </div>
+          <div class="address-item rv rv3">
+            <div class="address-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div><h4>Thyroid + PCOS Combination</h4><p>Managing the complex hormonal overlap of thyroid dysfunction and PCOS simultaneously.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="thyroid-visual rv rv1">
+        <div class="thyroid-address-media">
+          <img src="https://healthclickaway.com/new_cms/uploads/media_files/1775736514_69d796c2590d9.gif" width="920" height="460" alt="From managing thyroid care with medication to thriving with nourishing meals" loading="lazy" decoding="async">
+        </div>
+        <p class="thyroid-visual-caption">Your thyroid shapes metabolism, energy, and mood—smart nutrition can support that path alongside your clinician.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS STORIES -->
+<section class="stories">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="tag">Real Results</div>
+      <h2>Lives Transformed Through Thyroid Nutrition</h2>
+      <p>Our clients share their journeys from exhaustion and confusion to clarity, energy, and balance.</p>
+    </div>
+    <div class="stories-grid">
+      <div class="story-card rv">
+        <div class="story-stars">★★★★★</div>
+        <div class="story-quote">"</div>
+        <p>After 3 years of Hashimoto's, I finally found a coach who understood both my thyroid and my love of Indian food. My TSH went from 8.5 to 2.1 in just 4 months — without changing my medication!</p>
+        <div class="story-author">
+          <div class="story-avatar">P</div>
+          <div><div class="story-name">Priya M.</div><div class="story-detail">Hashimoto's · Delhi · 3 months</div></div>
+        </div>
+      </div>
+      <div class="story-card rv rv1">
+        <div class="story-stars">★★★★★</div>
+        <div class="story-quote">"</div>
+        <p>I lost 12 kg in 5 months and my energy levels are back to what they were in my 20s. My doctor was shocked at my last blood test. The meal plans were so practical and easy to follow.</p>
+        <div class="story-author">
+          <div class="story-avatar">R</div>
+          <div><div class="story-name">Ritu S.</div><div class="story-detail">Hypothyroidism · Bangalore · 5 months</div></div>
+        </div>
+      </div>
+      <div class="story-card rv rv2">
+        <div class="story-stars">★★★★★</div>
+        <div class="story-quote">"</div>
+        <p>The brain fog I'd lived with for years just lifted. I didn't realize my thyroid and gut were so connected. My coach addressed both and the difference is remarkable.</p>
+        <div class="story-author">
+          <div class="story-avatar">A</div>
+          <div><div class="story-name">Anita K.</div><div class="story-detail">Hypothyroidism + IBS · Mumbai · 4 months</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUTRITION FOCUS -->
+<section class="nutrition">
+  <div class="wrap">
+    <div class="nutrition-g">
+      <div class="rv">
+        <div class="sec-head" style="text-align:left;margin:0 0 28px">
+          <div class="tag tag-teal">Smart Nutrition</div>
+          <h2>Thyroid-Focused Nutrition That Actually Works</h2>
+          <p>Your coach crafts meal plans built around foods that actively support hormone production, conversion, and absorption — while eliminating what silently harms your thyroid.</p>
+        </div>
+        <a href="#lead-form" class="btn btn-green" data-track="nutrition_cta">Get My Personalized Plan →</a>
+      </div>
+      <div class="rv rv1">
+        <div class="nutrition-cards">
+          <div class="nutri-card good">
+            <h5>🟢 Thyroid-Friendly Foods</h5>
+            <ul>
+              <li>Brazil nuts (selenium)</li>
+              <li>Seaweed &amp; seafood (iodine)</li>
+              <li>Eggs &amp; lean proteins</li>
+              <li>Berries &amp; antioxidants</li>
+              <li>Ashwagandha &amp; adaptogens</li>
+              <li>Fermented foods</li>
+            </ul>
+          </div>
+          <div class="nutri-card avoid">
+            <h5>🔴 Foods to Limit</h5>
+            <ul>
+              <li>Raw cruciferous veggies</li>
+              <li>Soy &amp; soy products</li>
+              <li>Processed foods &amp; sugar</li>
+              <li>Gluten (for Hashimoto's)</li>
+              <li>Excess fluoride</li>
+              <li>Alcohol &amp; caffeine excess</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="tag">FAQ</div>
+      <h2>Questions About the Thyroid Care Program</h2>
+      <p>Everything you need to know before booking your free consultation.</p>
+    </div>
+    <div class="faq-l">
+      <div class="fi rv">
+        <div class="fq" onclick="tFaq(this)" role="button" tabindex="0" aria-expanded="false">
+          Can nutrition really help my thyroid condition?
+          <div class="fq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </div>
+        <div class="fa"><div class="fa-inner">Absolutely. Research consistently shows that targeted nutrition — focusing on key micronutrients like iodine, selenium, zinc, and vitamin D — can significantly improve thyroid hormone levels, reduce antibodies in autoimmune conditions like Hashimoto's, and alleviate symptoms. While nutrition doesn't replace medication, it works powerfully alongside it to optimize your thyroid health.</div></div>
+      </div>
+      <div class="fi rv rv1">
+        <div class="fq" onclick="tFaq(this)" role="button" tabindex="0" aria-expanded="false">
+          Will this program interfere with my thyroid medication?
+          <div class="fq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </div>
+        <div class="fa"><div class="fa-inner">Our coaches are trained to work alongside your medical team. We account for your current medications (like levothyroxine), timing of meals, and absorption factors in your personalized plan. We'll also advise on foods and supplements that can affect medication absorption so you get the maximum benefit from your treatment.</div></div>
+      </div>
+      <div class="fi rv rv2">
+        <div class="fq" onclick="tFaq(this)" role="button" tabindex="0" aria-expanded="false">
+          How quickly will I see results?
+          <div class="fq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </div>
+        <div class="fa"><div class="fa-inner">Most clients report feeling more energetic within 2–4 weeks of starting the program. Measurable improvements in thyroid lab values (TSH, T3, T4, antibodies) typically show up within 2–4 months. Weight management and hair health improvements generally become noticeable within 3–6 months. Individual results vary based on your thyroid type, current health status, and adherence.</div></div>
+      </div>
+      <div class="fi rv rv3">
+        <div class="fq" onclick="tFaq(this)" role="button" tabindex="0" aria-expanded="false">
+          Will this program work with my dietary preferences?
+          <div class="fq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </div>
+        <div class="fa"><div class="fa-inner">100% yes! All our plans are built around your food culture and preferences. Whether you're vegetarian, eat a specific regional or cultural diet, or have other restrictions, your coach will design thyroid-friendly versions of your favorite meals using ingredients you can find locally. No imported superfoods required.</div></div>
+      </div>
+      <div class="fi rv rv4">
+        <div class="fq" onclick="tFaq(this)" role="button" tabindex="0" aria-expanded="false">
+          What does the free consultation include?
+          <div class="fq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </div>
+        <div class="fa"><div class="fa-inner">Your free 30-minute consultation covers a review of your thyroid history, recent lab reports (if you have them), current symptoms, dietary habits, lifestyle factors, and health goals. You'll receive an initial assessment and a clear understanding of what a personalized thyroid nutrition plan would look like for you — with zero obligation to continue.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="cta-f">
+  <div class="cta-deco-orb cta-orb1"></div>
+  <div class="cta-deco-orb cta-orb2"></div>
+  <div class="cta-deco-orb cta-orb3"></div>
+  <div class="wrap">
+    <div class="sec-head rv" style="max-width:100%">
+      <div class="tag tag-green" style="margin:0 auto 20px">Free Consultation</div>
+    </div>
+    <h2 class="rv cta-f-title" style="font-family:var(--font-sans);font-size:clamp(1.9rem,5vw,2.9rem);color:#fff;margin-bottom:16px;letter-spacing:-.03em;font-weight:800">Your <span>Thyroid Journey</span><br>Starts With One Conversation</h2>
+    <p class="rv rv1" style="color:rgba(230,235,240,.75);max-width:520px;margin:0 auto 32px;font-size:16px">Book your free consultation today. Our certified thyroid nutrition coaches are ready to build a plan as unique as your thyroid.</p>
+    <a href="#lead-form" class="btn btn-white rv rv2" data-track="cta_bottom">
+      Book My Free Consultation
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <div class="cta-st rv rv3">
+      <div class="cta-st-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> 100% Free</div>
+      <div class="cta-st-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> No Obligation</div>
+      <div class="cta-st-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 30-Min Deep Dive</div>
+      <div class="cta-st-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> Certified Coach</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-links">
+      <a href="https://unlimitr.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+      <a href="https://unlimitr.com/terms" target="_blank" rel="noopener">Terms of Service</a>
+      <a href="https://unlimitr.com" target="_blank" rel="noopener">Unlimitr.com</a>
+    </div>
+    <p>© 2026 Unlimitr. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- OTP modal (fixed viewport — outside form card so verify flow never clips) -->
+<div id="bookingOtpContainer" class="booking-otp-overlay" style="display:none" aria-hidden="true">
+  <div class="booking-otp-modal" role="dialog" aria-modal="true" aria-labelledby="otpTitle">
+    <h3 id="otpTitle">Verify your number</h3>
+    <p class="sub">Enter the 4-digit code we sent to <strong id="bookingShowNum"></strong></p>
+    <div class="booking-pinview">
+      <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="OTP digit 1" />
+      <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="OTP digit 2" />
+      <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="OTP digit 3" />
+      <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="OTP digit 4" />
+    </div>
+    <p class="otp-msg" id="bookingOtpInlineError" role="alert" aria-live="polite"></p>
+    <p class="otp-timer-row">
+      <span id="bookingOtpTimer">00:30 Sec</span>
+      <span id="bookingOtpResend" style="display:none"> · Didn't receive? <button type="button" class="resend-link booking-otp-resend-btn">Resend code</button></span>
+    </p>
+    <div class="otp-actions">
+      <button type="button" class="btn-otp-x booking-otp-cancel-btn">Cancel</button>
+      <button type="button" class="btn-otp-v booking-otp-verify-btn">Verify</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING MOBILE CTA -->
+<div class="fl" id="fl"><a href="#lead-form" class="btn btn-green" data-track="float_cta">Book Free Thyroid Consultation →</a></div>
+
+<script>
+/* ============================================================
+   PAGE UI: nav, floating CTA, scroll reveals, FAQ accordion, stat counters
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* Nav scroll effect */
+  var nav = document.getElementById('nav');
+  if (nav) {
+    window.addEventListener('scroll', function () {
+      nav.classList.toggle('solid', window.scrollY > 30);
+    }, { passive: true });
+  }
+
+  /* Floating CTA */
+  var fl = document.getElementById('fl');
+  var hb = document.querySelector('.hb');
+  if (fl && hb) {
+    new IntersectionObserver(function (entries) {
+      fl.classList.toggle('show', !entries[0].isIntersecting);
+    }, { threshold: 0 }).observe(hb);
+  }
+
+  /* Scroll reveal */
+  document.querySelectorAll('.rv').forEach(function (el) {
+    var o = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('vis'); o.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    o.observe(el);
+  });
+
+  /* FAQ accordion */
+  function setFaqHeight(fi, open) {
+    var fa = fi && fi.querySelector('.fa');
+    if (!fa) return;
+    fa.style.maxHeight = open ? fa.scrollHeight + 'px' : '0';
+  }
+  window.tFaq = function (el) {
+    var i = el.parentElement;
+    var was = i.classList.contains('open');
+    document.querySelectorAll('.faq-l .fi').forEach(function (f) {
+      f.classList.remove('open');
+      var fq = f.querySelector('.fq');
+      if (fq) fq.setAttribute('aria-expanded', 'false');
+      setFaqHeight(f, false);
+    });
+    if (!was) {
+      i.classList.add('open');
+      el.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(function () { setFaqHeight(i, true); });
+    }
+  };
+  document.querySelectorAll('.fq').forEach(function (fq) {
+    fq.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tFaq(fq); }
+    });
+  });
+
+  /* Stat counters */
+  function fmtStat(n) { return n.toLocaleString('en-US'); }
+  function runStatCount(el, tgt, suffix, dur) {
+    var start = performance.now();
+    function tick(now) {
+      var p = Math.min(1, (now - start) / dur);
+      var val = Math.round(tgt * (1 - Math.pow(1 - p, 3)));
+      el.textContent = fmtStat(val) + (suffix || '');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.stat-num').forEach(function (el) {
+    if (el.classList.contains('stat-num--static')) return;
+    var tgt = parseFloat(el.dataset.target);
+    if (isNaN(tgt)) return;
+    var sfx = el.dataset.suffix || '';
+    if (reduce) { el.textContent = fmtStat(tgt) + sfx; return; }
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      runStatCount(el, tgt, sfx, 1800);
+      io.disconnect();
+    }, { threshold: 0.15 });
+    io.observe(el);
+  });
+
+  /* Date placeholder */
+  var dateInput = document.getElementById('bookingDate');
+  var datePlaceholder = document.querySelector('.date-placeholder');
+  if (dateInput && datePlaceholder) {
+    function updateDateDisplay() {
+      datePlaceholder.style.display = dateInput.value ? 'none' : 'block';
+    }
+    dateInput.addEventListener('change', updateDateDisplay);
+    updateDateDisplay();
+    var today = new Date();
+    today.setDate(today.getDate() + 1);
+    dateInput.min = today.toISOString().split('T')[0];
+    var maxDate = new Date();
+    maxDate.setDate(maxDate.getDate() + 30);
+    dateInput.max = maxDate.toISOString().split('T')[0];
+  }
+
+  /* Time slots */
+  var timeSelect = document.getElementById('bookingTime');
+  if (timeSelect) {
+    var slots = ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
+    slots.forEach(function (s) {
+      var h = parseInt(s.split(':')[0]);
+      var label = h < 12 ? s + ' AM' : (h === 12 ? s + ' PM' : (h - 12) + ':00 PM');
+      var opt = document.createElement('option');
+      opt.value = s;
+      opt.textContent = label;
+      timeSelect.appendChild(opt);
+    });
+  }
+
+  /* Landing tracking */
+  if (typeof window.unlimitrTrack === 'function') {
+    var p = new URLSearchParams(window.location.search);
+    var resolve = window.UNLIMITR_RESOLVE_UTM_PARAM || function (sp, n) { return sp.get(n) || ''; };
+    window.unlimitrTrack('unlimitr_landing_view', {
+      page_type: 'thyroid_care_unlimitr',
+      utm_source: resolve(p, 'utm_source'),
+      utm_medium: resolve(p, 'utm_medium'),
+      utm_campaign: resolve(p, 'utm_campaign'),
+      has_gclid: !!(p.get('gclid') || resolve(p, 'gclid')),
+      has_fbclid: !!(p.get('fbclid') || resolve(p, 'fbclid')),
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href*="#lead-form"]');
+      if (!a) return;
+      var loc = a.getAttribute('data-track') || 'cta_unknown';
+      var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+      window.unlimitrTrack('unlimitr_cta_click', { cta_location: loc, cta_label: label });
+    });
+  }
+
+})();
+</script>
+
+<!-- BOOKING FORM — V6 save_campaign_form_data + V6 OTP (Indian_Paid_Landing pattern) -->
+<script>
+(function () {
+  'use strict';
+
+  var DOMAIN_URL = 'https://healthclickaway.com';
+  var API_ENDPOINT = DOMAIN_URL + '/user-web-service/V6/utilities/save_campaign_form_data';
+
+  /* Same folder as this page + /thank-you/ (works for /campaign/, /campaign/index.html, or /campaign) */
+  function thankYouHref(lead_id) {
+    var u = new URL(window.location.href.split('#')[0]);
+    var p = u.pathname;
+    if (!p.endsWith('/')) {
+      var seg = p.slice(p.lastIndexOf('/') + 1);
+      if (seg.indexOf('.') !== -1) p = p.slice(0, p.lastIndexOf('/') + 1);
+      else p = p + '/';
+    }
+    u.pathname = (p + 'thank-you/').replace(/\/+/g, '/');
+    u.search = '';
+    if (lead_id) u.searchParams.set('lead_id', lead_id);
+    return u.href;
+  }
+
+  function initBookingForm() {
+    var bookingForm = document.getElementById('bookingForm');
+    if (!bookingForm) return;
+
+    var is_mobileNumber_verify = false;
+    var summaryErrorEl = document.getElementById('bookingFormSummaryError');
+    var nameInput = document.getElementById('bookingName');
+    var mobileInput = document.getElementById('bookingMobileInput');
+    var emailInput = document.getElementById('bookingEmail');
+    var goalSelect = document.getElementById('bookingGoal');
+    var dateInputEl = document.getElementById('bookingDate');
+    var timeSelectEl = document.getElementById('bookingTime');
+    var countrySelect = document.getElementById('bookingCountryCode');
+    var verifyBtn = document.getElementById('bookingNumVerifyBtn');
+    var otpContainer = document.getElementById('bookingOtpContainer');
+    var otpShowNum = document.getElementById('bookingShowNum');
+    var otpTimerEl = document.getElementById('bookingOtpTimer');
+    var otpResend = document.getElementById('bookingOtpResend');
+    /* OTP modal is a sibling of <form>, not inside it — scope to overlay */
+    var digits = otpContainer ? otpContainer.querySelectorAll('.booking-pinview .otp-digit') : [];
+    var otpVerifyBtn = otpContainer ? otpContainer.querySelector('.booking-otp-verify-btn') : null;
+    var otpCancelBtn = otpContainer ? otpContainer.querySelector('.booking-otp-cancel-btn') : null;
+    var otpResendBtn = otpContainer ? otpContainer.querySelector('.booking-otp-resend-btn') : null;
+    var otpInlineEl = document.getElementById('bookingOtpInlineError');
+    var timerInterval = null;
+
+    function clearOtpInline() { if (otpInlineEl) otpInlineEl.textContent = ''; }
+    function setOtpInline(msg) { if (otpInlineEl) otpInlineEl.textContent = msg || ''; }
+
+    /* Always resolves; avoids hung promises + stuck “Verifying…” */
+    function fetchFormDataParsed(url, fd, timeoutMs) {
+      timeoutMs = timeoutMs || 32000;
+      var ctrl = new AbortController();
+      var tid = setTimeout(function () { ctrl.abort(); }, timeoutMs);
+      return fetch(url, { method: 'POST', body: fd, signal: ctrl.signal })
+        .finally(function () { clearTimeout(tid); })
+        .then(function (r) {
+          return r.text().then(function (text) {
+            var data = null;
+            if (text) { try { data = JSON.parse(text); } catch (e) {} }
+            return { httpOk: r.ok, status: r.status, data: data, raw: text };
+          });
+        })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') {
+            return { httpOk: false, status: 0, data: null, error: 'timeout' };
+          }
+          return { httpOk: false, status: 0, data: null, error: 'network' };
+        });
+    }
+
+    /* Sync hidden fields */
+    function syncHiddenTracking() {
+      var p = new URLSearchParams(window.location.search);
+      var resolve = window.UNLIMITR_RESOLVE_UTM_PARAM || function (sp, n) { return sp.get(n) || ''; };
+      var hiddenFields = {
+        hiddenUTM_source: resolve(p, 'utm_source'),
+        hiddenUTM_medium: resolve(p, 'utm_medium'),
+        hiddenUTM_campaign: resolve(p, 'utm_campaign'),
+        hiddenLandingPage: window.location.href.split('#')[0],
+        hiddenReferrer: document.referrer || '',
+        hiddenDevice: /Mobile|Android|iPhone|iPad/i.test(navigator.userAgent || '') ? 'Mobile' : 'Desktop',
+      };
+      Object.keys(hiddenFields).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && !el.value) el.value = hiddenFields[id];
+      });
+    }
+    syncHiddenTracking();
+
+    /* Validation helpers */
+    function setFieldError(field, msg) {
+      var group = bookingForm.querySelector('[data-field="' + field + '"]');
+      var errEl = document.getElementById('booking' + field.charAt(0).toUpperCase() + field.slice(1) + 'Error');
+      if (group) group.classList.toggle('has-error', !!msg);
+      if (errEl) errEl.textContent = msg || '';
+    }
+    function clearFieldError(field) { setFieldError(field, ''); }
+    function showSummary(msg) {
+      if (!summaryErrorEl) return;
+      summaryErrorEl.textContent = msg || '';
+      summaryErrorEl.style.display = msg ? 'flex' : 'none';
+    }
+    function clearSummary() { showSummary(''); }
+
+    function getCountryCode() {
+      return countrySelect && countrySelect.value ? countrySelect.value : '+91';
+    }
+    function getVerifiedPhoneE164() {
+      var d = mobileInput && mobileInput.value ? String(mobileInput.value).replace(/\D/g, '') : '';
+      return d.length === 10 ? getCountryCode() + d : '';
+    }
+    function validatePhone(raw) {
+      if (!raw) return false;
+      return /^\d{10}$/.test(String(raw).replace(/\D/g, ''));
+    }
+
+    if (nameInput) nameInput.addEventListener('input', function () { if (nameInput.value.trim()) clearFieldError('name'); });
+    if (mobileInput) mobileInput.addEventListener('input', function () {
+      mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 10);
+      if (mobileInput.value.length === 10) clearFieldError('mobile');
+    });
+    if (goalSelect) goalSelect.addEventListener('change', function () { if (goalSelect.value) clearFieldError('goal'); });
+    if (dateInputEl) dateInputEl.addEventListener('change', function () { if (dateInputEl.value) clearFieldError('date'); });
+    if (timeSelectEl) timeSelectEl.addEventListener('change', function () { if (timeSelectEl.value) clearFieldError('time'); });
+
+    function startTimer(seconds) {
+      clearInterval(timerInterval);
+      var remaining = seconds;
+      if (otpTimerEl) otpTimerEl.textContent = '00:' + String(remaining).padStart(2, '0') + ' Sec';
+      if (otpResend) otpResend.style.display = 'none';
+      timerInterval = setInterval(function () {
+        remaining--;
+        if (otpTimerEl) otpTimerEl.textContent = '00:' + String(Math.max(remaining, 0)).padStart(2, '0') + ' Sec';
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          if (otpResend) otpResend.style.display = 'inline';
+        }
+      }, 1000);
+    }
+
+    function isOtpSendOk(res) {
+      if (!res || typeof res !== 'object') return false;
+      if (res.code === 200 || res.code === '200') return true;
+      if (res.status === 'success' || res.status === 1 || res.status === true) return true;
+      if (res.success === true) return true;
+      return false;
+    }
+    function isOtpVerifyOk(res) {
+      if (!res || typeof res !== 'object') return false;
+      if (res.code === 200 || res.code === '200') return true;
+      if (Number(res.status) === 200) return true;
+      if (res.status === 'success' || res.status === 1 || res.status === true) return true;
+      if (res.success === true) return true;
+      if (res.verified === true || res.otp_verified === true || res.is_verified === true) return true;
+      if (res.data && typeof res.data === 'object') {
+        var d = res.data;
+        if (d.code === 200 || d.code === '200' || d.verified === true || d.success === true) return true;
+      }
+      if (res.result && typeof res.result === 'object' && (res.result.code === 200 || res.result.success === true)) return true;
+      return false;
+    }
+    function sendOtpApi(phoneE164) {
+      var fd = new FormData();
+      fd.append('phone_number', phoneE164);
+      return fetchFormDataParsed(DOMAIN_URL + '/user-web-service/V6/users/send_otp', fd);
+    }
+    function verifyOtpApi(phone, otp) {
+      var fd = new FormData();
+      var normalized = String(phone).replace(/\s/g, '');
+      fd.append('phone_number', normalized);
+      fd.append('otp', otp);
+      return fetchFormDataParsed(DOMAIN_URL + '/user-web-service/V6/users/verify_otp', fd);
+    }
+
+    function runSendOtp() {
+      var val = mobileInput && mobileInput.value ? mobileInput.value.trim() : '';
+      if (!validatePhone(val)) {
+        setFieldError('mobile', 'Enter a valid 10-digit mobile number (numbers only).');
+        return;
+      }
+      clearFieldError('mobile');
+      var phoneE164 = getVerifiedPhoneE164();
+      if (!phoneE164) return;
+      var prevTxt = verifyBtn ? verifyBtn.textContent : '';
+      if (verifyBtn) { verifyBtn.disabled = true; verifyBtn.textContent = 'Sending…'; }
+      sendOtpApi(phoneE164)
+        .then(function (result) {
+          var res = result && result.data;
+          if (result && result.error === 'timeout') {
+            setFieldError('mobile', 'Request timed out. Check your connection and try again.');
+            return;
+          }
+          if (result && result.error === 'network') {
+            setFieldError('mobile', 'Network error. Check your connection and try again.');
+            return;
+          }
+          if (result && !result.error && isOtpSendOk(res)) {
+            if (typeof window.unlimitrTrack === 'function') window.unlimitrTrack('unlimitr_otp_sent', { channel: 'sms' });
+            if (otpShowNum) otpShowNum.textContent = phoneE164;
+            clearOtpInline();
+            document.body.classList.add('scrollBlock');
+            if (otpContainer) {
+              otpContainer.style.display = 'flex';
+              otpContainer.setAttribute('aria-hidden', 'false');
+            }
+            startTimer(30);
+            digits.forEach(function (inp) { inp.value = ''; });
+            if (digits[0]) digits[0].focus();
+          } else {
+            setFieldError('mobile', (res && (res.message || res.msg)) || 'Failed to send OTP. Please try again.');
+          }
+        })
+        .catch(function () {
+          setFieldError('mobile', 'Failed to send OTP. Please try again.');
+        })
+        .then(function () {
+          if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.textContent = prevTxt || 'Get OTP'; }
+        });
+    }
+
+    if (verifyBtn) verifyBtn.addEventListener('click', runSendOtp);
+    if (otpResendBtn) {
+      otpResendBtn.addEventListener('click', function () {
+        var p = otpShowNum ? String(otpShowNum.textContent).replace(/\s/g, '') : '';
+        if (!p) return;
+        sendOtpApi(p).then(function (result) {
+          var res = result && result.data;
+          if (result && !result.error && isOtpSendOk(res)) {
+            clearOtpInline();
+            startTimer(30);
+            digits.forEach(function (inp) { inp.value = ''; });
+            if (digits[0]) digits[0].focus();
+          } else if (result && result.error) {
+            setOtpInline('Could not resend. Try again.');
+          }
+        });
+      });
+    }
+
+    if (otpCancelBtn) otpCancelBtn.addEventListener('click', function () {
+      clearInterval(timerInterval);
+      clearOtpInline();
+      document.body.classList.remove('scrollBlock');
+      if (otpContainer) { otpContainer.style.display = 'none'; otpContainer.setAttribute('aria-hidden', 'true'); }
+      digits.forEach(function (d) { d.value = ''; });
+    });
+
+    function runVerifyOtp() {
+      if (!otpVerifyBtn) return;
+      var otp = Array.prototype.map.call(digits, function (i) { return String(i.value || '').replace(/\D/g, ''); }).join('');
+      if (otp.length !== 4) {
+        setOtpInline('Enter all 4 digits.');
+        return;
+      }
+      var phone = (otpShowNum && otpShowNum.textContent) ? String(otpShowNum.textContent).replace(/\s/g, '') : getVerifiedPhoneE164();
+      if (!phone) {
+        setOtpInline('Phone missing. Close and tap Get OTP again.');
+        return;
+      }
+      clearOtpInline();
+      var prevOtpLbl = otpVerifyBtn.textContent;
+      otpVerifyBtn.disabled = true;
+      otpVerifyBtn.textContent = 'Verifying…';
+      verifyOtpApi(phone, otp)
+        .then(function (result) {
+          var r = result && result.data;
+          if (result && result.error === 'timeout') {
+            setOtpInline('Request timed out. Check your connection and try again.');
+            return;
+          }
+          if (result && result.error === 'network') {
+            setOtpInline('Network error. Try again in a moment.');
+            return;
+          }
+          if (isOtpVerifyOk(r)) {
+            clearInterval(timerInterval);
+            document.body.classList.remove('scrollBlock');
+            if (otpContainer) { otpContainer.style.display = 'none'; otpContainer.setAttribute('aria-hidden', 'true'); }
+            if (verifyBtn) {
+              verifyBtn.textContent = 'Verified';
+              verifyBtn.disabled = true;
+              verifyBtn.style.background = 'linear-gradient(135deg,#3dd621,#1D9D00)';
+            }
+            if (mobileInput) mobileInput.readOnly = true;
+            if (countrySelect) countrySelect.disabled = true;
+            is_mobileNumber_verify = true;
+            clearFieldError('mobile');
+            try {
+              if (typeof window.unlimitrTrack === 'function') window.unlimitrTrack('unlimitr_otp_verified', { form_id: 'thyroid_care_booking' });
+            } catch (e) {}
+            return;
+          }
+          setOtpInline((r && (r.message || r.msg)) || 'That code did not work. Try again or tap Resend.');
+          digits.forEach(function (d) { d.value = ''; });
+          if (digits[0]) digits[0].focus();
+        })
+        .finally(function () {
+          if (!otpVerifyBtn) return;
+          otpVerifyBtn.disabled = false;
+          otpVerifyBtn.textContent = is_mobileNumber_verify ? 'Verify' : (prevOtpLbl || 'Verify');
+        });
+    }
+
+    if (otpVerifyBtn) otpVerifyBtn.addEventListener('click', runVerifyOtp);
+
+    /* OTP digit behavior (after runVerifyOtp — Enter submits) */
+    digits.forEach(function (d, i) {
+      d.addEventListener('input', function () {
+        d.value = d.value.replace(/\D/g, '').slice(-1);
+        if (d.value && digits[i + 1]) digits[i + 1].focus();
+      });
+      d.addEventListener('keydown', function (e) {
+        if (e.key === 'Backspace' && !d.value && digits[i - 1]) { digits[i - 1].focus(); digits[i - 1].value = ''; return; }
+        if (e.key === 'Enter') { e.preventDefault(); runVerifyOtp(); }
+      });
+      d.addEventListener('paste', function (e) {
+        e.preventDefault();
+        var pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 4);
+        pasted.split('').forEach(function (ch, idx) {
+          if (digits[i + idx]) digits[i + idx].value = ch;
+        });
+        var last = Math.min(i + pasted.length, digits.length - 1);
+        digits[last].focus();
+      });
+    });
+
+    function validateForm() {
+      var valid = true;
+      clearSummary();
+      if (!nameInput || !nameInput.value.trim() || nameInput.value.trim().length < 2) {
+        setFieldError('name', 'Please enter your full name (at least 2 characters).');
+        valid = false;
+      }
+      var phone = mobileInput ? mobileInput.value.trim() : '';
+      if (!phone || !validatePhone(phone)) {
+        setFieldError('mobile', 'Enter a valid 10-digit mobile number (numbers only).');
+        valid = false;
+      }
+      var emailVal = emailInput ? emailInput.value.trim() : '';
+      if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(emailVal)) {
+        setFieldError('email', 'Please enter a valid email address.');
+        valid = false;
+      }
+      if (!goalSelect || !goalSelect.value) {
+        setFieldError('goal', 'Please select your primary thyroid concern.');
+        valid = false;
+      }
+      if (dateInputEl && !dateInputEl.value) {
+        setFieldError('date', 'Please select a consultation day.');
+        valid = false;
+      }
+      if (timeSelectEl && !timeSelectEl.value) {
+        setFieldError('time', 'Please select a time.');
+        valid = false;
+      }
+      if (!valid) showSummary('Please correct the highlighted fields and try again.');
+      return valid;
+    }
+
+    function generateRandomString(len) {
+      var chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      var out = '';
+      for (var i = 0; i < len; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+      return out;
+    }
+
+    function buildBody() {
+      var params = new URLSearchParams(window.location.search);
+      var resolve = window.UNLIMITR_RESOLVE_UTM_PARAM || function (sp, n) { return sp.get(n) || ''; };
+      var phoneDigits = mobileInput ? String(mobileInput.value).replace(/\D/g, '') : '';
+      var emailVal = emailInput ? emailInput.value.trim() : '';
+      if (!emailVal && phoneDigits) emailVal = generateRandomString(5) + phoneDigits + '@optional.com';
+      var goal = goalSelect ? goalSelect.value : '';
+      var med = document.getElementById('bookingMedical') ? document.getElementById('bookingMedical').value : '';
+      var notes = document.getElementById('bookingNotes') ? document.getElementById('bookingNotes').value : '';
+      var hiddenLanding = document.getElementById('hiddenLandingPage');
+      var hiddenRef = document.getElementById('hiddenReferrer');
+      var hiddenDev = document.getElementById('hiddenDevice');
+      var hiddenFv = document.getElementById('hiddenFormVersion');
+      var utmSrc = document.getElementById('hiddenUTM_source');
+      var utmMed = document.getElementById('hiddenUTM_medium');
+      var utmCamp = document.getElementById('hiddenUTM_campaign');
+      var isOrg = window.UNLIMITR_ORGANIC_VISIT === true;
+      var oSrc = isOrg ? 'organic' : '';
+      var oMed = isOrg ? 'organic' : '';
+      var oCamp = isOrg ? 'organic' : '';
+      var latestSrc, latestMed, firstCamp;
+      if (isOrg) {
+        latestSrc = (utmSrc && utmSrc.value) || params.get('utm_source') || oSrc;
+        latestMed = (utmMed && utmMed.value) || params.get('utm_medium') || oMed;
+        firstCamp = (utmCamp && utmCamp.value) || params.get('utm_campaign') || oCamp;
+      } else {
+        latestSrc = (utmSrc && utmSrc.value) || resolve(params, 'utm_source') || oSrc;
+        latestMed = (utmMed && utmMed.value) || resolve(params, 'utm_medium') || oMed;
+        firstCamp = (utmCamp && utmCamp.value) || resolve(params, 'utm_campaign') || oCamp;
+      }
+      return {
+        first_name: nameInput ? nameInput.value.trim() : '',
+        emails: emailVal,
+        country_code: getCountryCode(),
+        mobile_number: phoneDigits,
+        cf_gender: 'Other',
+        cf_age: 1,
+        cf_weight: 1,
+        cf_height: 1,
+        'cf_preferred_language[]': ['en'],
+        cf_menstrual_cycle: goal,
+        cf_family_history: med,
+        cf_goal_concern: notes,
+        landing_page: hiddenLanding && hiddenLanding.value ? hiddenLanding.value : window.location.href.split('#')[0],
+        referrer: hiddenRef && hiddenRef.value ? hiddenRef.value : '',
+        device_type: hiddenDev && hiddenDev.value ? hiddenDev.value : '',
+        cf_lead_source: 'Unlimitr Thyroid Care',
+        cf_campaign_name: 'Unlimitr Thyroid Care',
+        lead_source_id: '16000610862',
+        campaign_id: '16000610862',
+        form_version: hiddenFv && hiddenFv.value ? hiddenFv.value : 'Thyroid Care Landing',
+        htMatrix: 'Cm',
+        wtMatrix: 'Kg',
+        cf_gclid: params.get('gclid') || resolve(params, 'gclid') || '',
+        cf_fbclid: params.get('fbclid') || resolve(params, 'fbclid') || '',
+        latest_source: latestSrc,
+        latest_medium: latestMed,
+        first_campaign: firstCamp,
+        medium: params.get('utm_term') || '',
+        keyword: params.get('utm_content') || '',
+        cf_preferred_consultation_day: dateInputEl && dateInputEl.value ? dateInputEl.value.trim() : '',
+        cf_preferred_consultation_time: timeSelectEl && timeSelectEl.value ? timeSelectEl.value.trim() : '',
+      };
+    }
+
+    /* Submit */
+    async function submitForm() {
+      var btn = document.getElementById('bookingSubmitBtn');
+      var orig = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.innerHTML = 'Submitting…'; }
+      try {
+        syncHiddenTracking();
+        if (typeof window.unlimitrTrack === 'function') window.unlimitrTrack('unlimitr_lead_submit_attempt', { form_id: 'thyroid_care_booking' });
+        var body = buildBody();
+        var fd = new URLSearchParams();
+        fd.append('is_freshwork_acct_from_script', '0');
+        Object.keys(body).forEach(function (k) {
+          var v = body[k];
+          if (v != null && v !== '') {
+            if (Array.isArray(v)) v.forEach(function (x) { if (x) fd.append(k, x); });
+            else fd.append(k, v);
+          }
+        });
+        var resp = await fetch(API_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: fd });
+        var text = await resp.text();
+        var data = null;
+        try { data = JSON.parse(text); } catch (e) {}
+        var httpOk = resp.ok || (resp.status >= 200 && resp.status < 303);
+        if (!httpOk) {
+          if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+          alert((data && data.message) || (data && data.msg) || 'Failed to submit. Try again.');
+          return;
+        }
+        if (data && typeof data.code === 'number' && data.code !== 200 && !data.lead_id) {
+          if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+          alert(data.message || data.msg || 'Could not save your details. Please try again.');
+          return;
+        }
+        if (data && data.success === false && !data.lead_id) {
+          if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+          alert(data.message || data.msg || 'Could not save your details. Please try again.');
+          return;
+        }
+        var lead_id = data && data.lead_id ? data.lead_id : null;
+        if (typeof window.unlimitrTrack === 'function') window.unlimitrTrack('unlimitr_lead_success', { form_id: 'thyroid_care_booking', lead_id: lead_id || '' });
+        if (btn) btn.innerHTML = 'Redirecting…';
+        window.location.href = thankYouHref(lead_id);
+      } catch (err) {
+        if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+        alert('An error occurred. Please try again.');
+      }
+    }
+
+    bookingForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!validateForm()) {
+        var first = bookingForm.querySelector('.form-group.has-error');
+        if (first) first.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+      if (!is_mobileNumber_verify) {
+        setFieldError('mobile', 'Please verify your mobile number first.');
+        showSummary('Please verify your mobile number to continue.');
+        if (summaryErrorEl) summaryErrorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+      await submitForm();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBookingForm);
+  else initBookingForm();
+})();
+</script>
+
+</body>
+</html>
