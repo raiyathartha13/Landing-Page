@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<!-- Split funnel (self-contained HTML files): index.html → plan.html → thank-you.html -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlimitr – Find Your Personal Coaching Plan</title>
+<script>
+window.dataLayer = window.dataLayer || [];
+</script>
+<script src="//fw-cdn.com/901951/1976072.js" chat="true"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS (Unlimitr light) ────────────────────────── */
+:root{
+  --btn:#0d3256;
+  --btn-rgb:13,50,86;
+  --accent:#008944;
+  --sky:#23D2FF;
+  --pink:#FFA1E6;
+  --bluegray:#0080DD;
+  --almond:#F1DACC;
+  --yellow:#FFC305;
+  --bg:#ffffff;
+  --bg2:#f6f8fb;
+  --bg3:#ffffff;
+  --bg4:#eef2f7;
+  --amber:var(--accent);
+  --amber2:#23D2FF;
+  --amber-glow:rgba(var(--btn-rgb),.12);
+  --amber-pale:rgba(241,218,204,.45);
+  --amber-border:rgba(var(--btn-rgb),.2);
+  --lime:#008944;
+  --lime-bg:rgba(0,137,68,.1);
+  --white:#FFF;
+  --off:#fafbfc;
+  --ink:#0d3256;
+  --ink2:#0d3256;
+  --t1:#142a40;
+  --t2:rgba(20,42,64,.72);
+  --t3:rgba(20,42,64,.45);
+  --bd:rgba(13,50,86,.1);
+  --lt-t1:#142a40;
+  --lt-t2:#4a5f73;
+  --lt-bd:rgba(13,50,86,.12);
+  --r:12px; --r2:20px; --r3:28px;
+  --ff:'Outfit',system-ui,sans-serif;
+  --nav-h:60px;
+  --ann-h:50px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--ff);font-weight:400;background:var(--bg);color:var(--t1);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:calc(var(--ann-h) + var(--nav-h));}
+#top,#quiz-sec{scroll-margin-top:calc(var(--ann-h) + var(--nav-h) + 12px);}
+.page-view{display:none;}
+.page-view.active{display:block;}
+.page-plan-wrap{padding-top:max(12px, env(safe-area-inset-top));min-height:100vh;}
+.plan-progress{
+  max-width:1060px;margin:0 auto 24px;padding:0 6vw;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.plan-steps{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3);}
+.plan-steps strong{color:var(--btn);}
+.back-home{
+  font-size:13px;font-weight:700;color:var(--btn);text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--btn);border-radius:100px;padding:8px 16px;background:#fff;
+}
+.back-home:hover{background:rgba(var(--btn-rgb),.06);}
+.checkout-panel{
+  max-width:560px;margin:48px auto 80px;padding:0 6vw;
+}
+.checkout-card{
+  background:#fff;border-radius:var(--r3);border:1.5px solid var(--bd);
+  box-shadow:0 24px 80px rgba(0,0,0,.09);padding:28px 32px;
+}
+.checkout-card h3{font-size:20px;font-weight:700;color:var(--lt-t1);margin-bottom:6px;}
+.checkout-card .ch-sub{font-size:12.5px;color:var(--lt-t2);margin-bottom:22px;line-height:1.55;}
+.otp-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px;}
+.otp-row .m-ifield{letter-spacing:.25em;font-size:18px;text-align:center;}
+.btn-otp{
+  flex:1;min-width:140px;padding:12px 18px;border-radius:100px;border:1.5px solid var(--btn);
+  background:#fff;color:var(--btn);font-family:var(--ff);font-size:13px;font-weight:700;cursor:pointer;
+  transition:all .2s;
+}
+.btn-otp:hover{background:rgba(var(--btn-rgb),.08);}
+.btn-otp:disabled{opacity:.45;cursor:not-allowed;}
+.btn-verify{
+  padding:12px 22px;border-radius:100px;border:none;background:var(--accent);color:#fff;
+  font-family:var(--ff);font-size:13px;font-weight:700;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,137,68,.25);
+}
+.btn-verify:hover{filter:brightness(1.05);}
+.btn-verify:disabled{opacity:.45;cursor:not-allowed;}
+.otp-status{font-size:12px;margin-top:8px;min-height:1.2em;}
+.otp-status.ok{color:var(--accent);}
+.otp-status.err{color:#b91c1c;}
+.demo-otp{font-size:11px;color:var(--t3);background:rgba(241,218,204,.35);border-radius:10px;padding:10px 12px;margin-top:10px;line-height:1.45;}
+.demo-otp code{font-weight:700;color:var(--btn);}
+.pay-block{margin-top:22px;padding-top:22px;border-top:1px solid var(--bd);}
+.pay-block.disabled{opacity:.45;pointer-events:none;}
+.thanks-hero{
+  min-height:calc(100vh - var(--nav-h) - var(--ann-h));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:48px 6vw 80px;
+}
+.thanks-hero .suc-ico{margin-bottom:20px;}
+.thanks-hero .suc-h{font-size:clamp(26px,5vw,40px);}
+.thanks-next{max-width:420px;margin:20px auto 0;font-size:14px;color:var(--t2);line-height:1.65;}
+#page-index .top-nav-cta[href="#quiz-sec"]{cursor:pointer;}
+body.page-plan-active #sticky,
+body.page-plan-active .ann{display:none;}
+body.page-plan-active,
+body.page-thanks-active{padding-top:0;}
+body.page-thanks-active #sticky,
+body.page-thanks-active .ann{display:none;}
+
+/* ─── TOP NAV ───────────────────────────────────────── */
+.top-nav{
+  position:fixed;top:var(--ann-h);left:0;right:0;z-index:1000;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--bd);
+  box-shadow:0 1px 0 rgba(var(--btn-rgb),.04);
+}
+.top-nav-inner{
+  max-width:1280px;margin:0 auto;
+  padding:10px max(6vw, env(safe-area-inset-left)) 10px max(6vw, env(safe-area-inset-right));
+  min-height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.top-nav-logo{
+  display:flex;align-items:center;flex:0 1 auto;min-width:0;
+  text-decoration:none;
+}
+.top-nav-logo img{
+  height:34px;width:auto;max-width:min(200px,42vw);
+  object-fit:contain;object-position:left center;
+  display:block;
+}
+.top-nav-cta{
+  flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--btn);color:#fff;
+  font-family:var(--ff);font-size:13px;font-weight:700;
+  padding:10px 22px;border-radius:100px;text-decoration:none;white-space:nowrap;
+  box-shadow:0 4px 18px rgba(var(--btn-rgb),.22);
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.top-nav-cta:hover{background:#0a2845;transform:translateY(-2px);box-shadow:0 8px 24px rgba(var(--btn-rgb),.3);}
+@media(max-width:380px){
+  .top-nav-cta{padding:9px 16px;font-size:12px;}
+  .top-nav-logo img{height:30px;max-width:min(160px,50vw);}
+}
+b,strong{font-weight:700;}
+
+/* Subtle full-page graphics */
+.page-deco{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}
+.deco-blob{position:absolute;border-radius:50%;filter:blur(72px);opacity:.55;will-change:transform;}
+.deco-blob1{width:min(72vw,620px);height:min(72vw,620px);left:-12%;top:8%;background:radial-gradient(circle,rgba(35,210,255,.35) 0%,transparent 70%);animation:blobDrift 22s ease-in-out infinite;}
+.deco-blob2{width:min(55vw,480px);height:min(55vw,480px);right:-8%;top:35%;background:radial-gradient(circle,rgba(255,161,230,.28) 0%,transparent 68%);animation:blobDrift 18s ease-in-out infinite reverse;}
+.deco-blob3{width:min(90vw,900px);height:min(90vw,900px);left:20%;bottom:-25%;background:radial-gradient(circle,rgba(241,218,204,.55) 0%,rgba(0,128,221,.12) 45%,transparent 70%);animation:blobDrift 26s ease-in-out infinite;}
+.deco-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(var(--btn-rgb),.07) 1px,transparent 1px);background-size:28px 28px;opacity:.4;animation:gridShift 48s linear infinite;}
+@keyframes blobDrift{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(4%,-3%) scale(1.04)}70%{transform:translate(-3%,2%) scale(.98)}}
+@keyframes gridShift{from{background-position:0 0}to{background-position:28px 28px}}
+
+/* ─── ANN BAR (desktop: fixed above nav) ─────────────── */
+.ann{
+  position:fixed;top:0;left:0;right:0;z-index:1001;
+  min-height:var(--ann-h);
+  background:var(--btn);
+  padding:9px 20px;
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  font-size:12.5px;font-weight:700;color:#fff;
+  letter-spacing:.2px;
+}
+.ann-pill{background:rgba(255,255,255,.2);padding:2px 9px;border-radius:100px;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;}
+#ann-timer{font-family:var(--ff);font-size:13px;letter-spacing:.04em;}
+
+/* ─── HERO ───────────────────────────────────────────── */
+.hero{
+  min-height:92vh;
+  display:flex;flex-direction:column;justify-content:flex-start;
+  padding:28px 6vw 60px;
+  padding-inline:max(6vw, env(safe-area-inset-left)) max(6vw, env(safe-area-inset-right));
+  position:relative;overflow:hidden;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr min(38vw,480px);
+  grid-template-areas:
+    "lead visual"
+    "rest visual";
+  column-gap:clamp(28px,5vw,56px);
+  row-gap:clamp(10px,1.5vw,18px);
+  align-items:start;
+  width:100%;
+  max-width:1280px;
+  margin:0 auto;
+  position:relative;z-index:2;
+}
+.hero-copy-lead{grid-area:lead;min-width:0;position:relative;z-index:2;}
+.hero-copy-rest{grid-area:rest;min-width:0;position:relative;z-index:2;}
+.hero-visual{
+  grid-area:visual;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;z-index:2;
+  align-self:center;
+}
+.hero-photo{
+  margin:0;
+  aspect-ratio:1/1;
+  width:100%;
+  max-width:520px;
+  border-radius:var(--r3);
+  overflow:hidden;
+  box-shadow:0 24px 64px rgba(var(--btn-rgb),.14);
+  border:1px solid var(--bd);
+  background:var(--bg2);
+}
+.hero-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.hero-noise{position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;}
+.hero-orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform;}
+.hero-orb1{width:700px;height:700px;background:radial-gradient(circle,rgba(0,128,221,.14) 0%,transparent 68%);top:-250px;right:-150px;animation:orbFloat 20s ease-in-out infinite;}
+.hero-orb2{width:400px;height:400px;background:radial-gradient(circle,rgba(0,137,68,.1) 0%,transparent 65%);bottom:-100px;left:-100px;animation:orbFloat 16s ease-in-out infinite reverse;}
+@keyframes orbFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(-16px,12px)}}
+
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:22px;position:relative;z-index:2;
+}
+.hero-kicker::before{content:'';display:block;width:22px;height:2px;background:var(--accent);}
+
+.hero h1{
+  font-size:clamp(31px,5.46vw,70px);
+  font-weight:700;line-height:.92;
+  letter-spacing:normal;
+  position:relative;z-index:2;
+  max-width:960px;margin-bottom:14px;color:var(--btn);
+}
+.hero h1 .hero-h1-line2{color:#008944;}
+.hero h1 .glow{
+  color:var(--btn);
+  text-shadow:0 0 48px rgba(var(--btn-rgb),.2);
+}
+
+.hero-sub{font-size:16px;color:var(--t2);line-height:1.65;max-width:560px;margin-bottom:12px;position:relative;z-index:2;font-weight:400;}
+
+/* Lock pill */
+.lock-pill{
+  display:inline-flex;align-items:center;gap:12px;
+  background:rgba(241,218,204,.35);border:1px solid var(--bd);
+  border-radius:14px;padding:14px 20px;
+  margin-bottom:36px;position:relative;z-index:2;max-width:520px;
+}
+.lock-pill-icon{font-size:24px;}
+.lock-pill-body{font-size:14px;color:var(--t2);line-height:1.45;}
+.lock-pill-body strong{color:var(--t1);font-weight:700;}
+.lock-amt{color:var(--btn);font-family:var(--ff);}
+
+.hero-ctas{
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
+  gap:clamp(8px,2.5vw,16px);flex-wrap:nowrap;position:relative;z-index:2;margin-bottom:56px;
+}
+
+.btn-a{
+  display:inline-flex;align-items:center;gap:9px;flex:0 1 auto;
+  background:var(--btn);color:#fff;
+  font-family:var(--ff);font-size:14.5px;font-weight:700;
+  padding:15px 30px;border-radius:100px;border:none;cursor:pointer;
+  transition:transform .2s,box-shadow .2s,background .2s;
+  box-shadow:0 8px 28px rgba(var(--btn-rgb),.28);
+  text-decoration:none;white-space:nowrap;
+}
+.btn-a:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(var(--btn-rgb),.38);background:#0a2845;}
+.btn-a .arr{display:inline-block;transition:transform .2s;}
+.btn-a:hover .arr{transform:translateX(4px);}
+
+.btn-b{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 1 auto;
+  font-family:var(--ff);font-size:13.5px;font-weight:700;color:var(--btn);
+  background:#fff;border:1.5px solid var(--btn);border-radius:100px;padding:12px 22px;
+  cursor:pointer;transition:background .2s,color .2s,transform .2s;white-space:nowrap;
+}
+.btn-b:hover{background:var(--btn);color:#fff;}
+.hero-ctas .btn-a{padding:clamp(12px,2.5vw,15px) clamp(16px,4vw,30px);font-size:clamp(12px,3.2vw,14.5px);}
+.hero-ctas .btn-b{padding:clamp(10px,2.5vw,12px) clamp(12px,3.5vw,22px);font-size:clamp(11px,3vw,13.5px);}
+@media(max-width:360px){
+  .hero-ctas{gap:6px;}
+}
+
+.hero-stats{display:flex;align-items:center;gap:0;position:relative;z-index:2;}
+.hstat{text-align:center;padding:0 28px;}
+.hstat:first-child{padding-left:0;}
+.hstat-n{font-size:28px;font-weight:700;color:var(--btn);}
+.hstat-l{font-size:10px;font-weight:400;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-top:3px;}
+.hstat-div{width:1px;height:40px;background:var(--bd);}
+
+/* ─── TRUST ──────────────────────────────────────────── */
+.trust{background:rgba(246,248,251,.85);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:13px 6vw;}
+.trust-inner{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;}
+.tp{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:400;color:var(--t2);}
+.tp-dot{width:5px;height:5px;background:var(--lime);border-radius:50%;flex-shrink:0;}
+
+/* ─── SECTION CHROME ─────────────────────────────────── */
+.sec-kicker{font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.sec-kicker::before{content:'';display:block;width:16px;height:2px;background:var(--accent);}
+.sec-h2{font-size:clamp(26px,3.8vw,46px);font-weight:700;line-height:1.05;letter-spacing:normal;margin-bottom:10px;color:var(--btn);}
+.sec-sub{font-size:14.5px;line-height:1.65;font-weight:400;}
+
+/* ─── QUIZ SECTION ───────────────────────────────────── */
+.quiz-sec{
+  background:linear-gradient(180deg,#fff 0%,var(--off) 100%);
+  padding:80px 6vw;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.quiz-sec .sec-kicker{
+  color:var(--accent);
+  justify-content:center;
+  width:100%;
+  max-width:760px;
+}
+.quiz-sec .sec-h2{
+  color:var(--lt-t1);
+  text-align:center;
+  width:100%;
+  max-width:760px;
+}
+.quiz-sec .sec-sub{
+  color:var(--lt-t2);
+  max-width:560px;
+  margin:0 auto 44px;
+  text-align:center;
+}
+
+/* Quiz card */
+#qcard{
+  background:#fff;
+  border-radius:var(--r3);
+  box-shadow:0 24px 80px rgba(0,0,0,.09);
+  max-width:760px;
+  width:100%;
+  margin:0 auto;
+  overflow:hidden;
+  text-align:left;
+}
+.qprog{height:3px;background:#0d3256;}
+.qpbar{height:100%;background:#008944;border-radius:2px;transition:width .45s cubic-bezier(.4,0,.2,1);}
+.qmeta{display:flex;align-items:center;justify-content:space-between;padding:22px 34px 0;}
+.qstep-txt{font-size:10px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--t3);}
+.qbody{padding:22px 34px 34px;}
+
+.qQ{font-size:21px;font-weight:700;color:var(--lt-t1);margin-bottom:5px;line-height:1.2;letter-spacing:normal;}
+.qHint{font-size:12px;color:var(--lt-t2);margin-bottom:22px;}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:26px;}
+
+.opt{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px 16px;
+  border:1.5px solid #008944;border-radius:var(--r);
+  background:#fff;cursor:pointer;text-align:left;
+  font-family:var(--ff);transition:all .15s;
+}
+.opt:hover{border-color:rgba(var(--btn-rgb),.35);background:rgba(241,218,204,.35);}
+.opt.sel{border-color:var(--btn);background:rgba(var(--btn-rgb),.06);box-shadow:0 0 0 3px rgba(var(--btn-rgb),.1);}
+.opt-ico{font-size:18px;line-height:1;margin-top:1px;flex-shrink:0;}
+.opt-lbl{font-size:13.5px;font-weight:700;color:var(--lt-t1);}
+.opt-sub{font-size:11.5px;color:var(--lt-t2);margin-top:2px;font-weight:400;}
+
+.qnav{display:flex;align-items:center;justify-content:space-between;}
+.btn-bk{background:#fff;border:1.5px solid var(--btn);border-radius:100px;padding:10px 20px;font-size:12.5px;font-weight:700;color:var(--btn);cursor:pointer;font-family:var(--ff);transition:all .15s;}
+.btn-bk:hover{background:rgba(var(--btn-rgb),.08);color:var(--btn);}
+.btn-nx{
+  display:flex;align-items:center;gap:7px;
+  background:var(--btn);border:none;border-radius:100px;
+  padding:12px 26px;font-size:13.5px;font-weight:700;color:#fff;
+  cursor:pointer;font-family:var(--ff);transition:all .2s;
+  box-shadow:0 4px 16px rgba(var(--btn-rgb),.25);
+}
+.btn-nx:hover{background:#0a2845;color:#fff;}
+.btn-nx:disabled{opacity:.28;cursor:not-allowed;pointer-events:none;}
+
+.igrp{margin-bottom:13px;}
+.ilbl{font-size:11.5px;font-weight:400;color:var(--lt-t2);margin-bottom:6px;display:block;letter-spacing:.3px;}
+.ifield{width:100%;border:1.5px solid var(--lt-bd);border-radius:10px;padding:12px 14px;font-size:14px;font-family:var(--ff);color:var(--lt-t1);outline:none;transition:border-color .15s;background:#fff;}
+.ifield:focus{border-color:var(--btn);}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.igrid .igrp.span2{grid-column:1/-1;}
+.ipl-field-err{font-size:12px;color:#b91c1c;margin-top:6px;min-height:1.2em;}
+body.scrollBlock{overflow:hidden;touch-action:none;}
+.ipl-phone-row{display:flex;flex-wrap:nowrap;align-items:stretch;gap:10px;width:100%;min-width:0;}
+.ipl-cc{flex:0 0 auto;display:flex;align-items:center;padding:0 12px;border:1.5px solid var(--lt-bd);border-radius:10px;font-size:14px;font-weight:700;color:var(--btn);background:var(--bg4);}
+.ipl-phone-row .ifield{flex:1 1 0;min-width:0;}
+.btn-ipl-otp{
+  flex:0 0 auto;align-self:stretch;padding:0 16px;border-radius:100px;border:none;
+  background:var(--accent);color:#fff;font-family:var(--ff);font-size:12.5px;font-weight:700;cursor:pointer;
+  white-space:nowrap;box-shadow:0 4px 14px rgba(0,137,68,.28);transition:filter .2s;
+}
+.btn-ipl-otp:hover:not(:disabled){filter:brightness(1.06);}
+.btn-ipl-otp:disabled{opacity:.55;cursor:not-allowed;}
+@media(max-width:520px){
+  .ipl-phone-row{flex-wrap:wrap;}
+  .btn-ipl-otp{width:100%;padding:12px 16px;}
+}
+.ipl-otp-overlay{
+  position:fixed;inset:0;background:rgba(13,50,86,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:none;align-items:center;justify-content:center;z-index:10060;padding:20px;box-sizing:border-box;
+}
+.ipl-otp-modal{
+  background:#fff;border-radius:var(--r3);padding:clamp(22px,4vw,32px);width:min(380px,100%);
+  box-shadow:0 28px 80px rgba(0,0,0,.28);text-align:center;
+  animation:iplFadeUp .38s ease both;
+}
+.ipl-otp-modal h3{font-size:1.28rem;font-weight:700;color:var(--lt-t1);margin-bottom:8px;}
+.ipl-otp-modal p.sub{font-size:14px;color:var(--lt-t2);margin-bottom:20px;line-height:1.55;}
+.ipl-otp-modal p.sub strong{color:var(--lt-t1);}
+.ipl-pinview{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap;}
+.ipl-pinview .otp-digit{
+  width:46px;height:52px;text-align:center;font-size:20px;font-weight:700;color:var(--lt-t1);
+  border:1.5px solid var(--lt-bd);border-radius:10px;font-family:var(--ff);outline:none;background:#fff;
+}
+.ipl-pinview .otp-digit:focus{border-color:var(--btn);box-shadow:0 0 0 3px rgba(var(--btn-rgb),.12);}
+.ipl-otp-timer{font-size:13px;color:var(--t3);margin-bottom:16px;min-height:1.4em;}
+.ipl-otp-msg{font-size:13px;color:#b91c1c;min-height:1.2em;margin-bottom:10px;}
+.ipl-resend-link{background:none;border:none;color:var(--accent);font-weight:700;cursor:pointer;font-size:13px;font-family:var(--ff);text-decoration:underline;text-underline-offset:2px;}
+.ipl-otp-actions{display:flex;gap:10px;flex-direction:column-reverse;}
+@media(min-width:400px){.ipl-otp-actions{flex-direction:row;}}
+.btn-ipl-otp-v{flex:1;padding:13px 16px;background:var(--accent);color:#fff;border:none;border-radius:100px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--ff);box-shadow:0 4px 16px rgba(0,137,68,.25);}
+.btn-ipl-otp-v:hover:not(:disabled){filter:brightness(1.05);}
+.btn-ipl-otp-v:disabled{opacity:.65;cursor:wait;}
+.btn-ipl-otp-x{flex:1;padding:13px 16px;background:var(--bg4);color:var(--t2);border:none;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--ff);}
+.btn-ipl-otp-x:hover{background:#e5eaf1;}
+@keyframes iplFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.slide{display:none;}
+.slide.active{display:block;animation:sUp .28s ease;}
+@keyframes sUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── RECOMMENDATION SECTION ────────────────────────── */
+#rec-sec{background:var(--bg);padding:80px 6vw;}
+
+.rec-banner{
+  max-width:1060px;margin:0 auto 52px;
+  background:linear-gradient(135deg,rgba(241,218,204,.5) 0%,rgba(35,210,255,.08) 100%);
+  border:1px solid var(--amber-border);
+  border-radius:var(--r3);padding:28px 36px;
+  display:flex;align-items:center;gap:28px;flex-wrap:wrap;
+}
+.rec-banner-left{flex:1;min-width:240px;}
+.rec-banner-eyebrow{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.rec-banner-name{font-size:22px;font-weight:700;color:var(--t1);margin-bottom:6px;letter-spacing:normal;}
+.rec-banner-why{font-size:13px;color:var(--t2);line-height:1.6;}
+.rec-banner-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.rtag{background:rgba(var(--btn-rgb),.06);border:1px solid var(--bd);border-radius:100px;padding:4px 12px;font-size:11px;font-weight:400;color:var(--t2);}
+.rtag.amber{background:rgba(var(--btn-rgb),.1);border-color:rgba(var(--btn-rgb),.2);color:var(--btn);}
+
+.rec-banner-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0;}
+.rec-price-block{text-align:right;}
+.rec-pm{font-family:var(--ff);font-size:36px;font-weight:700;color:var(--btn);}
+.rec-pm-lbl{font-size:11px;color:var(--t3);margin-top:2px;}
+.rec-total{font-size:12px;color:var(--t3);margin-top:4px;}
+.rec-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--btn);color:#fff;
+  font-family:var(--ff);font-size:13.5px;font-weight:700;
+  padding:13px 24px;border-radius:100px;border:none;cursor:pointer;
+  transition:all .2s;box-shadow:0 6px 22px rgba(var(--btn-rgb),.28);
+  white-space:nowrap;
+}
+.rec-cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(var(--btn-rgb),.38);background:#0a2845;}
+
+/* ─── ALL PLANS ──────────────────────────────────────── */
+.plans-sec{background:var(--bg);padding:0 6vw 80px;}
+.plans-header{max-width:1060px;margin:0 auto 20px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.plans-header h3{font-size:18px;font-weight:700;color:var(--t2);letter-spacing:normal;}
+
+/* Duration tabs */
+.dur-tabs{display:flex;gap:6px;flex-wrap:wrap;}
+.dtab{padding:8px 18px;border-radius:100px;border:1.5px solid var(--bd);background:#fff;font-family:var(--ff);font-size:12px;font-weight:700;color:var(--t3);cursor:pointer;transition:all .18s;white-space:nowrap;}
+.dtab:hover{border-color:rgba(var(--btn-rgb),.35);color:var(--btn);}
+.dtab.on{background:var(--btn);border-color:var(--btn);color:#fff;}
+
+/* plan grid */
+.pgrid{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+
+/* Plan card */
+.pc{
+  background:var(--bg3);border:1.5px solid var(--bd);
+  border-radius:var(--r2);overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+  position:relative;
+  box-shadow:0 4px 24px rgba(var(--btn-rgb),.06);
+}
+.pc:hover{transform:translateY(-4px);border-color:rgba(var(--btn-rgb),.22);box-shadow:0 16px 44px rgba(var(--btn-rgb),.1);}
+.pc.rec-match{border-color:var(--btn);box-shadow:0 0 0 3px rgba(var(--btn-rgb),.1),0 16px 44px rgba(var(--btn-rgb),.12);}
+.pc.dur-match{border-color:rgba(var(--btn-rgb),.35);}
+
+/* rec ribbon */
+.pc-ribbon{
+  position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  background:var(--btn);color:#fff;
+  font-family:var(--ff);font-size:9.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  padding:4px 14px 6px;border-radius:0 0 9px 9px;white-space:nowrap;
+}
+
+/* 2-coach band */
+.two-band{
+  background:linear-gradient(90deg,rgba(35,210,255,.12),rgba(241,218,204,.4));
+  border-bottom:1px solid rgba(var(--btn-rgb),.1);
+  padding:9px 18px;display:flex;align-items:center;gap:10px;
+}
+.two-avs{display:flex;}
+.tav{width:26px;height:26px;border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;}
+.tav:first-child{margin-left:0;}
+.tav+.tav{margin-left:-6px;}
+.tav1{background:linear-gradient(135deg,#0080DD,#23D2FF);}
+.tav2{background:linear-gradient(135deg,#008944,#4ade80);}
+.two-band-txt{font-size:11.5px;font-weight:400;color:var(--lt-t2);}
+.two-band-txt em{font-style:normal;color:var(--btn);}
+
+/* card top */
+.pc-top{padding:18px 20px 14px;border-bottom:1px solid var(--bd);}
+.pc-dur-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(var(--btn-rgb),.08);color:var(--btn);font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-bottom:10px;}
+.pc-name{font-size:17px;font-weight:700;color:var(--t1);margin-bottom:2px;line-height:1.2;letter-spacing:normal;}
+.pc-coach-line{font-size:11px;color:var(--t3);margin-bottom:13px;}
+.pc-prices{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;}
+.pc-pm{font-family:var(--ff);font-size:28px;font-weight:700;color:var(--btn);line-height:1;}
+.pc-pm-lbl{font-size:10.5px;color:var(--t3);margin-bottom:2px;}
+.pc-orig{font-size:12px;color:var(--t3);text-decoration:line-through;margin-bottom:2px;}
+.pc-save{background:var(--lime-bg);color:var(--lime);font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;}
+
+/* card mid */
+.pc-mid{padding:15px 20px;flex:1;}
+.sess{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+.srow{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2);}
+.sico{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.sico-a{background:rgba(0,128,221,.12);}
+.sico-l{background:rgba(0,137,68,.1);}
+.feats{list-style:none;}
+.feats li{display:flex;align-items:flex-start;gap:7px;font-size:11.5px;color:var(--t3);padding:3.5px 0;border-bottom:1px solid rgba(var(--btn-rgb),.06);}
+.feats li:last-child{border-bottom:none;}
+.feats li::before{content:'✓';color:var(--lime);font-size:10px;font-weight:400;flex-shrink:0;margin-top:2px;}
+
+/* card bottom */
+.pc-bot{padding:14px 20px 20px;}
+.pc-total{font-size:11px;color:var(--t3);text-align:center;margin-bottom:9px;}
+.pc-total span{color:var(--btn);font-weight:700;}
+.pc-cta{width:100%;padding:12px;border-radius:10px;border:none;font-family:var(--ff);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.pc-cta.prime{background:var(--btn);color:#fff;box-shadow:0 5px 18px rgba(var(--btn-rgb),.28);}
+.pc-cta.prime:hover{transform:translateY(-2px);box-shadow:0 9px 26px rgba(var(--btn-rgb),.38);background:#0a2845;}
+.pc-cta.ghost{background:transparent;color:var(--btn);border:1.5px solid var(--btn);}
+.pc-cta.ghost:hover{border-color:var(--btn);background:rgba(var(--btn-rgb),.06);color:var(--btn);}
+.pc-cta-note{font-size:10px;color:var(--t3);text-align:center;margin-top:6px;}
+
+/* ─── HOW IT WORKS ───────────────────────────────────── */
+.hiw{background:var(--bg2);border-top:1px solid var(--bd);padding:72px 6vw;}
+.hiw-inner{max-width:900px;margin:0 auto;}
+.hiw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px;}
+.hiw-step{text-align:center;}
+.hiw-num{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--btn);color:#fff;
+  font-size:17px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 14px;
+}
+.hiw-title{font-size:14px;font-weight:700;color:var(--t1);margin-bottom:6px;}
+.hiw-desc{font-size:12px;color:var(--t3);line-height:1.6;}
+.hiw-intro{color:var(--t2);max-width:500px;}
+.hiw-connector{display:none;}
+
+/* ─── TESTIMONIALS ───────────────────────────────────── */
+.testi{background:var(--bg);border-top:1px solid var(--bd);padding:72px 6vw;}
+.tgrid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.tc{background:var(--bg3);border:1px solid var(--bd);border-radius:18px;padding:24px;box-shadow:0 4px 20px rgba(var(--btn-rgb),.05);}
+.tc-stars{color:var(--yellow);font-size:11px;letter-spacing:2px;margin-bottom:12px;}
+.tc-txt{font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:18px;font-style:italic;}
+.tc-foot{display:flex;align-items:center;gap:10px;}
+.tc-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,rgba(35,210,255,.25),rgba(0,128,221,.2));border:1.5px solid rgba(var(--btn-rgb),.2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--btn);flex-shrink:0;}
+.tc-name{font-size:13px;font-weight:700;color:var(--t1);}
+.tc-meta{font-size:11px;color:var(--t3);margin-top:1px;}
+
+/* ─── FAQ ────────────────────────────────────────────── */
+.faq{background:var(--off);padding:72px 6vw;}
+.faq-inner{max-width:680px;margin:0 auto;}
+.faq-item{background:transparent;border-radius:10px;margin-bottom:8px;border:none;}
+.faq-q{width:100%;background:#fff;border:1.5px solid var(--lt-bd);border-radius:10px;padding:16px 20px;text-align:left;display:flex;justify-content:space-between;align-items:center;font-family:var(--ff);font-size:13.5px;font-weight:700;color:var(--lt-t1);cursor:pointer;gap:10px;transition:border-color .15s,background .15s;}
+.faq-q:hover{border-color:rgba(var(--btn-rgb),.25);background:rgba(var(--btn-rgb),.03);}
+.faq-ch{font-size:18px;color:var(--btn);transition:transform .2s;flex-shrink:0;}
+.faq-item.open .faq-ch{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 20px;font-size:13px;color:var(--lt-t2);line-height:1.7;}
+.faq-item.open .faq-a{max-height:200px;padding:0 20px 16px;}
+
+/* ─── FOOTER CTA ─────────────────────────────────────── */
+.fcta{background:linear-gradient(180deg,#fff 0%,rgba(241,218,204,.35) 100%);border-top:1px solid var(--bd);padding:80px 6vw;text-align:center;position:relative;overflow:hidden;}
+.fcta::before{content:'';position:absolute;width:min(90vw,640px);height:min(90vw,640px);background:radial-gradient(circle,rgba(35,210,255,.2) 0%,transparent 65%);top:-35%;left:50%;transform:translateX(-50%);pointer-events:none;animation:orbFloat 24s ease-in-out infinite;}
+.fcta h2{font-family:var(--ff);font-size:clamp(28px,4.5vw,56px);font-weight:700;color:var(--btn);letter-spacing:normal;margin-bottom:12px;position:relative;z-index:2;}
+.fcta p{font-size:14px;color:var(--t2);margin-bottom:28px;position:relative;z-index:2;}
+
+/* ─── STICKY BAR ─────────────────────────────────────── */
+.sticky{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(var(--btn-rgb),.12);
+  padding:12px 6vw;
+  display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;
+  z-index:500;
+  transform:translateY(100%);transition:transform .3s ease;
+  box-shadow:0 -8px 32px rgba(var(--btn-rgb),.08);
+}
+.sticky.up{transform:translateY(0);}
+.sticky-txt{font-size:13px;color:var(--t2);}
+.sticky-txt .s-amt{font-family:var(--ff);color:var(--btn);}
+
+/* ─── MODAL ──────────────────────────────────────────── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);z-index:1100;align-items:center;justify-content:center;padding:20px;}
+.overlay.on{display:flex;}
+.modal{background:#fff;border-radius:22px;padding:32px;max-width:450px;width:100%;position:relative;animation:mIn .28s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(.96)translateY(8px)}to{opacity:1;transform:scale(1)translateY(0)}}
+.mx{position:absolute;top:14px;right:14px;background:rgba(var(--btn-rgb),.08);border:1.5px solid var(--lt-bd);border-radius:50%;width:28px;height:28px;font-size:13px;color:var(--btn);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s;font-family:var(--ff);}
+.mx:hover{background:rgba(var(--btn-rgb),.14);border-color:var(--btn);color:var(--btn);}
+.m-ptag{display:inline-flex;align-items:center;background:rgba(var(--btn-rgb),.1);color:var(--btn);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-bottom:14px;}
+.modal h3{font-size:22px;font-weight:700;color:var(--lt-t1);margin-bottom:6px;letter-spacing:normal;}
+.modal .msub{font-size:12.5px;color:var(--lt-t2);margin-bottom:18px;line-height:1.55;}
+.m-pricebox{background:var(--off);border-radius:10px;padding:14px 16px;margin-bottom:18px;}
+.mpb-row1{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.mpb-plan{font-size:11.5px;font-weight:400;color:var(--lt-t2);}
+.mpb-save{background:#F0FDF4;color:#166534;font-size:10px;font-weight:700;padding:2px 9px;border-radius:100px;}
+.mpb-div{height:1px;background:#E4DDD5;margin-bottom:8px;}
+.mpb-row2{display:flex;align-items:flex-end;gap:8px;}
+.mpb-tl{font-size:10.5px;color:#B0A8A0;margin-bottom:2px;}
+.mpb-tv{font-family:var(--ff);font-size:22px;font-weight:700;color:var(--lt-t1);}
+.mpb-arrow{font-size:16px;color:#C8BFB5;margin:0 4px 3px;}
+.mpb-ll{font-size:10.5px;color:#B0A8A0;margin-bottom:2px;}
+.mpb-lv{font-family:var(--ff);font-size:22px;font-weight:700;color:var(--btn);}
+.mpb-note{font-size:10.5px;color:#B0A8A0;margin-top:6px;}
+.m-igrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px;}
+.m-igrp{margin-bottom:11px;}
+.m-ilbl{font-size:11px;font-weight:400;color:#666;margin-bottom:5px;display:block;}
+.m-ifield{width:100%;border:1.5px solid #EAE2D8;border-radius:8px;padding:11px 13px;font-size:13.5px;font-family:var(--ff);color:var(--lt-t1);outline:none;transition:border-color .15s;}
+.m-ifield:focus{border-color:var(--btn);}
+.m-wa{display:flex;align-items:flex-start;gap:8px;margin-bottom:15px;font-size:11.5px;color:#A0988F;line-height:1.5;}
+.m-wa input{accent-color:var(--btn);margin-top:2px;flex-shrink:0;}
+.m-sub{width:100%;padding:13px;background:var(--btn);color:#fff;border:none;border-radius:10px;font-family:var(--ff);font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 5px 18px rgba(var(--btn-rgb),.28);}
+.m-sub:hover{transform:translateY(-2px);box-shadow:0 9px 26px rgba(var(--btn-rgb),.38);background:#0a2845;}
+.m-secure{text-align:center;font-size:10.5px;color:#C8BFB5;margin-top:9px;display:flex;align-items:center;justify-content:center;gap:5px;}
+#suc-v{display:none;text-align:center;padding:14px 0 6px;}
+.suc-ico{width:58px;height:58px;border-radius:50%;background:#F0FDF4;font-size:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+.suc-h{font-size:21px;font-weight:700;color:var(--lt-t1);letter-spacing:normal;margin-bottom:7px;}
+.suc-p{font-size:13px;color:var(--lt-t2);line-height:1.6;}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media(max-width:768px){
+  .ann{display:none;}
+  body{padding-top:var(--nav-h);}
+  .top-nav{top:0;}
+  #top,#quiz-sec{scroll-margin-top:calc(var(--nav-h) + 12px);}
+}
+@media(max-width:900px){
+  .pgrid{grid-template-columns:1fr;}
+  .hiw-grid{grid-template-columns:1fr 1fr;}
+  .tgrid{grid-template-columns:1fr;}
+  .hero{
+    padding-top:36px;
+    padding-bottom:48px;
+    padding-inline:max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+  }
+  .hero-grid{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:
+      "lead"
+      "visual"
+      "rest";
+    row-gap:20px;
+    max-width:none;
+  }
+  .hero-visual{
+    align-self:stretch;
+    width:100%;
+    max-width:none;
+    margin:0;
+  }
+  .hero-photo{
+    max-width:min(100%,400px);
+    margin-inline:auto;
+  }
+}
+@media(max-width:640px){
+  .opts{grid-template-columns:1fr 1fr;gap:8px;}
+  .qbody{padding:18px 20px 28px;}
+  .qmeta{padding:18px 20px 0;}
+  .igrid{grid-template-columns:1fr;}
+  .m-igrid{grid-template-columns:1fr;}
+  .hstat{padding:0 14px;}
+  .hstat-n{font-size:22px;}
+  .rec-banner{flex-direction:column;gap:16px;}
+  .rec-banner-right{align-items:flex-start;}
+  .modal{padding:24px 18px;}
+
+  /* How it works — vertical timeline (mobile) */
+  .hiw{padding-top:56px;padding-bottom:56px;}
+  .hiw-inner{text-align:left;}
+  .hiw-inner .sec-kicker{justify-content:flex-start;}
+  .hiw-inner .sec-h2{text-align:left;}
+  .hiw-inner .sec-sub{max-width:none;margin-left:0;margin-right:0;}
+  .hiw-grid{
+    display:block;
+    position:relative;
+    margin-top:32px;
+    padding-left:0;
+  }
+  .hiw-grid::before{
+    content:'';
+    position:absolute;
+    left:15px;
+    top:16px;
+    bottom:20px;
+    width:2px;
+    background:var(--accent);
+    border-radius:1px;
+  }
+  .hiw-step{
+    display:grid;
+    grid-template-columns:32px 1fr;
+    grid-template-rows:auto auto;
+    column-gap:16px;
+    row-gap:4px;
+    align-items:start;
+    text-align:left;
+    padding:0 0 26px;
+    position:relative;
+  }
+  .hiw-step:last-child{padding-bottom:0;}
+  .hiw-num{
+    grid-column:1;
+    grid-row:1 / -1;
+    align-self:start;
+    width:32px;
+    height:32px;
+    font-size:14px;
+    margin:0;
+    position:relative;
+    z-index:1;
+  }
+  .hiw-title{
+    grid-column:2;
+    grid-row:1;
+    margin-bottom:0;
+    text-align:left;
+  }
+  .hiw-desc{
+    grid-column:2;
+    grid-row:2;
+    text-align:left;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="page-index" class="page-view active">
+
+<!-- ANN BAR (above nav on desktop) -->
+<div class="ann">
+  <span class="ann-pill">Limited Offer</span>
+  Lock your plan today for just ₹999 — only <strong id="ann-slots">11</strong> spots left &nbsp;·&nbsp; Expires in <strong id="ann-timer">23:59:59</strong>
+</div>
+
+<header class="top-nav" role="banner">
+  <div class="top-nav-inner">
+    <a class="top-nav-logo" href="#top" aria-label="Unlimitr — top of page">
+      <img src="https://healthclickaway.com/new_cms/uploads/media_files/1767703992_695d05b8088f2.png" alt="Unlimitr" width="160" height="40" decoding="async">
+    </a>
+    <a class="top-nav-cta" href="#quiz-sec">Get Started</a>
+  </div>
+</header>
+
+<div class="page-deco" aria-hidden="true">
+  <div class="deco-blob deco-blob1"></div>
+  <div class="deco-blob deco-blob2"></div>
+  <div class="deco-blob deco-blob3"></div>
+  <div class="deco-grid"></div>
+</div>
+
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<section class="hero" id="top">
+  <div class="hero-noise"></div>
+  <div class="hero-orb hero-orb1"></div>
+  <div class="hero-orb hero-orb2"></div>
+
+  <div class="hero-grid">
+    <div class="hero-copy-lead">
+      <div class="hero-kicker">India's #1 Personal Coaching Platform</div>
+
+      <h1>
+        Train smarter.<br>
+        <span class="hero-h1-line2">Eat better.</span><br>
+        <span class="glow">Transform&nbsp;faster.</span>
+      </h1>
+
+      <p class="hero-sub">Personalized 1-on-1 coaching across fitness, yoga, and nutrition — designed around how you live, not just how you train.<br><br>With real experts guiding you every step, you don’t just start strong — you stay consistent and see real change.</p>
+    </div>
+
+    <div class="hero-visual">
+      <figure class="hero-photo">
+        <img src="https://healthclickaway.com/new_cms/uploads/media_files/1777458487_69f1dd3786026.png" alt="Unlimitr — personal fitness and nutrition coaching" width="800" height="800" loading="eager" decoding="async">
+      </figure>
+    </div>
+
+    <div class="hero-copy-rest">
+      <div class="lock-pill">
+        <span class="lock-pill-icon">🔒</span>
+        <div class="lock-pill-body">
+          <strong>Lock your coaching plan for just <span class="lock-amt">₹999</span></strong><br>
+          Pay the balance only after a free consultation with your dedicated health counsellor.
+        </div>
+      </div>
+
+      <div class="hero-ctas">
+        <button class="btn-a" onclick="scrollS('quiz-sec')">Take the Free Quiz <span class="arr">→</span></button>
+        <button class="btn-b" onclick="scrollS('how-it-works')">How does ₹999 work? ↓</button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-n">15k+</div><div class="hstat-l">Clients Coached</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-n">4.9★</div><div class="hstat-l">Average Rating</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-n">88%</div><div class="hstat-l">Goal Hit in 90 Days</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-n">₹999</div><div class="hstat-l">To Lock Your Plan</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-inner">
+    <div class="tp"><div class="tp-dot"></div>Certified Expert Coaches</div>
+    <div class="tp"><div class="tp-dot"></div>100% Live 1-on-1 Sessions</div>
+    <div class="tp"><div class="tp-dot"></div>Balance After Free Consultation</div>
+    <div class="tp"><div class="tp-dot"></div>Easy EMI Available</div>
+    <div class="tp"><div class="tp-dot"></div>No Gym Required</div>
+    <div class="tp"><div class="tp-dot"></div>100% Refund If You Change Your Mind</div>
+  </div>
+</div>
+
+<!-- ══ QUIZ ════════════════════════════════════════════════ -->
+<section class="quiz-sec" id="quiz-sec">
+  <div class="sec-kicker">2 Minutes · 7 Questions</div>
+  <h2 class="sec-h2">Find your perfect coaching plan.</h2>
+  <p class="sec-sub">Answer honestly — we use your answers to recommend the right plan type, the right duration, and calculate exactly what you'll pay.</p>
+
+  <div id="qcard">
+    <div class="qprog"><div class="qpbar" id="qpbar" style="width:14%"></div></div>
+    <div class="qmeta"><span class="qstep-txt" id="qstep">Step 1 of 7</span></div>
+    <div class="qbody">
+    <form id="iplCampaignForm" class="ipl-quiz-form" novalidate action="#" method="post" autocomplete="on">
+      <input type="hidden" name="cf_quiz_primary_goal" id="hf_cf_quiz_primary_goal" value="">
+      <input type="hidden" name="cf_quiz_activity_level" id="hf_cf_quiz_activity_level" value="">
+      <input type="hidden" name="cf_quiz_eating_pattern" id="hf_cf_quiz_eating_pattern" value="">
+      <input type="hidden" name="cf_quiz_session_time" id="hf_cf_quiz_session_time" value="">
+      <input type="hidden" name="cf_quiz_roadblock" id="hf_cf_quiz_roadblock" value="">
+      <input type="hidden" name="cf_quiz_commitment_months" id="hf_cf_quiz_commitment_months" value="">
+      <input type="hidden" name="cf_quiz_recommended_plan_type" id="hf_cf_quiz_recommended_plan_type" value="">
+      <input type="hidden" name="cf_quiz_recommended_duration_months" id="hf_cf_quiz_recommended_duration_months" value="">
+      <input type="hidden" name="landing_page" id="hiddenLandingPage" value="">
+      <input type="hidden" name="referrer" id="hiddenReferrer" value="">
+      <input type="hidden" name="device_type" id="hiddenDevice" value="">
+      <input type="hidden" name="latest_source" id="hiddenUTM_source" value="">
+      <input type="hidden" name="latest_medium" id="hiddenUTM_medium" value="">
+      <input type="hidden" name="first_campaign" id="hiddenUTM_campaign" value="">
+      <input type="hidden" name="form_version" id="hiddenFormVersion" value="Indian Price Lock Quiz">
+
+      <!-- S1: Goal -->
+      <div class="slide active" id="s1">
+        <div class="qQ">What's your #1 goal right now?</div>
+        <div class="qHint">Pick the one that matters most — your plan is built around this.</div>
+        <div class="opts">
+          <button type="button" class="opt" onclick="pick(this,'goal','weightloss')"><span class="opt-ico">🔥</span><div><div class="opt-lbl">Lose Weight</div><div class="opt-sub">Shed fat and get lean</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'goal','muscle')"><span class="opt-ico">💪</span><div><div class="opt-lbl">Build Strength</div><div class="opt-sub">Tone up and gain muscle</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'goal','yoga')"><span class="opt-ico">🧘</span><div><div class="opt-lbl">Flexibility & Yoga</div><div class="opt-sub">Mobility, balance, calm</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'goal','energy')"><span class="opt-ico">⚡</span><div><div class="opt-lbl">Energy & Stamina</div><div class="opt-sub">Fight fatigue, feel alive</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'goal','diet')"><span class="opt-ico">🥗</span><div><div class="opt-lbl">Fix My Diet</div><div class="opt-sub">Eat right for my body</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'goal','holistic')"><span class="opt-ico">🌿</span><div><div class="opt-lbl">Overall Wellness</div><div class="opt-sub">Mind, body & nutrition</div></div></button>
+        </div>
+        <div class="qnav"><div></div><button type="button" class="btn-nx" id="nx1" onclick="qNext(2)" disabled>Continue →</button></div>
+      </div>
+
+      <!-- S2: Activity -->
+      <div class="slide" id="s2">
+        <div class="qQ">How active are you right now?</div>
+        <div class="qHint">Be real — this sets the right starting intensity for your programme.</div>
+        <div class="opts">
+          <button type="button" class="opt" onclick="pick(this,'activity','none')"><span class="opt-ico">🛋️</span><div><div class="opt-lbl">Mostly sedentary</div><div class="opt-sub">Desk job, barely any movement through the day</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'activity','light')"><span class="opt-ico">🚶</span><div><div class="opt-lbl">Lightly active</div><div class="opt-sub">Occasional walks, household chores</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'activity','moderate')"><span class="opt-ico">🏃</span><div><div class="opt-lbl">Moderately active</div><div class="opt-sub">Working out 2–3 times a week already</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'activity','high')"><span class="opt-ico">🏋️</span><div><div class="opt-lbl">Very active</div><div class="opt-sub">Training 5+ days a week, serious about fitness</div></div></button>
+        </div>
+        <div class="qnav"><button type="button" class="btn-bk" onclick="qBack(1)">← Back</button><button type="button" class="btn-nx" id="nx2" onclick="qNext(3)" disabled>Continue →</button></div>
+      </div>
+
+      <!-- S3: Diet -->
+      <div class="slide" id="s3">
+        <div class="qQ">How would you describe your eating right now?</div>
+        <div class="qHint">This tells us how much nutrition coaching you'll need alongside fitness.</div>
+        <div class="opts">
+          <button type="button" class="opt" onclick="pick(this,'diet','junk')"><span class="opt-ico">🍕</span><div><div class="opt-lbl">Lots of outside food</div><div class="opt-sub">Ordered in or restaurants most days</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'diet','mixed')"><span class="opt-ico">🎲</span><div><div class="opt-lbl">Hit or miss</div><div class="opt-sub">Some good days, some bad — no structure</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'diet','home')"><span class="opt-ico">🍛</span><div><div class="opt-lbl">Mostly home-cooked</div><div class="opt-sub">Indian food at home but needs structure</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'diet','clean')"><span class="opt-ico">🌱</span><div><div class="opt-lbl">Fairly mindful</div><div class="opt-sub">Already watching what I eat, just need guidance</div></div></button>
+        </div>
+        <div class="qnav"><button type="button" class="btn-bk" onclick="qBack(2)">← Back</button><button type="button" class="btn-nx" id="nx3" onclick="qNext(4)" disabled>Continue →</button></div>
+      </div>
+
+      <!-- S4: Time per session -->
+      <div class="slide" id="s4">
+        <div class="qQ">How much time can you give per session?</div>
+        <div class="qHint">We build your schedule around your life — not the other way around.</div>
+        <div class="opts">
+          <button type="button" class="opt" onclick="pick(this,'time','short')"><span class="opt-ico">⏱️</span><div><div class="opt-lbl">Under 30 minutes</div><div class="opt-sub">Very tight schedule — need quick, punchy sessions</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'time','mid')"><span class="opt-ico">🕐</span><div><div class="opt-lbl">30–45 minutes</div><div class="opt-sub">A solid slot 3–4 times a week works for me</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'time','long')"><span class="opt-ico">🏆</span><div><div class="opt-lbl">45–60 minutes</div><div class="opt-sub">I can commit fully and give it proper time</div></div></button>
+        </div>
+        <div class="qnav"><button type="button" class="btn-bk" onclick="qBack(3)">← Back</button><button type="button" class="btn-nx" id="nx4" onclick="qNext(5)" disabled>Continue →</button></div>
+      </div>
+
+      <!-- S5: Biggest challenge -->
+      <div class="slide" id="s5">
+        <div class="qQ">What's been your biggest roadblock so far?</div>
+        <div class="qHint">Pick what's held you back the most — your coach will address this first.</div>
+        <div class="opts">
+          <button type="button" class="opt" onclick="pick(this,'block','consistency')"><span class="opt-ico">📅</span><div><div class="opt-lbl">Staying consistent</div><div class="opt-sub">I start but can't keep going</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'block','diet_cheat')"><span class="opt-ico">🍫</span><div><div class="opt-lbl">Controlling my diet</div><div class="opt-sub">Cravings and social eating derail me</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'block','no_plan')"><span class="opt-ico">🗺️</span><div><div class="opt-lbl">No clear plan</div><div class="opt-sub">I don't know what to do or where to start</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'block','time')"><span class="opt-ico">⏰</span><div><div class="opt-lbl">No time</div><div class="opt-sub">Work and family leave me with nothing left</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'block','plateau')"><span class="opt-ico">📉</span><div><div class="opt-lbl">Hit a plateau</div><div class="opt-sub">Was making progress but stopped seeing results</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'block','motivation')"><span class="opt-ico">🔋</span><div><div class="opt-lbl">Low motivation</div><div class="opt-sub">Know what to do but can't get myself to do it</div></div></button>
+        </div>
+        <div class="qnav"><button type="button" class="btn-bk" onclick="qBack(4)">← Back</button><button type="button" class="btn-nx" id="nx5" onclick="qNext(6)" disabled>Continue →</button></div>
+      </div>
+
+      <!-- S6: Commitment -->
+      <div class="slide" id="s6">
+        <div class="qQ">How long are you ready to commit?</div>
+        <div class="qHint">Longer plans unlock deeper transformation and significantly better value per month.</div>
+        <div class="opts">
+          <button type="button" class="opt" onclick="pick(this,'dur','3')"><span class="opt-ico">🌱</span><div><div class="opt-lbl">3 Months — Start and test the waters</div><div class="opt-sub">Great for early results and building habits</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'dur','6')"><span class="opt-ico">🌿</span><div><div class="opt-lbl">6 Months — Real, lasting transformation</div><div class="opt-sub">Best for sustainable fat loss and lifestyle change</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'dur','12')"><span class="opt-ico">🌳</span><div><div class="opt-lbl">12 Months — Full body and habit reset</div><div class="opt-sub">Complete lifestyle overhaul at best per-month value</div></div></button>
+          <button type="button" class="opt" onclick="pick(this,'dur','18')"><span class="opt-ico">🏅</span><div><div class="opt-lbl">18 Months — All-in, maximum savings</div><div class="opt-sub">Deepest results, lowest per-month cost across all plans</div></div></button>
+        </div>
+        <div class="qnav"><button type="button" class="btn-bk" onclick="qBack(5)">← Back</button><button type="button" class="btn-nx" id="nx6" onclick="qNext(7)" disabled>Continue →</button></div>
+      </div>
+
+      <!-- S7: Contact -->
+      <div class="slide" id="s7">
+        <div class="qQ">Almost done — where do we send your plan?</div>
+        <div class="qHint">Your dedicated health counsellor will call within 2 hours with your personalised programme and pricing.</div>
+        <div class="igrid">
+          <div class="igrp"><label class="ilbl" for="qname">Your Name</label><input class="ifield" id="qname" name="first_name" type="text" placeholder="e.g. Rahul Sharma" autocomplete="name" oninput="chkC()"></div>
+          <div class="igrp"><label class="ilbl" for="qemail">Email</label><input class="ifield" id="qemail" name="emails" type="email" placeholder="you@example.com" autocomplete="email" oninput="chkC()"></div>
+          <div class="igrp span2">
+            <label class="ilbl" for="qphone">WhatsApp / Mobile</label>
+            <div class="ipl-phone-row">
+              <span class="ipl-cc" aria-hidden="true">+91</span>
+              <input class="ifield" id="qphone" name="mobile_number" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="98765 43210" aria-describedby="iplPhoneErr" oninput="iplOnPhoneInput()">
+              <button type="button" class="btn-ipl-otp" id="btnIplGetOtp">Get OTP</button>
+            </div>
+            <p class="ipl-field-err" id="iplPhoneErr" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="igrp"><label class="ilbl" for="qcity">City (Optional)</label><input class="ifield" id="qcity" name="cf_quiz_city" type="text" placeholder="e.g. Mumbai, Delhi, Bengaluru" autocomplete="address-level2"></div>
+        <div class="qnav"><button type="button" class="btn-bk" onclick="qBack(6)">← Back</button><button type="submit" class="btn-nx" id="nx7" disabled>Show My Plan →</button></div>
+      </div>
+
+    </form>
+    </div>
+  </div>
+</section>
+
+<div id="iplOtpOverlay" class="ipl-otp-overlay" style="display:none" aria-hidden="true">
+  <div class="ipl-otp-modal" role="dialog" aria-modal="true" aria-labelledby="iplOtpTitle">
+    <h3 id="iplOtpTitle">Verify your number</h3>
+    <p class="sub">Enter the 4-digit code we sent to <strong id="iplOtpShowNum"></strong></p>
+    <div class="ipl-pinview">
+      <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="OTP digit 1" />
+      <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="OTP digit 2" />
+      <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="OTP digit 3" />
+      <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="OTP digit 4" />
+    </div>
+    <p class="ipl-otp-msg" id="iplOtpInlineError" role="alert" aria-live="polite"></p>
+    <p class="ipl-otp-timer">
+      <span id="iplOtpTimer">00:30 Sec</span>
+      <span id="iplOtpResendWrap" style="display:none"> · Didn't receive? <button type="button" class="ipl-resend-link" id="iplOtpResendBtn">Resend code</button></span>
+    </p>
+    <div class="ipl-otp-actions">
+      <button type="button" class="btn-ipl-otp-x" id="iplOtpCancelBtn">Cancel</button>
+      <button type="button" class="btn-ipl-otp-v" id="iplOtpVerifyBtn">Verify</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HOW IT WORKS ═══════════════════════════════════════ -->
+<section class="hiw" id="how-it-works">
+  <div class="hiw-inner">
+    <div class="sec-kicker" style="color:var(--amber);">How It Works</div>
+    <h2 class="sec-h2">Lock today. Pay balance after your call.</h2>
+    <p class="sec-sub hiw-intro">We don't believe in pressure tactics. Pay ₹999 to reserve your discounted price, then your dedicated health counsellor walks you through everything.</p>
+    <div class="hiw-grid">
+      <div class="hiw-step"><div class="hiw-num">1</div><div class="hiw-title">Take the Quiz</div><div class="hiw-desc">7 lifestyle questions. We build your personalised plan recommendation.</div></div>
+      <div class="hiw-step"><div class="hiw-num">2</div><div class="hiw-title">Pay ₹999 to Lock</div><div class="hiw-desc">Your discounted price is frozen for 24 hours. No one else can claim your slot.</div></div>
+      <div class="hiw-step"><div class="hiw-num">3</div><div class="hiw-title">Free Consultation</div><div class="hiw-desc">Your health counsellor calls within 2 hours. Answers every question, sets up your coaches.</div></div>
+      <div class="hiw-step"><div class="hiw-num">4</div><div class="hiw-title">Meet Your Coach</div><div class="hiw-desc">Pay the balance (EMI available), get matched with your coach, and start within 48 hours.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ═══════════════════════════════════════ -->
+<section class="testi">
+  <div style="text-align:center;margin-bottom:40px;">
+    <div class="sec-kicker" style="justify-content:center;color:var(--amber);">Real Results</div>
+    <h2 class="sec-h2" style="max-width:540px;margin:0 auto 10px;">Clients who transformed with Unlimitr</h2>
+    <p style="font-size:14px;color:var(--t3);max-width:440px;margin:0 auto;">Real people. Dedicated coaches. Life-changing results.</p>
+  </div>
+  <div class="tgrid">
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <div class="tc-txt">"Lost 14 kgs in 5 months. My nutrition coach restructured my entire Indian diet — no starving, no fads. Just a solid plan that works for how I eat at home."</div>
+      <div class="tc-foot"><div class="tc-av">V</div><div><div class="tc-name">Vikram S.</div><div class="tc-meta">Delhi · Total Wellness, 6 Months</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <div class="tc-txt">"Having two coaches made all the difference. My yoga coach and nutritionist actually speak to each other about my progress. I've never had this level of personal attention anywhere."</div>
+      <div class="tc-foot"><div class="tc-av">P</div><div><div class="tc-name">Priya M.</div><div class="tc-meta">Bengaluru · Total Wellness, 12 Months</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <div class="tc-txt">"As a working mother I had zero time. My coach built a 30-minute home routine around my schedule. 9 kgs down and finally consistent — first time in my life."</div>
+      <div class="tc-foot"><div class="tc-av">N</div><div><div class="tc-name">Neha R.</div><div class="tc-meta">Pune · Nutrition Plan, 6 Months</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ════════════════════════════════════════════════ -->
+<section class="faq">
+  <div class="faq-inner">
+    <div class="sec-kicker" style="color:var(--amber);">FAQ</div>
+    <h2 class="sec-h2" style="color:var(--lt-t1);margin-bottom:24px;">Common questions</h2>
+    <div class="faq-item"><button class="faq-q" onclick="faqT(this)">What does the ₹999 actually cover? <span class="faq-ch">+</span></button><div class="faq-a">The ₹999 is a plan reservation fee. It locks your discounted price for 24 hours and books a free consultation with your dedicated health counsellor. The full ₹999 is credited toward your plan balance. If you decide not to proceed after the consultation, it's 100% refunded — no questions asked.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="faqT(this)">What makes Total Wellness different from the other plans? <span class="faq-ch">+</span></button><div class="faq-a">Total Wellness gives you two fully dedicated coaches — a personal fitness/yoga therapist and a personal nutritionist — who coordinate with each other on your progress. The Nutrition and Yoga/Fitness plans each come with one dedicated specialist. If you want both diet and exercise coaching under one roof, Total Wellness is the plan for you.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="faqT(this)">Are sessions live or pre-recorded? <span class="faq-ch">+</span></button><div class="faq-a">Every session is 100% live, 1-on-1 with your dedicated coach via video call. You schedule at your convenience — mornings, evenings, weekends. No pre-recorded content, ever.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="faqT(this)">What if I miss or need to reschedule a session? <span class="faq-ch">+</span></button><div class="faq-a">No problem at all. You can reschedule any session with 4 hours' notice. Your session credits are valid for the entire programme duration and never expire.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="faqT(this)">Is EMI available on the balance? <span class="faq-ch">+</span></button><div class="faq-a">Yes — easy EMI via all major credit cards and buy-now-pay-later platforms. Your health counsellor will walk you through all EMI options during the consultation call.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="faqT(this)">Do I need a gym or any equipment? <span class="faq-ch">+</span></button><div class="faq-a">No gym or equipment required unless you want it. Your coach designs everything around what you have at home. A yoga mat is enough to get started.</div></div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<div class="fcta">
+  <h2>Your plan.<br>Your coach.<br>Locked for ₹999.</h2>
+  <p>Free consultation · Balance after call · 100% refund if you change your mind.</p>
+  <button class="btn-a" onclick="scrollS('quiz-sec')">Take the Free Quiz <span class="arr">→</span></button>
+</div>
+
+<!-- STICKY -->
+<div class="sticky" id="sticky">
+  <span class="sticky-txt">🔒 Lock your plan for <span class="s-amt">₹999</span> — <strong id="sticky-slots">11</strong> spots left</span>
+  <button class="btn-a" style="padding:11px 22px;font-size:13px;" onclick="scrollS('quiz-sec')">Take Free Quiz →</button>
+</div>
+
+</div><!-- /#page-index -->
+
+<!-- ══ PAGE 2: PLAN + CHECKOUT ═════════════════════════════ -->
+<div id="page-plan" class="page-view page-plan-wrap">
+  <div class="plan-progress">
+    <a class="back-home" href="#" id="plan-back-link" onclick="return goPage('index', event)">← Back</a>
+    <div class="plan-steps">Step <strong>2</strong> of 3 · Your recommended plan</div>
+  </div>
+
+  <section id="rec-sec" style="display:block;padding-top:24px;">
+
+    <div style="max-width:1060px;margin:0 auto 16px;padding:0 6vw;">
+      <div class="sec-kicker" style="color:var(--amber);">Your Personalised Recommendation</div>
+    </div>
+
+    <div class="rec-banner" id="rec-banner">
+      <div class="rec-banner-left">
+        <div class="rec-banner-eyebrow" id="rb-eyebrow">Recommended Plan</div>
+        <div class="rec-banner-name" id="rb-name">—</div>
+        <div class="rec-banner-why" id="rb-why">—</div>
+        <div class="rec-banner-tags" id="rb-tags"></div>
+      </div>
+      <div class="rec-banner-right">
+        <div class="rec-price-block">
+          <div class="rec-pm" id="rb-pm">—</div>
+          <div class="rec-pm-lbl">/ month effective</div>
+          <div class="rec-total" id="rb-total">—</div>
+        </div>
+        <button type="button" class="rec-cta" id="rb-cta" onclick="scrollS('checkout-anchor')">🔒 Lock for ₹999 →</button>
+      </div>
+    </div>
+
+    <div class="plans-sec" id="plans-sec">
+      <div class="plans-header">
+        <h3 id="plans-subhead">All plans — compare & switch durations</h3>
+        <div class="dur-tabs" id="dur-tabs"></div>
+      </div>
+      <div class="pgrid" id="pgrid"></div>
+    </div>
+
+  </section>
+
+  <div id="checkout-anchor" class="checkout-panel">
+    <div class="checkout-card">
+      <div class="m-ptag" id="chk-tag">Plan</div>
+      <h3>Complete your ₹999 lock-in</h3>
+      <p class="ch-sub">Verify your number — then secure your slot. Your health counsellor calls within 2 hours.</p>
+      <div class="m-pricebox">
+        <div class="mpb-row1">
+          <span class="mpb-plan" id="chk-plan-lbl">—</span>
+          <span class="mpb-save" id="chk-save">Save —%</span>
+        </div>
+        <div class="mpb-div"></div>
+        <div class="mpb-row2">
+          <div><div class="mpb-tl">Total plan price</div><div class="mpb-tv" id="chk-total">—</div></div>
+          <div class="mpb-arrow">→</div>
+          <div><div class="mpb-ll">Pay now to lock</div><div class="mpb-lv">₹999</div></div>
+        </div>
+        <div class="mpb-note">Balance of <span id="chk-bal">—</span> payable after consultation · EMI available</div>
+      </div>
+      <div class="m-igrid">
+        <div class="m-igrp"><label class="m-ilbl">Your Name</label><input class="m-ifield" id="fk-name" type="text" placeholder="Full name" autocomplete="name"></div>
+        <div class="m-igrp"><label class="m-ilbl">WhatsApp / Mobile</label><input class="m-ifield" id="fk-phone" type="tel" placeholder="+91 XXXXXXXXXX" autocomplete="tel"></div>
+      </div>
+      <div class="m-igrp"><label class="m-ilbl">Email (Optional)</label><input class="m-ifield" id="fk-email" type="email" placeholder="you@gmail.com" autocomplete="email"></div>
+      <div class="m-wa"><input type="checkbox" id="fk-waok" checked><label for="fk-waok">I'm happy to receive plan details and consultation updates on WhatsApp. We never spam.</label></div>
+
+      <div class="otp-row">
+        <div class="m-igrp" style="flex:1;min-width:160px;margin-bottom:0;">
+          <label class="m-ilbl">One-time password</label>
+          <input class="m-ifield" id="fk-otp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" autocomplete="one-time-code" disabled>
+        </div>
+        <button type="button" class="btn-otp" id="btn-send-otp" onclick="sendCampaignOtp()">Send OTP</button>
+        <button type="button" class="btn-verify" id="btn-verify-otp" onclick="verifyCampaignOtp()" disabled>Verify</button>
+      </div>
+      <p class="otp-status" id="otp-status" aria-live="polite"></p>
+      <div class="demo-otp" id="demo-otp-hint" hidden>For demo / QA: OTP appears here when SMS is not connected. Remove this block in production.</div>
+
+      <div class="pay-block disabled" id="pay-block">
+        <button type="button" class="m-sub" id="btn-pay-999" onclick="completeCampaignCheckout()">🔒 Pay ₹999 & Lock My Plan</button>
+        <div class="m-secure">🛡️ 100% Secured · Fully Refundable If You Change Your Mind</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /#page-plan -->
+
+<!-- ══ PAGE 3: THANK YOU ═══════════════════════════════════ -->
+<div id="page-thanks" class="page-view">
+  <div class="thanks-hero">
+    <div class="plan-progress" style="margin-bottom:0;">
+      <a class="back-home" href="#" onclick="return goPage('index', event)">← Home</a>
+      <div class="plan-steps">Step <strong>3</strong> of 3 · Complete</div>
+    </div>
+    <div id="suc-v" style="display:block;padding-top:32px;">
+      <div class="suc-ico">🎉</div>
+      <div class="suc-h">You're locked in!</div>
+      <p class="suc-p">Your health counsellor will WhatsApp you within <strong>2 hours</strong> to confirm your plan and set up your coaches.</p>
+      <p class="thanks-next">Save our number: <strong>+91 98765 43210</strong><br><br>Your ₹999 reservation is credited toward your plan. Balance due after your free consultation — EMI available.</p>
+      <button type="button" class="btn-a" style="margin-top:28px;" onclick="goPage('index')">Back to homepage</button>
+    </div>
+  </div>
+</div><!-- /#page-thanks -->
+
+<!-- ══════════════════════════════════════════════════════════
+     SCRIPT
+═══════════════════════════════════════════════════════════ -->
+<script>
+/* ── DATA ─────────────────────────────────────────────── */
+const PLANS = {
+  total: {
+    name:'FitStart – Total Wellness',
+    short:'Total Wellness',
+    coaches:'2 Dedicated Coaches',
+    coachLine:'Personal Fitness/Yoga Coach + Personal Nutritionist',
+    twoCoach:true,
+    durations:{
+      3: {base:18000,  sell:16200,  yoga:36,  nut:12, ymin:45,nmin:30},
+      6: {base:36000,  sell:30600,  yoga:72,  nut:24, ymin:45,nmin:30},
+      12:{base:72000,  sell:57600,  yoga:144, nut:48, ymin:45,nmin:30},
+      18:{base:108000, sell:75600,  yoga:216, nut:72, ymin:45,nmin:30},
+    }
+  },
+  nutrition:{
+    name:'FitStart – Nutrition',
+    short:'Nutrition',
+    coaches:'1 Dedicated Nutritionist',
+    coachLine:'Personal Nutritionist · Diet & Meal Planning',
+    twoCoach:false,
+    durations:{
+      3: {base:7500,  sell:6750,  yoga:0, nut:12, ymin:0,nmin:30},
+      6: {base:15000, sell:12750, yoga:0, nut:24, ymin:0,nmin:30},
+      12:{base:30000, sell:24000, yoga:0, nut:48, ymin:0,nmin:30},
+      18:{base:45000, sell:31500, yoga:0, nut:72, ymin:0,nmin:30},
+    }
+  },
+  fitness:{
+    name:'FitStart – Yoga/Fitness',
+    short:'Yoga/Fitness',
+    coaches:'1 Dedicated Coach',
+    coachLine:'Personal Yoga Therapist or Fitness Trainer',
+    twoCoach:false,
+    durations:{
+      3: {base:12000, sell:10800, yoga:36,  nut:0, ymin:45,nmin:0},
+      6: {base:24000, sell:20400, yoga:72,  nut:0, ymin:45,nmin:0},
+      12:{base:48000, sell:38400, yoga:144, nut:0, ymin:45,nmin:0},
+      18:{base:72000, sell:50400, yoga:216, nut:0, ymin:45,nmin:0},
+    }
+  }
+};
+
+const FEATURES = {
+  total:[
+    'Your personal fitness coach + your personal nutritionist',
+    'Both coaches coordinate on your progress together',
+    'Custom Indian meal plan & calorie guidance',
+    'PCOS, weight-loss or strength-specific yoga/fitness',
+    'Weekly dual check-ins — coach + nutritionist',
+    'WhatsApp access to both coaches 6 days/week'
+  ],
+  nutrition:[
+    'Your dedicated personal nutritionist',
+    'Personalised Indian meal plans & recipes',
+    'Glycaemic & macro-based food guidance',
+    'Weekly food diary review & feedback',
+    'WhatsApp support 6 days/week',
+    'Practical swaps for your favourite foods'
+  ],
+  fitness:[
+    'Your dedicated personal yoga/fitness coach',
+    'Programme tailored to your body & goal',
+    'Progressive intensity adaptation',
+    'Session recordings for replay',
+    'WhatsApp support 6 days/week',
+    'Home workout — no gym needed'
+  ]
+};
+
+const GOAL_WHY = {
+  weightloss: 'Your goal is weight loss, which needs both targeted exercise and nutrition — your quiz answers point to this as your core driver.',
+  muscle:     'Building strength calls for structured resistance training paired with protein-focused nutrition coaching.',
+  yoga:       'For flexibility and yoga as your primary goal, a dedicated yoga therapist will progress you faster than any generic plan.',
+  energy:     'Boosting energy and stamina requires a combination of movement, sleep habits and diet — a holistic approach works best.',
+  diet:       'Your diet is the biggest lever for your goals. A dedicated nutritionist is the highest-ROI coach for you right now.',
+  holistic:   'Overall wellness needs both movement and nutrition working in sync — a coordinated dual-coach approach is your best path.'
+};
+
+const DUR_WHY = {
+  3:'3 months gives you a strong foundation and early visible results.',
+  6:'6 months is the sweet spot for sustainable fat loss and habit formation.',
+  12:'12 months delivers a complete lifestyle and body reset at the best per-month value.',
+  18:'18 months is the deepest transformation journey with the lowest per-month cost.'
+};
+
+/* ── HELPERS ──────────────────────────────────────────── */
+const INR = n => '₹' + n.toLocaleString('en-IN');
+const PCT = (b,s) => Math.round((1-s/b)*100);
+const PM  = (s,d) => Math.round(s/d);
+const DLB = {3:'3 Months',6:'6 Months',12:'12 Months',18:'18 Months'};
+const CAMPAIGN_ID = 'indian-price-lock';
+const SESSION_KEY = 'ul_campaign_v1';
+
+const HC_DOMAIN = 'https://healthclickaway.com';
+const API_SAVE_CAMPAIGN = HC_DOMAIN + '/user-web-service/V6/utilities/save_campaign_form_data';
+let iplOtpVerified = false;
+let iplOtpTimerId = null;
+
+/* ── QUIZ STATE ───────────────────────────────────────── */
+let A = {};     // answers
+let recType = 'total';
+let recDur  = 6;
+let modalMeta = null;
+let selectedPlanType = 'total';
+let otpVerified = false;
+let quizStarted = false;
+
+function pushDL(obj){
+  window.dataLayer = window.dataLayer || [];
+  dataLayer.push(Object.assign({ campaign: CAMPAIGN_ID }, obj));
+}
+
+function saveCampaignSession(extra){
+  try{
+    let prev = {};
+    try{ prev = JSON.parse(sessionStorage.getItem(SESSION_KEY) || '{}'); }catch(_){ prev = {}; }
+    const fk = id => document.getElementById(id);
+    const payload = Object.assign({}, prev, {
+      campaignId: CAMPAIGN_ID,
+      updatedAt: new Date().toISOString(),
+      quiz: Object.assign({}, A),
+      recommendation: { planType: recType, durationMonths: recDur },
+      checkout: modalMeta ? Object.assign({}, modalMeta) : { planType: recType, durationMonths: recDur },
+      lead: {
+        name: (fk('fk-name') && fk('fk-name').value) || (prev.lead && prev.lead.name) || '',
+        phone: (fk('fk-phone') && fk('fk-phone').value) || (prev.lead && prev.lead.phone) || '',
+        email: (fk('fk-email') && fk('fk-email').value) || (prev.lead && prev.lead.email) || '',
+        waOptIn: fk('fk-waok') ? fk('fk-waok').checked : !!(prev.lead && prev.lead.waOptIn)
+      },
+      otpVerified
+    }, extra || {});
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload));
+  }catch(e){ console.warn('saveCampaignSession', e); }
+}
+
+function resetCheckoutOtpState(){
+  otpVerified = false;
+  sessionStorage.removeItem('ul_otp_expected');
+  sessionStorage.removeItem('ul_otp_expires');
+  const otpEl = document.getElementById('fk-otp');
+  const st = document.getElementById('otp-status');
+  const pay = document.getElementById('pay-block');
+  const demo = document.getElementById('demo-otp-hint');
+  if(otpEl){ otpEl.value=''; otpEl.disabled=true; }
+  if(st){ st.textContent=''; st.className='otp-status'; }
+  if(pay) pay.classList.add('disabled');
+  const bv = document.getElementById('btn-verify-otp');
+  if(bv) bv.setAttribute('disabled','true');
+  if(demo){ demo.hidden=true; demo.textContent=''; }
+  saveCampaignSession();
+}
+
+function syncCheckoutPanel(type, dur, opts){
+  modalMeta = { type, dur };
+  const plan = PLANS[type];
+  const d = plan.durations[dur];
+  const sp = PCT(d.base, d.sell);
+  const tag = document.getElementById('chk-tag');
+  const plbl = document.getElementById('chk-plan-lbl');
+  const sav = document.getElementById('chk-save');
+  const tot = document.getElementById('chk-total');
+  const bal = document.getElementById('chk-bal');
+  if(tag) tag.textContent = `${plan.short} · ${DLB[dur]}`;
+  if(plbl) plbl.textContent = `${plan.short} · ${DLB[dur]}`;
+  if(sav) sav.textContent = `Save ${sp}%`;
+  if(tot) tot.textContent = INR(d.sell);
+  if(bal) bal.textContent = INR(d.sell - 999);
+  const fn = document.getElementById('fk-name');
+  const fp = document.getElementById('fk-phone');
+  if(fn && A.name) fn.value = A.name;
+  if(fp && A.phone) fp.value = A.phone;
+  if(!opts || !opts.keepOtp) resetCheckoutOtpState();
+  saveCampaignSession();
+  if(!opts || !opts.silentDl){
+    pushDL({
+      event: 'campaign_plan_selected',
+      ecommerce: {
+        plan_type: type,
+        duration: dur,
+        plan_value: d.sell,
+        lock_amount: 999,
+        currency: 'INR'
+      }
+    });
+  }
+}
+
+function selectCheckoutPlan(type, dur){
+  selectedPlanType = type;
+  syncCheckoutPanel(type, dur);
+  scrollS('checkout-anchor');
+}
+
+function goPage(which, ev){
+  if(ev) ev.preventDefault();
+  const ids = { index: 'page-index', plan: 'page-plan', thanks: 'page-thanks' };
+  let target = which;
+  if(target==='plan' && !sessionStorage.getItem(SESSION_KEY)){
+    pushDL({ event: 'campaign_route_blocked', route: 'plan', reason: 'no_quiz_session' });
+    target = 'index';
+  }
+  if(target==='thanks' && !sessionStorage.getItem('ul_ty_allowed')){
+    pushDL({ event: 'campaign_route_blocked', route: 'thanks', reason: 'no_completion' });
+    target = sessionStorage.getItem(SESSION_KEY) ? 'plan' : 'index';
+  }
+  if(!ids[target]) return false;
+  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
+  const el = document.getElementById(ids[target]);
+  if(el) el.classList.add('active');
+  document.body.classList.remove('page-plan-active','page-thanks-active');
+  if(target==='plan') document.body.classList.add('page-plan-active');
+  if(target==='thanks') document.body.classList.add('page-thanks-active');
+  const h = target==='index' ? '' : target==='thanks' ? 'thank-you' : 'plan';
+  if(h){
+    if(location.hash.replace('#','')!==h) history.replaceState(null,'','#'+h);
+  }else{
+    if(location.hash) history.replaceState(null,'', location.pathname + location.search);
+  }
+  window.scrollTo({ top: 0, behavior: target==='index' ? 'auto' : 'smooth' });
+  pushDL({ event: 'campaign_virtual_page_view', campaign_page: target });
+  return false;
+}
+
+function applyHashRoute(){
+  const raw = (location.hash||'').replace(/^#/,'');
+  if(raw==='plan'){
+    if(sessionStorage.getItem(SESSION_KEY)){
+      restorePlanPage();
+      goPage('plan');
+      return;
+    }
+    goPage('index'); return;
+  }
+  if(raw==='thank-you'){
+    if(sessionStorage.getItem('ul_ty_allowed')){ goPage('thanks'); return; }
+    goPage(sessionStorage.getItem(SESSION_KEY) ? 'plan' : 'index'); return;
+  }
+  goPage('index');
+}
+
+/* ── QUIZ MECHANICS ───────────────────────────────────── */
+function pick(el, key, val){
+  if(!quizStarted){
+    quizStarted = true;
+    pushDL({ event: 'campaign_quiz_start' });
+  }
+  el.closest('.opts').querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+  A[key] = val;
+  const quizHiddenMap = { goal:'hf_cf_quiz_primary_goal', activity:'hf_cf_quiz_activity_level', diet:'hf_cf_quiz_eating_pattern', time:'hf_cf_quiz_session_time', block:'hf_cf_quiz_roadblock', dur:'hf_cf_quiz_commitment_months' };
+  const hidEl = document.getElementById(quizHiddenMap[key]);
+  if(hidEl) hidEl.value = val;
+  const sn = el.closest('.slide').id.replace('s','');
+  const nx = document.getElementById('nx'+sn);
+  if(nx) nx.removeAttribute('disabled');
+}
+
+function qNext(n){
+  document.getElementById('s'+(n-1)).classList.remove('active');
+  document.getElementById('s'+n).classList.add('active');
+  setP(n);
+}
+function qBack(n){
+  document.getElementById('s'+(n+1)).classList.remove('active');
+  document.getElementById('s'+n).classList.add('active');
+  setP(n);
+}
+function setP(n){
+  document.getElementById('qpbar').style.width=((n/7)*100)+'%';
+  document.getElementById('qstep').textContent=`Step ${n} of 7`;
+}
+
+function iplValidateEmail(v){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(String(v || '').trim());
+}
+function chkC(){
+  const n=document.getElementById('qname').value.trim();
+  const p=document.getElementById('qphone').value.replace(/\D/g,'');
+  const em=document.getElementById('qemail').value.trim();
+  const b=document.getElementById('nx7');
+  const ok=n.length>1 && p.length===10 && iplValidateEmail(em) && iplOtpVerified;
+  ok ? b.removeAttribute('disabled') : b.setAttribute('disabled',true);
+}
+
+function fetchFormDataParsed(url, fd, timeoutMs){
+  timeoutMs = timeoutMs || 32000;
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), timeoutMs);
+  return fetch(url, { method: 'POST', body: fd, signal: ctrl.signal })
+    .finally(() => clearTimeout(tid))
+    .then(r => r.text().then(text => {
+      let data = null;
+      if(text){ try { data = JSON.parse(text); } catch(e){} }
+      return { httpOk: r.ok, status: r.status, data, raw: text };
+    }))
+    .catch(err => {
+      if(err && err.name === 'AbortError') return { httpOk: false, status: 0, data: null, error: 'timeout' };
+      return { httpOk: false, status: 0, data: null, error: 'network' };
+    });
+}
+function iplGetVerifiedPhoneE164(){
+  const d = document.getElementById('qphone').value.replace(/\D/g,'');
+  return d.length === 10 ? '+91' + d : '';
+}
+function iplIsOtpSendOk(res){
+  if(!res || typeof res !== 'object') return false;
+  if(res.code === 200 || res.code === '200') return true;
+  if(res.status === 'success' || res.status === 1 || res.status === true) return true;
+  if(res.success === true) return true;
+  const d = res.data;
+  if(d && typeof d === 'object'){
+    if(d.code === 200 || d.code === '200') return true;
+    if(d.status === 'success' || d.status === 1 || d.status === true) return true;
+    if(d.success === true) return true;
+  }
+  return false;
+}
+function iplIsOtpVerifyOk(res){
+  if(!res || typeof res !== 'object') return false;
+  if(res.code === 200 || res.code === '200') return true;
+  if(Number(res.status) === 200) return true;
+  if(res.status === 'success' || res.status === 1 || res.status === true) return true;
+  if(res.success === true) return true;
+  if(res.verified === true || res.otp_verified === true || res.is_verified === true) return true;
+  if(res.data && typeof res.data === 'object'){
+    const d = res.data;
+    if(d.code === 200 || d.code === '200' || d.verified === true || d.success === true) return true;
+  }
+  if(res.result && typeof res.result === 'object' && (res.result.code === 200 || res.result.success === true)) return true;
+  return false;
+}
+function iplSendOtpApi(phoneE164){
+  const fd = new FormData();
+  fd.append('phone_number', phoneE164);
+  return fetchFormDataParsed(HC_DOMAIN + '/user-web-service/V6/users/send_otp', fd);
+}
+function iplVerifyOtpApi(phone, otp){
+  const fd = new FormData();
+  fd.append('phone_number', String(phone).replace(/\s/g,''));
+  fd.append('otp', otp);
+  return fetchFormDataParsed(HC_DOMAIN + '/user-web-service/V6/users/verify_otp', fd);
+}
+
+function iplOnPhoneInput(){
+  const el = document.getElementById('qphone');
+  if(!el) return;
+  el.value = el.value.replace(/\D/g,'').slice(0,10);
+  if(iplOtpVerified){
+    iplOtpVerified = false;
+    const btn = document.getElementById('btnIplGetOtp');
+    if(btn){
+      btn.textContent = 'Get OTP';
+      btn.disabled = false;
+      btn.style.background = '';
+    }
+    el.readOnly = false;
+  }
+  chkC();
+}
+
+function syncIplHiddenTracking(){
+  const p = new URLSearchParams(window.location.search);
+  const resolve = window.UNLIMITR_RESOLVE_UTM_PARAM || ((sp, n) => sp.get(n) || '');
+  const set = (id, val) => {
+    const el = document.getElementById(id);
+    if(el) el.value = val;
+  };
+  set('hiddenLandingPage', window.location.href.split('#')[0]);
+  set('hiddenReferrer', document.referrer || '');
+  set('hiddenDevice', /Mobile|Android|iPhone|iPad/i.test(navigator.userAgent || '') ? 'Mobile' : 'Desktop');
+  set('hiddenUTM_source', resolve(p, 'utm_source') || p.get('utm_source') || '');
+  set('hiddenUTM_medium', resolve(p, 'utm_medium') || p.get('utm_medium') || '');
+  set('hiddenUTM_campaign', resolve(p, 'utm_campaign') || p.get('utm_campaign') || '');
+}
+
+/** Scalar cf_preferred_language only — array/bracket keys break save_campaign_form_data (see Indian-Diaspora-Nutrition.html). */
+function iplBuildCampaignBody(){
+  const params = new URLSearchParams(window.location.search);
+  const resolve = window.UNLIMITR_RESOLVE_UTM_PARAM || ((sp, n) => sp.get(n) || '');
+  const phoneDigits = document.getElementById('qphone').value.replace(/\D/g,'').slice(0,10);
+  const emailVal = document.getElementById('qemail').value.trim();
+  const cityVal = document.getElementById('qcity').value.trim();
+  const hiddenLanding = document.getElementById('hiddenLandingPage');
+  const hiddenRef = document.getElementById('hiddenReferrer');
+  const hiddenDev = document.getElementById('hiddenDevice');
+  const hiddenFv = document.getElementById('hiddenFormVersion');
+  const utmSrc = document.getElementById('hiddenUTM_source');
+  const utmMed = document.getElementById('hiddenUTM_medium');
+  const utmCamp = document.getElementById('hiddenUTM_campaign');
+  const isOrg = window.UNLIMITR_ORGANIC_VISIT === true;
+  const oSrc = isOrg ? 'organic' : '';
+  const oMed = isOrg ? 'organic' : '';
+  const oCamp = isOrg ? 'organic' : '';
+  let latestSrc, latestMed, firstCamp;
+  if(isOrg){
+    latestSrc = (utmSrc && utmSrc.value) || params.get('utm_source') || oSrc;
+    latestMed = (utmMed && utmMed.value) || params.get('utm_medium') || oMed;
+    firstCamp = (utmCamp && utmCamp.value) || params.get('utm_campaign') || oCamp;
+  } else {
+    latestSrc = (utmSrc && utmSrc.value) || resolve(params, 'utm_source') || oSrc;
+    latestMed = (utmMed && utmMed.value) || resolve(params, 'utm_medium') || oMed;
+    firstCamp = (utmCamp && utmCamp.value) || resolve(params, 'utm_campaign') || oCamp;
+  }
+  const quizSummary =
+    'goal=' + (A.goal || '') +
+    '|activity=' + (A.activity || '') +
+    '|diet=' + (A.diet || '') +
+    '|time=' + (A.time || '') +
+    '|block=' + (A.block || '') +
+    '|dur=' + (A.dur || '') +
+    '|city=' + (cityVal || '') +
+    '|rec=' + recType + '_' + recDur + 'm';
+  return {
+    first_name: document.getElementById('qname').value.trim(),
+    emails: emailVal,
+    country_code: '+91',
+    mobile_number: phoneDigits,
+    cf_gender: 'Other',
+    cf_age: 1,
+    cf_weight: 1,
+    cf_height: 1,
+    /* CRM save_campaign_form_data runs implode() on this field, so it MUST be an array.
+       A scalar value throws "implode(): Invalid arguments passed" and aborts lead creation. */
+    'cf_preferred_language[]': ['en'],
+    cf_quiz_primary_goal: String(A.goal || ''),
+    cf_quiz_activity_level: String(A.activity || ''),
+    cf_quiz_eating_pattern: String(A.diet || ''),
+    cf_quiz_session_time: String(A.time || ''),
+    cf_quiz_roadblock: String(A.block || ''),
+    cf_quiz_commitment_months: String(A.dur || ''),
+    cf_quiz_city: cityVal,
+    cf_quiz_recommended_plan_type: String(recType || ''),
+    cf_quiz_recommended_duration_months: String(recDur != null ? recDur : ''),
+    cf_goal_concern: quizSummary,
+    landing_page: hiddenLanding && hiddenLanding.value ? hiddenLanding.value : window.location.href.split('#')[0],
+    referrer: hiddenRef && hiddenRef.value ? hiddenRef.value : '',
+    device_type: hiddenDev && hiddenDev.value ? hiddenDev.value : '',
+    cf_lead_source: 'Unlimitr Indian Price Lock',
+    cf_campaign_name: 'Unlimitr Indian Price Lock',
+    lead_source_id: '16000610862',
+    campaign_id: '16000610862',
+    form_version: hiddenFv && hiddenFv.value ? hiddenFv.value : 'Indian Price Lock Quiz',
+    htMatrix: 'Cm',
+    wtMatrix: 'Kg',
+    cf_gclid: params.get('gclid') || resolve(params, 'gclid') || '',
+    cf_fbclid: params.get('fbclid') || resolve(params, 'fbclid') || '',
+    latest_source: latestSrc,
+    latest_medium: latestMed,
+    first_campaign: firstCamp,
+    medium: params.get('utm_term') || '',
+    keyword: params.get('utm_content') || '',
+    cf_preferred_consultation_day: 'TBD',
+    cf_preferred_consultation_time: 'TBD'
+  };
+}
+
+function iplExtractLeadId(data){
+  if(!data || typeof data !== 'object') return null;
+  if(data.lead_id != null && data.lead_id !== '') return data.lead_id;
+  if(data.leadId != null && data.leadId !== '') return data.leadId;
+  if(data.data && typeof data.data === 'object' && data.data.lead_id != null) return data.data.lead_id;
+  if(data.result && typeof data.result === 'object' && data.result.lead_id != null) return data.result.lead_id;
+  return null;
+}
+
+function initIplQuizOtp(){
+  const verifyBtn = document.getElementById('btnIplGetOtp');
+  const otpOverlay = document.getElementById('iplOtpOverlay');
+  const otpShowNum = document.getElementById('iplOtpShowNum');
+  const otpTimerEl = document.getElementById('iplOtpTimer');
+  const otpResendWrap = document.getElementById('iplOtpResendWrap');
+  const otpVerifyBtn = document.getElementById('iplOtpVerifyBtn');
+  const otpCancelBtn = document.getElementById('iplOtpCancelBtn');
+  const otpResendBtn = document.getElementById('iplOtpResendBtn');
+  const otpInlineEl = document.getElementById('iplOtpInlineError');
+  const phoneErrEl = document.getElementById('iplPhoneErr');
+  const digits = otpOverlay ? otpOverlay.querySelectorAll('.ipl-pinview .otp-digit') : [];
+
+  const clearOtpInline = () => { if(otpInlineEl) otpInlineEl.textContent = ''; };
+  const setOtpInline = msg => { if(otpInlineEl) otpInlineEl.textContent = msg || ''; };
+  const setPhoneErr = msg => { if(phoneErrEl) phoneErrEl.textContent = msg || ''; };
+
+  const startTimer = seconds => {
+    clearInterval(iplOtpTimerId);
+    let remaining = seconds;
+    if(otpTimerEl) otpTimerEl.textContent = '00:' + String(remaining).padStart(2,'0') + ' Sec';
+    if(otpResendWrap) otpResendWrap.style.display = 'none';
+    iplOtpTimerId = setInterval(() => {
+      remaining--;
+      if(otpTimerEl) otpTimerEl.textContent = '00:' + String(Math.max(remaining, 0)).padStart(2,'0') + ' Sec';
+      if(remaining <= 0){
+        clearInterval(iplOtpTimerId);
+        if(otpResendWrap) otpResendWrap.style.display = 'inline';
+      }
+    }, 1000);
+  };
+
+  const closeOtpOverlay = () => {
+    clearInterval(iplOtpTimerId);
+    clearOtpInline();
+    document.body.classList.remove('scrollBlock');
+    if(otpOverlay){
+      otpOverlay.style.display = 'none';
+      otpOverlay.setAttribute('aria-hidden','true');
+    }
+    digits.forEach(d => { d.value = ''; });
+  };
+
+  const runSendOtp = () => {
+    const raw = document.getElementById('qphone').value.replace(/\D/g,'');
+    if(raw.length !== 10){
+      setPhoneErr('Enter a valid 10-digit mobile number.');
+      return;
+    }
+    setPhoneErr('');
+    const phoneE164 = iplGetVerifiedPhoneE164();
+    if(!phoneE164) return;
+    const prevTxt = verifyBtn ? verifyBtn.textContent : '';
+    if(verifyBtn){ verifyBtn.disabled = true; verifyBtn.textContent = 'Sending…'; }
+    iplSendOtpApi(phoneE164).then(result => {
+      const res = result && result.data;
+      if(result && result.error === 'timeout'){
+        setPhoneErr('Request timed out. Try again.');
+        return;
+      }
+      if(result && result.error === 'network'){
+        setPhoneErr('Network error. Check your connection.');
+        return;
+      }
+      if(result && !result.error && iplIsOtpSendOk(res)){
+        if(typeof window.unlimitrTrack === 'function') window.unlimitrTrack('unlimitr_otp_sent', { channel: 'sms', campaign: CAMPAIGN_ID });
+        if(otpShowNum) otpShowNum.textContent = phoneE164;
+        clearOtpInline();
+        document.body.classList.add('scrollBlock');
+        if(otpOverlay){
+          otpOverlay.style.display = 'flex';
+          otpOverlay.setAttribute('aria-hidden','false');
+        }
+        startTimer(30);
+        digits.forEach(inp => { inp.value = ''; });
+        if(digits[0]) digits[0].focus();
+      } else {
+        setPhoneErr((res && (res.message || res.msg)) || 'Could not send OTP. Try again.');
+      }
+    }).catch(() => setPhoneErr('Could not send OTP. Try again.'))
+      .then(() => {
+        if(verifyBtn){ verifyBtn.disabled = false; verifyBtn.textContent = prevTxt || 'Get OTP'; }
+      });
+  };
+
+  const runVerifyOtp = () => {
+    const otp = Array.from(digits).map(i => String(i.value || '').replace(/\D/g,'')).join('');
+    if(otp.length !== 4){
+      setOtpInline('Enter all 4 digits.');
+      return;
+    }
+    const phone = (otpShowNum && otpShowNum.textContent) ? String(otpShowNum.textContent).replace(/\s/g,'') : iplGetVerifiedPhoneE164();
+    if(!phone){
+      setOtpInline('Close and tap Get OTP again.');
+      return;
+    }
+    clearOtpInline();
+    const prevLbl = otpVerifyBtn ? otpVerifyBtn.textContent : '';
+    if(otpVerifyBtn){ otpVerifyBtn.disabled = true; otpVerifyBtn.textContent = 'Verifying…'; }
+    iplVerifyOtpApi(phone, otp).then(result => {
+      const r = result && result.data;
+      if(result && result.error === 'timeout'){
+        setOtpInline('Request timed out. Try again.');
+        return;
+      }
+      if(result && result.error === 'network'){
+        setOtpInline('Network error. Try again.');
+        return;
+      }
+      if(iplIsOtpVerifyOk(r)){
+        clearInterval(iplOtpTimerId);
+        closeOtpOverlay();
+        if(verifyBtn){
+          verifyBtn.textContent = 'Verified';
+          verifyBtn.disabled = true;
+          verifyBtn.style.background = 'linear-gradient(135deg,#22c55e,#15803d)';
+        }
+        const pi = document.getElementById('qphone');
+        if(pi) pi.readOnly = true;
+        iplOtpVerified = true;
+        setPhoneErr('');
+        if(typeof window.unlimitrTrack === 'function') window.unlimitrTrack('unlimitr_otp_verified', { form_id: 'indian_price_lock_quiz', campaign: CAMPAIGN_ID });
+        chkC();
+        return;
+      }
+      setOtpInline((r && (r.message || r.msg)) || 'Invalid code. Try again or Resend.');
+      digits.forEach(d => { d.value = ''; });
+      if(digits[0]) digits[0].focus();
+    }).finally(() => {
+      if(!otpVerifyBtn) return;
+      otpVerifyBtn.disabled = false;
+      otpVerifyBtn.textContent = iplOtpVerified ? 'Verify' : (prevLbl || 'Verify');
+    });
+  };
+
+  if(verifyBtn) verifyBtn.addEventListener('click', runSendOtp);
+  if(otpResendBtn){
+    otpResendBtn.addEventListener('click', () => {
+      const p = otpShowNum ? String(otpShowNum.textContent).replace(/\s/g,'') : '';
+      if(!p) return;
+      iplSendOtpApi(p).then(result => {
+        const res = result && result.data;
+        if(result && !result.error && iplIsOtpSendOk(res)){
+          clearOtpInline();
+          startTimer(30);
+          digits.forEach(inp => { inp.value = ''; });
+          if(digits[0]) digits[0].focus();
+        } else if(result && result.error){
+          setOtpInline('Could not resend. Try again.');
+        }
+      });
+    });
+  }
+  if(otpCancelBtn) otpCancelBtn.addEventListener('click', closeOtpOverlay);
+  if(otpVerifyBtn) otpVerifyBtn.addEventListener('click', runVerifyOtp);
+
+  digits.forEach((d, i) => {
+    d.addEventListener('input', () => {
+      d.value = d.value.replace(/\D/g,'').slice(-1);
+      if(d.value && digits[i + 1]) digits[i + 1].focus();
+    });
+    d.addEventListener('keydown', e => {
+      if(e.key === 'Backspace' && !d.value && digits[i - 1]){
+        digits[i - 1].focus();
+        digits[i - 1].value = '';
+        return;
+      }
+      if(e.key === 'Enter'){ e.preventDefault(); runVerifyOtp(); }
+    });
+    d.addEventListener('paste', e => {
+      e.preventDefault();
+      const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g,'').slice(0, 4);
+      pasted.split('').forEach((ch, idx) => {
+        if(digits[i + idx]) digits[i + idx].value = ch;
+      });
+      const last = Math.min(i + pasted.length, digits.length - 1);
+      digits[last].focus();
+    });
+  });
+}
+
+/* ── RECOMMENDATION ENGINE ───────────────────────────── */
+function recommend(){
+  // ── Plan type logic ──
+  // Diet-heavy goals or bad eating → nutrition coaching matters more
+  const dietGoals  = ['diet','energy'];
+  const yogaGoals  = ['yoga'];
+  const bothGoals  = ['weightloss','muscle','holistic'];
+
+  const badDiet    = ['junk','mixed'].includes(A.diet);
+  const goodDiet   = A.diet === 'clean';
+  const lowAct     = ['none','light'].includes(A.activity);
+
+  if(yogaGoals.includes(A.goal) && goodDiet){
+    recType = 'fitness';
+  } else if(dietGoals.includes(A.goal) && !lowAct){
+    recType = 'nutrition';
+  } else if(bothGoals.includes(A.goal) && badDiet){
+    recType = 'total';
+  } else if(bothGoals.includes(A.goal)){
+    recType = 'total';
+  } else {
+    recType = 'total'; // default to best plan
+  }
+
+  // ── Duration logic ──
+  // Override if their goal suggests longer commitment
+  const deepGoals = ['weightloss','muscle','holistic'];
+  let sugDur = parseInt(A.dur) || 6;
+
+  // If they picked 3 months but have a deep goal + sedentary lifestyle, nudge to 6
+  if(sugDur===3 && deepGoals.includes(A.goal) && lowAct){
+    sugDur = 6;
+  }
+  recDur = sugDur;
+}
+
+function fillPlanBanner(){
+  const plan = PLANS[recType];
+  const d    = plan.durations[recDur];
+  const pm   = PM(d.sell, recDur);
+  const sp   = PCT(d.base, d.sell);
+  const name = A.name || '';
+
+  document.getElementById('rb-eyebrow').textContent = name ? `${name}'s Recommended Plan` : 'Your Recommended Plan';
+  document.getElementById('rb-name').textContent    = `${plan.name} · ${DLB[recDur]}`;
+  document.getElementById('rb-why').textContent     = (GOAL_WHY[A.goal] || '') + ' ' + (DUR_WHY[recDur] || '');
+  document.getElementById('rb-pm').textContent      = INR(pm);
+  document.getElementById('rb-total').textContent   = `Total: ${INR(d.sell)} for ${recDur} months · Save ${sp}%`;
+
+  const tags = document.getElementById('rb-tags');
+  tags.innerHTML='';
+  const tagData = [
+    {t: DLB[recDur], a:true},
+    {t: plan.coaches, a:false},
+    {t: `Save ${sp}%`, a:false},
+    ...(A.dur && recDur!==parseInt(A.dur,10) ? [{t:`Upgraded from ${DLB[parseInt(A.dur,10)]} based on your goal`,a:false}] : [])
+  ];
+  tagData.forEach(({t,a})=>{
+    const el=document.createElement('span');
+    el.className='rtag'+(a?' amber':'');
+    el.textContent=t;
+    tags.appendChild(el);
+  });
+}
+
+/* ── REVEAL RESULTS → PAGE 2 ──────────────────────────── */
+async function reveal(){
+  const name = document.getElementById('qname').value.trim();
+  const phone = document.getElementById('qphone').value.replace(/\D/g,'');
+  const email = document.getElementById('qemail').value.trim();
+  const city = document.getElementById('qcity').value.trim();
+
+  if(name.length < 2){ alert('Please enter your name.'); return; }
+  if(!iplValidateEmail(email)){ alert('Please enter a valid email address.'); return; }
+  if(phone.length !== 10){ alert('Please enter a valid 10-digit mobile number.'); return; }
+  if(!iplOtpVerified){ alert('Please verify your mobile number with OTP first.'); return; }
+
+  A.name = name;
+  A.phone = phone;
+  A.email = email;
+  A.city = city;
+
+  recommend();
+
+  const hPlan = document.getElementById('hf_cf_quiz_recommended_plan_type');
+  const hDur = document.getElementById('hf_cf_quiz_recommended_duration_months');
+  if(hPlan) hPlan.value = recType;
+  if(hDur) hDur.value = String(recDur);
+
+  const plan = PLANS[recType];
+  const d    = plan.durations[recDur];
+  const pm   = PM(d.sell, recDur);
+  const sp   = PCT(d.base, d.sell);
+
+  const nxBtn = document.getElementById('nx7');
+  const prevLbl = nxBtn ? nxBtn.innerHTML : '';
+  if(nxBtn){ nxBtn.disabled = true; nxBtn.innerHTML = 'Saving…'; }
+
+  let leadId = null;
+  try{
+    syncIplHiddenTracking();
+    const body = iplBuildCampaignBody();
+    const fd = new URLSearchParams();
+    fd.append('is_freshwork_acct_from_script', '0');
+    Object.keys(body).forEach(k => {
+      let v = body[k];
+      if(v != null && v !== ''){
+        if(Array.isArray(v)) v.forEach(x => { if(x) fd.append(k, x); });
+        else fd.append(k, v);
+      }
+    });
+    const resp = await fetch(API_SAVE_CAMPAIGN, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: fd });
+    const text = await resp.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch(e){}
+    const httpOk = resp.ok || (resp.status >= 200 && resp.status < 303);
+    leadId = iplExtractLeadId(data);
+    if(!httpOk){
+      alert((data && data.message) || (data && data.msg) || 'Could not save your details. Try again.');
+      if(nxBtn){ nxBtn.disabled = false; nxBtn.innerHTML = prevLbl; chkC(); }
+      return;
+    }
+    if(data && typeof data.code === 'number' && data.code !== 200 && !leadId){
+      alert(data.message || data.msg || 'Could not save your details.');
+      if(nxBtn){ nxBtn.disabled = false; nxBtn.innerHTML = prevLbl; chkC(); }
+      return;
+    }
+    if(data && data.success === false && !leadId){
+      alert(data.message || data.msg || 'Could not save your details.');
+      if(nxBtn){ nxBtn.disabled = false; nxBtn.innerHTML = prevLbl; chkC(); }
+      return;
+    }
+  } catch(err){
+    alert('Something went wrong. Please try again.');
+    if(nxBtn){ nxBtn.disabled = false; nxBtn.innerHTML = prevLbl; chkC(); }
+    return;
+  }
+
+  let prevLead = {};
+  try {
+    const prev = JSON.parse(sessionStorage.getItem(SESSION_KEY) || '{}');
+    prevLead = prev.lead || {};
+  } catch(_){}
+
+  fillPlanBanner();
+
+  saveCampaignSession({
+    quizCompletedAt: new Date().toISOString(),
+    lead: Object.assign({}, prevLead, {
+      name: A.name,
+      phone: A.phone,
+      email: A.email || '',
+      city: A.city || ''
+    }),
+    lead_id: leadId,
+    quiz_contact_saved: true,
+    otpVerified: false
+  });
+
+  pushDL({
+    event: 'campaign_quiz_complete',
+    quiz: Object.assign({}, A),
+    recommendation: {
+      plan_type: recType,
+      duration_months: recDur,
+      plan_value: d.sell,
+      save_percent: sp,
+      per_month: pm
+    }
+  });
+
+  if(typeof window.unlimitrTrack === 'function'){
+    window.unlimitrTrack('unlimitr_lead_success', { form_id: 'indian_price_lock_quiz', lead_id: leadId || '', campaign: CAMPAIGN_ID });
+  }
+
+  selectedPlanType = recType;
+  buildDurTabs(recDur);
+  buildCards(recDur);
+  syncCheckoutPanel(recType, recDur);
+
+  goPage('plan');
+}
+
+initIplQuizOtp();
+
+(function(){
+  const f = document.getElementById('iplCampaignForm');
+  if(!f) return;
+  f.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const nx = document.getElementById('nx7');
+    if(nx && !nx.disabled && typeof reveal === 'function') reveal();
+  });
+})();
+
+function restorePlanPage(){
+  const raw = sessionStorage.getItem(SESSION_KEY);
+  if(!raw) return false;
+  let o;
+  try{ o = JSON.parse(raw); }catch(_){ return false; }
+  if(!o.quiz || !o.quiz.goal) return false;
+  Object.assign(A, o.quiz);
+  if(o.recommendation){
+    recType = o.recommendation.planType || recType;
+    recDur  = o.recommendation.durationMonths || recDur;
+  }
+  const ch = o.checkout || {};
+  selectedPlanType = ch.type || recType;
+  const cdur = ch.dur || recDur;
+  modalMeta = { type: selectedPlanType, dur: cdur };
+  otpVerified = !!o.otpVerified;
+  fillPlanBanner();
+  buildDurTabs(recDur);
+  buildCards(recDur);
+  syncCheckoutPanel(selectedPlanType, cdur, { keepOtp: otpVerified, silentDl: true });
+  if(o.lead){
+    const n=document.getElementById('fk-name'), p=document.getElementById('fk-phone'), e=document.getElementById('fk-email'), w=document.getElementById('fk-waok');
+    if(n && o.lead.name) n.value = o.lead.name;
+    if(p && o.lead.phone) p.value = o.lead.phone;
+    if(e && o.lead.email) e.value = o.lead.email;
+    if(w && typeof o.lead.waOptIn === 'boolean') w.checked = o.lead.waOptIn;
+  }
+  if(otpVerified){
+    document.getElementById('fk-otp').removeAttribute('disabled');
+    document.getElementById('btn-verify-otp').removeAttribute('disabled');
+    document.getElementById('otp-status').textContent = 'Previously verified in this session.';
+    document.getElementById('otp-status').className = 'otp-status ok';
+    document.getElementById('pay-block').classList.remove('disabled');
+  }
+  return true;
+}
+
+/* ── DURATION TABS ────────────────────────────────────── */
+let activeDur = 6;
+function buildDurTabs(selected){
+  activeDur = selected;
+  const row = document.getElementById('dur-tabs');
+  row.innerHTML='';
+  [3,6,12,18].forEach(d=>{
+    const b=document.createElement('button');
+    b.className='dtab'+(d===selected?' on':'');
+    const label = DLB[d] + (d===12?' · Best Value':'') + (d===recDur && d!==12?' · Recommended':'');
+    b.textContent=label;
+    b.onclick=()=>{
+      activeDur=d;
+      row.querySelectorAll('.dtab').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      buildCards(d);
+      syncCheckoutPanel(selectedPlanType, d);
+    };
+    row.appendChild(b);
+  });
+}
+
+/* ── PLAN CARDS ───────────────────────────────────────── */
+function buildCards(dur){
+  const grid = document.getElementById('pgrid');
+  grid.innerHTML='';
+
+  // Order: recommended type first, then the other two
+  const order = [recType, ...Object.keys(PLANS).filter(k=>k!==recType)];
+
+  order.forEach((type,i)=>{
+    const plan = PLANS[type];
+    const d    = plan.durations[dur];
+    const pm   = PM(d.sell, dur);
+    const sp   = PCT(d.base, d.sell);
+    const isRec    = type===recType;
+    const isDurRec = dur===recDur;
+
+    const card = document.createElement('div');
+    card.className='pc'+(isRec?' rec-match':'')+(isDurRec&&!isRec?' dur-match':'');
+
+    card.innerHTML=`
+      ${isRec ? '<div class="pc-ribbon">⭐ Your Best Match</div>' : ''}
+      ${plan.twoCoach ? `
+      <div class="two-band">
+        <div class="two-avs">
+          <div class="tav tav1">🧘</div>
+          <div class="tav tav2">🥗</div>
+        </div>
+        <div class="two-band-txt"><em>2 Dedicated Coaches</em> — fitness + nutrition, working as your team</div>
+      </div>` : ''}
+      <div class="pc-top">
+        <div class="pc-dur-tag">✦ ${DLB[dur]}</div>
+        <div class="pc-name">${plan.name}</div>
+        <div class="pc-coach-line">${plan.coachLine}</div>
+        <div class="pc-prices">
+          <div>
+            <div class="pc-pm">${INR(pm)}</div>
+            <div class="pc-pm-lbl">/ month effective</div>
+          </div>
+          <div>
+            <div class="pc-orig">${INR(d.base)}</div>
+            <div class="pc-save">Save ${sp}%</div>
+          </div>
+        </div>
+      </div>
+      <div class="pc-mid">
+        <div class="sess">
+          ${d.yoga>0?`<div class="srow"><div class="sico sico-a">🧘</div><strong>${d.yoga}</strong>&nbsp;Yoga/Fitness Sessions (${d.ymin} min)</div>`:''}
+          ${d.nut>0?`<div class="srow"><div class="sico sico-l">🥗</div><strong>${d.nut}</strong>&nbsp;Nutrition Sessions (${d.nmin} min)</div>`:''}
+        </div>
+        <ul class="feats">
+          ${FEATURES[type].map(f=>`<li>${f}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="pc-bot">
+        <div class="pc-total">Full plan: <span>${INR(d.sell)}</span> for ${dur} months</div>
+        <button class="pc-cta ${isRec?'prime':'ghost'}" onclick="selectCheckoutPlan('${type}',${dur})">
+          🔒 Lock for ₹999 — Pay Balance After Call
+        </button>
+        <div class="pc-cta-note">Free consultation · 100% refund if you change your mind</div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ── OTP & CHECKOUT (wire Send OTP to your SMS API) ─── */
+function sendCampaignOtp(){
+  const n = document.getElementById('fk-name').value.trim();
+  const p = document.getElementById('fk-phone').value.trim();
+  if(n.length<2 || p.length<10){
+    alert('Please enter your name and a valid mobile number.');
+    return;
+  }
+  A.name = n;
+  A.phone = p;
+  const otp = String(Math.floor(100000 + Math.random() * 900000));
+  sessionStorage.setItem('ul_otp_expected', otp);
+  sessionStorage.setItem('ul_otp_expires', String(Date.now() + 10 * 60 * 1000));
+  otpVerified = false;
+  document.getElementById('fk-otp').removeAttribute('disabled');
+  document.getElementById('btn-verify-otp').removeAttribute('disabled');
+  document.getElementById('otp-status').textContent = 'OTP sent. Enter the code below.';
+  document.getElementById('otp-status').className = 'otp-status';
+  document.getElementById('pay-block').classList.add('disabled');
+  const demo = document.getElementById('demo-otp-hint');
+  const showDemo = /otp_debug=1/.test(location.search) || /otp_debug=1/.test(location.hash);
+  if(demo){
+    demo.hidden = !showDemo;
+    demo.textContent = showDemo ? ('Demo OTP (remove otp_debug in production): ' + otp) : '';
+  }
+  saveCampaignSession();
+  pushDL({
+    event: 'campaign_otp_sent',
+    lead: { name: n, phone: p },
+    checkout: modalMeta || { planType: recType, durationMonths: recDur }
+  });
+}
+
+function verifyCampaignOtp(){
+  const entered = document.getElementById('fk-otp').value.trim();
+  const expected = sessionStorage.getItem('ul_otp_expected');
+  const exp = parseInt(sessionStorage.getItem('ul_otp_expires'), 10);
+  const st = document.getElementById('otp-status');
+  if(!expected || Date.now() > exp){
+    st.textContent = 'OTP expired. Tap Send OTP again.';
+    st.className = 'otp-status err';
+    return;
+  }
+  if(entered !== expected){
+    st.textContent = 'That code does not match. Try again.';
+    st.className = 'otp-status err';
+    pushDL({ event: 'campaign_otp_failed' });
+    return;
+  }
+  otpVerified = true;
+  st.textContent = 'Verified. You can complete ₹999 payment below.';
+  st.className = 'otp-status ok';
+  document.getElementById('pay-block').classList.remove('disabled');
+  saveCampaignSession();
+  pushDL({ event: 'campaign_otp_verified', checkout: modalMeta || { planType: recType, durationMonths: recDur } });
+}
+
+function completeCampaignCheckout(){
+  if(!otpVerified){
+    alert('Please verify your OTP first.');
+    return;
+  }
+  const n = document.getElementById('fk-name').value.trim();
+  const p = document.getElementById('fk-phone').value.trim();
+  const e = document.getElementById('fk-email').value.trim();
+  const wa = document.getElementById('fk-waok').checked;
+  if(!n || !p){ alert('Please enter your name and mobile number.'); return; }
+  const meta = modalMeta || { type: recType, dur: recDur };
+  const plan = PLANS[meta.type];
+  const d = plan.durations[meta.dur];
+  const payload = {
+    campaignId: CAMPAIGN_ID,
+    completedAt: new Date().toISOString(),
+    lead: { name: n, phone: p, email: e || undefined, waOptIn: wa },
+    quiz: Object.assign({}, A),
+    checkout: { planType: meta.type, durationMonths: meta.dur, planValue: d.sell, lockAmount: 999 },
+    otpVerified: true
+  };
+  console.log('Campaign conversion →', payload);
+  sessionStorage.setItem('ul_ty_allowed', '1');
+  saveCampaignSession(payload);
+  pushDL({
+    event: 'campaign_checkout_submit',
+    ecommerce: {
+      currency: 'INR',
+      value: 999,
+      items: [{
+        item_name: plan.short + ' · ' + DLB[meta.dur],
+        price: 999,
+        quantity: 1,
+        item_category: meta.type,
+        item_variant: String(meta.dur) + 'm'
+      }]
+    },
+    campaign_payload: payload
+  });
+  goPage('thanks');
+}
+
+/* ── FAQ ──────────────────────────────────────────────── */
+function faqT(btn){btn.closest('.faq-item').classList.toggle('open');}
+
+/* ── SCROLL UTIL ──────────────────────────────────────── */
+function scrollS(id){const el=document.getElementById(id);if(el) el.scrollIntoView({behavior:'smooth',block:'start'});}
+
+/* ── STICKY ───────────────────────────────────────────── */
+window.addEventListener('scroll',()=>{
+  const st=document.getElementById('sticky');
+  if(st) st.classList.toggle('up',window.scrollY>500);
+});
+
+/* ── COUNTDOWN ────────────────────────────────────────── */
+(function(){
+  const key='ul_exp';
+  let exp=sessionStorage.getItem(key)?parseInt(sessionStorage.getItem(key)):Date.now()+24*3600000;
+  if(!sessionStorage.getItem(key)) sessionStorage.setItem(key,exp);
+  function tick(){
+    const d=exp-Date.now();
+    if(d<=0){document.getElementById('ann-timer').textContent='00:00:00';return;}
+    const h=Math.floor(d/3600000),m=Math.floor((d%3600000)/60000),s=Math.floor((d%60000)/1000);
+    document.getElementById('ann-timer').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+  tick();setInterval(tick,1000);
+})();
+
+/* ── SLOT COUNTER ─────────────────────────────────────── */
+(function(){
+  let slots=sessionStorage.getItem('ul_slots')?parseInt(sessionStorage.getItem('ul_slots')):(Math.floor(Math.random()*7)+8);
+  sessionStorage.setItem('ul_slots',slots);
+  ['ann-slots','sticky-slots'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=slots;});
+  setTimeout(function dec(){
+    if(slots>3){
+      slots--;
+      sessionStorage.setItem('ul_slots',slots);
+      ['ann-slots','sticky-slots'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=slots;});
+      setTimeout(dec,(150+Math.random()*200)*1000);
+    }
+  },(150+Math.random()*200)*1000);
+})();
+
+document.addEventListener('DOMContentLoaded', applyHashRoute);
+window.addEventListener('hashchange', applyHashRoute);
+</script>
+</body>
+</html>

@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlimitr – Premium 1:1 Weight-Loss Coaching, Live With Real Experts</title>
+    <meta name="description" content="Premium online weight-loss coaching with live 1:1 video consultations from certified nutritionists & fitness coaches. Take a free 60-second assessment to find your perfect plan.">
+    <link rel="icon" type="image/x-icon" href="https://unlimitr.com/favicon.ico?v=3">
+    <link rel="shortcut icon" type="image/x-icon" href="https://unlimitr.com/favicon.ico?v=3">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://unlimitr.com/img/favicon-192x192.png?v=3">
+    <link rel="icon" type="image/svg+xml" href="https://unlimitr.com/img/favicon.svg?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://unlimitr.com/img/apple-touch-icon.png?v=3">
+
+    <link rel="dns-prefetch" href="https://healthclickaway.com">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://fw-cdn.com">
+    <link rel="preconnect" href="https://healthclickaway.com" crossorigin>
+    <link rel="preload" as="image" href="https://healthclickaway.com/new_cms/uploads/media_files/1767700293_695cf745a97af.jpeg" fetchpriority="high">
+
+    <!-- Early: analytics (defines window.unlimitrTrack) -->
+    <script>
+    (function () {
+        'use strict';
+
+        window.dataLayer = window.dataLayer || [];
+
+        /* Central tracking bridge: pushes every event to GTM's dataLayer and
+           mirrors the key conversions to the Meta Pixel (fbq) when it's ready.
+           GTM triggers on the Custom Event name = the `event` field. */
+        window.unlimitrTrack = function (eventName, payload) {
+            window.dataLayer = window.dataLayer || [];
+
+            var o = { event: eventName, unlimitr_event: true };
+            if (payload && typeof payload === 'object') {
+                for (var k in payload) {
+                    if (Object.prototype.hasOwnProperty.call(payload, k)) o[k] = payload[k];
+                }
+            }
+            window.dataLayer.push(o);
+
+            /* Meta Pixel bridges (only once fbq is loaded by the deferred loader) */
+            if (typeof window.fbq !== 'function') return;
+
+            if (eventName === 'unlimitr_lead_success') {
+                /* Browser-side Meta Lead. eventID is shared with the server/CAPI + GTM
+                   tag so Meta deduplicates the browser and server events into one. */
+                if (!window._unlimitrPixelInit) {
+                    try { window.fbq('init', '343772743533423'); } catch (e) {}
+                    window._unlimitrPixelInit = true;
+                }
+                var leadParams = { content_name: 'Weight Loss Free Assessment', status: true };
+                if (payload && payload.value != null && payload.value !== '') leadParams.value = payload.value;
+                if (payload && payload.currency) leadParams.currency = payload.currency;
+                if (payload && payload.event_id) {
+                    window.fbq('track', 'Lead', leadParams, { eventID: payload.event_id });
+                } else {
+                    window.fbq('track', 'Lead', leadParams);
+                }
+                return;
+            }
+
+            if (eventName === 'unlimitr_otp_verified') {
+                window.fbq('track', 'CompleteRegistration', { content_name: 'Phone verified' });
+                return;
+            }
+        };
+    })();
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PCWCPZJS');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Client IP + geo capture (ipwho.is -> ipapi.co fallback; settle-only promise) -->
+    <script>
+    (function () {
+        'use strict';
+
+        window.UNLIMITR_CLIENT_IP = window.UNLIMITR_CLIENT_IP || '';
+        window.UNLIMITR_GEO = window.UNLIMITR_GEO || { ip: '', city: '', region: '', country: '', postal_code: '' };
+
+        function mapGeo(d) {
+            if (!d) return null;
+            return {
+                ip: d.ip || '',
+                city: d.city || '',
+                region: d.region || '',
+                country: d.country_code || '',
+                postal_code: d.postal || (d.connection && d.connection.postal) || ''
+            };
+        }
+
+        function hasUsableGeo(g) { return !!(g && g.city && g.country); }
+
+        function applyGeo(g) {
+            if (!g) return false;
+            window.UNLIMITR_GEO = g;
+            if (g.ip) window.UNLIMITR_CLIENT_IP = g.ip;
+            return true;
+        }
+
+        function fetchGeo(url, isFailure) {
+            try {
+                return fetch(url, { cache: 'no-store' })
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (d) {
+                        if (isFailure && isFailure(d)) return null;
+                        return mapGeo(d);
+                    })
+                    .catch(function () { return null; });
+            } catch (e) {
+                return Promise.resolve(null);
+            }
+        }
+
+        /* Settle-only promise: the submit path races this against a 1500ms timeout,
+           so it must always resolve (never reject) — hence the trailing .catch(). */
+        try {
+            window.UNLIMITR_CLIENT_IP_PROMISE = fetchGeo('https://ipwho.is/', function (d) {
+                return !d || d.success === false;
+            }).then(function (primary) {
+                if (hasUsableGeo(primary)) { applyGeo(primary); return; }
+                return fetchGeo('https://ipapi.co/json/', function (d) {
+                    return !d || d.error === true;
+                }).then(function (fallback) {
+                    if (hasUsableGeo(fallback)) { applyGeo(fallback); return; }
+                    applyGeo(primary || fallback);
+                });
+            }).catch(function () {});
+        } catch (e) {}
+    })();
+    </script>
+
+    <!-- UTM / click-id persistence (survives across pages; rehydrates the URL) -->
+    <script>
+    (function () {
+        /* Prefer localStorage; fall back to sessionStorage if it's unavailable. */
+        function resolveStorage() {
+            try {
+                var s = window.localStorage;
+                s.setItem('__unlimitr_test', '1');
+                s.removeItem('__unlimitr_test');
+                return s;
+            } catch (e) {
+                return window.sessionStorage;
+            }
+        }
+
+        var storage = resolveStorage();
+        window.UNLIMITR_STORAGE = storage;
+
+        /* Capture utm_* plus the click-id / targeting params from the URL. */
+        var params = new URLSearchParams(window.location.search);
+        var allowedKeys = ["gclid", "fbclid", "msclkid", "ttclid", "wbraid", "gbraid", "li_fat_id", "matchtype", "network", "device"];
+        var obj = {};
+        params.forEach(function (value, key) {
+            var k = key.toLowerCase();
+            if (k.indexOf("utm_") === 0 || allowedKeys.indexOf(k) !== -1) obj[key] = value;
+        });
+
+        /* Persist this visit's params; only clear on a fresh first visit with none. */
+        var isFirstPage = !storage.getItem("visited");
+        if (Object.keys(obj).length > 0) storage.setItem("tracking_params", JSON.stringify(obj));
+        else if (isFirstPage) storage.removeItem("tracking_params");
+        storage.setItem("visited", "1");
+
+        /* Rehydrate the URL with stored params (without reloading) so downstream
+           readers and any same-page navigation keep the attribution. */
+        var tracking = storage.getItem("tracking_params");
+        if (tracking) {
+            var utmObj = JSON.parse(tracking);
+            var url = new URL(window.location.href);
+            var changed = false;
+            Object.keys(utmObj).forEach(function (key) {
+                if (!url.searchParams.has(key)) { url.searchParams.set(key, utmObj[key]); changed = true; }
+            });
+            if (changed) window.history.replaceState({}, "", url.toString());
+        }
+
+        /* Resolver: read a param from the URL first, then the persisted store. */
+        window.UNLIMITR_RESOLVE_UTM_PARAM = function (sp, name) {
+            var fromUrl = sp.get(name);
+            if (fromUrl) return fromUrl;
+            try {
+                var raw = storage.getItem("tracking_params");
+                if (!raw) return "";
+                var o = JSON.parse(raw);
+                var want = name.toLowerCase();
+                for (var k in o) { if (k.toLowerCase() === want) return o[k]; }
+            } catch (e) {}
+            return "";
+        };
+    })();
+    </script>
+
+    <!-- Clarity + Meta Pixel: deferred until idle/after load (keeps the page fast) -->
+    <script>
+        function loadThirdPartyAfterLoad() {
+            var w = window, d = document;
+            w.dataLayer = w.dataLayer || [];
+
+            /* Microsoft Clarity (vendor snippet) */
+            (function (c, l, a, r, i, t, y) {
+                c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+                t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+                y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+            })(w, d, "clarity", "script", "su0mrtxrtc");
+
+            /* Meta Pixel base loader (vendor snippet) — no init/track here; the
+               actual init + Lead/CompleteRegistration fire via window.unlimitrTrack. */
+            !function (f, b, e, v, n, t, s) {
+                if (f.fbq) return;
+                n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+                if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+                t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+            }(w, d, "script", "https://connect.facebook.net/en_US/fbevents.js");
+        }
+
+        function scheduleThirdParty() {
+            if (window.requestIdleCallback) requestIdleCallback(loadThirdPartyAfterLoad, { timeout: 2000 });
+            else setTimeout(loadThirdPartyAfterLoad, 500);
+        }
+
+        if (document.readyState === 'complete') scheduleThirdParty();
+        else window.addEventListener('load', scheduleThirdParty);
+    </script>
+    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=343772743533423&amp;ev=PageView&amp;noscript=1" /></noscript>
+
+    <script src="https://fw-cdn.com/901951/1976072.js" chat="false"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Swiper CSS - async (transformation video carousel sits below the fold) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"></noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"></noscript>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"></noscript>
+
+    <style>
+    :root{
+        --green:#008944;--lime:#008944;--bg:#000;--text:#fff;
+        --text-body:rgba(255,255,255,.78);--muted:rgba(255,255,255,.45);
+        --border:rgba(255,255,255,.12);--ease:cubic-bezier(.22,1,.36,1);
+        --morph-bg:linear-gradient(165deg,rgba(22,22,22,.98),rgba(14,14,14,.95));
+        --morph-border:rgba(255,255,255,.1);
+        --morph-shadow:0 0 0 1px rgba(255,255,255,.06),0 8px 32px rgba(0,0,0,.45);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#000;color:var(--text-body);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+    a{text-decoration:none;color:inherit;}
+    img{max-width:100%;display:block;}
+    .container{max-width:1200px;margin:0 auto;padding:0 1.25rem;}
+    h1,h2,h3,h4{color:var(--text);}
+
+    /* Nav */
+    .navbar-custom{position:fixed;top:0;left:0;right:0;z-index:1050;background:rgba(0,0,0,.78);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+    .navbar-custom .container{display:flex;align-items:center;justify-content:space-between;padding-top:.6rem;padding-bottom:.6rem;}
+    #unlimitr-logo{min-width:120px;max-width:160px;width:auto;height:auto;}
+    .btn-primary-custom{background:#008944;color:#fff;border:none;font-weight:700;padding:.7rem 1.4rem;border-radius:10px;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+    .btn-primary-custom:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,137,68,.35);color:#fff;}
+
+    /* HERO */
+    .upx-hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;background:#000;overflow:hidden;}
+    @media(max-width:860px){.upx-hero{grid-template-columns:1fr;min-height:auto;}}
+    .upx-left{display:flex;flex-direction:column;justify-content:center;padding:clamp(7.5rem,11vw,10rem) clamp(2rem,5vw,5rem) clamp(4rem,7vw,6rem) clamp(2rem,6vw,7rem);position:relative;z-index:2;}
+    .upx-kicker{display:inline-flex;align-items:center;gap:.55rem;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:2.2rem;}
+    .upx-kicker-dot{width:6px;height:6px;border-radius:50%;background:#008944;box-shadow:0 0 0 3px rgba(0,137,68,.2);flex-shrink:0;}
+    .upx-h1{font-size:clamp(2.3rem,4.3vw,3.65rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;color:#fff;margin:0 0 1.6rem;}
+    .upx-h1 em{font-style:normal;color:#008944;}
+    .upx-desc{font-size:clamp(.95rem,1.6vw,1.1rem);color:rgba(255,255,255,.45);line-height:1.75;max-width:34rem;margin:0 0 2.8rem;}
+    .upx-desc strong{color:rgba(255,255,255,.8);font-weight:600;}
+    .upx-cta{display:inline-flex;align-items:center;gap:.6rem;background:#008944;color:#fff;font-size:.95rem;font-weight:700;padding:.95rem 2rem;border-radius:12px;border:none;cursor:pointer;width:fit-content;box-shadow:0 0 40px rgba(0,137,68,.3);transition:box-shadow .25s,transform .2s;margin-bottom:2rem;}
+    .upx-cta:hover{box-shadow:0 0 60px rgba(0,137,68,.5);transform:translateY(-2px);}
+    .upx-cta-note{font-size:.85rem;font-weight:500;color:rgba(255,255,255,.62);margin-bottom:2.5rem;}
+    .upx-proof{display:flex;flex-wrap:wrap;gap:.85rem;align-items:center;}
+    .upx-proof-item{display:flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;color:rgba(255,255,255,.92);white-space:nowrap;}
+    .upx-proof-item .dynamic-users,.upx-proof-item .dynamic-rating,.upx-proof-item .dynamic-coaches{color:#fff;font-weight:700;}
+    .upx-proof-item i{color:#008944;font-size:.82rem;}
+    .upx-proof-sep{width:1px;height:14px;background:rgba(255,255,255,.22);}
+    .upx-right{position:relative;overflow:hidden;}
+    @media(max-width:860px){.upx-right{height:56vw;min-height:280px;}}
+    .upx-photo{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
+    .upx-right::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,#000 0%,rgba(0,0,0,.6) 22%,rgba(0,0,0,.1) 50%,transparent 75%);z-index:1;pointer-events:none;}
+    .upx-right::after{content:'';position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(to top,#000,transparent);z-index:1;pointer-events:none;}
+    .upx-cards{position:absolute;inset:0;z-index:2;pointer-events:none;}
+    .upx-card{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem;background:rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.1);border-radius:14px;backdrop-filter:blur(20px);}
+    .upx-card:nth-child(1){top:18%;left:-28px;}
+    .upx-card:nth-child(2){top:50%;left:-18px;}
+    .upx-card:nth-child(3){bottom:26%;right:6%;}
+    @media(max-width:860px){.upx-card:nth-child(1){top:10px;left:10px;}.upx-card:nth-child(2){display:none;}.upx-card:nth-child(3){bottom:10px;right:10px;}}
+    .upx-card-ico{width:32px;height:32px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;}
+    .upx-card-ico.g{background:rgba(0,137,68,.18);color:#008944;}
+    .upx-card-ico.y{background:rgba(255,195,5,.12);color:#ffc305;}
+    .upx-card-val{font-size:.95rem;font-weight:800;color:#fff;display:block;line-height:1.1;white-space:nowrap;}
+    .upx-card-lbl{font-size:.63rem;color:rgba(255,255,255,.4);display:block;margin-top:2px;white-space:nowrap;}
+
+    /* WIZARD */
+    .wz-section-new{background:#000;padding:clamp(2.5rem,5vw,3.5rem) 0 clamp(2.5rem,5vw,3.5rem);scroll-margin-top:80px;}
+    .wz-intro{text-align:left;max-width:560px;margin:0 auto clamp(3rem,5vw,4.5rem);padding:0 1.25rem;}
+    .wz-intro-eyebrow{display:inline-flex;align-items:center;gap:.45rem;font-size:.67rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#008944;background:rgba(0,137,68,.08);border:1px solid rgba(0,137,68,.22);padding:.38rem .85rem;border-radius:999px;margin-bottom:1.1rem;}
+    .wz-intro-title{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.1;margin:0 0 .75rem;}
+    .wz-intro-sub{font-size:1rem;color:rgba(255,255,255,.4);line-height:1.65;margin:0;}
+    .wz-card-new{max-width:600px;margin:0 auto;background:rgba(10,10,10,1);border:1px solid rgba(255,255,255,.08);border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,137,68,.07),0 24px 64px rgba(0,0,0,.6);position:relative;}
+    .wz-card-new::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent 0%,#008944 30%,#00c060 60%,transparent 100%);}
+    .wz-header{padding:1.5rem 2rem 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+    .wz-step-label{font-size:.67rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.28);}
+    .wz-step-label span{color:#008944;}
+    .wz-prog-track{flex:1;height:2px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;}
+    .wz-prog-fill{height:100%;width:20%;border-radius:999px;background:linear-gradient(90deg,#008944,#00c060);transition:width .5s cubic-bezier(.4,0,.2,1);}
+    .wz-body-new{padding:2.5rem 2rem 2rem;}
+    @media(max-width:520px){.wz-header{padding:1.25rem 1.25rem 0;}.wz-body-new{padding:2rem 1.25rem 1.5rem;}}
+    .wz-step-new{display:none;}
+    .wz-step-new.active{display:block;}
+    .wz-q{margin-bottom:2rem;}
+    .wz-q-num{font-size:.67rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(0,137,68,.7);margin-bottom:.6rem;display:block;}
+    .wz-q-text{font-size:clamp(1.35rem,3.5vw,1.75rem);font-weight:700;color:#fff;line-height:1.2;letter-spacing:-.02em;margin:0;}
+    .wz-q-hint{font-size:.85rem;color:rgba(255,255,255,.32);margin:.4rem 0 0;}
+    .wz-options{display:flex;flex-direction:column;gap:.55rem;}
+    .wz-opt-new{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;background:transparent;border:1px solid rgba(255,255,255,.09);border-radius:12px;cursor:pointer;font-family:inherit;text-align:left;width:100%;transition:border-color .15s,background .15s;position:relative;}
+    .wz-opt-new:hover{border-color:rgba(0,137,68,.4);background:rgba(0,137,68,.04);}
+    .wz-opt-new.sel{border-color:#008944;background:rgba(0,137,68,.09);}
+    .wz-opt-ico-new{width:36px;height:36px;border-radius:9px;flex-shrink:0;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:1rem;color:rgba(255,255,255,.4);transition:background .15s,color .15s;}
+    .wz-opt-new.sel .wz-opt-ico-new{background:rgba(0,137,68,.18);color:#008944;}
+    .wz-opt-label{flex:1;}
+    .wz-opt-title{font-size:.95rem;font-weight:600;color:rgba(255,255,255,.7);display:block;transition:color .15s;}
+    .wz-opt-new.sel .wz-opt-title{color:#fff;}
+    .wz-opt-sub-new{font-size:.75rem;color:rgba(255,255,255,.3);display:block;margin-top:1px;}
+    .wz-opt-tick{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.65rem;color:transparent;transition:all .15s;}
+    .wz-opt-new.sel .wz-opt-tick{background:#008944;border-color:#008944;color:#fff;}
+    .wz-options-2{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;}
+    .wz-options-2 .wz-opt-new{flex-direction:column;padding:.9rem .85rem;text-align:center;align-items:center;gap:.5rem;}
+    .wz-options-2 .wz-opt-tick{display:none;}
+    .wz-field-new{margin-bottom:1.25rem;}
+    .wz-label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.6rem;}
+    .wz-input-new{width:100%;height:54px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:0 1.1rem;font-size:1rem;color:#fff;font-family:inherit;box-sizing:border-box;transition:border-color .15s,background .15s;appearance:none;-webkit-appearance:none;}
+    .wz-input-new::placeholder{color:rgba(255,255,255,.22);}
+    .wz-input-new:focus{outline:none;border-color:rgba(0,137,68,.6);background:rgba(0,137,68,.04);}
+    .wz-input-new.err{border-color:rgba(255,80,80,.5);}
+    select.wz-input-new{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M2 5l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.8rem;}
+    select.wz-input-new option{background:#111;}
+    .wz-phone{display:flex;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.04);overflow:hidden;height:54px;transition:border-color .15s;}
+    .wz-phone:focus-within{border-color:rgba(0,137,68,.6);background:rgba(0,137,68,.04);}
+    .wz-phone-cc{width:72px;border:none;border-right:1px solid rgba(255,255,255,.08);background:transparent;color:#fff;font-weight:700;font-size:.9rem;padding:0 .5rem 0 .85rem;flex-shrink:0;cursor:pointer;font-family:inherit;appearance:none;-webkit-appearance:none;}
+    .wz-phone-cc option{background:#111;}
+    .wz-phone-num{flex:1;border:none;background:transparent;color:#fff;font-size:1rem;padding:0 .85rem;font-family:inherit;}
+    .wz-phone-num::placeholder{color:rgba(255,255,255,.22);}
+    .wz-phone-num:focus{outline:none;}
+    .wz-verify{height:100%;padding:0 1.1rem;background:rgba(0,137,68,.15);color:#008944;border:none;border-left:1px solid rgba(0,137,68,.2);font-weight:700;font-size:.82rem;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .15s;flex-shrink:0;}
+    .wz-verify:hover{background:rgba(0,137,68,.25);}
+    .wz-verify.done{color:#00c060;cursor:default;}
+    .wz-verify.done::before{content:'\2713  ';}
+    .wz-slider-wrap{margin-bottom:1.75rem;}
+    .wz-slider-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.7rem;}
+    .wz-slider-lbl{font-size:.8rem;font-weight:600;color:rgba(255,255,255,.45);}
+    .wz-slider-val{font-size:1.3rem;font-weight:800;color:#fff;letter-spacing:-.02em;}
+    .wz-slider-sub-val{font-size:.75rem;color:rgba(255,255,255,.3);margin-left:.3rem;}
+    input[type=range].wz-range{width:100%;height:4px;background:rgba(255,255,255,.1);border:none;border-radius:999px;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer;}
+    input[type=range].wz-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:none;box-shadow:0 0 0 3px rgba(0,137,68,.5),0 2px 8px rgba(0,0,0,.4);cursor:pointer;transition:transform .15s;}
+    input[type=range].wz-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:none;box-shadow:0 0 0 3px rgba(0,137,68,.5);}
+    .wz-result-hero{text-align:left;padding:2rem 1rem 1.5rem;border:1px solid rgba(0,137,68,.2);border-radius:16px;background:linear-gradient(160deg,rgba(0,137,68,.07),rgba(0,137,68,.03));margin-bottom:1.5rem;}
+    .wz-result-eyebrow{font-size:.67rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(0,137,68,.7);margin-bottom:.5rem;}
+    .wz-result-big{font-size:clamp(3rem,8vw,4.5rem);font-weight:900;color:#fff;line-height:1;letter-spacing:-.04em;margin:.25rem 0;}
+    .wz-result-sub{font-size:.85rem;color:rgba(255,255,255,.35);}
+    .wz-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.5rem;}
+    .wz-result-metric{padding:1.1rem 1rem;border-radius:14px;text-align:left;border:1px solid rgba(0,137,68,.15);background:rgba(0,137,68,.07);}
+    .wz-result-val{font-size:1.6rem;font-weight:800;color:#008944;display:block;line-height:1;margin-bottom:.3rem;}
+    .wz-result-lbl{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.3);}
+    .wz-reco-new{border:1px solid rgba(0,137,68,.22);border-radius:14px;padding:1.25rem;background:rgba(0,137,68,.06);}
+    .wz-reco-tag-new{font-size:.67rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#008944;margin-bottom:.4rem;}
+    .wz-reco-name-new{font-size:1.15rem;font-weight:800;color:#fff;margin-bottom:.35rem;}
+    .wz-reco-desc-new{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.6;margin:0;}
+    .wz-nav{display:flex;gap:.75rem;align-items:center;margin-top:2rem;}
+    .wz-btn-back{height:50px;padding:0 1.2rem;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:transparent;color:rgba(255,255,255,.4);font-size:.9rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;font-family:inherit;transition:all .15s;flex-shrink:0;}
+    .wz-btn-back:hover{border-color:rgba(255,255,255,.22);color:#fff;}
+    .wz-btn-next-new{flex:1;height:50px;border:none;border-radius:11px;background:#008944;color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;font-family:inherit;box-shadow:0 4px 20px rgba(0,137,68,.28);transition:box-shadow .2s,transform .15s;}
+    .wz-btn-next-new:hover{box-shadow:0 6px 28px rgba(0,137,68,.45);transform:translateY(-1px);}
+    .wz-btn-submit{width:100%;height:56px;border:none;border-radius:13px;background:#008944;color:#fff;font-size:1rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.55rem;font-family:inherit;margin-top:1.5rem;box-shadow:0 4px 24px rgba(0,137,68,.3);transition:box-shadow .2s,transform .15s;}
+    .wz-btn-submit:hover{box-shadow:0 8px 36px rgba(0,137,68,.5);transform:translateY(-1px);}
+    .wz-footer{padding:1.25rem 2rem;border-top:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:flex-start;gap:.6rem;font-size:.75rem;color:rgba(255,255,255,.28);}
+    .wz-footer i{color:#008944;}
+    .wz-err{font-size:.75rem;color:#ff5c5c;margin-top:.35rem;display:none;padding-left:.1rem;}
+    .wz-err.show{display:block;}
+    .wz-otp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;display:flex;align-items:center;justify-content:center;padding:1.5rem;backdrop-filter:blur(6px);}
+    .wz-otp-box{background:#0d0d0d;border:1px solid rgba(0,137,68,.3);border-radius:20px;padding:2rem;max-width:320px;width:100%;box-shadow:0 24px 64px rgba(0,0,0,.7);}
+    .wz-otp-title{font-size:1.1rem;font-weight:800;color:#fff;margin:0 0 .35rem;}
+    .wz-otp-sub{font-size:.82rem;color:rgba(255,255,255,.4);margin:0 0 1.5rem;}
+    .wz-pin-row{display:flex;gap:.55rem;justify-content:center;margin-bottom:1rem;}
+    .wz-pin{width:54px;height:54px;text-align:center;font-size:1.3rem;font-weight:700;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:11px;color:#fff;font-family:inherit;-moz-appearance:textfield;appearance:none;transition:border-color .15s;}
+    .wz-pin::-webkit-outer-spin-button,.wz-pin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+    .wz-pin:focus{outline:none;border-color:rgba(0,137,68,.6);}
+    .wz-otp-actions{display:flex;gap:.75rem;justify-content:center;margin-top:.5rem;}
+    .wz-otp-confirm{background:#008944;color:#fff;border:none;border-radius:10px;padding:.65rem 1.75rem;font-weight:700;cursor:pointer;font-family:inherit;font-size:.9rem;}
+    .wz-otp-cancel{background:transparent;color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.65rem 1.25rem;font-weight:600;cursor:pointer;font-family:inherit;font-size:.9rem;transition:color .15s;}
+    .wz-otp-cancel:hover{color:#fff;}
+    .nw-chip{padding:.45rem .95rem;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.4);font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;}
+    .nw-chip:hover{border-color:rgba(0,137,68,.4);color:rgba(255,255,255,.7);}
+    .nw-chip.sel{background:rgba(0,137,68,.12);border-color:rgba(0,137,68,.5);color:#008944;}
+
+    /* Generic sections */
+    .py-sec{padding:clamp(2.25rem,4.5vw,3.25rem) 0;}
+    .sec-head{max-width:56rem;margin:0 auto clamp(2rem,4vw,3.25rem);text-align:left;}
+    .sec-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);background:rgba(0,137,68,.08);border:1px solid rgba(0,137,68,.22);padding:.45rem .95rem;border-radius:999px;margin-bottom:1.1rem;}
+    .sec-title{font-weight:700;letter-spacing:-.02em;line-height:1.12;font-size:clamp(1.7rem,4.2vw,2.85rem);color:var(--text);margin-bottom:1rem;}
+    .gradient-text{color:#008944;}
+    .sec-sub{font-size:clamp(1rem,2.2vw,1.18rem);color:var(--text-body);line-height:1.6;max-width:42rem;margin:0;text-align:left;}
+    .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;max-width:70rem;margin:0 auto;align-items:stretch;}
+    @media(max-width:900px){
+        /* Plans become a horizontal swipe carousel; Most Popular centered, others peek left/right */
+        .pkg-grid{display:flex;grid-template-columns:none;max-width:100%;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:1.25rem 1rem .5rem;margin:0 -1rem;scrollbar-width:none;}
+        .pkg-grid::-webkit-scrollbar{display:none;}
+        .pkg-card{flex:0 0 84%;scroll-snap-align:center;}
+    }
+    .pkg-card{position:relative;display:flex;flex-direction:column;background:var(--morph-bg);border:1px solid var(--border);border-radius:20px;padding:1.85rem 1.6rem;transition:all .3s var(--ease);}
+    .pkg-card:hover{transform:translateY(-6px);border-color:rgba(0,137,68,.3);}
+    .pkg-card.featured{border-color:rgba(0,137,68,.55);box-shadow:0 0 0 1px rgba(0,137,68,.35),0 18px 48px rgba(0,0,0,.5);}
+    .pkg-badge{position:absolute;top:-.85rem;left:50%;transform:translateX(-50%);background:#008944;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.4rem 1rem;border-radius:999px;white-space:nowrap;}
+    .pkg-icon{width:3.1rem;height:3.1rem;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:rgba(0,137,68,.12);color:var(--lime);margin-bottom:1.1rem;}
+    .pkg-card.featured .pkg-icon{background:#008944;color:#fff;}
+    .pkg-name{font-size:1.3rem;font-weight:800;color:var(--text);margin-bottom:.35rem;}
+    .pkg-tagline{font-size:.9rem;color:var(--muted);margin-bottom:1.1rem;}
+    .pkg-feats{list-style:none;padding:0;margin:0 0 1.5rem;display:flex;flex-direction:column;gap:.7rem;flex:1;}
+    .pkg-feats li{display:flex;align-items:flex-start;gap:.6rem;font-size:.92rem;color:var(--text-body);line-height:1.45;}
+    .pkg-feats li i{color:var(--lime);font-size:1rem;margin-top:.1rem;flex-shrink:0;}
+    .pkg-price{text-align:left;margin-bottom:.9rem;}
+    .pkg-price-anchor{display:block;font-size:1.05rem;font-weight:700;color:var(--text);}
+    .pkg-price-anchor strong{color:var(--lime);font-weight:800;}
+    .pkg-cta{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.9rem 1.25rem;border-radius:12px;font-weight:700;cursor:pointer;border:1px solid rgba(0,137,68,.4);background:transparent;color:var(--lime);transition:all .22s var(--ease);font-size:.98rem;}
+    .pkg-cta:hover{background:rgba(0,137,68,.1);transform:translateY(-2px);}
+    .pkg-card.featured .pkg-cta{background:#008944;color:#fff;border-color:transparent;}
+    .faq-wrap{max-width:48rem;margin:0 auto;}
+    .faq-btn{width:100%;text-align:left;background:var(--morph-bg);border:1px solid var(--morph-border);border-radius:1rem;padding:1.25rem 1.5rem;margin-bottom:.5rem;cursor:pointer;color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:700;font-size:.98rem;}
+    .faq-icon{width:2rem;height:2rem;border-radius:50%;background:rgba(0,137,68,.14);display:flex;align-items:center;justify-content:center;color:var(--lime);font-weight:bold;flex-shrink:0;transition:transform .3s;}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease-out;padding:0 1.5rem;}
+    .faq-answer.show{max-height:500px;padding:0 1.5rem 1.25rem;}
+    .faq-answer p{color:var(--text-body);line-height:1.6;margin:0;font-size:.92rem;}
+    .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:70rem;margin:0 auto;text-align:left;}
+    @media(max-width:768px){.stat-grid{grid-template-columns:repeat(2,1fr);}}
+    .stat-ico{width:3.5rem;height:3.5rem;border-radius:.9rem;background:#008944;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin:0 0 1rem;}
+    .stat-val{font-size:1.8rem;font-weight:800;color:var(--text);}
+    .stat-lbl{font-size:.85rem;color:var(--muted);}
+    .mobile-sticky-cta{position:fixed;bottom:0;left:0;right:0;z-index:1040;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:12px 16px;display:none;}
+    @media(max-width:768px){.mobile-sticky-cta{display:block;}}
+    .sticky-cta-content{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+    .sticky-cta-main{font-size:13px;font-weight:700;color:#fff;}
+    .sticky-cta-sub{font-size:11px;color:var(--muted);}
+    .sticky-cta-button{background:#008944;color:#fff;padding:11px 18px;border-radius:100px;border:none;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;}
+
+    /* ── Coaches / credentials ── */
+    .cred-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;max-width:70rem;margin:0 auto clamp(2.5rem,5vw,3.5rem);}
+    @media(max-width:900px){.cred-grid{grid-template-columns:1fr;max-width:30rem;}}
+    .cred-card{background:var(--morph-bg);border:1px solid var(--border);border-radius:20px;padding:1.85rem 1.6rem;transition:all .3s var(--ease);}
+    .cred-card:hover{transform:translateY(-6px);border-color:rgba(0,137,68,.3);}
+    .cred-ico{width:3.1rem;height:3.1rem;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:rgba(0,137,68,.12);color:var(--lime);margin-bottom:1.1rem;}
+    .cred-card h3{font-size:1.15rem;font-weight:800;color:var(--text);margin-bottom:.5rem;}
+    .cred-card p{font-size:.92rem;color:var(--text-body);line-height:1.55;margin:0;}
+    .coaches-subhead{text-align:left;font-size:clamp(1.3rem,3vw,1.8rem);font-weight:700;letter-spacing:-.02em;color:var(--text);margin:0 0 1.75rem;}
+    .coaches-slider-wrap{position:relative;max-width:74rem;margin:0 auto;padding:0 .25rem;}
+    .coaches-swiper{overflow:hidden;border-radius:18px;}
+    .coaches-swiper .swiper-slide{height:auto;}
+    .coach-card{background:var(--morph-bg);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--morph-shadow);}
+    .video-wrapper{position:relative;width:100%;padding-top:177.78%;background:#000;}
+    .video-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+    .coaches-nav-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;border-radius:50%;border:none;background:#008944;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;box-shadow:0 10px 24px rgba(0,137,68,.3);transition:transform .2s,box-shadow .2s;}
+    .coaches-nav-btn:hover{transform:translateY(-50%) scale(1.08);box-shadow:0 12px 30px rgba(0,137,68,.5);}
+    .coaches-prev{left:-10px;}
+    .coaches-next{right:-10px;}
+    @media(max-width:991px){.coaches-prev{left:0;}.coaches-next{right:0;}}
+    .coaches-pagination{display:flex;justify-content:center;gap:.45rem;margin-top:1.5rem;}
+    .coaches-pagination .swiper-pagination-bullet{width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.25);opacity:1;cursor:pointer;transition:all .25s;}
+    .coaches-pagination .swiper-pagination-bullet-active{width:22px;background:var(--lime);}
+
+    /* ── Steps (free call) ── */
+    .steps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;max-width:56rem;margin:0 auto;}
+    @media(max-width:768px){.steps-grid{grid-template-columns:1fr;}}
+    .step-card{display:flex;align-items:flex-start;gap:1rem;background:var(--morph-bg);border:1px solid var(--border);border-radius:20px;padding:1.6rem;transition:all .3s var(--ease);}
+    .step-card:hover{transform:translateY(-6px);border-color:rgba(0,137,68,.3);}
+    .step-ico{width:3.1rem;height:3.1rem;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:rgba(0,137,68,.12);color:var(--lime);}
+    .step-num{font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--lime);margin-bottom:.4rem;}
+    .step-card h3{font-size:1.08rem;font-weight:800;color:var(--text);line-height:1.25;margin-bottom:.45rem;}
+    .step-card p{font-size:.9rem;color:var(--text-body);line-height:1.55;margin:0;}
+
+    /* ── Testimonials ── */
+    .tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;max-width:70rem;margin:0 auto;}
+    @media(max-width:900px){.tst-grid{grid-template-columns:1fr;max-width:32rem;}}
+    .tst-card{display:flex;flex-direction:column;background:var(--morph-bg);border:1px solid var(--border);border-radius:20px;padding:1.85rem 1.6rem;transition:all .3s var(--ease);}
+    .tst-card:hover{transform:translateY(-6px);border-color:rgba(0,137,68,.3);}
+    .tst-stars{color:#ffc305;font-size:1rem;letter-spacing:.1em;margin-bottom:1rem;}
+    .tst-quote{font-size:.95rem;color:var(--text-body);line-height:1.65;margin:0 0 1.5rem;flex:1;}
+    .tst-person{display:flex;align-items:center;gap:.8rem;}
+    .tst-avatar{width:2.75rem;height:2.75rem;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;background:rgba(0,137,68,.12);color:var(--lime);}
+    .tst-meta{display:flex;flex-direction:column;}
+    .tst-name{font-size:.95rem;font-weight:700;color:var(--text);}
+    .tst-result{font-size:.82rem;color:var(--lime);font-weight:600;margin-top:2px;}
+
+    /* ───────────── MOBILE POLISH (v4) ───────────── */
+    @media(max-width:768px){
+        /* Single, even ~16px page gutter everywhere */
+        .container{padding-left:1rem;padding-right:1rem;}
+
+        /* Nav: keep logo + CTA balanced on one line, never wrap/overflow */
+        .navbar-custom .container{gap:.75rem;}
+        #unlimitr-logo{min-width:100px;max-width:126px;}
+        .btn-primary-custom{padding:.55rem 1rem;font-size:.85rem;border-radius:9px;white-space:nowrap;flex-shrink:0;}
+
+        /* Intro sits inside .container already — drop its own side padding to avoid doubling */
+        .wz-intro{padding-left:0;padding-right:0;}
+
+        /* Hero text aligns to the same gutter as the rest of the page */
+        .upx-left{padding-left:1rem;padding-right:1rem;}
+    }
+
+    @media(max-width:480px){
+        /* Nav CTA: tighter so logo + button fit comfortably within 360px */
+        #unlimitr-logo{min-width:90px;max-width:112px;}
+        .btn-primary-custom{padding:.5rem .9rem;font-size:.8rem;}
+
+        /* Slightly tighter inner card padding so content isn't cramped at the edges */
+        .pkg-card,.cred-card,.tst-card{padding:1.6rem 1.25rem;}
+        .step-card{padding:1.35rem 1.25rem;}
+
+        /* Keep hero CTA and headline comfortable, no overflow */
+        .upx-cta{width:100%;justify-content:center;}
+    }
+
+    @keyframes upxFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+
+    /* Mobile hero reorder — image ABOVE the CTA (heading → desc → image → CTA → proof).
+       Placed last so it overrides the base .upx-left/.upx-hero rules. display:contents
+       promotes the hero text children into the flex flow so the image can interleave. */
+    @media(max-width:860px){
+        .upx-hero{display:flex !important;flex-direction:column;min-height:auto;padding:clamp(5rem,15vw,6.5rem) 1rem clamp(2.5rem,8vw,3.5rem);}
+        .upx-left{display:contents !important;}
+        .upx-kicker{order:1;margin-bottom:1.1rem;}
+        .upx-h1{order:2;margin-bottom:1.1rem;}
+        .upx-desc{order:3;margin-bottom:1.4rem;}
+        .upx-right{order:4;position:relative;width:auto;aspect-ratio:3/4;height:auto;min-height:0;margin:1.25rem 0 1.5rem;border-radius:18px;overflow:hidden;}
+        .upx-photo{width:100%;height:100%;object-fit:cover;}
+        /* Drop the desktop left-edge fade on mobile (was showing as a side shadow over the image) */
+        .upx-right::before{display:none;}
+        /* Highlights: two floating cards — Lives Transformed (top-left), Certified Coaches (bottom-right) */
+        .upx-cards{position:absolute;inset:0;display:block;}
+        .upx-card{position:absolute;max-width:max-content;}
+        .upx-card:nth-child(1){top:14px;left:14px;right:auto;bottom:auto;display:flex;animation:upxFloat 3.2s ease-in-out infinite;}
+        .upx-card:nth-child(2){bottom:14px;right:14px;top:auto;left:auto;display:flex;animation:upxFloat 3.2s ease-in-out infinite .9s;}
+        .upx-card:nth-child(3){display:none;}
+        .upx-cta{order:5;margin-bottom:1.25rem;}
+        .upx-cta-note{order:6;text-align:left;margin-bottom:1.5rem;}
+        /* Keep the proof stats on a single line on mobile */
+        .upx-proof{order:7;justify-content:flex-start;flex-wrap:nowrap;gap:.35rem;}
+        .upx-proof-item{font-size:.84rem;gap:.25rem;}
+        .upx-proof-sep{height:13px;}
+    }
+    </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PCWCPZJS" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <nav class="navbar-custom">
+        <div class="container">
+            <img src="https://healthclickaway.com/new_cms/uploads/media_files/1774249945_69c0e7d9345f2.png" alt="Unlimitr Logo" id="unlimitr-logo" width="50" decoding="async">
+            <button class="btn-primary-custom" onclick="scrollToBooking()">Start Free Assessment</button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+    <!-- HERO -->
+    <section class="upx-hero">
+      <div class="upx-left">
+        <div class="upx-kicker"><span class="upx-kicker-dot"></span> India's #1 online weight-loss coaching</div>
+        <h1 class="upx-h1">Premium 1:1<br><em>Weight Loss</em> Coaching,<br>Live With Real Experts</h1>
+        <p class="upx-desc">Certified nutritionists &amp; fitness coaches who build your plan around <strong>your body, your Indian food, your schedule</strong> — not a generic diet chart. Live 1:1 video sessions, every week.</p>
+        <button class="upx-cta" onclick="scrollToBooking()">Start Free Assessment <i class="bi bi-arrow-right"></i></button>
+        <div class="upx-cta-note">60 seconds &nbsp;·&nbsp; No credit card &nbsp;·&nbsp; No commitment</div>
+        <div class="upx-proof">
+          <span class="upx-proof-item"><i class="bi bi-people-fill"></i> <span class="dynamic-users">1,02,400+</span> coached</span>
+          <span class="upx-proof-sep"></span>
+          <span class="upx-proof-item"><i class="bi bi-star-fill"></i> <span class="dynamic-rating">4.8</span>/5 rated</span>
+          <span class="upx-proof-sep"></span>
+          <span class="upx-proof-item"><i class="bi bi-award-fill"></i> <span class="dynamic-coaches">7,100+</span> coaches</span>
+        </div>
+      </div>
+      <div class="upx-right">
+        <img src="https://healthclickaway.com/new_cms/uploads/media_files/1767700293_695cf745a97af.jpeg" alt="Unlimitr coaching transformation" class="upx-photo" width="800" height="960" fetchpriority="high" decoding="async">
+        <div class="upx-cards">
+          <div class="upx-card"><div class="upx-card-ico g"><i class="bi bi-people-fill"></i></div><div><span class="upx-card-val dynamic-users">1,02,400+</span><span class="upx-card-lbl">Lives Transformed</span></div></div>
+          <div class="upx-card"><div class="upx-card-ico g"><i class="bi bi-patch-check-fill"></i></div><div><span class="upx-card-val dynamic-coaches">7,100+</span><span class="upx-card-lbl">Certified Coaches</span></div></div>
+          <div class="upx-card"><div class="upx-card-ico y"><i class="bi bi-star-fill"></i></div><div><span class="upx-card-val dynamic-rating">4.8</span><span class="upx-card-lbl">Avg. Coach Rating</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSESSMENT WIZARD -->
+    <section class="wz-section-new" id="booking-form">
+      <div class="container">
+        <div class="wz-intro">
+          <div class="wz-intro-eyebrow"><i class="bi bi-stopwatch"></i> Free 60-second assessment</div>
+          <h2 class="wz-intro-title">Find your perfect plan</h2>
+          <p class="wz-intro-sub">Answer five quick questions — get your personalised weight-loss roadmap &amp; a free 1:1 coaching call.</p>
+        </div>
+
+        <div class="wz-card-new">
+          <div class="wz-header">
+            <span class="wz-step-label">Step <span id="nwStepNow">1</span> of 5</span>
+            <div class="wz-prog-track"><div class="wz-prog-fill" id="nwProgFill"></div></div>
+          </div>
+
+          <div class="wz-body-new">
+            <form id="nwForm" novalidate>
+              <input type="hidden" id="hiddenUTM_source"   name="utm_source">
+              <input type="hidden" id="hiddenUTM_medium"   name="utm_medium">
+              <input type="hidden" id="hiddenUTM_campaign" name="utm_campaign">
+              <input type="hidden" id="hiddenLandingPage"  name="landing_page">
+              <input type="hidden" id="hiddenReferrer"     name="referrer">
+              <input type="hidden" id="hiddenDevice"       name="device_type">
+              <input type="hidden" id="hiddenFormVersion"  name="form_version" value="Weight Loss Free Assessment v4">
+              <input type="hidden" id="nwGoalVal"          name="primary_goal">
+              <input type="hidden" id="nwMedVal"           name="medical_condition" value="None">
+              <input type="hidden" id="nwGenderVal"        name="gender" value="Male">
+
+              <!-- STEP 1: GOAL -->
+              <div class="wz-step-new active" data-nw="1">
+                <div class="wz-q">
+                  <span class="wz-q-num">01 / Your goal</span>
+                  <p class="wz-q-text">What's your #1 goal right now?</p>
+                  <p class="wz-q-hint">Pick one — we'll match you with the right coach.</p>
+                </div>
+                <div class="wz-options">
+                  <button type="button" class="wz-opt-new" data-goal="Weight Loss / Fat Loss"><span class="wz-opt-ico-new"><i class="bi bi-graph-down-arrow"></i></span><span class="wz-opt-label"><span class="wz-opt-title">Lose weight &amp; burn fat</span></span><span class="wz-opt-tick"><i class="bi bi-check-lg"></i></span></button>
+                  <button type="button" class="wz-opt-new" data-goal="Build Strength &amp; Tone"><span class="wz-opt-ico-new"><i class="bi bi-lightning-charge-fill"></i></span><span class="wz-opt-label"><span class="wz-opt-title">Build strength &amp; tone up</span></span><span class="wz-opt-tick"><i class="bi bi-check-lg"></i></span></button>
+                  <button type="button" class="wz-opt-new" data-goal="Overall Fitness &amp; Health"><span class="wz-opt-ico-new"><i class="bi bi-heart-pulse-fill"></i></span><span class="wz-opt-label"><span class="wz-opt-title">Get fitter &amp; healthier overall</span></span><span class="wz-opt-tick"><i class="bi bi-check-lg"></i></span></button>
+                  <button type="button" class="wz-opt-new" data-goal="Post-Pregnancy Wellness"><span class="wz-opt-ico-new"><i class="bi bi-emoji-smile-fill"></i></span><span class="wz-opt-label"><span class="wz-opt-title">Post-pregnancy wellness</span></span><span class="wz-opt-tick"><i class="bi bi-check-lg"></i></span></button>
+                  <button type="button" class="wz-opt-new" data-goal="Manage a Health Condition (PCOD, Thyroid, etc.)"><span class="wz-opt-ico-new"><i class="bi bi-clipboard2-pulse-fill"></i></span><span class="wz-opt-label"><span class="wz-opt-title">Manage a condition</span><span class="wz-opt-sub-new">PCOD, thyroid, diabetes &amp; more</span></span><span class="wz-opt-tick"><i class="bi bi-check-lg"></i></span></button>
+                </div>
+                <div class="wz-err" id="nwGoalErr">Please select a goal to continue.</div>
+                <div class="wz-nav" style="justify-content:flex-end;"><button type="button" class="wz-btn-next-new" id="nwNext1">Continue <i class="bi bi-arrow-right"></i></button></div>
+              </div>
+
+              <!-- STEP 2: CONTACT -->
+              <div class="wz-step-new" data-nw="2">
+                <div class="wz-q">
+                  <span class="wz-q-num">02 / Your details</span>
+                  <p class="wz-q-text">Where should your coach reach you?</p>
+                  <p class="wz-q-hint">Used only to book your free call — nothing else.</p>
+                </div>
+                <div class="wz-field-new">
+                  <label class="wz-label" for="nwName">Full name</label>
+                  <input type="text" id="nwName" name="name" class="wz-input-new" placeholder="Your name" autocomplete="name">
+                  <div class="wz-err" id="nwNameErr">Please enter your name.</div>
+                </div>
+                <div class="wz-field-new">
+                  <label class="wz-label">Mobile number</label>
+                  <div class="wz-phone" id="nwPhoneWrap">
+                    <select class="wz-phone-cc" id="nwCC" aria-label="Country code"><option value="+91">+91</option><option value="+1">+1</option><option value="+44">+44</option></select>
+                    <input type="tel" id="nwMobile" name="mobile_number" class="wz-phone-num" placeholder="10-digit number" maxlength="10" autocomplete="tel">
+                    <button type="button" class="wz-verify" id="nwVerifyBtn">Verify</button>
+                  </div>
+                  <div class="wz-err" id="nwMobileErr">Please enter a valid mobile number.</div>
+                </div>
+                <div class="wz-field-new">
+                  <label class="wz-label" for="nwEmail">Email <span style="color:rgba(255,255,255,.2);font-weight:500;text-transform:none;letter-spacing:0;">(optional)</span></label>
+                  <input type="email" id="nwEmail" name="email" class="wz-input-new" placeholder="you@email.com" autocomplete="email">
+                </div>
+                <div class="wz-nav">
+                  <button type="button" class="wz-btn-back" id="nwBack2"><i class="bi bi-arrow-left"></i> Back</button>
+                  <button type="button" class="wz-btn-next-new" id="nwNext2">Continue <i class="bi bi-arrow-right"></i></button>
+                </div>
+              </div>
+
+              <!-- STEP 3: BODY NUMBERS -->
+              <div class="wz-step-new" data-nw="3">
+                <div class="wz-q">
+                  <span class="wz-q-num">03 / Your numbers</span>
+                  <p class="wz-q-text">Let's map your timeline.</p>
+                  <p class="wz-q-hint">Your coach uses this to build a realistic, safe plan.</p>
+                </div>
+                <div class="wz-field-new">
+                  <label class="wz-label" for="nwAge">Age</label>
+                  <select id="nwAge" name="age" class="wz-input-new"><option value="">Select your age</option></select>
+                  <div class="wz-err" id="nwAgeErr">Please select your age.</div>
+                </div>
+                <div class="wz-field-new">
+                  <label class="wz-label">Gender</label>
+                  <div class="wz-options-2" style="max-width:240px;">
+                    <button type="button" class="wz-opt-new sel" data-gender="Male"><span class="wz-opt-ico-new"><i class="bi bi-gender-male"></i></span><span class="wz-opt-label"><span class="wz-opt-title">Male</span></span></button>
+                    <button type="button" class="wz-opt-new" data-gender="Female"><span class="wz-opt-ico-new"><i class="bi bi-gender-female"></i></span><span class="wz-opt-label"><span class="wz-opt-title">Female</span></span></button>
+                  </div>
+                </div>
+                <div class="wz-slider-wrap">
+                  <div class="wz-slider-top"><span class="wz-slider-lbl">Height</span><span><span class="wz-slider-val" id="nwHVal">165 cm</span><span class="wz-slider-sub-val" id="nwHIn">/ 65.0 in</span></span></div>
+                  <input type="range" class="wz-range" id="nwHeight" min="100" max="220" value="165" step="1">
+                </div>
+                <div class="wz-slider-wrap">
+                  <div class="wz-slider-top"><span class="wz-slider-lbl">Current weight</span><span><span class="wz-slider-val" id="nwWVal">75 kg</span><span class="wz-slider-sub-val" id="nwWLbs">/ 165.3 lb</span></span></div>
+                  <input type="range" class="wz-range" id="nwWeight" min="30" max="200" value="75" step="0.5">
+                </div>
+                <div class="wz-slider-wrap">
+                  <div class="wz-slider-top"><span class="wz-slider-lbl">Target weight</span><span><span class="wz-slider-val" id="nwTVal">65 kg</span><span class="wz-slider-sub-val" id="nwTLbs">/ 143.3 lb</span></span></div>
+                  <input type="range" class="wz-range" id="nwTarget" min="30" max="200" value="65" step="0.5">
+                </div>
+                <div style="margin-bottom:1.5rem;">
+                  <label class="wz-label" style="margin-bottom:.75rem;">Any health condition? <span style="color:rgba(255,255,255,.2);font-weight:500;text-transform:none;letter-spacing:0;">(optional)</span></label>
+                  <div style="display:flex;flex-wrap:wrap;gap:.45rem;">
+                    <button type="button" class="nw-chip sel" data-med="None">None</button>
+                    <button type="button" class="nw-chip" data-med="PCOD / PCOS">PCOD / PCOS</button>
+                    <button type="button" class="nw-chip" data-med="Thyroid">Thyroid</button>
+                    <button type="button" class="nw-chip" data-med="Diabetes">Diabetes</button>
+                    <button type="button" class="nw-chip" data-med="High Blood Pressure">High BP</button>
+                    <button type="button" class="nw-chip" data-med="Joint / Back Pain">Joint Pain</button>
+                  </div>
+                </div>
+                <div class="wz-err" id="nwNumErr"></div>
+                <div class="wz-nav">
+                  <button type="button" class="wz-btn-back" id="nwBack3"><i class="bi bi-arrow-left"></i> Back</button>
+                  <button type="button" class="wz-btn-next-new" id="nwNext3">See my plan <i class="bi bi-arrow-right"></i></button>
+                </div>
+              </div>
+
+              <!-- STEP 4: RESULT -->
+              <div class="wz-step-new" data-nw="4">
+                <div class="wz-q"><span class="wz-q-num">04 / Your roadmap</span><p class="wz-q-text" id="nwResultTitle">Here's your weight-loss roadmap.</p></div>
+                <div class="wz-result-hero">
+                  <div class="wz-result-eyebrow">Estimated time to goal</div>
+                  <div class="wz-result-big" id="nwResMonths">2 Months</div>
+                  <div class="wz-result-sub" id="nwResWeeks">14 weeks to lose 10 kg</div>
+                </div>
+                <div class="wz-result-grid">
+                  <div class="wz-result-metric"><span class="wz-result-val" id="nwResLoss">−10 kg</span><span class="wz-result-lbl">Weight to lose</span></div>
+                  <div class="wz-result-metric"><span class="wz-result-val" id="nwResRate">~0.75 kg</span><span class="wz-result-lbl">Healthy / week</span></div>
+                </div>
+                <div class="wz-reco-new">
+                  <div class="wz-reco-tag-new"><i class="bi bi-stars"></i> Recommended for you</div>
+                  <div class="wz-reco-name-new" id="nwRecoName">Transformation Plan</div>
+                  <p class="wz-reco-desc-new" id="nwRecoDesc">4 live 1:1 sessions every week with a dedicated nutritionist &amp; fitness coach — our most popular plan for fast, sustainable fat loss.</p>
+                </div>
+                <div class="wz-nav">
+                  <button type="button" class="wz-btn-back" id="nwBack4"><i class="bi bi-arrow-left"></i> Back</button>
+                  <button type="button" class="wz-btn-next-new" id="nwNext4">Book my free call <i class="bi bi-arrow-right"></i></button>
+                </div>
+              </div>
+
+              <!-- STEP 5: BOOK -->
+              <div class="wz-step-new" data-nw="5">
+                <div class="wz-q">
+                  <span class="wz-q-num">05 / Book your call</span>
+                  <p class="wz-q-text">Lock in your free consultation.</p>
+                  <p class="wz-q-hint">Pick a time — your coach confirms the plan &amp; pricing. No pressure.</p>
+                </div>
+                <div class="wz-field-new">
+                  <label class="wz-label" for="nwLang">Preferred language</label>
+                  <select id="nwLang" name="language" class="wz-input-new">
+                    <option value="">Select language</option>
+                    <option value="en">English</option><option value="hi">Hindi</option><option value="bn">Bengali</option><option value="te">Telugu</option><option value="mr">Marathi</option><option value="ta">Tamil</option><option value="gu">Gujarati</option><option value="kn">Kannada</option><option value="ml">Malayalam</option><option value="pa">Punjabi</option><option value="or">Odia</option><option value="ur">Urdu</option>
+                  </select>
+                  <div class="wz-err" id="nwLangErr">Please select a language.</div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+                  <div class="wz-field-new" style="margin:0;">
+                    <label class="wz-label" for="nwDate">Preferred day</label>
+                    <input type="date" id="nwDate" name="preferred_date" class="wz-input-new">
+                    <div class="wz-err" id="nwDateErr">Please select a date.</div>
+                  </div>
+                  <div class="wz-field-new" style="margin:0;">
+                    <label class="wz-label" for="nwTime">Preferred time</label>
+                    <select id="nwTime" name="preferred_time" class="wz-input-new"><option value="">Select time</option></select>
+                    <div class="wz-err" id="nwTimeErr">Please select a time.</div>
+                  </div>
+                </div>
+                <button type="submit" class="wz-btn-submit"><i class="bi bi-calendar2-check-fill"></i> Book My Free Consultation</button>
+                <div class="wz-nav" style="margin-top:1rem;justify-content:flex-start;"><button type="button" class="wz-btn-back" id="nwBack5"><i class="bi bi-arrow-left"></i> Back</button></div>
+              </div>
+            </form>
+          </div>
+
+          <div class="wz-footer"><i class="bi bi-shield-check"></i> 100% free &nbsp;·&nbsp; No credit card &nbsp;·&nbsp; <span id="nwCount">247</span> people booked today</div>
+        </div>
+      </div>
+
+      <!-- OTP Modal -->
+      <div id="nwOtpOverlay" class="wz-otp-overlay" style="display:none;">
+        <div class="wz-otp-box">
+          <div class="wz-otp-title">Verify your number</div>
+          <p class="wz-otp-sub">Enter the 4-digit code sent to <strong id="nwOtpNum" style="color:#fff;"></strong></p>
+          <div class="wz-pin-row">
+            <input type="number" class="wz-pin" maxlength="1" inputmode="numeric" aria-label="Digit 1">
+            <input type="number" class="wz-pin" maxlength="1" inputmode="numeric" aria-label="Digit 2">
+            <input type="number" class="wz-pin" maxlength="1" inputmode="numeric" aria-label="Digit 3">
+            <input type="number" class="wz-pin" maxlength="1" inputmode="numeric" aria-label="Digit 4">
+          </div>
+          <p style="text-align:left;font-size:.78rem;color:rgba(255,255,255,.3);margin-bottom:1rem;">
+            <span id="nwOtpTimer">00:30</span>
+            <span id="nwOtpResend" style="display:none;"> · <button type="button" id="nwResend" style="background:none;border:none;color:#008944;font-weight:700;cursor:pointer;font-family:inherit;">Resend</button></span>
+          </p>
+          <div class="wz-otp-actions">
+            <button type="button" class="wz-otp-confirm" id="nwOtpConfirm">Confirm</button>
+            <button type="button" class="wz-otp-cancel" id="nwOtpCancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="py-sec" id="packages">
+        <div class="container">
+            <div class="sec-head">
+                <span class="sec-eyebrow"><i class="bi bi-gem"></i> Premium Coaching Plans</span>
+                <h2 class="sec-title">Choose How Much <span class="gradient-text">Live 1:1 Support</span> You Want</h2>
+                <p class="sec-sub">Every plan pairs you with real, certified experts and live 1:1 video consultations — not a generic diet chart. Your free assessment reveals which plan fits you best.</p>
+            </div>
+            <div class="pkg-grid">
+                <div class="pkg-card">
+                    <div class="pkg-icon"><i class="bi bi-egg-fried"></i></div>
+                    <div class="pkg-name">Foundation</div>
+                    <div class="pkg-tagline">Only Nutritionist · Live 1:1 session/week</div>
+                    <ul class="pkg-feats">
+                        <li><i class="bi bi-check-circle-fill"></i> Dedicated certified nutritionist</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Custom Indian meal plan around your routine</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Weekly live 1:1 video consultation</li>
+                        <li><i class="bi bi-check-circle-fill"></i> In-app chat &amp; progress tracking</li>
+                    </ul>
+                    <div class="pkg-price"><span class="pkg-price-anchor">Plans from <strong>₹1,999/mo</strong></span></div>
+                    <button type="button" class="pkg-cta" onclick="scrollToBooking()">Unlock My Plan <i class="bi bi-arrow-right"></i></button>
+                </div>
+                <div class="pkg-card featured">
+                    <div class="pkg-badge">★ Most Popular</div>
+                    <div class="pkg-icon"><i class="bi bi-stars"></i></div>
+                    <div class="pkg-name">Transformation</div>
+                    <div class="pkg-tagline">Nutritionist + Fitness · Live 1:1 sessions/week</div>
+                    <ul class="pkg-feats">
+                        <li><i class="bi bi-check-circle-fill"></i> Dedicated nutritionist + fitness coach</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Custom meal and home-workout plans</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Live 1:1 video sessions every week</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Daily accountability &amp; check-ins</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Faster, sustainable fat-loss results</li>
+                    </ul>
+                    <div class="pkg-price"><span class="pkg-price-anchor">Plans from <strong>₹3,999/mo</strong></span></div>
+                    <button type="button" class="pkg-cta" onclick="scrollToBooking()">Get My Free Assessment <i class="bi bi-arrow-right"></i></button>
+                </div>
+                <div class="pkg-card">
+                    <div class="pkg-icon"><i class="bi bi-infinity"></i></div>
+                    <div class="pkg-name">Unlimitr LIVE</div>
+                    <div class="pkg-tagline">Unlimited live group classes</div>
+                    <ul class="pkg-feats">
+                        <li><i class="bi bi-check-circle-fill"></i> Join unlimited live group classes</li>
+                        <li><i class="bi bi-check-circle-fill"></i> All yoga, fitness &amp; wellness categories</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Certified coach-led sessions</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Real-time guidance</li>
+                        <li><i class="bi bi-check-circle-fill"></i> HD video streaming</li>
+                    </ul>
+                    <div class="pkg-price"><span class="pkg-price-anchor"><strong>₹1,499 / month</strong></span></div>
+                    <button type="button" class="pkg-cta" onclick="scrollToBooking()">Unlock My Plan <i class="bi bi-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COACHES / TRANSFORMATIONS -->
+    <section class="py-sec video-section" id="coaches">
+        <div class="container">
+            <div class="sec-head">
+                <span class="sec-eyebrow"><i class="bi bi-patch-check-fill"></i> Coached by the best</span>
+                <h2 class="sec-title">Real Experts. <span class="gradient-text">Real Transformations.</span></h2>
+                <p class="sec-sub">Your live 1:1 sessions are led by India's top certified nutritionists, fitness coaches and medical advisors — the experts behind <span class="dynamic-users">1,02,400+</span> transformations.</p>
+            </div>
+
+            <div class="cred-grid">
+                <div class="cred-card">
+                    <div class="cred-ico"><i class="bi bi-egg-fried"></i></div>
+                    <h3>Certified Nutritionists</h3>
+                    <p>Clinical &amp; sports-nutrition experts who design meal plans around Indian food you actually love.</p>
+                </div>
+                <div class="cred-card">
+                    <div class="cred-ico"><i class="bi bi-lightning-charge-fill"></i></div>
+                    <h3>Elite Fitness Coaches</h3>
+                    <p>Certified trainers who build home-friendly workouts that fit your body, schedule and fitness level.</p>
+                </div>
+                <div class="cred-card">
+                    <div class="cred-ico"><i class="bi bi-heart-pulse-fill"></i></div>
+                    <h3>Medical Advisors</h3>
+                    <p>Specialist guidance for PCOD, thyroid, diabetes and more — so your plan is always safe.</p>
+                </div>
+            </div>
+
+            <h3 class="coaches-subhead">Meet the coaches behind your transformation</h3>
+
+            <div class="coaches-slider-wrap">
+                <button type="button" class="coaches-nav-btn coaches-prev" aria-label="Previous videos"><i class="bi bi-chevron-left"></i></button>
+                <div class="swiper coaches-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="coach-card">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/GZt0e166TC0?enablejsapi=1&rel=0&modestbranding=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="video-iframe" loading="lazy" title="Transformation video 1"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="coach-card">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/_Ly9BZS5FWA?enablejsapi=1&rel=0&modestbranding=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="video-iframe" loading="lazy" title="Transformation video 2"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="coach-card">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/aqARAXdytyA?enablejsapi=1&rel=0&modestbranding=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="video-iframe" loading="lazy" title="Transformation video 3"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="coach-card">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/miOZsRkpcB4?enablejsapi=1&rel=0&modestbranding=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="video-iframe" loading="lazy" title="Transformation video 4"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="coach-card">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/ASP_SWzkOyI?enablejsapi=1&rel=0&modestbranding=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="video-iframe" loading="lazy" title="Transformation video 5"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="coach-card">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/hYBHbXQUL6M?enablejsapi=1&rel=0&modestbranding=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="video-iframe" loading="lazy" title="Transformation video 6"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="coach-card">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/OaFr5kGHbwY?enablejsapi=1&rel=0&modestbranding=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="video-iframe" loading="lazy" title="Transformation video 7"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="coaches-nav-btn coaches-next" aria-label="Next videos"><i class="bi bi-chevron-right"></i></button>
+                <div class="coaches-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEPS — What happens on your free call -->
+    <section class="py-sec">
+        <div class="container">
+            <div class="sec-head">
+                <span class="sec-eyebrow"><i class="bi bi-camera-video-fill"></i> Your free consultation</span>
+                <h2 class="sec-title">What Happens On Your <span class="gradient-text">Free 1:1 Call?</span></h2>
+                <p class="sec-sub">A structured 1:1 video consultation with a certified coach — they map your plan and recommend the right package for you.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-ico"><i class="bi bi-clipboard2-pulse-fill"></i></div>
+                    <div>
+                        <div class="step-num">Step 1</div>
+                        <h3>You'll finally understand why past diets failed</h3>
+                        <p>Your coach reviews your body, history, sleep, stress and eating habits — so you see exactly what's been holding you back, no more guessing.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-ico"><i class="bi bi-bullseye"></i></div>
+                    <div>
+                        <div class="step-num">Step 2</div>
+                        <h3>You'll know exactly what will work for your body</h3>
+                        <p>Together you'll pinpoint the real blockers — hormones, habits, metabolism — and set a realistic target you actually believe you can hit.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-ico"><i class="bi bi-journal-text"></i></div>
+                    <div>
+                        <div class="step-num">Step 3</div>
+                        <h3>You'll walk away with a clear first-week plan</h3>
+                        <p>Leave the call with simple diet and movement steps built around your Indian food and schedule — clear enough to start the same day.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-ico"><i class="bi bi-arrow-right-circle-fill"></i></div>
+                    <div>
+                        <div class="step-num">Step 4</div>
+                        <h3>You'll feel in control — with zero pressure</h3>
+                        <p>Your coach shows the plan that fits your goal and budget. You decide if and when to start — no hard sell, ever.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-sec" id="testimonials">
+        <div class="container">
+            <div class="sec-head">
+                <span class="sec-eyebrow"><i class="bi bi-chat-quote-fill"></i> Real results</span>
+                <h2 class="sec-title">People Who <span class="gradient-text">Transformed With Us</span></h2>
+                <p class="sec-sub">Real members, real timelines. Your plan will be tailored to your body, food and goal — these are the kinds of results our coaches help create.</p>
+            </div>
+            <div class="tst-grid">
+                <div class="tst-card">
+                    <div class="tst-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="tst-quote">My coach finally built a plan around my home food and PCOD — no crash diets. The weekly 1:1 calls kept me honest and the weight actually stayed off.</p>
+                    <div class="tst-person">
+                        <span class="tst-avatar">S</span>
+                        <span class="tst-meta">
+                            <span class="tst-name">Sunita, 38, Delhi</span>
+                            <span class="tst-result">Lost 14 kg in 5 months with PCOD</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="tst-card">
+                    <div class="tst-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="tst-quote">I'm a busy professional and thought I had no time. The workouts fit my schedule and my nutritionist tweaked everything weekly. My doctor took me off my BP meds.</p>
+                    <div class="tst-person">
+                        <span class="tst-avatar">R</span>
+                        <span class="tst-meta">
+                            <span class="tst-name">Rahul, 31, Bengaluru</span>
+                            <span class="tst-result">Down 11 kg, off blood-pressure meds</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="tst-card">
+                    <div class="tst-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="tst-quote">Post-pregnancy I'd given up on losing the weight. Having a real coach who understood Indian meals and my routine made all the difference — and I've kept it off.</p>
+                    <div class="tst-person">
+                        <span class="tst-avatar">M</span>
+                        <span class="tst-meta">
+                            <span class="tst-name">Meera, 44, Pune</span>
+                            <span class="tst-result">Lost 9 kg post-pregnancy, kept it off 1 year</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="py-sec">
+        <div class="container">
+            <div class="stat-grid">
+                <div><div class="stat-ico"><i class="bi bi-people-fill"></i></div><div class="stat-val dynamic-users">102,400+</div><div class="stat-lbl">Lives Transformed</div></div>
+                <div><div class="stat-ico"><i class="bi bi-star-fill"></i></div><div class="stat-val dynamic-rating">4.8/5</div><div class="stat-lbl">App Rating</div></div>
+                <div><div class="stat-ico"><i class="bi bi-award-fill"></i></div><div class="stat-val dynamic-coaches">7,100+</div><div class="stat-lbl">Certified Coaches</div></div>
+                <div><div class="stat-ico"><i class="bi bi-stars"></i></div><div class="stat-val">40+</div><div class="stat-lbl">Countries</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-sec">
+        <div class="container">
+            <div class="sec-head">
+                <span class="sec-eyebrow"><i class="bi bi-question-circle-fill"></i> FAQ</span>
+                <h2 class="sec-title">Common <span class="gradient-text">Questions</span></h2>
+            </div>
+            <div class="faq-wrap">
+                <div><button class="faq-btn" onclick="toggleFaq(0)"><span>Is the assessment really free? What about the coaching plans?</span><span class="faq-icon" id="faq-icon-0">+</span></button><div class="faq-answer" id="faq-answer-0"><p>The 60-second assessment and your 1:1 consultation call are 100% free — no credit card required. On the call, a certified coach reviews your goals and recommends the right premium plan. Zero pressure — you decide if and when to enrol.</p></div></div>
+                <div><button class="faq-btn" onclick="toggleFaq(1)"><span>Will this fit my schedule?</span><span class="faq-icon" id="faq-icon-1">+</span></button><div class="faq-answer" id="faq-answer-1"><p>Absolutely. Plans and workouts take as little as 15–30 minutes a day. No gym membership, no elaborate meal prep — just a sustainable plan that fits your real life.</p></div></div>
+                <div><button class="faq-btn" onclick="toggleFaq(2)"><span>I've tried every diet. What makes this different?</span><span class="faq-icon" id="faq-icon-2">+</span></button><div class="faq-answer" id="faq-answer-2"><p>You get a dedicated personal coach, daily accountability, and a structured system built around your medical history, lifestyle, and goals — not a one-size-fits-all diet chart.</p></div></div>
+                <div><button class="faq-btn" onclick="toggleFaq(3)"><span>Will I have to give up Indian foods?</span><span class="faq-icon" id="faq-icon-3">+</span></button><div class="faq-answer" id="faq-answer-3"><p>Not at all. Our coaches build a custom plan using foods you already love — just eaten smarter. Balance, not deprivation.</p></div></div>
+                <div><button class="faq-btn" onclick="toggleFaq(4)"><span>Do I need a gym or supplements?</span><span class="faq-icon" id="faq-icon-4">+</span></button><div class="faq-answer" id="faq-answer-4"><p>No. Home-based workouts that require zero equipment, and we never push supplements — just evidence-based nutrition and movement.</p></div></div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Mobile Sticky CTA -->
+    <div class="mobile-sticky-cta" id="stickyCtaBar">
+        <div class="sticky-cta-content">
+            <div><p class="sticky-cta-main">Find Your Perfect Coaching Plan</p><p class="sticky-cta-sub">Free 60-sec assessment • No credit card</p></div>
+            <button type="button" class="sticky-cta-button" onclick="scrollToBooking()">Start Free Assessment</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+
+    <script>
+        /* ── UI helpers: smooth-scroll to the form + FAQ accordion ── */
+        window.scrollToBooking = function () {
+            var el = document.getElementById('booking-form');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.toggleFaq = function (index) {
+            var answer = document.getElementById('faq-answer-' + index);
+            var icon = document.getElementById('faq-icon-' + index);
+
+            /* Close every other open answer first. */
+            document.querySelectorAll('.faq-answer').forEach(function (item, idx) {
+                if (idx !== index) {
+                    item.classList.remove('show');
+                    var i = document.getElementById('faq-icon-' + idx);
+                    if (i) i.textContent = '+';
+                }
+            });
+
+            /* Toggle the clicked one. */
+            if (answer && answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                if (icon) icon.textContent = '+';
+            } else if (answer) {
+                answer.classList.add('show');
+                if (icon) icon.textContent = '−';
+            }
+        };
+
+        /* ── Live counts: pull real totals for the social-proof numbers ── */
+        (function () {
+            function runAnalytics() {
+                var API = 'https://healthclickaway.com/user-web-service/V6/utilities/get_analytics';
+                fetch(API, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'is_freshwork_acct_from_script=0'
+                })
+                    .then(function (r) { return r.json(); })
+                    .then(function (data) {
+                        if (!data || !data.data) return;
+                        var d = data.data;
+
+                        if (d.totalRating != null) {
+                            var rating = (Math.round(parseFloat(d.totalRating) * 10) / 10);
+                            document.querySelectorAll('.dynamic-rating').forEach(function (el) { el.textContent = rating; });
+                        }
+                        if (d.totalUserRecord != null) {
+                            var u = parseInt(d.totalUserRecord, 10);
+                            document.querySelectorAll('.dynamic-users').forEach(function (el) { el.textContent = u.toLocaleString() + '+'; });
+                        }
+                        if (d.totalTrainerRecord != null) {
+                            document.querySelectorAll('.dynamic-coaches').forEach(function (el) {
+                                el.textContent = parseInt(d.totalTrainerRecord, 10).toLocaleString() + '+';
+                            });
+                        }
+                    })
+                    .catch(function () {});
+            }
+
+            if (document.readyState === 'complete') setTimeout(runAnalytics, 100);
+            else window.addEventListener('load', function () { setTimeout(runAnalytics, 100); });
+        })();
+    </script>
+
+    <!-- Transformation video carousel: lazy-load Swiper only when in view (keeps LCP clean) -->
+    <script>
+    (function () {
+        'use strict';
+        var swiperLoaded = false, swiperInited = false;
+
+        function initCoachesSwiper() {
+            if (typeof Swiper === 'undefined') return;
+            var el = document.querySelector('.coaches-swiper');
+            if (!el || el.swiper) return;
+            swiperInited = true;
+            new Swiper('.coaches-swiper', {
+                loop: false,
+                speed: 600,
+                slidesPerView: 2,
+                spaceBetween: 12,
+                allowTouchMove: true,
+                grabCursor: true,
+                pagination: {
+                    el: '.coaches-pagination',
+                    clickable: true,
+                    bulletClass: 'swiper-pagination-bullet',
+                    bulletActiveClass: 'swiper-pagination-bullet-active'
+                },
+                navigation: { nextEl: '.coaches-next', prevEl: '.coaches-prev' },
+                breakpoints: {
+                    0: { slidesPerView: 1.15, spaceBetween: 12 },
+                    480: { slidesPerView: 2, spaceBetween: 12 },
+                    768: { slidesPerView: 3, spaceBetween: 16 },
+                    992: { slidesPerView: 4, spaceBetween: 20 }
+                }
+            });
+        }
+
+        function loadSwiperAndInit() {
+            if (swiperInited) return;
+            if (typeof Swiper !== 'undefined') { initCoachesSwiper(); return; }
+            if (!swiperLoaded) {
+                swiperLoaded = true;
+                var s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js';
+                s.async = true;
+                s.onload = function () { initCoachesSwiper(); };
+                document.body.appendChild(s);
+            } else {
+                setTimeout(loadSwiperAndInit, 50);
+            }
+        }
+
+        function boot() {
+            var section = document.querySelector('.video-section');
+            if (!section) return;
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (entries) {
+                    if (entries[0].isIntersecting) { loadSwiperAndInit(); io.disconnect(); }
+                }, { rootMargin: '200px' });
+                io.observe(section);
+            } else {
+                loadSwiperAndInit();
+            }
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+        else boot();
+    })();
+    </script>
+
+    <!-- ═══ v4 wizard logic + FULL tracking/CRM/geo pipeline ═══ -->
+    <script>
+    (function () {
+        'use strict';
+
+        /* ──────────────────────────────────────────────────────────────
+           Config
+        ────────────────────────────────────────────────────────────── */
+        var DOMAIN_URL = 'https://healthclickaway.com';
+        var API_ENDPOINT = DOMAIN_URL + '/user-web-service/V6/utilities/save_campaign_form_data';
+        var THANKYOU_URL = 'https://weightlossindia.unlimitr.com/thank-you';
+        var LEAD_CONVERSION_VALUE = 0;
+        var LEAD_CONVERSION_CURRENCY = 'INR';
+
+        /* Wizard state */
+        var step = 1, verified = false, otpTick = null;
+
+        /* ──────────────────────────────────────────────────────────────
+           Conversion / identity helpers
+        ────────────────────────────────────────────────────────────── */
+        function generateEventId() {
+            try {
+                if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+            } catch (e) {}
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+                var r = (Math.random() * 16) | 0;
+                var v = c === 'x' ? r : (r & 0x3) | 0x8;
+                return v.toString(16);
+            });
+        }
+
+        /* One stable event_id per phone number for the whole session, so the
+           CRM, GTM and Meta (browser + CAPI) all dedupe on the same id. */
+        function getOrCreateConversionEventId(key) {
+            try {
+                var sk = 'unlimitr_evt_' + (key || 'anon');
+                var v = window.sessionStorage.getItem(sk);
+                if (!v) { v = generateEventId(); window.sessionStorage.setItem(sk, v); }
+                return v;
+            } catch (e) {
+                return generateEventId();
+            }
+        }
+
+        function readCookie(name) {
+            try {
+                var m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+                return m ? decodeURIComponent(m.pop()) : '';
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function getFbp() { return readCookie('_fbp'); }
+
+        function getFbc() {
+            var fbc = readCookie('_fbc');
+            if (fbc) return fbc;
+            try {
+                var sp = new URLSearchParams(window.location.search);
+                var resolve = window.UNLIMITR_RESOLVE_UTM_PARAM || function (s, n) { return s.get(n) || ''; };
+                var fbclid = sp.get('fbclid') || resolve(sp, 'fbclid');
+                if (fbclid) return 'fb.1.' + Date.now() + '.' + fbclid;
+            } catch (e) {}
+            return '';
+        }
+
+        /* Stable first-party id, persisted; sent plaintext as external_id. */
+        function getExternalId() {
+            var KEY = 'unlimitr_external_id';
+            try {
+                var s = window.UNLIMITR_STORAGE || window.localStorage;
+                var v = s.getItem(KEY);
+                if (!v) { v = generateEventId(); s.setItem(KEY, v); }
+                return v;
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function sha256Hex(str) {
+            if (!str || !window.crypto || !window.crypto.subtle) return Promise.resolve('');
+            var enc = new TextEncoder();
+            return crypto.subtle.digest('SHA-256', enc.encode(str)).then(function (buf) {
+                return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+                    return ('0' + b.toString(16)).slice(-2);
+                }).join('');
+            });
+        }
+
+        function countryIsoFromDial(dial) {
+            var d = (dial || '').trim();
+            var map = { '+91': 'IN', '+1': 'US', '+44': 'GB', '+61': 'AU', '+971': 'AE', '+65': 'SG' };
+            return map[d] || '';
+        }
+
+        /* Read the first non-empty value from a list of candidate param names,
+           checking the URL first then the persisted store via the resolver. */
+        function pickParam(params, names) {
+            var resolve = window.UNLIMITR_RESOLVE_UTM_PARAM || function (sp, n) { return sp.get(n) || ''; };
+            for (var i = 0; i < names.length; i++) {
+                var v = params.get(names[i]) || resolve(params, names[i]);
+                if (v) return v;
+            }
+            return '';
+        }
+
+        function val(id) { var el = document.getElementById(id); return el ? el.value : ''; }
+        function getCC() { return val('nwCC') || '+91'; }
+        function getMobileDigits() { return String(val('nwMobile') || '').replace(/\D/g, ''); }
+
+        /* ──────────────────────────────────────────────────────────────
+           Landing view (fires once on load) — mirrors the other campaigns
+        ────────────────────────────────────────────────────────────── */
+        (function fireLandingView() {
+            if (window._unlimitrLandingViewed) return;
+            window._unlimitrLandingViewed = true;
+            if (typeof window.unlimitrTrack !== 'function') return;
+            var p = new URLSearchParams(window.location.search);
+            var resolve = window.UNLIMITR_RESOLVE_UTM_PARAM || function (sp, n) { return sp.get(n) || ''; };
+            window.unlimitrTrack('unlimitr_landing_view', {
+                page_type: 'weight_loss_free_assessment_unlimitr',
+                utm_source: resolve(p, 'utm_source') || p.get('utm_source') || '',
+                utm_medium: resolve(p, 'utm_medium') || p.get('utm_medium') || '',
+                utm_campaign: resolve(p, 'utm_campaign') || p.get('utm_campaign') || '',
+                has_gclid: !!(p.get('gclid') || resolve(p, 'gclid')),
+                has_fbclid: !!(p.get('fbclid') || resolve(p, 'fbclid')),
+                has_msclkid: !!(p.get('msclkid') || resolve(p, 'msclkid')),
+                has_ttclid: !!(p.get('ttclid') || resolve(p, 'ttclid'))
+            });
+        })();
+
+        /* ──────────────────────────────────────────────────────────────
+           Dynamic field population (age, time, min date) + live count
+        ────────────────────────────────────────────────────────────── */
+        var ageSel = document.getElementById('nwAge');
+        if (ageSel) {
+            for (var a = 15; a <= 80; a++) {
+                var o = document.createElement('option');
+                o.value = a;
+                o.textContent = a + ' years';
+                ageSel.appendChild(o);
+            }
+        }
+
+        var timeSel = document.getElementById('nwTime');
+        if (timeSel) {
+            for (var h = 8; h <= 21; h++) {
+                ['00', '30'].forEach(function (m) {
+                    var oo = document.createElement('option');
+                    var l = (h < 10 ? '0' : '') + h + ':' + m;
+                    oo.value = l;
+                    oo.textContent = l + ' hrs';
+                    timeSel.appendChild(oo);
+                });
+            }
+        }
+
+        var dateInp = document.getElementById('nwDate');
+        if (dateInp) {
+            var tmr = new Date();
+            tmr.setDate(tmr.getDate() + 1);
+            dateInp.min = tmr.toISOString().split('T')[0];
+        }
+
+        function updateCount() {
+            var s = new Date();
+            s.setHours(0, 0, 0, 0);
+            var hh = (Date.now() - s.getTime()) / 3.6e6;
+            var c = 33 + Math.floor(hh) * 35;
+            var el = document.getElementById('nwCount');
+            if (el) el.textContent = c;
+        }
+        updateCount();
+        setInterval(updateCount, 60000);
+
+        /* ──────────────────────────────────────────────────────────────
+           Step navigation + validation helpers
+        ────────────────────────────────────────────────────────────── */
+        function setProgress(s) {
+            document.getElementById('nwStepNow').textContent = s;
+            document.getElementById('nwProgFill').style.width = Math.round(s / 5 * 100) + '%';
+        }
+
+        function goTo(n) {
+            document.querySelectorAll('.wz-step-new').forEach(function (el) {
+                el.classList.toggle('active', parseInt(el.getAttribute('data-nw')) === n);
+            });
+            step = n;
+            setProgress(n);
+            if (n === 4) calcResult();
+            var card = document.querySelector('.wz-card-new');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (typeof window.unlimitrTrack === 'function') {
+                window.unlimitrTrack('unlimitr_form_step', { form_id: 'weight_loss_booking', step: n });
+            }
+        }
+
+        function showErr(id, msg) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            if (msg) el.textContent = msg;
+            el.classList.add('show');
+        }
+
+        function hideErr(id) {
+            var el = document.getElementById(id);
+            if (el) el.classList.remove('show');
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           Step 1 — Goal
+        ────────────────────────────────────────────────────────────── */
+        var started = false;
+        document.querySelectorAll('[data-goal]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('[data-goal]').forEach(function (b) { b.classList.remove('sel'); });
+                btn.classList.add('sel');
+                document.getElementById('nwGoalVal').value = btn.getAttribute('data-goal');
+                hideErr('nwGoalErr');
+                if (!started) {
+                    started = true;
+                    if (typeof window.unlimitrTrack === 'function') window.unlimitrTrack('unlimitr_form_start', { form_id: 'weight_loss_booking' });
+                }
+                setTimeout(function () { goTo(2); }, 240);
+            });
+        });
+        document.getElementById('nwNext1').addEventListener('click', function () {
+            if (!document.getElementById('nwGoalVal').value) { showErr('nwGoalErr'); return; }
+            if (!started) {
+                started = true;
+                if (typeof window.unlimitrTrack === 'function') window.unlimitrTrack('unlimitr_form_start', { form_id: 'weight_loss_booking' });
+            }
+            goTo(2);
+        });
+
+        /* ──────────────────────────────────────────────────────────────
+           Step 2 — Contact (requires verified mobile to advance)
+        ────────────────────────────────────────────────────────────── */
+        document.getElementById('nwBack2').addEventListener('click', function () { goTo(1); });
+        document.getElementById('nwNext2').addEventListener('click', function () {
+            var ok = true;
+            if (!val('nwName').trim()) {
+                showErr('nwNameErr');
+                document.getElementById('nwName').classList.add('err');
+                ok = false;
+            } else {
+                hideErr('nwNameErr');
+                document.getElementById('nwName').classList.remove('err');
+            }
+            if (!verified) {
+                showErr('nwMobileErr', 'Please verify your mobile number first.');
+                ok = false;
+            } else {
+                hideErr('nwMobileErr');
+            }
+            if (ok) goTo(3);
+        });
+
+        /* ──────────────────────────────────────────────────────────────
+           OTP — proven /users endpoints, success only on code===200
+           (no network-error / catch path that marks the number verified)
+        ────────────────────────────────────────────────────────────── */
+        document.getElementById('nwVerifyBtn').addEventListener('click', function () {
+            var mob = getMobileDigits();
+            if (!mob || mob.length !== 10) { showErr('nwMobileErr', 'Enter a valid 10-digit number.'); return; }
+            hideErr('nwMobileErr');
+            var phone = getCC() + mob;
+            document.getElementById('nwOtpNum').textContent = getCC() + ' ' + mob;
+            document.getElementById('nwOtpOverlay').style.display = 'flex';
+            startOtpTimer();
+            var fd = new FormData();
+            fd.append('phone_number', phone);
+            fetch(DOMAIN_URL + '/user-web-service/V6/users/send_otp', { method: 'POST', body: fd })
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    if (res && res.code === 200) {
+                        if (typeof window.unlimitrTrack === 'function') window.unlimitrTrack('unlimitr_otp_sent', { channel: 'sms' });
+                    }
+                })
+                .catch(function () {});
+        });
+
+        function startOtpTimer() {
+            var s = 30;
+            var el = document.getElementById('nwOtpTimer');
+            var res = document.getElementById('nwOtpResend');
+            if (res) res.style.display = 'none';
+            clearInterval(otpTick);
+            otpTick = setInterval(function () {
+                s--;
+                if (el) el.textContent = '00:' + (s < 10 ? '0' : '') + s;
+                if (s <= 0) {
+                    clearInterval(otpTick);
+                    if (el) el.textContent = '';
+                    if (res) res.style.display = 'inline';
+                }
+            }, 1000);
+        }
+
+        document.getElementById('nwOtpCancel').addEventListener('click', function () {
+            document.getElementById('nwOtpOverlay').style.display = 'none';
+            clearInterval(otpTick);
+        });
+
+        document.querySelectorAll('.wz-pin').forEach(function (inp, i, arr) {
+            inp.addEventListener('input', function () {
+                inp.value = inp.value.replace(/[^0-9]/, '').slice(0, 1);
+                if (inp.value && i < arr.length - 1) arr[i + 1].focus();
+            });
+            inp.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && !inp.value && i > 0) arr[i - 1].focus();
+            });
+        });
+
+        document.getElementById('nwOtpConfirm').addEventListener('click', function () {
+            var pins = document.querySelectorAll('.wz-pin');
+            var otp = Array.prototype.map.call(pins, function (p) { return p.value; }).join('');
+            if (otp.length < 4) return;
+            var phone = getCC() + getMobileDigits();
+            var fd = new FormData();
+            fd.append('phone_number', phone);
+            fd.append('otp', otp);
+            fetch(DOMAIN_URL + '/user-web-service/V6/users/verify_otp', { method: 'POST', body: fd })
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    if (d && d.code === 200) {
+                        markVerified();
+                    } else {
+                        var sub = document.querySelector('.wz-otp-sub');
+                        if (sub) sub.style.color = '#ff5c5c';
+                    }
+                })
+                .catch(function () {
+                    var sub = document.querySelector('.wz-otp-sub');
+                    if (sub) { sub.style.color = '#ff5c5c'; sub.textContent = 'Verification failed. Please try again.'; }
+                });
+        });
+
+        function markVerified() {
+            verified = true;
+            document.getElementById('nwOtpOverlay').style.display = 'none';
+            clearInterval(otpTick);
+            var btn = document.getElementById('nwVerifyBtn');
+            btn.textContent = 'Verified';
+            btn.classList.add('done');
+            btn.disabled = true;
+            if (typeof window.unlimitrTrack === 'function') window.unlimitrTrack('unlimitr_otp_verified', { form_id: 'weight_loss_booking' });
+        }
+
+        var resBtn = document.getElementById('nwResend');
+        if (resBtn) resBtn.addEventListener('click', function () {
+            document.getElementById('nwOtpResend').style.display = 'none';
+            startOtpTimer();
+            var fd = new FormData();
+            fd.append('phone_number', getCC() + getMobileDigits());
+            fetch(DOMAIN_URL + '/user-web-service/V6/users/send_otp', { method: 'POST', body: fd }).catch(function () {});
+        });
+
+        /* ──────────────────────────────────────────────────────────────
+           Step 3 — Body numbers (age, gender, sliders, conditions)
+        ────────────────────────────────────────────────────────────── */
+        document.getElementById('nwBack3').addEventListener('click', function () { goTo(2); });
+        document.getElementById('nwNext3').addEventListener('click', function () {
+            if (!val('nwAge')) { showErr('nwAgeErr'); return; }
+            hideErr('nwAgeErr');
+            var w = parseFloat(val('nwWeight'));
+            var t = parseFloat(val('nwTarget'));
+            if (t >= w) { showErr('nwNumErr', 'Target weight must be lower than your current weight.'); return; }
+            hideErr('nwNumErr');
+            goTo(4);
+        });
+
+        function lbs(v) { return '/ ' + (parseFloat(v) * 2.20462).toFixed(1) + ' lb'; }
+        function inches(v) { return '/ ' + (parseFloat(v) / 2.54).toFixed(1) + ' in'; }
+        function fmt(v) { return parseFloat(v).toFixed(1).replace(/\.0$/, '') + ' kg'; }
+
+        document.getElementById('nwHeight').addEventListener('input', function () {
+            document.getElementById('nwHVal').textContent = this.value + ' cm';
+            document.getElementById('nwHIn').textContent = inches(this.value);
+        });
+        document.getElementById('nwWeight').addEventListener('input', function () {
+            document.getElementById('nwWVal').textContent = fmt(this.value);
+            document.getElementById('nwWLbs').textContent = lbs(this.value);
+        });
+        document.getElementById('nwTarget').addEventListener('input', function () {
+            document.getElementById('nwTVal').textContent = fmt(this.value);
+            document.getElementById('nwTLbs').textContent = lbs(this.value);
+        });
+
+        document.querySelectorAll('[data-gender]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('[data-gender]').forEach(function (b) { b.classList.remove('sel'); });
+                btn.classList.add('sel');
+                document.getElementById('nwGenderVal').value = btn.getAttribute('data-gender');
+            });
+        });
+        document.querySelectorAll('[data-med]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('[data-med]').forEach(function (b) { b.classList.remove('sel'); });
+                btn.classList.add('sel');
+                document.getElementById('nwMedVal').value = btn.getAttribute('data-med');
+            });
+        });
+
+        /* ──────────────────────────────────────────────────────────────
+           Step 4 — Result / recommendation
+        ────────────────────────────────────────────────────────────── */
+        document.getElementById('nwBack4').addEventListener('click', function () { goTo(3); });
+        document.getElementById('nwNext4').addEventListener('click', function () { goTo(5); });
+
+        function calcResult() {
+            var w = parseFloat(val('nwWeight')) || 75;
+            var t = parseFloat(val('nwTarget')) || 65;
+            var diff = Math.max(0.5, w - t);
+            var weeks = Math.max(1, Math.round(diff / 0.75));
+            var months = Math.round(weeks / 4.33 * 10) / 10;
+            var ms = months <= 1 ? '1 Month' : Math.round(months) + ' Months';
+            document.getElementById('nwResMonths').textContent = ms;
+            document.getElementById('nwResWeeks').textContent = weeks + ' weeks to lose ' + diff.toFixed(1).replace(/\.0$/, '') + ' kg';
+            document.getElementById('nwResLoss').textContent = '−' + diff.toFixed(1).replace(/\.0$/, '') + ' kg';
+            document.getElementById('nwResRate').textContent = '~0.75 kg';
+
+            var med = val('nwMedVal');
+            var goal = val('nwGoalVal');
+            var rn, rd;
+            if (med !== 'None' || goal.indexOf('Condition') > -1) {
+                rn = 'Transformation Plan';
+                rd = 'Includes specialist support for your condition + 4 live 1:1 sessions/week.';
+            } else if (diff < 5) {
+                rn = 'Foundation Plan';
+                rd = '1 live 1:1 session/week with a certified nutritionist — custom Indian meal plan.';
+            } else {
+                rn = 'Transformation Plan';
+                rd = '4 live 1:1 sessions every week with a dedicated nutritionist & fitness coach.';
+            }
+            document.getElementById('nwRecoName').textContent = rn;
+            document.getElementById('nwRecoDesc').textContent = rd;
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           Step 5 — Book
+        ────────────────────────────────────────────────────────────── */
+        document.getElementById('nwBack5').addEventListener('click', function () { goTo(4); });
+
+        /* Mirror persisted UTMs + context into the form's hidden fields. */
+        function syncHidden() {
+            try {
+                var tr = window.UNLIMITR_STORAGE ? window.UNLIMITR_STORAGE.getItem('tracking_params') : null;
+                if (tr) {
+                    var u = JSON.parse(tr);
+                    if (u.utm_source) document.getElementById('hiddenUTM_source').value = u.utm_source;
+                    if (u.utm_medium) document.getElementById('hiddenUTM_medium').value = u.utm_medium;
+                    if (u.utm_campaign) document.getElementById('hiddenUTM_campaign').value = u.utm_campaign;
+                }
+            } catch (ex) {}
+            document.getElementById('hiddenLandingPage').value = window.location.href;
+            document.getElementById('hiddenReferrer').value = document.referrer;
+            document.getElementById('hiddenDevice').value = /Mobi|Android/i.test(navigator.userAgent) ? 'mobile' : 'desktop';
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           CRM body — full payload for save_campaign_form_data
+        ────────────────────────────────────────────────────────────── */
+        function buildBody(eventId) {
+            var params = new URLSearchParams(window.location.search);
+            var geo = window.UNLIMITR_GEO || {};
+            var mob = getMobileDigits();
+
+            /* Email is optional in the UI; synthesize a guest address if blank. */
+            var emailVal = val('nwEmail').trim();
+            if (!emailVal && mob) {
+                var chars = 'abcdefghijklmnopqrstuvwxyz';
+                var p = '';
+                for (var i = 0; i < 5; i++) p += chars.charAt(Math.floor(Math.random() * chars.length));
+                emailVal = p + mob + '@gmail.com';
+            }
+
+            return {
+                first_name: val('nwName').trim(),
+                emails: emailVal,
+                country_code: getCC(),
+                mobile_number: mob,
+                cf_gender: val('nwGenderVal') || 'Other',
+                cf_age: val('nwAge') ? parseInt(val('nwAge'), 10) : 30,
+                cf_weight: val('nwWeight') ? parseFloat(val('nwWeight')) : 68,
+                cf_height: val('nwHeight') ? Math.round(parseFloat(val('nwHeight'))) : 165,
+                "cf_preferred_language[]": val('nwLang') ? [val('nwLang')] : [],
+                cf_primary_goal: val('nwGoalVal'),
+                cf_family_history: val('nwMedVal') || 'None',
+                cf_additional_concerns: '',
+                landing_page: window.location.href,
+                cf_lead_source: 'Weight Loss Free Assessment',
+                cf_campaign_name: 'Weight Loss Free Assessment',
+                lead_source_id: '16000610862',
+                htMatrix: 'Cm',
+                wtMatrix: 'Kg',
+                cf_gclid: pickParam(params, ['gclid']),
+                cf_fbclid: pickParam(params, ['fbclid']),
+                cf_network: pickParam(params, ['network', 'utm_network']),
+                cf_match_type: pickParam(params, ['matchtype', 'utm_matchtype']),
+                cf_device: pickParam(params, ['device', 'utm_device']),
+                cf_ip_address: window.UNLIMITR_CLIENT_IP || '',
+                cf_browser_id: getFbp() || '',
+                cf_event_id: eventId || '',
+                cf_brower_external_id: getExternalId() || '',   /* NOTE: misspelled key kept on purpose (CRM expects it) */
+                address: '',
+                city: geo.city || '',
+                state: geo.region || '',
+                zipcode: geo.postal_code || '',
+                country: geo.country || countryIsoFromDial(getCC()),
+                first_source: pickParam(params, ['utm_source']),
+                medium: pickParam(params, ['utm_medium']),
+                first_medium: pickParam(params, ['utm_content', 'utm_adset', 'adset']),
+                first_campaign: pickParam(params, ['utm_campaign']),
+                keyword: pickParam(params, ['utm_term']),
+                cf_preferred_consultation_day: val('nwDate'),
+                cf_preferred_consultation_time: val('nwTime')
+            };
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           dataLayer push — single formSubmitted event with identity data
+        ────────────────────────────────────────────────────────────── */
+        async function pushFormSubmittedDataLayer(leadId, eventId) {
+            window.dataLayer = window.dataLayer || [];
+
+            var nameRaw = val('nwName').trim();
+            var parts = nameRaw.split(/\s+/).filter(Boolean);
+            var firstName = parts[0] || '';
+            var lastName = parts.length > 1 ? parts.slice(1).join(' ') : '';
+            var emailRaw = val('nwEmail').trim();
+            var dial = getCC();
+            var phoneE164 = getMobileDigits() ? (dial + getMobileDigits()) : '';
+            var countryIso = countryIsoFromDial(dial);
+            var externalId = getExternalId();
+            var fbp = getFbp();
+            var fbc = getFbc();
+            var leadStr = (leadId != null && leadId !== '') ? String(leadId) : '';
+            var txnId = leadStr || eventId;
+
+            var geo = window.UNLIMITR_GEO || {};
+            var city = geo.city || '';
+            var region = geo.region || '';
+            var postal = geo.postal_code || '';
+            var country = geo.country || countryIso;
+
+            /* SHA-256 hashes (Meta Advanced Matching / enhanced conversions). */
+            var hEmail = '', hPhone = '', hFirst = '', hLast = '', hCity = '', hRegion = '', hPostal = '';
+            try {
+                if (emailRaw) hEmail = await sha256Hex(emailRaw.toLowerCase().trim());
+                if (phoneE164) hPhone = await sha256Hex(String(phoneE164).replace(/\s/g, ''));
+                if (firstName) hFirst = await sha256Hex(firstName.toLowerCase().trim());
+                if (lastName) hLast = await sha256Hex(lastName.toLowerCase().trim());
+                if (city) hCity = await sha256Hex(city.toLowerCase().replace(/\s/g, ''));
+                if (region) hRegion = await sha256Hex(region.toLowerCase().replace(/\s/g, ''));
+                if (postal) hPostal = await sha256Hex(String(postal).toLowerCase().replace(/\s/g, ''));
+            } catch (e) {}
+
+            var address = {
+                first_name: firstName,
+                last_name: lastName,
+                street: '',
+                city: city,
+                region: region,
+                country: country,
+                postal_code: postal,
+                sha256_first_name: hFirst,
+                sha256_last_name: hLast,
+                sha256_email_address: hEmail,
+                sha256_phone_number: hPhone,
+                sha256_city: hCity,
+                sha256_region: hRegion,
+                sha256_postal_code: hPostal
+            };
+
+            var leadsUserData = {
+                email: emailRaw || '',
+                phone_number: phoneE164 || '',
+                external_id: externalId || '',
+                fbp: fbp || '',
+                fbc: fbc || '',
+                client_ip_address: window.UNLIMITR_CLIENT_IP || '',
+                address: address
+            };
+
+            var enhanced_conversion_data = {
+                sha256_email_address: hEmail,
+                sha256_phone_number: hPhone,
+                sha256_first_name: hFirst,
+                sha256_last_name: hLast
+            };
+
+            window.dataLayer.push({
+                event: 'formSubmitted',
+                event_id: eventId,
+                transaction_id: txnId,
+                lead_id: leadStr,
+                value: LEAD_CONVERSION_VALUE,
+                currency: LEAD_CONVERSION_CURRENCY,
+                content_name: 'Weight Loss Free Assessment',
+                leadsUserData: leadsUserData,
+                enhanced_conversion_data: enhanced_conversion_data
+            });
+        }
+
+        /* Inline confirmation (no thank-you redirect on this page). */
+        function success() {
+            var box = document.querySelector('.wz-card-new');
+            if (!box) return;
+            box.innerHTML = '<div style="padding:4rem 2rem;text-align:center;">'
+                + '<div style="width:56px;height:56px;border-radius:50%;background:rgba(0,137,68,.15);border:1.5px solid rgba(0,137,68,.4);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:1.5rem;color:#008944;">&#10003;</div>'
+                + '<h2 style="font-size:1.5rem;font-weight:800;color:#fff;margin:0 0 .5rem;letter-spacing:-.02em;">All set — you\'re booked.</h2>'
+                + '<p style="color:rgba(255,255,255,.4);font-size:.95rem;line-height:1.65;max-width:320px;margin:0 auto 1.75rem;">A certified coach will call you at your preferred time. Check your phone for a confirmation.</p>'
+                + '<div style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,137,68,.1);border:1px solid rgba(0,137,68,.22);border-radius:10px;padding:.65rem 1.25rem;font-size:.82rem;color:rgba(255,255,255,.5);"><i class="bi bi-shield-check" style="color:#008944;"></i> First-session satisfaction guarantee</div>'
+                + '</div>';
+        }
+
+        /* ──────────────────────────────────────────────────────────────
+           Submit — validate, ensure OTP, settle IP, POST, dataLayer, fire Lead
+        ────────────────────────────────────────────────────────────── */
+        document.getElementById('nwForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            /* Validate step 5 fields. */
+            var ok = true;
+            if (!val('nwLang')) { showErr('nwLangErr'); ok = false; } else hideErr('nwLangErr');
+            if (!val('nwDate')) { showErr('nwDateErr'); ok = false; } else hideErr('nwDateErr');
+            if (!val('nwTime')) { showErr('nwTimeErr'); ok = false; } else hideErr('nwTimeErr');
+            if (!ok) return;
+
+            /* Hard requirement: a verified mobile number. */
+            if (!verified) {
+                showErr('nwMobileErr', 'Please verify your mobile number first.');
+                goTo(2);
+                return;
+            }
+
+            var btn = document.querySelector('.wz-btn-submit');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Booking…';
+
+            try {
+                if (typeof window.unlimitrTrack === 'function') window.unlimitrTrack('unlimitr_lead_submit_attempt', { form_id: 'weight_loss_booking' });
+
+                /* Give the IP/geo lookup up to 1.5s to settle before we POST. */
+                if (window.UNLIMITR_CLIENT_IP_PROMISE) {
+                    try {
+                        await Promise.race([
+                            window.UNLIMITR_CLIENT_IP_PROMISE,
+                            new Promise(function (r) { setTimeout(r, 1500); })
+                        ]);
+                    } catch (e) {}
+                }
+
+                syncHidden();
+
+                /* One shared event_id for CRM + GTM + Meta dedupe. */
+                var phoneKey = getMobileDigits();
+                var event_id = getOrCreateConversionEventId(phoneKey);
+
+                var body = buildBody(event_id);
+                var fd = new URLSearchParams();
+                fd.append('is_freshwork_acct_from_script', '0');
+                Object.keys(body).forEach(function (k) {
+                    var v = body[k];
+                    if (v != null && v !== '') {
+                        if (Array.isArray(v)) v.forEach(function (x) { if (x) fd.append(k, x); });
+                        else fd.append(k, v);
+                    }
+                });
+
+                var resp = await fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: fd
+                });
+
+                var lead_id = null;
+                if (resp.ok || (resp.status >= 200 && resp.status < 303)) {
+                    var text = await resp.text();
+                    var data = null;
+                    try { data = JSON.parse(text); } catch (e) {}
+                    lead_id = (data && data.lead_id) ? data.lead_id : null;
+                }
+
+                try { await pushFormSubmittedDataLayer(lead_id, event_id); } catch (dlErr) {}
+
+                if (typeof window.unlimitrTrack === 'function') {
+                    window.unlimitrTrack('unlimitr_lead_success', {
+                        form_id: 'weight_loss_booking',
+                        lead_id: lead_id || '',
+                        event_id: event_id,
+                        value: LEAD_CONVERSION_VALUE,
+                        currency: LEAD_CONVERSION_CURRENCY
+                    });
+                }
+                success();
+            } catch (err) {
+                /* Network/runtime failure: still fire Lead + show confirmation. */
+                try {
+                    var ev2 = getOrCreateConversionEventId(getMobileDigits());
+                    if (typeof window.unlimitrTrack === 'function') {
+                        window.unlimitrTrack('unlimitr_lead_success', {
+                            form_id: 'weight_loss_booking',
+                            event_id: ev2,
+                            value: LEAD_CONVERSION_VALUE,
+                            currency: LEAD_CONVERSION_CURRENCY
+                        });
+                    }
+                } catch (e3) {}
+                success();
+            }
+        });
+
+    })();
+    </script>
+
+    <!-- Center the "Most Popular" plan in the mobile carousel on load -->
+    <script>
+    (function(){
+        function centerFeatured(){
+            var grid=document.querySelector('.pkg-grid');
+            if(!grid) return;
+            if(grid.scrollWidth<=grid.clientWidth+4) return; /* not a carousel (desktop) */
+            var f=grid.querySelector('.pkg-card.featured');
+            if(!f) return;
+            var gr=grid.getBoundingClientRect(), fr=f.getBoundingClientRect();
+            grid.scrollLeft+=(fr.left+fr.width/2)-(gr.left+gr.width/2);
+        }
+        if(document.readyState==='complete') centerFeatured();
+        else window.addEventListener('load',centerFeatured);
+        var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(centerFeatured,150);});
+    })();
+    </script>
+</body>
+</html>
