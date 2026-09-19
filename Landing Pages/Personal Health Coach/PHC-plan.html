@@ -1,0 +1,4082 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Fitness Plan India | Lock Your Custom Coaching for ₹499</title>
+    <meta
+      name="description"
+      content="Get your personalised fitness and nutrition coaching plan in India. Lock your plan for ₹499 and start your transformation with expert guidance."
+    />
+    <link
+      rel="canonical"
+      href="https://go.unlimitr.com/personal-health-coach-online/plan"
+    />
+
+    <!-- Favicons (Google Search / browsers) — aligned with other Unlimitr landings -->
+    <link rel="icon" type="image/x-icon" href="https://unlimitr.com/favicon.ico?v=3" />
+    <link rel="shortcut icon" type="image/x-icon" href="https://unlimitr.com/favicon.ico?v=3" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="https://unlimitr.com/img/favicon-192x192.png?v=3"
+    />
+    <link rel="icon" type="image/svg+xml" href="https://unlimitr.com/img/favicon.svg?v=3" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="https://unlimitr.com/img/apple-touch-icon.png?v=3"
+    />
+
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+
+    <script>
+    window.UNLIMITR_IS_PROD = /(?:^|\.)go\.unlimitr\.com$/i.test(location.hostname);
+    /* ipl-analytics.js — inlined for GHL (no external .js host) */
+(function () {
+  "use strict";
+
+  window.dataLayer = window.dataLayer || [];
+  window.UNLIMITR_GA4_MEASUREMENT_ID =
+    window.UNLIMITR_GA4_MEASUREMENT_ID || "G-8C9V2JWQML";
+  window.IPL_CAMPAIGN_ID = window.IPL_CAMPAIGN_ID || "indian-price-lock";
+  window.IPL_FORM_ID = window.IPL_FORM_ID || "indian_price_lock_quiz";
+  window.IPL_PAGE_TYPE = window.IPL_PAGE_TYPE || "indian_price_lock";
+  window.IPL_FUNNEL_NAME = window.IPL_FUNNEL_NAME || "indian_price_lock";
+  window.IPL_DL_FORM_KEY = window.IPL_DL_FORM_KEY || "ul_dl_form_submitted";
+  window.IPL_DL_PURCHASE_KEY = window.IPL_DL_PURCHASE_KEY || "ul_dl_purchase_fired";
+
+  var _dlQueue = [];
+  var _dlFlushScheduled = false;
+  var _dlIdleTimeoutMs = 400;
+
+  function flushDlQueue() {
+    _dlFlushScheduled = false;
+    if (!_dlQueue.length) return;
+    window.dataLayer = window.dataLayer || [];
+    var batch = _dlQueue.splice(0);
+    batch.forEach(function (entry) {
+      if (entry.pre) window.dataLayer.push(entry.pre);
+      window.dataLayer.push(entry.obj);
+    });
+  }
+
+  function scheduleDlFlush(timeoutMs) {
+    if (_dlFlushScheduled) return;
+    _dlFlushScheduled = true;
+    var t = typeof timeoutMs === "number" ? timeoutMs : _dlIdleTimeoutMs;
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(flushDlQueue, { timeout: t });
+    } else {
+      setTimeout(flushDlQueue, 0);
+    }
+  }
+
+  function pushDl(obj, opts) {
+    opts = opts || {};
+    var entry = {
+      pre: opts.skipEcommerceClear ? null : { ecommerce: null },
+      obj: obj,
+    };
+    /* Bypass the idle queue when a navigation may follow: whatever is still
+       queued at unload never reaches the tag. */
+    if (opts.immediate) {
+      flushDlQueue();
+      window.dataLayer = window.dataLayer || [];
+      if (entry.pre) window.dataLayer.push(entry.pre);
+      window.dataLayer.push(entry.obj);
+      return;
+    }
+    _dlQueue.push(entry);
+    scheduleDlFlush(opts.idleTimeout);
+  }
+
+  window.unlimitrFlushDataLayer = function (timeoutMs) {
+    return new Promise(function (resolve) {
+      flushDlQueue();
+      var done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        resolve();
+      }
+      if (typeof requestIdleCallback === "function") {
+        requestIdleCallback(finish, { timeout: timeoutMs || 800 });
+      } else {
+        setTimeout(finish, timeoutMs || 200);
+      }
+      setTimeout(finish, Math.max(1200, timeoutMs || 800));
+    });
+  };
+
+  /* One contiguous sequence, landing → thank you. Renumbered after the quiz
+     was shortened to 4 steps; the old map left gaps at 5-7 and disagreed
+     between pages (step 1 meant contact on the quiz but goal on the plan). */
+  window.UNLIMITR_FUNNEL_STEP_NAMES = {
+    0: "landing",
+    1: "contact_details",
+    2: "goal_selection",
+    3: "obstacles",
+    4: "duration",
+    5: "quiz_complete",
+    6: "plan_selection",
+    7: "payment_checkout",
+    8: "thank_you",
+  };
+  window.UNLIMITR_FUNNEL_LAST_STEP = 8;
+
+  window.unlimitrPushFunnel = function (stepNum, stepName, extra) {
+    var n = parseInt(stepNum, 10);
+    if (isNaN(n)) return;
+    var name =
+      stepName ||
+      window.UNLIMITR_FUNNEL_STEP_NAMES[n] ||
+      "step_" + n;
+    var maxKey = "unlimitr_ipl_funnel_max";
+    var prevMax = 0;
+    try {
+      prevMax = parseInt(sessionStorage.getItem(maxKey), 10) || 0;
+    } catch (e) {}
+    /* Clamp to the last defined step so a stale session carrying the old
+       numbering (which went to 10) cannot inflate funnel_max_step. */
+    var lastStep = window.UNLIMITR_FUNNEL_LAST_STEP || 8;
+    var maxStep = Math.min(Math.max(prevMax, n), lastStep);
+    if (n > lastStep) n = lastStep;
+    try {
+      sessionStorage.setItem(maxKey, String(maxStep));
+    } catch (e2) {}
+    var o = {
+      event: "form_funnel",
+      funnel_step: n,
+      funnel_step_name: name,
+      funnel_max_step: maxStep,
+      form_id: window.IPL_FORM_ID,
+      funnel_name: window.IPL_FUNNEL_NAME,
+      page_type: window.IPL_PAGE_TYPE,
+      campaign: window.IPL_CAMPAIGN_ID,
+      measurement_id: window.UNLIMITR_GA4_MEASUREMENT_ID,
+    };
+    if (extra && typeof extra === "object") {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) o[k] = extra[k];
+      }
+    }
+    pushDl(o);
+  };
+
+  window.unlimitrPushFunnelMilestone = function (milestone, extra) {
+    var o = {
+      event: "form_funnel_milestone",
+      funnel_milestone: String(milestone),
+      form_id: window.IPL_FORM_ID,
+      funnel_name: window.IPL_FUNNEL_NAME,
+      page_type: window.IPL_PAGE_TYPE,
+      campaign: window.IPL_CAMPAIGN_ID,
+      measurement_id: window.UNLIMITR_GA4_MEASUREMENT_ID,
+    };
+    if (extra && typeof extra === "object") {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) o[k] = extra[k];
+      }
+    }
+    pushDl(o);
+  };
+
+  window.unlimitrTrack = function (eventName, payload, opts) {
+    var o = { event: eventName, unlimitr_event: true, campaign: window.IPL_CAMPAIGN_ID };
+    if (payload && typeof payload === "object") {
+      for (var k in payload) {
+        if (Object.prototype.hasOwnProperty.call(payload, k)) o[k] = payload[k];
+      }
+    }
+    pushDl(o, {
+      idleTimeout: eventName === "unlimitr_lead_success" ? 100 : _dlIdleTimeoutMs,
+      immediate: !!(opts && opts.immediate),
+    });
+
+    if (eventName === "unlimitr_form_step" && payload && payload.step != null) {
+      window.unlimitrPushFunnel(payload.step, null, {
+        form_id: payload.form_id || window.IPL_FORM_ID,
+      });
+    }
+    if (eventName === "unlimitr_landing_view") {
+      window.unlimitrPushFunnel(0, "landing", payload);
+    }
+    if (eventName === "unlimitr_form_start") {
+      window.unlimitrPushFunnelMilestone("form_start", payload);
+    }
+    if (eventName === "unlimitr_otp_verified") {
+      window.unlimitrPushFunnelMilestone("otp_verified", payload);
+    }
+    if (eventName === "unlimitr_lead_submit_attempt") {
+      window.unlimitrPushFunnelMilestone("submit_attempt", payload);
+    }
+    if (eventName === "unlimitr_lead_success") {
+      window.unlimitrPushFunnel(5, "quiz_complete", payload);
+    }
+    if (eventName === "unlimitr_thankyou_view") {
+      window.unlimitrPushFunnel(8, "thank_you", payload);
+    }
+    /* purchase_success deliberately does not push the funnel step —
+       thankyou_view above already reports step 8, and both fire together on
+       the thank-you page, which would count the final step twice. */
+
+    if (typeof window.fbq !== "function") return;
+
+    if (eventName === "unlimitr_lead_success") {
+      if (!window._unlimitrPixelInit) {
+        try {
+          window.fbq("init", "343772743533423");
+        } catch (e) {}
+        window._unlimitrPixelInit = true;
+      }
+      var leadParams = { content_name: "Price Lock", status: true };
+      if (payload && payload.value != null && payload.value !== "")
+        leadParams.value = payload.value;
+      if (payload && payload.currency) leadParams.currency = payload.currency;
+      if (payload && payload.event_id) {
+        window.fbq("track", "Lead", leadParams, { eventID: payload.event_id });
+      } else {
+        window.fbq("track", "Lead", leadParams);
+      }
+      return;
+    }
+    if (eventName === "unlimitr_otp_verified") {
+      window.fbq("track", "CompleteRegistration", {
+        content_name: "Phone verified",
+      });
+      return;
+    }
+    if (eventName === "unlimitr_thankyou_view") {
+      window.fbq("track", "Lead", { content_name: "Price Lock Thank You" });
+      return;
+    }
+    if (eventName === "unlimitr_purchase_success") {
+      if (!window._unlimitrPixelInit) {
+        try {
+          window.fbq("init", "343772743533423");
+        } catch (e2) {}
+        window._unlimitrPixelInit = true;
+      }
+      var purchaseParams = { content_name: "Price Lock ₹499", currency: "INR" };
+      if (payload && payload.value != null) purchaseParams.value = payload.value;
+      if (payload && payload.event_id) {
+        window.fbq("track", "Purchase", purchaseParams, {
+          eventID: payload.event_id,
+        });
+      } else {
+        window.fbq("track", "Purchase", purchaseParams);
+      }
+    }
+  };
+
+  window.iplPushDL = function (obj) {
+    var o = { campaign: window.IPL_CAMPAIGN_ID };
+    if (obj && typeof obj === "object") {
+      for (var k in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, k)) o[k] = obj[k];
+      }
+    }
+    pushDl(o);
+  };
+
+  window.ulPushFormSubmitted = function (ev) {
+    pushDl(ev, { idleTimeout: 100, skipEcommerceClear: true });
+    window.ulSaveFormSubmittedSnapshot(ev);
+  };
+
+  window.ulSaveFormSubmittedSnapshot = function (ev) {
+    try {
+      sessionStorage.setItem(window.IPL_DL_FORM_KEY, JSON.stringify(ev));
+    } catch (e) {}
+  };
+
+  window.ulGetFormSubmittedSnapshot = function () {
+    try {
+      var raw = sessionStorage.getItem(window.IPL_DL_FORM_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  };
+
+  window.ulPushFormSubmittedFromSession = function () {
+    var snap = window.ulGetFormSubmittedSnapshot();
+    if (!snap) return false;
+    pushDl(snap, { idleTimeout: 100, skipEcommerceClear: true });
+    return true;
+  };
+
+  window.iplPushThankYouDataLayer = function (opts) {
+    opts = opts || {};
+    var sessionSnap = opts.session || null;
+    var paymentId = opts.paymentId || "";
+    var lockAmount = opts.lockAmount != null ? opts.lockAmount : 499;
+    var firedPurchase = false;
+    try {
+      firedPurchase = sessionStorage.getItem(window.IPL_DL_PURCHASE_KEY) === "1";
+    } catch (e) {}
+
+    window.ulPushFormSubmittedFromSession();
+
+    var lead =
+      (sessionSnap && sessionSnap.lead) ||
+      (opts.lead ? opts.lead : undefined);
+    var quiz =
+      (sessionSnap && sessionSnap.quiz) ||
+      (opts.quiz ? opts.quiz : undefined);
+    var checkout =
+      (sessionSnap && sessionSnap.checkout) ||
+      (opts.checkout ? opts.checkout : undefined);
+    var leadId =
+      (sessionSnap && sessionSnap.lead_id) ||
+      opts.leadId ||
+      "";
+    var eventId =
+      (sessionSnap && sessionSnap.event_id) ||
+      opts.eventId ||
+      paymentId ||
+      "";
+
+    var ch = checkout || {};
+    var type = ch.type || ch.planType || "total";
+    var dur = ch.dur || ch.durationMonths || 6;
+    var planLabels = opts.planLabels || {
+      total: "FitStart – Total Wellness",
+      nutrition: "FitStart – Nutrition",
+      fitness: "FitStart – Yoga/Fitness",
+    };
+    var dlb = opts.dlb || {
+      3: "3 Months",
+      6: "6 Months",
+      12: "12 Months",
+      18: "18 Months",
+    };
+    var planName = planLabels[type] || type;
+    var itemName = planName + " · " + (dlb[dur] || dur + "m");
+    var txnId = paymentId || leadId || eventId || undefined;
+
+    var ecommerce = {
+      currency: "INR",
+      value: lockAmount,
+      transaction_id: txnId,
+      items: [
+        {
+          item_name: itemName,
+          item_category: type,
+          item_variant: String(dur) + "m",
+          price: lockAmount,
+          quantity: 1,
+        },
+      ],
+    };
+
+    var shared = {
+      campaign_step: 3,
+      payment_reference: paymentId || undefined,
+      payment_provider: "razorpay",
+      lead_id: leadId || undefined,
+      event_id: eventId || undefined,
+      lead: lead,
+      quiz: quiz,
+      checkout: checkout,
+      ecommerce: ecommerce,
+      has_funnel_session: !!sessionSnap,
+    };
+
+    window.iplPushDL(
+      Object.assign({ event: "campaign_virtual_page_view", campaign_page: "thanks" }, shared),
+    );
+    window.iplPushDL(Object.assign({ event: "campaign_thank_you" }, shared));
+    window.iplPushDL(Object.assign({ event: "campaign_checkout_submit" }, shared));
+    window.iplPushDL(Object.assign({ event: "campaign_payment_success" }, shared));
+    window.iplPushDL({
+      event: "purchase",
+      ecommerce: ecommerce,
+      lead: lead,
+      quiz: quiz,
+      checkout: checkout,
+      lead_id: leadId || undefined,
+      event_id: eventId || undefined,
+      payment_reference: paymentId || undefined,
+    });
+
+    if (!firedPurchase) {
+      if (typeof window.unlimitrTrack === "function") {
+        window.unlimitrTrack("unlimitr_purchase_success", {
+          form_id: window.IPL_FORM_ID,
+          lead_id: leadId || "",
+          event_id: txnId || eventId || "",
+          value: lockAmount,
+          currency: "INR",
+          payment_reference: paymentId || undefined,
+        });
+        window.unlimitrTrack("unlimitr_thankyou_view", {
+          form_id: window.IPL_FORM_ID,
+          lead_id: leadId || "",
+          step: "payment_confirmed",
+          payment_reference: paymentId || undefined,
+          value: lockAmount,
+          currency: "INR",
+        });
+      }
+      try {
+        sessionStorage.setItem(window.IPL_DL_PURCHASE_KEY, "1");
+      } catch (e2) {}
+    }
+  };
+
+  /* ── GHL funnel routes (go.unlimitr.com) ───────────────────────────────
+     index    → https://go.unlimitr.com/personal-health-coach-online
+     plan     → https://go.unlimitr.com/personal-health-coach-online/plan
+     payment  → https://go.unlimitr.com/personal-health-coach-online/plan/payment
+     thankYou → https://go.unlimitr.com/personal-health-coach-online/plan/payment/thank-you
+     Set Razorpay Payment Link redirect URL to IPL_ROUTES_PROD.thankYou
+     Always pin absolute prod URLs — relative "plan" against a slug path
+     (no trailing slash) collapses to https://go.unlimitr.com/plan.
+  ─────────────────────────────────────────────────────────────────────── */
+  window.IPL_FUNNEL_BASE =
+    "https://go.unlimitr.com/personal-health-coach-online";
+  window.IPL_ROUTES_PROD = {
+    index: window.IPL_FUNNEL_BASE,
+    quiz: window.IPL_FUNNEL_BASE + "/quiz",
+    plan: window.IPL_FUNNEL_BASE + "/plan",
+    payment: window.IPL_FUNNEL_BASE + "/plan/payment",
+    thankYou: window.IPL_FUNNEL_BASE + "/plan/payment/thank-you",
+  };
+
+  window.IPL_ROUTES_LOCAL = window.IPL_ROUTES_LOCAL || {
+    index: "PHC-index.html",
+    quiz: "PHC-quiz.html",
+    plan: "PHC-plan.html",
+    payment: "PHC-payment.html",
+    thankYou: "PHC-thank-you.html",
+  };
+
+  window.iplIsProdHost = function () {
+    if (window.UNLIMITR_IS_PROD === true) return true;
+    if (window.UNLIMITR_IS_PROD === false) return false;
+    try {
+      return /(?:^|\.)go\.unlimitr\.com$/i.test(window.location.hostname);
+    } catch (e) {
+      return false;
+    }
+  };
+
+  /* Resolve relatives as siblings. Slug paths keep a trailing slash;
+     *.html paths strip the filename. Avoids /personal-health-coach-online → /plan. */
+  window.iplDirBaseHref = function () {
+    try {
+      var path = window.location.pathname || "/";
+      if (/\.html?$/i.test(path)) {
+        path = path.replace(/\/[^/]*$/, "/");
+      } else if (!/\/$/.test(path)) {
+        path = path + "/";
+      }
+      if (!path) path = "/";
+      return window.location.origin + path;
+    } catch (e) {
+      return window.location.href;
+    }
+  };
+
+  window.iplRouteMap = function () {
+    return window.iplIsProdHost()
+      ? window.IPL_ROUTES_PROD
+      : window.IPL_ROUTES_LOCAL;
+  };
+
+  window.iplRoute = function (key) {
+    var map = window.iplRouteMap();
+    var url = map[key] || map.index;
+    /* Prod must always be absolute — never relative plan/plan.html */
+    if (window.iplIsProdHost() && url && !/^https?:\/\//i.test(url)) {
+      return window.IPL_ROUTES_PROD[key] || window.IPL_ROUTES_PROD.index;
+    }
+    return url;
+  };
+
+  window.iplAppendTrackingParams = function (url) {
+    var tracking = null;
+    try {
+      tracking = (window.UNLIMITR_STORAGE || localStorage).getItem(
+        "tracking_params",
+      );
+    } catch (e) {}
+    var abs = url;
+    try {
+      if (url && !/^https?:\/\//i.test(url)) {
+        abs = new URL(url, window.iplDirBaseHref()).href;
+      }
+    } catch (eAbs) {
+      abs = url;
+    }
+    if (!tracking) return abs;
+    try {
+      var u = new URL(abs, window.location.href);
+      var utmObj = JSON.parse(tracking);
+      Object.keys(utmObj).forEach(function (key) {
+        if (!u.searchParams.has(key)) u.searchParams.set(key, utmObj[key]);
+      });
+      return u.href;
+    } catch (e2) {
+      return abs;
+    }
+  };
+
+  window.iplRouteWithTracking = function (key) {
+    return window.iplAppendTrackingParams(window.iplRoute(key));
+  };
+
+  /* Privacy-safe interaction tracking. Values typed into form/payment fields are
+     deliberately never read or sent to analytics. */
+  if (!window.__unlimitrInteractionTrackingBound) {
+    window.__unlimitrInteractionTrackingBound = true;
+    (function () {
+      var focused = typeof WeakSet === "function" ? new WeakSet() : null;
+      var scrollSent = {};
+      var maxScroll = 0;
+      var visibleSeconds = 0;
+      var timeMarks = { 15: 1, 30: 1, 60: 1, 120: 1, 300: 1 };
+      var clickNumber = 0;
+      var scrollPending = false;
+
+      function clean(value, limit) {
+        return String(value || "")
+          .replace(/[^a-zA-Z0-9_-]+/g, " ")
+          .trim()
+          .slice(0, limit || 80);
+      }
+
+      function send(name, data) {
+        data = data || {};
+        data.page = location.pathname;
+        data.page_title = document.title || "";
+        data.quiz_step =
+          window.iplCurrentStep ||
+          parseInt(new URLSearchParams(location.search).get("step"), 10) ||
+          undefined;
+        if (typeof window.unlimitrTrack === "function") {
+          window.unlimitrTrack(name, data, {
+            immediate: name === "unlimitr_click" || name === "unlimitr_cta_click",
+          });
+        } else {
+          window.dataLayer = window.dataLayer || [];
+          data.event = name;
+          data.campaign = window.IPL_CAMPAIGN_ID || "indian_price_lock";
+          window.dataLayer.push(data);
+        }
+      }
+
+      function elementData(el) {
+        if (!el || el.nodeType !== 1) return {};
+        var anchor = el.closest && el.closest("a[href]");
+        var linkType = "";
+        var linkPath = "";
+        if (anchor) {
+          var href = anchor.getAttribute("href") || "";
+          if (/^mailto:/i.test(href)) linkType = "email";
+          else if (/^tel:/i.test(href)) linkType = "phone";
+          else if (href.charAt(0) === "#") linkType = "anchor";
+          else {
+            try {
+              var url = new URL(href, location.href);
+              linkType = url.origin === location.origin ? "internal" : "outbound";
+              /* Never send query strings: they may contain contact/UTM data. */
+              linkPath = url.pathname;
+            } catch (_) {
+              linkType = "other";
+            }
+          }
+        }
+        var interactive = el.matches(
+          "a,button,input,select,textarea,label,summary,[role=button],[role=link],[data-track]",
+        );
+        var text = "";
+        if (interactive && !el.matches("input,select,textarea")) {
+          text = String(el.getAttribute("aria-label") || el.textContent || "")
+            .replace(/\s+/g, " ")
+            .trim()
+            .slice(0, 80);
+        }
+        return {
+          element_tag: String(el.tagName || "").toLowerCase(),
+          element_id: clean(el.id, 80) || undefined,
+          element_classes: clean(el.className, 120) || undefined,
+          element_role: clean(el.getAttribute("role"), 40) || undefined,
+          element_text: text || undefined,
+          data_track: clean(el.getAttribute("data-track"), 100) || undefined,
+          interaction_type: interactive ? "action" : "content",
+          link_type: linkType || undefined,
+          link_path: linkPath || undefined,
+        };
+      }
+
+      function fieldData(el) {
+        var form = el && el.form;
+        return {
+          field_id: clean(el && el.id, 80) || undefined,
+          field_name: clean(el && el.name, 80) || undefined,
+          field_type: clean((el && (el.type || el.tagName)) || "", 40).toLowerCase(),
+          form_id:
+            clean(form && (form.id || form.getAttribute("name")), 80) || undefined,
+          required: !!(el && el.required),
+          valid: el && el.validity ? !!el.validity.valid : undefined,
+          checked:
+            el && /^(checkbox|radio)$/i.test(el.type || "")
+              ? !!el.checked
+              : undefined,
+        };
+      }
+
+      document.addEventListener(
+        "click",
+        function (event) {
+          var target = event.target && event.target.nodeType === 1 ? event.target : null;
+          if (!target) return;
+          var el =
+            target.closest(
+              "[data-track],a,button,input,select,textarea,label,summary,[role=button],[role=link]",
+            ) || target;
+          var data = elementData(el);
+          clickNumber += 1;
+          data.click_id =
+            window.crypto && crypto.randomUUID
+              ? crypto.randomUUID()
+              : Date.now().toString(36) + "_" + clickNumber;
+          data.mouse_button = typeof event.button === "number" ? event.button : undefined;
+          data.x_percent = Math.max(
+            0,
+            Math.min(100, Math.round((event.clientX / Math.max(1, innerWidth)) * 100)),
+          );
+          data.y_percent = Math.max(
+            0,
+            Math.min(100, Math.round((event.clientY / Math.max(1, innerHeight)) * 100)),
+          );
+          send("unlimitr_click", data);
+
+          var ctaId = el.getAttribute("data-track");
+          if (ctaId) {
+            send("unlimitr_cta_click", {
+              cta_id: clean(ctaId, 100),
+              cta_text: data.element_text,
+              link_type: data.link_type,
+              link_path: data.link_path,
+              click_id: data.click_id,
+            });
+          }
+        },
+        true,
+      );
+
+      document.addEventListener(
+        "focusin",
+        function (event) {
+          var el = event.target;
+          if (!el || !el.matches("input,select,textarea")) return;
+          if (focused && focused.has(el)) return;
+          if (focused) focused.add(el);
+          send("unlimitr_form_field_focus", fieldData(el));
+        },
+        true,
+      );
+
+      document.addEventListener(
+        "change",
+        function (event) {
+          var el = event.target;
+          if (el && el.matches("input,select,textarea"))
+            send("unlimitr_form_field_change", fieldData(el));
+        },
+        true,
+      );
+
+      document.addEventListener(
+        "invalid",
+        function (event) {
+          send("unlimitr_form_field_invalid", fieldData(event.target));
+        },
+        true,
+      );
+
+      document.addEventListener(
+        "submit",
+        function (event) {
+          var form = event.target;
+          send("unlimitr_form_submit", {
+            form_id:
+              clean(form && (form.id || form.getAttribute("name")), 80) ||
+              "unnamed_form",
+          });
+        },
+        true,
+      );
+
+      document.addEventListener("copy", function () {
+        send("unlimitr_content_copy", {});
+      });
+
+      function checkScroll() {
+        scrollPending = false;
+        var root = document.documentElement;
+        var height = Math.max(
+          root.scrollHeight,
+          document.body ? document.body.scrollHeight : 0,
+        );
+        var depth = Math.min(
+          100,
+          Math.round((scrollY / Math.max(1, height - innerHeight)) * 100),
+        );
+        maxScroll = Math.max(maxScroll, depth);
+        [25, 50, 75, 90, 100].forEach(function (mark) {
+          if (depth >= mark && !scrollSent[mark]) {
+            scrollSent[mark] = true;
+            send("unlimitr_scroll_depth", { scroll_percent: mark });
+          }
+        });
+      }
+      addEventListener(
+        "scroll",
+        function () {
+          if (scrollPending) return;
+          scrollPending = true;
+          (window.requestAnimationFrame || setTimeout)(checkScroll);
+        },
+        { passive: true },
+      );
+      checkScroll();
+
+      setInterval(function () {
+        if (document.visibilityState !== "visible") return;
+        visibleSeconds += 1;
+        if (timeMarks[visibleSeconds]) {
+          delete timeMarks[visibleSeconds];
+          send("unlimitr_engagement_time", {
+            engagement_seconds: visibleSeconds,
+            max_scroll_percent: maxScroll,
+          });
+        }
+      }, 1000);
+
+      document.addEventListener("visibilitychange", function () {
+        send("unlimitr_page_visibility", {
+          visibility_state: document.visibilityState,
+          engagement_seconds: visibleSeconds,
+          max_scroll_percent: maxScroll,
+        });
+      });
+
+      addEventListener(
+        "error",
+        function (event) {
+          var target = event && event.target;
+          if (target && target !== window) {
+            var src = target.src || target.href || "";
+            var host = "";
+            var path = "";
+            try {
+              var url = new URL(src, location.href);
+              host = url.hostname;
+              path = url.pathname;
+            } catch (_) {}
+            send("unlimitr_resource_error", {
+              resource_tag: String(target.tagName || "").toLowerCase(),
+              resource_host: host || undefined,
+              resource_path: path || undefined,
+            });
+            return;
+          }
+          send("unlimitr_javascript_error", {
+            error_message: String((event && event.message) || "Script error").slice(0, 160),
+            error_line: (event && event.lineno) || undefined,
+            error_column: (event && event.colno) || undefined,
+          });
+        },
+        true,
+      );
+
+      addEventListener("unhandledrejection", function (event) {
+        var reason = event && event.reason;
+        send("unlimitr_promise_rejection", {
+          error_message: String(
+            (reason && (reason.message || reason.name)) || "Unhandled promise rejection",
+          ).slice(0, 160),
+        });
+      });
+    })();
+  }
+
+  window.iplApplyRoutes = function () {
+    document.querySelectorAll("[data-ipl-route]").forEach(function (el) {
+      var key = el.getAttribute("data-ipl-route");
+      if (!key) return;
+      var href = window.iplRouteWithTracking(key);
+      if (href) el.setAttribute("href", href);
+    });
+  };
+
+  /* Back returns to the quiz's final step (4 of 4) so an answer can be changed.
+     Runs after iplApplyRoutes, which sets the bare quiz href without the step. */
+  var QUIZ_LAST_STEP = 4;
+  window.iplApplyQuizStepLinks = function () {
+    document.querySelectorAll('[data-ipl-route="quiz"]').forEach(function (el) {
+      var href =
+        typeof window.iplRouteWithTracking === "function"
+          ? window.iplRouteWithTracking("quiz")
+          : "PHC-quiz.html";
+      try {
+        var u = new URL(href, window.location.href);
+        u.searchParams.set("step", String(QUIZ_LAST_STEP));
+        el.setAttribute("href", u.href);
+      } catch (e) {
+        el.setAttribute("href", "PHC-quiz.html?step=" + QUIZ_LAST_STEP);
+      }
+    });
+  };
+
+  function iplApplyAllRoutes() {
+    window.iplApplyRoutes();
+    window.iplApplyQuizStepLinks();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iplApplyAllRoutes);
+  } else {
+    iplApplyAllRoutes();
+  }
+})();
+    </script>
+
+    <!-- UTM / click IDs — same funnel key as Indian Price Lock index -->
+    <script>
+      (function () {
+        function resolveStorage() {
+          try {
+            var s = window.localStorage;
+            s.setItem("__unlimitr_test", "1");
+            s.removeItem("__unlimitr_test");
+            return s;
+          } catch (e) {
+            return window.sessionStorage;
+          }
+        }
+        var storage = resolveStorage();
+        window.UNLIMITR_STORAGE = storage;
+        var allowedKeys = [
+          "gclid",
+          "fbclid",
+          "msclkid",
+          "ttclid",
+          "wbraid",
+          "gbraid",
+          "li_fat_id",
+          "matchtype",
+          "network",
+          "device",
+          "campaign_id",
+          "adset_id",
+          "ad_id",
+          "placement",
+          "site_source_name",
+        ];
+        var params = new URLSearchParams(window.location.search);
+        var obj = {};
+        params.forEach(function (value, key) {
+          var k = key.toLowerCase();
+          if (k.indexOf("utm_") === 0 || allowedKeys.indexOf(k) !== -1)
+            obj[key] = value;
+        });
+        var isFirstPage = !storage.getItem("visited_indian_price_lock");
+        if (Object.keys(obj).length > 0) {
+          /* Merge, never replace: a mid-funnel URL carrying only a subset of
+             params must not wipe the attribution captured on the ad landing. */
+          var prevParams = {};
+          if (!isFirstPage) {
+            try {
+              prevParams = JSON.parse(storage.getItem("tracking_params") || "{}");
+            } catch (ePrev) {
+              prevParams = {};
+            }
+          }
+          storage.setItem(
+            "tracking_params",
+            JSON.stringify(Object.assign(prevParams, obj)),
+          );
+        } else if (isFirstPage) storage.removeItem("tracking_params");
+        storage.setItem("visited_indian_price_lock", "1");
+        var tracking = storage.getItem("tracking_params");
+        if (tracking) {
+          try {
+            var utmObj = JSON.parse(tracking);
+            var url = new URL(window.location.href);
+            var changed = false;
+            Object.keys(utmObj).forEach(function (key) {
+              if (!url.searchParams.has(key)) {
+                url.searchParams.set(key, utmObj[key]);
+                changed = true;
+              }
+            });
+            if (changed) window.history.replaceState({}, "", url.toString());
+          } catch (e) {}
+        }
+      })();
+    </script>
+
+    <!-- Meta Pixel stub + init — runs immediately/synchronously so fbq has a
+         registered pixel ID before any GTM tag (e.g. Meta Pixel || Page View || Tag)
+         can fire. This is a synchronous, in-memory operation and does not need
+         fbevents.js to have loaded yet. -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+      })(window, document, "script");
+      fbq("init", "343772743533423");
+      /* fbq("track", "PageView"); — still owned by GTM (Meta Pixel || Page View || Tag) */
+    </script>
+
+    <!-- Tag gate — marketing tags wait for the first user interaction or 3s,
+         whichever comes first. Loading them up front pulled ~930 KB of script
+         (gtm.js plus four gtag containers) and accounted for every millisecond
+         of the page's blocking time. dataLayer is created and pushed to on the
+         first line below, so anything raised before the gate opens is queued
+         and replayed by GTM as soon as it initialises. -->
+    <script>
+      (function (w) {
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+
+        var queue = [];
+        var opened = false;
+        var timer;
+        var events = ["pointerdown", "keydown", "touchstart", "wheel", "scroll"];
+
+        function openGate() {
+          if (opened) return;
+          opened = true;
+          clearTimeout(timer);
+          events.forEach(function (e) {
+            w.removeEventListener(e, openGate, true);
+          });
+          while (queue.length) queue.shift()();
+        }
+
+        /* Anything that loads a third-party tag goes through here. */
+        w.unlimitrLoadTag = function (fn) {
+          opened ? fn() : queue.push(fn);
+        };
+
+        events.forEach(function (e) {
+          w.addEventListener(e, openGate, {
+            capture: true,
+            passive: true,
+            once: true,
+          });
+        });
+        timer = setTimeout(openGate, 3000);
+      })(window);
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>
+      unlimitrLoadTag(function () {
+        var f = document.getElementsByTagName("script")[0],
+          j = document.createElement("script");
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=GTM-PCWCPZJS";
+        f.parentNode.insertBefore(j, f);
+      });
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Clarity + Meta Pixel — deferred after load (GTM loads synchronously from <head> above) -->
+    <script>
+      function loadThirdPartyAfterLoad() {
+        var w = window,
+          d = document;
+        w.dataLayer = w.dataLayer || [];
+        (function (c, l, a, r, i, t, y) {
+          c[a] =
+            c[a] ||
+            function () {
+              (c[a].q = c[a].q || []).push(arguments);
+            };
+          t = l.createElement(r);
+          t.async = 1;
+          t.src = "https://www.clarity.ms/tag/" + i;
+          y = l.getElementsByTagName(r)[0];
+          y.parentNode.insertBefore(t, y);
+        })(w, d, "clarity", "script", "su0mrtxrtc");
+        /* fbq stub + init already ran synchronously in <head> — only load the
+           actual fbevents.js network script here, deferred for performance. */
+        var fbs = d.createElement("script");
+        fbs.async = true;
+        fbs.src = "https://connect.facebook.net/en_US/fbevents.js";
+        var fbf = d.getElementsByTagName("script")[0];
+        fbf.parentNode.insertBefore(fbs, fbf);
+      }
+      unlimitrLoadTag(loadThirdPartyAfterLoad);
+    </script>
+    <noscript
+      ><img
+        height="1"
+        width="1"
+        style="display: none"
+        alt=""
+        src="https://www.facebook.com/tr?id=343772743533423&amp;ev=PageView&amp;noscript=1"
+    /></noscript>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ─── TOKENS (Unlimitr light) ────────────────────────── */
+      :root {
+        --btn: #0d3256;
+        --btn-rgb: 13, 50, 86;
+        --accent: #008944;
+        --sky: #23d2ff;
+        --pink: #ffa1e6;
+        --bluegray: #0080dd;
+        --almond: #f1dacc;
+        --yellow: #ffc305;
+        --bg: #ffffff;
+        --bg2: #f6f8fb;
+        --bg3: #ffffff;
+        --bg4: #eef2f7;
+        --amber: var(--accent);
+        --amber2: #23d2ff;
+        --amber-glow: rgba(var(--btn-rgb), 0.12);
+        --amber-pale: rgba(241, 218, 204, 0.45);
+        --amber-border: rgba(var(--btn-rgb), 0.2);
+        --lime: #008944;
+        --lime-bg: rgba(0, 137, 68, 0.1);
+        --white: #fff;
+        --off: #fafbfc;
+        --ink: #0d3256;
+        --ink2: #0d3256;
+        --t1: #142a40;
+        --t2: rgba(20, 42, 64, 0.72);
+        --t3: rgba(20, 42, 64, 0.45);
+        --bd: rgba(13, 50, 86, 0.1);
+        --lt-t1: #142a40;
+        --lt-t2: #4a5f73;
+        --lt-bd: rgba(13, 50, 86, 0.12);
+        --r: 12px;
+        --r2: 20px;
+        --r3: 28px;
+        --ff: "Outfit", system-ui, sans-serif;
+        --nav-h: 60px;
+        --ann-h: 50px;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+        max-width: 100%;
+        scroll-padding-top: 12px;
+      }
+      body {
+        font-family: var(--ff);
+        font-weight: 400;
+        background: var(--bg);
+        color: var(--t1);
+        overflow-x: clip;
+        max-width: 100%;
+        -webkit-font-smoothing: antialiased;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #app-root {
+        position: relative;
+        isolation: isolate;
+        overflow-x: clip;
+        max-width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .container:has(#app-root),
+      .container-fluid:has(#app-root),
+      .row:has(#app-root),
+      .c-row:has(#app-root),
+      [class^="col"]:has(#app-root),
+      [class*=" col-"]:has(#app-root),
+      .c-column:has(#app-root) {
+        max-width: none !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        flex: none !important;
+      }
+      #app-root .container,
+      #app-root .container-fluid {
+        max-width: none !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+      #app-root .row,
+      #app-root .c-row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        max-width: none !important;
+        width: 100% !important;
+      }
+      #app-root .col,
+      #app-root [class*="col-"],
+      #app-root .c-column {
+        flex: 0 0 auto !important;
+        max-width: none !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      .section {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      .container-custom {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      #top,
+      #quiz-sec {
+        scroll-margin-top: 12px;
+      }
+      .page-plan-wrap {
+        padding-top: max(12px, env(safe-area-inset-top));
+        min-height: clamp(480px, 100dvh, 2000px);
+      }
+      .thanks-hero {
+        min-height: clamp(480px, 88dvh, 900px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 48px 0 80px;
+      }
+      .thanks-hero .suc-ico {
+        margin-bottom: 20px;
+      }
+      .thanks-hero .suc-h {
+        font-size: clamp(26px, 5vw, 40px);
+      }
+      .thanks-next {
+        max-width: 420px;
+        margin: 20px auto 0;
+        font-size: 14px;
+        color: var(--t2);
+        line-height: 1.65;
+      }
+      body.plan-page,
+      body.thanks-page {
+        padding-top: 0 !important;
+      }
+
+      /* ─── TOP NAV (unused on plan page; kept for shared stylesheet parity) ─ */
+      .top-nav {
+        position: relative;
+        left: auto;
+        right: auto;
+        top: auto;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--bd);
+        box-shadow: 0 1px 0 rgba(var(--btn-rgb), 0.04);
+        width: 100%;
+        max-width: 100%;
+      }
+      .top-nav-inner {
+        max-width: none;
+        margin: 0;
+        padding: 10px 0;
+        padding-inline: max(0px, env(safe-area-inset-left))
+          max(0px, env(safe-area-inset-right));
+        min-height: var(--nav-h);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .top-nav-logo {
+        display: flex;
+        align-items: center;
+        flex: 0 1 auto;
+        min-width: 0;
+        text-decoration: none;
+      }
+      .top-nav-logo img {
+        height: 34px;
+        width: auto;
+        max-width: min(200px, 42vw);
+        object-fit: contain;
+        object-position: left center;
+        display: block;
+      }
+      .top-nav-cta {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--btn);
+        color: #fff;
+        font-family: var(--ff);
+        font-size: 13px;
+        font-weight: 700;
+        padding: 10px 22px;
+        border-radius: var(--r);
+        text-decoration: none;
+        white-space: nowrap;
+        box-shadow: 0 4px 18px rgba(var(--btn-rgb), 0.22);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          background 0.2s;
+      }
+      .top-nav-cta:hover {
+        background: #0a2845;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(var(--btn-rgb), 0.3);
+      }
+      @media (max-width: 380px) {
+        .top-nav-cta {
+          padding: 9px 16px;
+          font-size: 12px;
+        }
+        .top-nav-logo img {
+          height: 30px;
+          max-width: min(160px, 50vw);
+        }
+      }
+      b,
+      strong {
+        font-weight: 700;
+      }
+
+      /* Subtle full-page graphics */
+      .page-deco {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .deco-blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(72px);
+        opacity: 0.55;
+        will-change: transform;
+      }
+      .deco-blob1 {
+        width: min(72vw, 620px);
+        height: min(72vw, 620px);
+        left: -12%;
+        top: 8%;
+        background: radial-gradient(
+          circle,
+          rgba(35, 210, 255, 0.35) 0%,
+          transparent 70%
+        );
+        animation: blobDrift 22s ease-in-out infinite;
+      }
+      .deco-blob2 {
+        width: min(55vw, 480px);
+        height: min(55vw, 480px);
+        right: -8%;
+        top: 35%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 161, 230, 0.28) 0%,
+          transparent 68%
+        );
+        animation: blobDrift 18s ease-in-out infinite reverse;
+      }
+      .deco-blob3 {
+        width: min(90vw, 900px);
+        height: min(90vw, 900px);
+        left: 20%;
+        bottom: -25%;
+        background: radial-gradient(
+          circle,
+          rgba(241, 218, 204, 0.55) 0%,
+          rgba(0, 128, 221, 0.12) 45%,
+          transparent 70%
+        );
+        animation: blobDrift 26s ease-in-out infinite;
+      }
+      .deco-grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(var(--btn-rgb), 0.07) 1px,
+          transparent 1px
+        );
+        background-size: 28px 28px;
+        opacity: 0.4;
+        animation: gridShift 48s linear infinite;
+      }
+      @keyframes blobDrift {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        40% {
+          transform: translate(4%, -3%) scale(1.04);
+        }
+        70% {
+          transform: translate(-3%, 2%) scale(0.98);
+        }
+      }
+      @keyframes gridShift {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: 28px 28px;
+        }
+      }
+
+      /* ─── ANN BAR ───────────────────────────────────────── */
+      .ann {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        z-index: 1002;
+        min-height: var(--ann-h);
+        background: var(--btn);
+        padding: 9px 0;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: 0.2px;
+        width: 100%;
+        max-width: 100%;
+      }
+      .ann-inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        text-align: center;
+      }
+      .ghl-sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 1001;
+        width: 100%;
+        max-width: 100%;
+      }
+      .ann-pill {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 2px 9px;
+        border-radius: var(--r);
+        font-size: 10.5px;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+      #ann-timer {
+        font-family: var(--ff);
+        font-size: 13px;
+        letter-spacing: 0.04em;
+      }
+
+      /* ─── HERO ───────────────────────────────────────────── */
+      .hero {
+        min-height: clamp(560px, 85dvh, 920px);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 28px 0 60px;
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        max-width: 100%;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr min(38vw, 480px);
+        grid-template-areas:
+          "lead visual"
+          "rest visual";
+        column-gap: clamp(28px, 5vw, 56px);
+        row-gap: clamp(10px, 1.5vw, 18px);
+        align-items: start;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+      .hero .container-custom {
+        position: relative;
+        z-index: 2;
+        flex: 1 0 auto;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero-copy-lead {
+        grid-area: lead;
+        min-width: 0;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-copy-rest {
+        grid-area: rest;
+        min-width: 0;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-visual {
+        grid-area: visual;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+        align-self: center;
+      }
+      .hero-photo {
+        margin: 0;
+        aspect-ratio: 1/1;
+        width: 100%;
+        max-width: 520px;
+        border-radius: var(--r3);
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(var(--btn-rgb), 0.14);
+        border: 1px solid var(--bd);
+        background: var(--bg2);
+      }
+      .hero-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .hero-noise {
+        position: absolute;
+        inset: 0;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 200px;
+      }
+      .hero-orb {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        will-change: transform;
+      }
+      .hero-orb1 {
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(
+          circle,
+          rgba(0, 128, 221, 0.14) 0%,
+          transparent 68%
+        );
+        top: -250px;
+        right: -150px;
+        animation: orbFloat 20s ease-in-out infinite;
+      }
+      .hero-orb2 {
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(0, 137, 68, 0.1) 0%,
+          transparent 65%
+        );
+        bottom: -100px;
+        left: -100px;
+        animation: orbFloat 16s ease-in-out infinite reverse;
+      }
+      @keyframes orbFloat {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(-16px, 12px);
+        }
+      }
+
+      .hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 22px;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-kicker::before {
+        content: "";
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: var(--accent);
+      }
+
+      .hero h1 {
+        font-size: clamp(31px, 5.46vw, 70px);
+        font-weight: 700;
+        line-height: 0.92;
+        letter-spacing: normal;
+        position: relative;
+        z-index: 2;
+        max-width: 960px;
+        margin-bottom: 14px;
+        color: var(--btn);
+      }
+      .hero h1 .hero-h1-line2 {
+        color: #008944;
+      }
+      .hero h1 .glow {
+        color: var(--btn);
+        text-shadow: 0 0 48px rgba(var(--btn-rgb), 0.2);
+      }
+
+      .hero-sub {
+        font-size: 16px;
+        color: var(--t2);
+        line-height: 1.65;
+        max-width: 560px;
+        margin-bottom: 12px;
+        position: relative;
+        z-index: 2;
+        font-weight: 400;
+      }
+
+      /* Lock pill */
+      .lock-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: rgba(241, 218, 204, 0.35);
+        border: 1px solid var(--bd);
+        border-radius: 14px;
+        padding: 14px 20px;
+        margin-bottom: 36px;
+        position: relative;
+        z-index: 2;
+        max-width: 520px;
+      }
+      .lock-pill-icon {
+        font-size: 24px;
+      }
+      .lock-pill-body {
+        font-size: 14px;
+        color: var(--t2);
+        line-height: 1.45;
+      }
+      .lock-pill-body strong {
+        color: var(--t1);
+        font-weight: 700;
+      }
+      .lock-amt {
+        color: var(--btn);
+        font-family: var(--ff);
+      }
+
+      .hero-ctas {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: clamp(8px, 2.5vw, 16px);
+        flex-wrap: nowrap;
+        position: relative;
+        z-index: 2;
+        margin-bottom: 56px;
+      }
+
+      .btn-a {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        flex: 0 1 auto;
+        background: var(--btn);
+        color: #fff;
+        font-family: var(--ff);
+        font-size: 14.5px;
+        font-weight: 700;
+        padding: 15px 30px;
+        border-radius: var(--r);
+        border: none;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          background 0.2s;
+        box-shadow: 0 8px 28px rgba(var(--btn-rgb), 0.28);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .btn-a:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 38px rgba(var(--btn-rgb), 0.38);
+        background: #0a2845;
+      }
+      .btn-a .arr {
+        display: inline-block;
+        transition: transform 0.2s;
+      }
+      .btn-a:hover .arr {
+        transform: translateX(4px);
+      }
+
+      .btn-b {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 1 auto;
+        font-family: var(--ff);
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--btn);
+        background: #fff;
+        border: 1.5px solid var(--btn);
+        border-radius: var(--r);
+        padding: 12px 22px;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s,
+          transform 0.2s;
+        white-space: nowrap;
+      }
+      .btn-b:hover {
+        background: var(--btn);
+        color: #fff;
+      }
+      .hero-ctas .btn-a {
+        padding: clamp(12px, 2.5vw, 15px) clamp(16px, 4vw, 30px);
+        font-size: clamp(12px, 3.2vw, 14.5px);
+      }
+      .hero-ctas .btn-b {
+        padding: clamp(10px, 2.5vw, 12px) clamp(12px, 3.5vw, 22px);
+        font-size: clamp(11px, 3vw, 13.5px);
+      }
+      @media (max-width: 360px) {
+        .hero-ctas {
+          gap: 6px;
+        }
+      }
+
+      .hero-stats {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        position: relative;
+        z-index: 2;
+      }
+      .hstat {
+        text-align: center;
+        padding: 0 28px;
+      }
+      .hstat:first-child {
+        padding-left: 0;
+      }
+      .hstat-n {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--btn);
+      }
+      .hstat-l {
+        font-size: 10px;
+        font-weight: 400;
+        color: var(--t3);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 3px;
+      }
+      .hstat-div {
+        width: 1px;
+        height: 40px;
+        background: var(--bd);
+      }
+
+      /* ─── TRUST ──────────────────────────────────────────── */
+      .trust {
+        background: rgba(246, 248, 251, 0.85);
+        border-top: 1px solid var(--bd);
+        border-bottom: 1px solid var(--bd);
+        padding: 13px 0;
+      }
+      .trust-inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+      .tp {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--t2);
+      }
+      .tp-dot {
+        width: 5px;
+        height: 5px;
+        background: var(--lime);
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* ─── SECTION CHROME ─────────────────────────────────── */
+      .sec-kicker {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .sec-kicker::before {
+        content: "";
+        display: block;
+        width: 16px;
+        height: 2px;
+        background: var(--accent);
+      }
+      .sec-h2 {
+        font-size: clamp(26px, 3.8vw, 46px);
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: normal;
+        margin-bottom: 10px;
+        color: var(--btn);
+      }
+      .sec-sub {
+        font-size: 14.5px;
+        line-height: 1.65;
+        font-weight: 400;
+      }
+
+      /* ─── QUIZ SECTION ───────────────────────────────────── */
+      .quiz-sec {
+        background: linear-gradient(180deg, #fff 0%, var(--off) 100%);
+        padding: 80px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .quiz-sec .sec-kicker {
+        color: var(--accent);
+        justify-content: center;
+        width: 100%;
+        max-width: 760px;
+      }
+      .quiz-sec .sec-h2 {
+        color: var(--lt-t1);
+        text-align: center;
+        width: 100%;
+        max-width: 760px;
+      }
+      .quiz-sec .sec-sub {
+        color: var(--lt-t2);
+        max-width: 560px;
+        margin: 0 auto 44px;
+        text-align: center;
+      }
+
+      /* Quiz card */
+      #qcard {
+        background: #fff;
+        border-radius: var(--r3);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.09);
+        max-width: 760px;
+        width: 100%;
+        margin: 0 auto;
+        overflow: hidden;
+        text-align: left;
+      }
+      .qprog {
+        height: 3px;
+        background: #0d3256;
+      }
+      .qpbar {
+        height: 100%;
+        background: #008944;
+        border-radius: 2px;
+        transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .qmeta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 34px 0;
+      }
+      .qstep-txt {
+        font-size: 10px;
+        font-weight: 400;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--t3);
+      }
+      .qbody {
+        padding: 22px 34px 34px;
+      }
+
+      .qQ {
+        font-size: 21px;
+        font-weight: 700;
+        color: var(--lt-t1);
+        margin-bottom: 5px;
+        line-height: 1.2;
+        letter-spacing: normal;
+      }
+      .qHint {
+        font-size: 12px;
+        color: var(--lt-t2);
+        margin-bottom: 22px;
+      }
+
+      .opts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-bottom: 26px;
+      }
+
+      .opt {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+        border: 1.5px solid #008944;
+        border-radius: var(--r);
+        background: #fff;
+        cursor: pointer;
+        text-align: left;
+        font-family: var(--ff);
+        transition: all 0.15s;
+      }
+      .opt:hover {
+        border-color: rgba(var(--btn-rgb), 0.35);
+        background: rgba(241, 218, 204, 0.35);
+      }
+      .opt.sel {
+        border-color: var(--btn);
+        background: rgba(var(--btn-rgb), 0.06);
+        box-shadow: 0 0 0 3px rgba(var(--btn-rgb), 0.1);
+      }
+      .opt-ico {
+        font-size: 18px;
+        line-height: 1;
+        margin-top: 1px;
+        flex-shrink: 0;
+      }
+      .opt-lbl {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--lt-t1);
+      }
+      .opt-sub {
+        font-size: 11.5px;
+        color: var(--lt-t2);
+        margin-top: 2px;
+        font-weight: 400;
+      }
+
+      .qnav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .btn-nx {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--btn);
+        border: none;
+        border-radius: var(--r);
+        padding: 12px 26px;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #fff;
+        cursor: pointer;
+        font-family: var(--ff);
+        transition: all 0.2s;
+        box-shadow: 0 4px 16px rgba(var(--btn-rgb), 0.25);
+      }
+      .btn-nx:hover {
+        background: #0a2845;
+        color: #fff;
+      }
+      .btn-nx:disabled {
+        opacity: 0.28;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+
+      .igrp {
+        margin-bottom: 13px;
+      }
+      .ilbl {
+        font-size: 11.5px;
+        font-weight: 400;
+        color: var(--lt-t2);
+        margin-bottom: 6px;
+        display: block;
+        letter-spacing: 0.3px;
+      }
+      .ifield {
+        width: 100%;
+        border: 1.5px solid var(--lt-bd);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 14px;
+        font-family: var(--ff);
+        color: var(--lt-t1);
+        outline: none;
+        transition: border-color 0.15s;
+        background: #fff;
+      }
+      .ifield:focus {
+        border-color: var(--btn);
+      }
+      .igrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .slide {
+        display: none;
+      }
+      .slide.active {
+        display: block;
+        animation: sUp 0.28s ease;
+      }
+      @keyframes sUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ─── RECOMMENDATION SECTION ────────────────────────── */
+      #rec-sec {
+        background: var(--bg);
+        padding: 80px 0;
+      }
+      .plan-page #rec-sec .sec-kicker {
+        justify-content: flex-start;
+      }
+
+      .rec-banner {
+        max-width: 1060px;
+        margin: 0 auto 52px;
+        background: linear-gradient(
+          135deg,
+          rgba(241, 218, 204, 0.5) 0%,
+          rgba(35, 210, 255, 0.08) 100%
+        );
+        border: 1px solid var(--amber-border);
+        border-radius: var(--r3);
+        padding: 28px 36px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+      .rec-banner-left {
+        flex: 1;
+        min-width: 240px;
+      }
+      .rec-banner-eyebrow {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .rec-banner-name {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--t1);
+        margin-bottom: 6px;
+        letter-spacing: normal;
+      }
+      .rec-banner-why {
+        font-size: 13px;
+        color: var(--lt-t2);
+        line-height: 1.6;
+      }
+      .rec-banner-tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .rtag {
+        background: rgba(var(--btn-rgb), 0.06);
+        border: 1px solid var(--bd);
+        border-radius: var(--r);
+        padding: 4px 12px;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--lt-t2);
+      }
+      .rtag.amber {
+        background: rgba(var(--btn-rgb), 0.1);
+        border-color: rgba(var(--btn-rgb), 0.2);
+        color: var(--btn);
+      }
+
+      .rec-banner-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .rec-price-block {
+        text-align: right;
+      }
+      .rec-pm {
+        font-family: var(--ff);
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--btn);
+      }
+      .rec-pm-lbl {
+        font-size: 11px;
+        color: var(--t2);
+        margin-top: 2px;
+      }
+      .rec-total {
+        font-size: 12px;
+        color: var(--t2);
+        margin-top: 4px;
+      }
+      .rec-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--btn);
+        color: #fff;
+        font-family: var(--ff);
+        font-size: 13.5px;
+        font-weight: 700;
+        padding: 13px 24px;
+        border-radius: var(--r);
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 6px 22px rgba(var(--btn-rgb), 0.28);
+        white-space: nowrap;
+        text-decoration: none;
+      }
+      .rec-cta:visited {
+        color: #fff;
+      }
+      .rec-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(var(--btn-rgb), 0.38);
+        background: #0a2845;
+      }
+
+      /* ─── ALL PLANS ──────────────────────────────────────── */
+      .plans-sec {
+        background: var(--bg);
+        padding: 0 0 0px;
+      }
+      .plans-header {
+        max-width: 1060px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .plans-header h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--t2);
+        letter-spacing: normal;
+      }
+
+      /* Duration tabs — always 2x2; labels wrap inside a pill */
+      .dur-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+        gap: 10px;
+        width: 100%;
+        max-width: 440px;
+      }
+      .dtab {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: var(--r);
+        border: 1.5px solid var(--bd);
+        background: #fff;
+        font-family: var(--ff);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.25;
+        text-align: center;
+        text-wrap: balance;
+        overflow-wrap: break-word;
+        color: var(--t3);
+        cursor: pointer;
+        transition: all 0.18s;
+      }
+      @media (max-width: 359px) {
+        .dur-tabs {
+          gap: 8px;
+        }
+        .dtab {
+          padding: 10px 8px;
+        }
+      }
+
+      /* plan grid */
+      .pgrid {
+        max-width: 1060px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      /* Plan card */
+      .pc {
+        background: var(--bg3);
+        border: none;
+        border-radius: var(--r2);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.22s,
+          box-shadow 0.22s;
+        position: relative;
+        box-shadow: 0 6px 26px rgba(16, 24, 40, 0.07);
+      }
+      .pc:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 44px rgba(16, 24, 40, 0.1);
+      }
+      .pc.rec-match {
+        /* Room for absolutely positioned .pc-ribbon so .two-band isn’t covered */
+        padding-top: 28px;
+        box-shadow: 0 16px 44px rgba(0, 137, 68, 0.14);
+      }
+
+      /* rec ribbon */
+      .pc-ribbon {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        background: #008944;
+        color: #fff;
+        font-family: var(--ff);
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        padding: 5px 14px 7px;
+        border-radius: 0 0 var(--r) var(--r);
+        white-space: nowrap;
+        box-shadow: 0 4px 12px rgba(0, 137, 68, 0.25);
+      }
+
+      /* 2-coach band */
+      .two-band {
+        background: linear-gradient(
+          90deg,
+          rgba(35, 210, 255, 0.12),
+          rgba(241, 218, 204, 0.4)
+        );
+        border-bottom: 1px solid rgba(var(--btn-rgb), 0.1);
+        padding: 9px 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .two-avs {
+        display: flex;
+      }
+      .tav {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff;
+      }
+      .tav:first-child {
+        margin-left: 0;
+      }
+      .tav + .tav {
+        margin-left: -6px;
+      }
+      .tav1 {
+        background: linear-gradient(135deg, #0080dd, #23d2ff);
+      }
+      .tav2 {
+        background: linear-gradient(135deg, #008944, #4ade80);
+      }
+      .two-band-txt {
+        font-size: 11.5px;
+        font-weight: 400;
+        color: var(--lt-t2);
+      }
+      .two-band-txt em {
+        font-style: normal;
+        color: var(--btn);
+      }
+
+      /* card top */
+      .pc-top {
+        padding: 18px 20px 14px;
+        border-bottom: 1px solid var(--bd);
+      }
+      .pc-dur-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(var(--btn-rgb), 0.08);
+        color: var(--btn);
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 3px 10px;
+        border-radius: var(--r);
+        margin-bottom: 10px;
+      }
+      .pc-name {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--t1);
+        margin-bottom: 2px;
+        line-height: 1.2;
+        letter-spacing: normal;
+      }
+      .pc-coach-line {
+        font-size: 11px;
+        color: var(--t3);
+        margin-bottom: 13px;
+      }
+      .pc-prices {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .pc-pm {
+        font-family: var(--ff);
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--btn);
+        line-height: 1;
+      }
+      .pc-pm-lbl {
+        font-size: 10.5px;
+        color: var(--t3);
+        margin-bottom: 2px;
+      }
+      .pc-orig {
+        font-size: 12px;
+        color: var(--t3);
+        text-decoration: line-through;
+        margin-bottom: 2px;
+      }
+      .pc-save {
+        background: var(--lime-bg);
+        color: var(--lime);
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: var(--r);
+      }
+
+      /* card mid */
+      .pc-mid {
+        padding: 15px 20px;
+        flex: 1;
+      }
+      .sess {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        margin-bottom: 14px;
+      }
+      .srow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--t2);
+      }
+      .sico {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        flex-shrink: 0;
+      }
+      .sico-a {
+        background: rgba(0, 128, 221, 0.12);
+      }
+      .sico-l {
+        background: rgba(0, 137, 68, 0.1);
+      }
+      .feats {
+        list-style: none;
+      }
+      .feats li {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        font-size: 11.5px;
+        color: var(--t3);
+        padding: 3.5px 0;
+        border-bottom: 1px solid rgba(var(--btn-rgb), 0.06);
+      }
+      .feats li:last-child {
+        border-bottom: none;
+      }
+      .feats li::before {
+        content: "✓";
+        color: var(--lime);
+        font-size: 10px;
+        font-weight: 400;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      /* card bottom */
+      .pc-bot {
+        padding: 14px 20px 20px;
+      }
+      .pc-total {
+        font-size: 11px;
+        color: var(--t3);
+        text-align: center;
+        margin-bottom: 9px;
+      }
+      .pc-total span {
+        color: var(--btn);
+        font-weight: 700;
+      }
+      .pc-cta {
+        width: 100%;
+        padding: 12px;
+        border-radius: var(--r);
+        border: none;
+        font-family: var(--ff);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        text-align: center;
+        box-sizing: border-box;
+      }
+      .pc-cta:visited {
+        color: inherit;
+      }
+      .pc-cta.prime:visited {
+        color: #fff;
+      }
+      .pc-cta.ghost:visited {
+        color: var(--btn);
+      }
+      .pc-cta.prime {
+        background: var(--btn);
+        color: #fff;
+        box-shadow: 0 5px 18px rgba(var(--btn-rgb), 0.28);
+      }
+      .pc-cta.prime:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 9px 26px rgba(var(--btn-rgb), 0.38);
+        background: #0a2845;
+      }
+      .pc-cta.ghost {
+        background: transparent;
+        color: var(--btn);
+        border: 1.5px solid var(--btn);
+      }
+      .pc-cta.ghost:hover {
+        border-color: var(--btn);
+        background: rgba(var(--btn-rgb), 0.06);
+        color: var(--btn);
+      }
+      .pc-cta-note {
+        font-size: 10px;
+        color: var(--t3);
+        text-align: center;
+        margin-top: 6px;
+      }
+
+      /* ─── HOW IT WORKS ───────────────────────────────────── */
+      .hiw {
+        background: var(--bg2);
+        border-top: 1px solid var(--bd);
+        padding: 72px 0;
+      }
+      .hiw-inner {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .hiw-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        margin-top: 44px;
+      }
+      .hiw-step {
+        text-align: center;
+      }
+      .hiw-num {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--btn);
+        color: #fff;
+        font-size: 17px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+      }
+      .hiw-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--t1);
+        margin-bottom: 6px;
+      }
+      .hiw-desc {
+        font-size: 12px;
+        color: var(--t3);
+        line-height: 1.6;
+      }
+      .hiw-intro {
+        color: var(--t2);
+        max-width: 500px;
+      }
+      .hiw-connector {
+        display: none;
+      }
+
+      /* ─── TESTIMONIALS ───────────────────────────────────── */
+      .testi {
+        background: var(--bg);
+        border-top: 1px solid var(--bd);
+        padding: 72px 0;
+      }
+      .tgrid {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .tc {
+        background: var(--bg3);
+        border: 1px solid var(--bd);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 4px 20px rgba(var(--btn-rgb), 0.05);
+      }
+      .tc-stars {
+        color: var(--yellow);
+        font-size: 11px;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+      }
+      .tc-txt {
+        font-size: 13px;
+        color: var(--t2);
+        line-height: 1.7;
+        margin-bottom: 18px;
+        font-style: italic;
+      }
+      .tc-foot {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .tc-av {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          rgba(35, 210, 255, 0.25),
+          rgba(0, 128, 221, 0.2)
+        );
+        border: 1.5px solid rgba(var(--btn-rgb), 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--btn);
+        flex-shrink: 0;
+      }
+      .tc-name {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--t1);
+      }
+      .tc-meta {
+        font-size: 11px;
+        color: var(--t3);
+        margin-top: 1px;
+      }
+
+      /* ─── FAQ ────────────────────────────────────────────── */
+      .faq {
+        background: var(--off);
+        padding: 72px 0;
+      }
+      .faq-inner {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+      .faq-item {
+        background: transparent;
+        border-radius: 10px;
+        margin-bottom: 8px;
+        border: none;
+      }
+      .faq-q {
+        width: 100%;
+        background: #fff;
+        border: 1.5px solid var(--lt-bd);
+        border-radius: 10px;
+        padding: 16px 20px;
+        text-align: left;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--ff);
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--lt-t1);
+        cursor: pointer;
+        gap: 10px;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+      }
+      .faq-q:hover {
+        border-color: rgba(var(--btn-rgb), 0.25);
+        background: rgba(var(--btn-rgb), 0.03);
+      }
+      .faq-ch {
+        font-size: 18px;
+        color: var(--btn);
+        transition: transform 0.2s;
+        flex-shrink: 0;
+      }
+      .faq-item.open .faq-ch {
+        transform: rotate(45deg);
+      }
+      .faq-a {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        padding: 0 20px;
+        font-size: 13px;
+        color: var(--lt-t2);
+        line-height: 1.7;
+      }
+      .faq-item.open .faq-a {
+        max-height: 200px;
+        padding: 0 20px 16px;
+      }
+
+      /* ─── FOOTER CTA ─────────────────────────────────────── */
+      .fcta {
+        background: linear-gradient(
+          180deg,
+          #fff 0%,
+          rgba(241, 218, 204, 0.35) 100%
+        );
+        border-top: 1px solid var(--bd);
+        padding: 80px 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .fcta::before {
+        content: "";
+        position: absolute;
+        width: min(90vw, 640px);
+        height: min(90vw, 640px);
+        background: radial-gradient(
+          circle,
+          rgba(35, 210, 255, 0.2) 0%,
+          transparent 65%
+        );
+        top: -35%;
+        left: 50%;
+        transform: translateX(-50%);
+        pointer-events: none;
+        animation: orbFloat 24s ease-in-out infinite;
+      }
+      .fcta h2 {
+        font-family: var(--ff);
+        font-size: clamp(28px, 4.5vw, 56px);
+        font-weight: 700;
+        color: var(--btn);
+        letter-spacing: normal;
+        margin-bottom: 12px;
+        position: relative;
+        z-index: 2;
+      }
+      .fcta p {
+        font-size: 14px;
+        color: var(--t2);
+        margin-bottom: 28px;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* ─── MODAL ──────────────────────────────────────────── */
+      .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.82);
+        backdrop-filter: blur(10px);
+        z-index: 1100;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        max-width: 100vw;
+        box-sizing: border-box;
+      }
+      .overlay.on {
+        display: flex;
+      }
+      .modal {
+        background: #fff;
+        border-radius: 22px;
+        padding: 32px;
+        max-width: 450px;
+        width: 100%;
+        position: relative;
+        animation: mIn 0.28s ease;
+      }
+      @keyframes mIn {
+        from {
+          opacity: 0;
+          transform: scale(0.96) translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      .mx {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: rgba(var(--btn-rgb), 0.08);
+        border: 1.5px solid var(--lt-bd);
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+        color: var(--btn);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+        font-family: var(--ff);
+      }
+      .mx:hover {
+        background: rgba(var(--btn-rgb), 0.14);
+        border-color: var(--btn);
+        color: var(--btn);
+      }
+      .modal h3 {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--lt-t1);
+        margin-bottom: 6px;
+        letter-spacing: normal;
+      }
+      .modal .msub {
+        font-size: 12.5px;
+        color: var(--lt-t2);
+        margin-bottom: 18px;
+        line-height: 1.55;
+      }
+      #suc-v {
+        display: none;
+        text-align: center;
+        padding: 14px 0 6px;
+      }
+      .suc-ico {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: #f0fdf4;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+      }
+      .suc-h {
+        font-size: 21px;
+        font-weight: 700;
+        color: var(--lt-t1);
+        letter-spacing: normal;
+        margin-bottom: 7px;
+      }
+      .suc-p {
+        font-size: 13px;
+        color: var(--lt-t2);
+        line-height: 1.6;
+      }
+
+      /* ─── RESPONSIVE ─────────────────────────────────────── */
+      /* Mobile: plan cards swipe horizontally instead of stacking */
+      @media (max-width: 720px) {
+        .pgrid {
+          display: flex;
+          align-items: flex-start;
+          gap: 24px;
+          margin-left: -20px;
+          margin-right: -20px;
+          padding: 10px 20px 12px;
+          overflow-x: auto;
+          overflow-y: hidden;
+          scroll-snap-type: x mandatory;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+        .pgrid::-webkit-scrollbar {
+          display: none;
+        }
+        .pgrid > .pc {
+          flex: 0 0 100%;
+          scroll-snap-align: center;
+          scroll-snap-stop: always;
+        }
+        .pgrid > .pc:hover {
+          transform: none;
+        }
+        /* Full-width cards have room for larger type (+25%) */
+        .pgrid > .pc .pc-ribbon,
+        .pgrid > .pc .pc-dur-tag {
+          font-size: 12px;
+        }
+        .pgrid > .pc .two-band-txt {
+          font-size: 14.5px;
+        }
+        .pgrid > .pc .tav {
+          font-size: 15px;
+        }
+        .pgrid > .pc .pc-name {
+          font-size: 21px;
+          line-height: 1.2;
+        }
+        .pgrid > .pc .pc-coach-line {
+          font-size: 14px;
+        }
+        .pgrid > .pc .pc-pm {
+          font-size: 35px;
+          line-height: 1;
+        }
+        .pgrid > .pc .pc-pm-lbl {
+          font-size: 13px;
+        }
+        .pgrid > .pc .pc-orig {
+          font-size: 15px;
+        }
+        .pgrid > .pc .pc-save {
+          font-size: 12.5px;
+        }
+        .pgrid > .pc .srow,
+        .pgrid > .pc .srow strong {
+          font-size: 15px;
+        }
+        .pgrid > .pc .sico {
+          font-size: 14px;
+        }
+        .pgrid > .pc .feats li {
+          font-size: 14.5px;
+        }
+        .pgrid > .pc .pc-total,
+        .pgrid > .pc .pc-total span {
+          font-size: 14px;
+        }
+        .pgrid > .pc .pc-cta {
+          font-size: 16px;
+        }
+        .pgrid > .pc .pc-cta-note {
+          font-size: 12.5px;
+        }
+        /* No dead space under the last card */
+        #rec-sec {
+          padding-bottom: 8px;
+        }
+      }
+      @media (max-width: 768px) {
+        .ann {
+          display: none;
+        }
+      }
+      @media (max-width: 900px) {
+        .pgrid {
+          grid-template-columns: 1fr;
+        }
+        .hiw-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .tgrid {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-top: 36px;
+          padding-bottom: 48px;
+        }
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas:
+            "lead"
+            "visual"
+            "rest";
+          row-gap: 20px;
+          max-width: none;
+        }
+        .hero-visual {
+          align-self: stretch;
+          width: 100%;
+          max-width: none;
+          margin: 0;
+        }
+        .hero-photo {
+          max-width: min(100%, 400px);
+          margin-inline: auto;
+        }
+      }
+      @media (max-width: 640px) {
+        .opts {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .qbody {
+          padding: 18px 20px 28px;
+        }
+        .qmeta {
+          padding: 18px 20px 0;
+        }
+        .igrid {
+          grid-template-columns: 1fr;
+        }
+        .hstat {
+          padding: 0 14px;
+        }
+        .hstat-n {
+          font-size: 22px;
+        }
+        #rec-sec {
+          padding-top: 16px !important;
+          padding-bottom: 36px;
+        }
+        .plan-page #rec-sec .sec-kicker {
+          margin-bottom: 10px;
+        }
+        .rec-banner {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 12px;
+          padding: 20px 18px;
+          margin-bottom: 28px;
+        }
+        .rec-banner-left {
+          min-width: 0;
+        }
+        .rec-banner-tags {
+          margin-top: 8px;
+          gap: 6px;
+        }
+        .rec-banner-name {
+          font-size: clamp(17px, 5.2vw, 22px);
+          line-height: 1.2;
+        }
+        .rec-banner-right {
+          align-items: stretch;
+          width: 100%;
+        }
+        .rec-price-block {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          align-items: baseline;
+          column-gap: 6px;
+          row-gap: 2px;
+          text-align: left;
+        }
+        .rec-pm {
+          font-size: clamp(24px, 7.5vw, 34px);
+          line-height: 1;
+          flex: 0 0 auto;
+        }
+        .rec-pm-lbl {
+          margin-top: 0;
+          flex: 0 1 auto;
+          white-space: nowrap;
+          line-height: 1.2;
+        }
+        .rec-total {
+          flex: 1 0 100%;
+          margin-top: 6px;
+        }
+        .rec-cta {
+          width: 100%;
+          justify-content: center;
+          box-sizing: border-box;
+        }
+        .modal {
+          padding: 24px 18px;
+        }
+
+        /* How it works — vertical timeline (mobile) */
+        .hiw {
+          padding-top: 56px;
+          padding-bottom: 56px;
+        }
+        .hiw-inner {
+          text-align: left;
+        }
+        .hiw-inner .sec-kicker {
+          justify-content: flex-start;
+        }
+        .hiw-inner .sec-h2 {
+          text-align: left;
+        }
+        .hiw-inner .sec-sub {
+          max-width: none;
+          margin-left: 0;
+          margin-right: 0;
+        }
+        .hiw-grid {
+          display: block;
+          position: relative;
+          margin-top: 32px;
+          padding-left: 0;
+        }
+        .hiw-grid::before {
+          content: "";
+          position: absolute;
+          left: 15px;
+          top: 16px;
+          bottom: 20px;
+          width: 2px;
+          background: var(--accent);
+          border-radius: 1px;
+        }
+        .hiw-step {
+          display: grid;
+          grid-template-columns: 32px 1fr;
+          grid-template-rows: auto auto;
+          column-gap: 16px;
+          row-gap: 4px;
+          align-items: start;
+          text-align: left;
+          padding: 0 0 26px;
+          position: relative;
+        }
+        .hiw-step:last-child {
+          padding-bottom: 0;
+        }
+        .hiw-num {
+          grid-column: 1;
+          grid-row: 1 / -1;
+          align-self: start;
+          width: 32px;
+          height: 32px;
+          font-size: 14px;
+          margin: 0;
+          position: relative;
+          z-index: 1;
+        }
+        .hiw-title {
+          grid-column: 2;
+          grid-row: 1;
+          margin-bottom: 0;
+          text-align: left;
+        }
+        .hiw-desc {
+          grid-column: 2;
+          grid-row: 2;
+          text-align: left;
+        }
+      }
+          /* Set inline by the ancestor-clearing script; kept here so the styles
+         also apply if the inline pass is somehow skipped. */
+      .unlimitr-ghl-shell {
+        max-width: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        flex: 0 0 100% !important;
+      }
+</style>
+
+    <style id="phc-funnel-header">
+      /* Funnel header — same chrome as PHC-quiz.html so steps feel continuous */
+      #app-root .top-nav-logo img {
+        height: 26px;
+        max-width: min(158px, 33vw);
+      }
+      @media (max-width: 380px) {
+        #app-root .top-nav-logo img {
+          height: 24px;
+          max-width: min(127px, 40vw);
+        }
+      }
+    </style>
+
+    <style id="phc-buttons">
+      /* CTA palette matches PHC-index: green fill, white text, no dark rim */
+      .top-nav-cta,
+      .btn-a,
+      .btn-nx,
+      .rec-cta,
+      .pc-cta.prime {
+        background: #008944;
+        color: #fff;
+        border: none;
+        outline: none;
+        box-shadow: 0 6px 22px rgba(0, 137, 68, 0.22);
+      }
+      .top-nav-cta:visited,
+      .btn-a:visited,
+      .pc-cta.prime:visited {
+        color: #fff;
+      }
+      .top-nav-cta:hover,
+      .btn-a:hover,
+      .btn-nx:hover,
+      .rec-cta:hover,
+      .pc-cta.prime:hover {
+        background: #006432;
+        color: #fff;
+        border: none;
+        box-shadow: 0 10px 28px rgba(0, 137, 68, 0.3);
+      }
+      .btn-nx:disabled,
+      .btn-nx:disabled:hover {
+        background: #d9dfe4;
+        color: #8b98a4;
+        box-shadow: none;
+        transform: none;
+        cursor: not-allowed;
+      }
+      .btn-b,
+      .pc-cta.ghost {
+        color: #008944;
+        background: #fff;
+        border-color: #008944;
+      }
+      .pc-cta.ghost:hover {
+        color: #008944;
+        background: rgba(0, 137, 68, 0.07);
+        border-color: #008944;
+      }
+      .btn-b:hover {
+        color: #fff;
+        background: #008944;
+        border-color: #008944;
+      }
+
+      /* Duration pills: outlined at rest, solid green when selected */
+      .dtab:hover {
+        background: rgba(0, 137, 68, 0.07);
+        border-color: #008944;
+        color: #008944;
+      }
+      .dtab.on {
+        background: #008944;
+        border-color: #008944;
+        color: #fff;
+      }
+      .dtab.on:hover {
+        background: #006432;
+        border-color: #006432;
+        color: #fff;
+      }
+      /* Desktop fits all four durations on one row; mobile keeps the 2x2 grid */
+      @media (min-width: 720px) {
+        .dur-tabs {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          max-width: 640px;
+        }
+      }
+
+      /* Eyebrow matches the homepage hero eyebrow: green dot + green caps, no dash */
+      #rec-sec .sec-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #008944;
+        margin-bottom: 14px;
+      }
+      #rec-sec .sec-kicker::before {
+        content: "";
+        display: block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #008944;
+        box-shadow: 0 0 0 4px rgba(0, 137, 68, 0.14);
+      }
+
+      /* Flat white page — no ambient blobs, grid or gradient washes */
+      body.plan-page {
+        background: #fff;
+      }
+      .page-deco,
+      .hero-orb,
+      .hero-noise {
+        display: none !important;
+      }
+      .plan-page .hero,
+      .plan-page .plans-sec,
+      .plan-page .page-plan-wrap {
+        background: #fff;
+      }
+
+      /* Header Back: compact text-style link, not a filled or washed-out pill */
+      .top-nav-back {
+        min-height: 0;
+        padding: 6px 10px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--lt-t1);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        box-shadow: none;
+        text-decoration: none;
+        transition:
+          background 0.18s,
+          color 0.18s;
+      }
+      .top-nav-back:visited {
+        color: var(--lt-t1);
+      }
+      .top-nav-back:hover,
+      .top-nav-back:focus-visible {
+        background: rgba(0, 137, 68, 0.08);
+        color: #008944;
+        box-shadow: none;
+        transform: none;
+      }
+      @media (max-width: 380px) {
+        .top-nav-back {
+          min-height: 0;
+          padding: 6px 8px;
+          font-size: 13px;
+        }
+      }
+    </style>
+
+    <style id="phc-rec-card">
+      /* Recommended plan card — clean white surface, lifestyle system */
+      .rec-banner {
+        background: #fff;
+        border: 1px solid rgba(20, 42, 64, 0.09);
+        border-radius: 22px;
+        box-shadow: 0 12px 34px rgba(13, 50, 86, 0.07);
+        padding: 30px 34px;
+        gap: 32px;
+        align-items: flex-start;
+      }
+      .rec-banner-eyebrow {
+        color: #008944;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 1.6px;
+        margin-bottom: 10px;
+      }
+      .rec-banner-name {
+        font-size: clamp(20px, 2.4vw, 26px);
+        font-weight: 700;
+        color: #142a40;
+        line-height: 1.25;
+        margin-bottom: 8px;
+      }
+      .rec-banner-why {
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: rgba(20, 42, 64, 0.6);
+        max-width: 56ch;
+      }
+      .rec-banner-tags {
+        margin-top: 16px;
+        gap: 6px;
+      }
+      .rtag {
+        background: rgba(0, 137, 68, 0.06);
+        border: 1px solid rgba(0, 137, 68, 0.14);
+        border-radius: 999px;
+        padding: 3px 11px;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        color: rgba(20, 42, 64, 0.7);
+      }
+      .rtag.amber {
+        background: rgba(0, 137, 68, 0.11);
+        border-color: rgba(0, 137, 68, 0.22);
+        color: #00713a;
+      }
+      .rtag.note {
+        background: transparent;
+        border: 1px dashed rgba(20, 42, 64, 0.16);
+        color: rgba(20, 42, 64, 0.48);
+        font-weight: 500;
+      }
+      .rec-banner-right {
+        gap: 14px;
+        min-width: 216px;
+      }
+      .rec-pm {
+        font-size: clamp(32px, 3.4vw, 40px);
+        line-height: 1;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: #142a40;
+      }
+      .rec-pm-lbl {
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(20, 42, 64, 0.52);
+        margin-top: 5px;
+      }
+      .rec-total {
+        font-size: 10.5px;
+        color: rgba(20, 42, 64, 0.42);
+        margin-top: 7px;
+      }
+      .rec-cta {
+        width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
+        border-radius: 14px;
+        padding: 15px 26px;
+        font-size: 14px;
+        box-shadow: 0 8px 20px rgba(0, 137, 68, 0.2);
+      }
+      .rec-cta:hover {
+        transform: translateY(-1px);
+      }
+      @media (max-width: 640px) {
+        .rec-banner {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 16px;
+          padding: 22px 20px;
+          border-radius: 20px;
+        }
+        .rec-banner-right {
+          min-width: 0;
+          width: 100%;
+          align-items: stretch;
+          gap: 12px;
+        }
+        .rec-banner-why {
+          max-width: none;
+        }
+        .rec-pm {
+          font-size: clamp(26px, 7.5vw, 34px);
+        }
+        .rec-pm-lbl {
+          margin-top: 0;
+        }
+        .rec-total {
+          margin-top: 6px;
+        }
+      }
+    </style>
+</head>
+<body class="plan-page">
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-PCWCPZJS"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+        title="Google Tag Manager"
+      ></iframe
+    ></noscript>
+    <div id="app-root">
+      <div class="ghl-sticky-header">
+        <header class="top-nav" role="banner">
+          <div class="container-custom">
+            <div class="top-nav-inner">
+              <a
+                class="top-nav-logo"
+                href="PHC-index.html"
+                data-ipl-route="index"
+                aria-label="Unlimitr — home"
+              >
+                <img
+                  src="https://healthclickaway.com/new_cms/uploads/media_files/1767703992_695d05b8088f2.png"
+                  alt="Unlimitr"
+                  width="127"
+                  height="32"
+                  decoding="async"
+                />
+              </a>
+              <a
+                class="top-nav-cta top-nav-back"
+                id="plan-back-link"
+                href="PHC-quiz.html?step=4"
+                data-ipl-route="quiz"
+                >← Back</a
+              >
+            </div>
+          </div>
+        </header>
+      </div>
+      <!-- .ghl-sticky-header -->
+
+      <div class="page-deco" aria-hidden="true">
+        <div class="deco-blob deco-blob1"></div>
+        <div class="deco-blob deco-blob2"></div>
+        <div class="deco-blob deco-blob3"></div>
+        <div class="deco-grid"></div>
+      </div>
+
+      <main class="page-plan-wrap section">
+        <div class="container-custom">
+          <section
+            id="rec-sec"
+            class="section"
+            style="display: block; padding-top: 24px"
+          >
+            <div style="max-width: 1060px; margin: 0 auto 16px; padding: 0">
+              <div class="sec-kicker">
+                Based on Your Goals &amp; Lifestyle
+              </div>
+    </div>
+
+    <div class="rec-banner" id="rec-banner">
+      <div class="rec-banner-left">
+                <div class="rec-banner-eyebrow" id="rb-eyebrow">
+                  Recommended Plan
+                </div>
+        <div class="rec-banner-name" id="rb-name">—</div>
+        <div class="rec-banner-why" id="rb-why">—</div>
+        <div class="rec-banner-tags" id="rb-tags"></div>
+      </div>
+      <div class="rec-banner-right">
+        <div class="rec-price-block">
+          <div class="rec-pm" id="rb-pm">—</div>
+          <div class="rec-pm-lbl">/ month effective</div>
+          <div class="rec-total" id="rb-total">—</div>
+        </div>
+                <a
+                  class="rec-cta"
+                  id="rb-cta"
+                  href="PHC-payment.html"
+                  data-ipl-route="payment"
+                  data-track="plan_rec_lock"
+                  onclick="return iplGoPayment(this, recType, recDur);"
+                  >🔒 Lock for ₹499 →</a
+                >
+      </div>
+    </div>
+
+    <div class="plans-sec" id="plans-sec">
+      <div class="plans-header">
+                <h3 id="plans-subhead">
+                  All plans — compare & switch durations
+                </h3>
+        <div class="dur-tabs" id="dur-tabs"></div>
+      </div>
+      <div class="pgrid" id="pgrid"></div>
+    </div>
+  </section>
+</main>
+    </div>
+    <!-- #app-root -->
+    <script>
+      /* Shared campaign data & helpers — Indian Price Lock funnel */
+      window.dataLayer = window.dataLayer || [];
+
+      var PLANS = {
+        total: {
+          name: "FitStart – Total Wellness",
+          short: "Total Wellness",
+          coaches: "2 Dedicated Coaches",
+          coachLine: "Personal Fitness/Yoga Coach + Personal Nutritionist",
+          twoCoach: true,
+          durations: {
+            3: {
+              base: 18000,
+              sell: 16200,
+              yoga: 36,
+              nut: 12,
+              ymin: 45,
+              nmin: 30,
+            },
+            6: {
+              base: 36000,
+              sell: 30600,
+              yoga: 72,
+              nut: 24,
+              ymin: 45,
+              nmin: 30,
+            },
+            12: {
+              base: 72000,
+              sell: 57600,
+              yoga: 144,
+              nut: 48,
+              ymin: 45,
+              nmin: 30,
+            },
+            18: {
+              base: 108000,
+              sell: 75600,
+              yoga: 216,
+              nut: 72,
+              ymin: 45,
+              nmin: 30,
+            },
+          },
+        },
+        nutrition: {
+          name: "FitStart – Nutrition",
+          short: "Nutrition",
+          coaches: "1 Dedicated Nutritionist",
+          coachLine: "Personal Nutritionist · Diet & Meal Planning",
+          twoCoach: false,
+          durations: {
+            3: { base: 7500, sell: 6750, yoga: 0, nut: 12, ymin: 0, nmin: 30 },
+            6: {
+              base: 15000,
+              sell: 12750,
+              yoga: 0,
+              nut: 24,
+              ymin: 0,
+              nmin: 30,
+            },
+            12: {
+              base: 30000,
+              sell: 24000,
+              yoga: 0,
+              nut: 48,
+              ymin: 0,
+              nmin: 30,
+            },
+            18: {
+              base: 45000,
+              sell: 31500,
+              yoga: 0,
+              nut: 72,
+              ymin: 0,
+              nmin: 30,
+            },
+          },
+        },
+        fitness: {
+          name: "FitStart – Yoga/Fitness",
+          short: "Yoga/Fitness",
+          coaches: "1 Dedicated Coach",
+          coachLine: "Personal Yoga Therapist or Fitness Trainer",
+          twoCoach: false,
+          durations: {
+            3: {
+              base: 12000,
+              sell: 10800,
+              yoga: 36,
+              nut: 0,
+              ymin: 45,
+              nmin: 0,
+            },
+            6: {
+              base: 24000,
+              sell: 20400,
+              yoga: 72,
+              nut: 0,
+              ymin: 45,
+              nmin: 0,
+            },
+            12: {
+              base: 48000,
+              sell: 38400,
+              yoga: 144,
+              nut: 0,
+              ymin: 45,
+              nmin: 0,
+            },
+            18: {
+              base: 72000,
+              sell: 50400,
+              yoga: 216,
+              nut: 0,
+              ymin: 45,
+              nmin: 0,
+            },
+          },
+        },
+      };
+
+      var FEATURES = {
+        total: [
+          "Your personal fitness coach + your personal nutritionist",
+          "Both coaches coordinate on your progress together",
+          "Custom Indian meal plan & calorie guidance",
+          "PCOS, weight-loss or strength-specific yoga/fitness",
+          "Weekly dual check-ins — coach + nutritionist",
+          "WhatsApp access to both coaches 6 days/week",
+        ],
+        nutrition: [
+          "Your dedicated personal nutritionist",
+          "Personalised Indian meal plans & recipes",
+          "Glycaemic & macro-based food guidance",
+          "Weekly food diary review & feedback",
+          "WhatsApp support 6 days/week",
+          "Practical swaps for your favourite foods",
+        ],
+        fitness: [
+          "Your dedicated personal yoga/fitness coach",
+          "Programme tailored to your body & goal",
+          "Progressive intensity adaptation",
+          "Session recordings for replay",
+          "WhatsApp support 6 days/week",
+          "Home workout — no gym needed",
+        ],
+      };
+
+      var GOAL_WHY = {
+        weightloss:
+          "Your goal is weight loss, which needs both targeted exercise and nutrition — your quiz answers point to this as your core driver.",
+        muscle:
+          "Building strength calls for structured resistance training paired with protein-focused nutrition coaching.",
+        yoga: "For flexibility and yoga as your primary goal, a dedicated yoga therapist will progress you faster than any generic plan.",
+        energy:
+          "Boosting energy and stamina requires a combination of movement, sleep habits and diet — a holistic approach works best.",
+        diet: "Your diet is the biggest lever for your goals. A dedicated nutritionist is the highest-ROI coach for you right now.",
+        holistic:
+          "Overall wellness needs both movement and nutrition working in sync — a coordinated dual-coach approach is your best path.",
+      };
+
+      var DUR_WHY = {
+        3: "3 months gives you a strong foundation and early visible results.",
+        6: "6 months is the sweet spot for sustainable fat loss and habit formation.",
+        12: "12 months delivers a complete lifestyle and body reset at the best per-month value.",
+        18: "18 months is the deepest transformation journey with the lowest per-month cost.",
+      };
+
+      var CAMPAIGN_ID = "indian-price-lock";
+      var SESSION_KEY = "ul_campaign_v1";
+      var PAYMENT_PAGE_URL =
+        typeof window.iplRouteWithTracking === "function"
+          ? window.iplRouteWithTracking("payment")
+          : "PHC-payment.html";
+
+      function INR(n) {
+        return "₹" + n.toLocaleString("en-IN");
+      }
+      function PCT(b, s) {
+        return Math.round((1 - s / b) * 100);
+      }
+      function PM(s, d) {
+        return Math.round(s / d);
+      }
+      var DLB = {
+        3: "3 Months",
+        6: "6 Months",
+        12: "12 Months",
+        18: "18 Months",
+      };
+
+      function computeRecommendation(A) {
+        var dietGoals = ["diet", "energy"];
+        var yogaGoals = ["yoga"];
+        var bothGoals = ["weightloss", "muscle", "holistic"];
+        var badDiet = ["junk", "mixed"].indexOf(A.diet) !== -1;
+        var goodDiet = A.diet === "clean";
+        var lowAct = ["none", "light"].indexOf(A.activity) !== -1;
+        var recType = "total";
+        if (yogaGoals.indexOf(A.goal) !== -1 && goodDiet) {
+          recType = "fitness";
+        } else if (dietGoals.indexOf(A.goal) !== -1 && !lowAct) {
+          recType = "nutrition";
+        } else if (bothGoals.indexOf(A.goal) !== -1 && badDiet) {
+          recType = "total";
+        } else if (bothGoals.indexOf(A.goal) !== -1) {
+          recType = "total";
+        }
+        var deepGoals = ["weightloss", "muscle", "holistic"];
+        var sugDur = parseInt(A.dur, 10) || 6;
+        if (sugDur === 3 && deepGoals.indexOf(A.goal) !== -1 && lowAct) {
+          sugDur = 6;
+        }
+        return { recType: recType, recDur: sugDur };
+      }
+
+      function pushDL(obj) {
+        if (typeof window.iplPushDL === "function") {
+          window.iplPushDL(obj);
+          return;
+        }
+        window.dataLayer = window.dataLayer || [];
+        var o = {};
+        for (var k in obj) {
+          if (Object.prototype.hasOwnProperty.call(obj, k)) o[k] = obj[k];
+        }
+        o.campaign = CAMPAIGN_ID;
+        dataLayer.push(o);
+      }
+
+      /* Plan page — compare & persist selection; pay via Razorpay link */
+      var A = {};
+      var recType = "total";
+      var recDur = 6;
+      var modalMeta = null;
+      var selectedPlanType = "total";
+
+      function saveCampaignSession(extra) {
+        try {
+          var prev = {};
+          try {
+            prev = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "{}");
+          } catch (_) {
+            prev = {};
+          }
+          var payload = Object.assign(
+            {},
+            prev,
+            {
+              campaignId: CAMPAIGN_ID,
+              updatedAt: new Date().toISOString(),
+              quiz: Object.assign({}, A),
+              recommendation: { planType: recType, durationMonths: recDur },
+              checkout: modalMeta
+                ? Object.assign({}, modalMeta)
+                : { planType: recType, durationMonths: recDur },
+              lead: {
+                name: (prev.lead && prev.lead.name) || "",
+                phone: (prev.lead && prev.lead.phone) || "",
+                email: (prev.lead && prev.lead.email) || "",
+                waOptIn: !!(prev.lead && prev.lead.waOptIn),
+              },
+            },
+            extra || {},
+          );
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload));
+        } catch (e) {
+          console.warn("saveCampaignSession", e);
+        }
+      }
+
+      function syncCheckoutPanel(type, dur, opts) {
+        modalMeta = { type: type, dur: dur };
+        var plan = PLANS[type];
+        var d = plan.durations[dur];
+        if (!opts || !opts.keepOtp) {
+          sessionStorage.removeItem("ul_otp_expected");
+          sessionStorage.removeItem("ul_otp_expires");
+        }
+        saveCampaignSession();
+        if (!opts || !opts.silentDl) {
+          pushDL({
+            event: "campaign_plan_selected",
+            ecommerce: {
+              plan_type: type,
+              duration: dur,
+              plan_value: d.sell,
+              lock_amount: 499,
+              currency: "INR",
+            },
+          });
+        }
+      }
+
+      function selectCheckoutPlan(type, dur) {
+        selectedPlanType = type;
+        syncCheckoutPanel(type, dur);
+      }
+
+      /* Saves the selection, then navigates explicitly. The markup href is a
+         local fallback that iplApplyRoutes rewrites; driving the navigation
+         here means a click before that runs still reaches payment. */
+      function iplGoPayment(el, type, dur) {
+        selectCheckoutPlan(type, dur);
+        var href = (el && el.getAttribute("href")) || "";
+        if (!href || href === "#") href = PAYMENT_PAGE_URL;
+        window.location.href = href;
+        return false;
+      }
+      window.iplGoPayment = iplGoPayment;
+
+      function fillPlanBanner() {
+        var plan = PLANS[recType];
+        var d = plan.durations[recDur];
+        var pm = PM(d.sell, recDur);
+        var sp = PCT(d.base, d.sell);
+        var name = A.name || "";
+
+        document.getElementById("rb-eyebrow").textContent = name
+          ? name + "'s Recommended Plan"
+          : "Your Recommended Plan";
+        document.getElementById("rb-name").textContent =
+          plan.name + " · " + DLB[recDur];
+        document.getElementById("rb-why").textContent =
+          (GOAL_WHY[A.goal] || "") + " " + (DUR_WHY[recDur] || "");
+        document.getElementById("rb-pm").textContent = INR(pm);
+        document.getElementById("rb-total").textContent =
+          "Total: " +
+          INR(d.sell) +
+          " for " +
+          recDur +
+          " months · Save " +
+          sp +
+          "%";
+
+        var tags = document.getElementById("rb-tags");
+        tags.innerHTML = "";
+        var tagData = [
+          { t: DLB[recDur], a: true },
+          { t: plan.coaches, a: false },
+          { t: "Save " + sp + "%", a: false },
+        ];
+        if (A.dur && recDur !== parseInt(A.dur, 10)) {
+          tagData.push({
+            t:
+              "Upgraded from " +
+              DLB[parseInt(A.dur, 10)] +
+              " based on your goal",
+            a: false,
+            n: true,
+          });
+        }
+        tagData.forEach(function (x) {
+          var el = document.createElement("span");
+          el.className = "rtag" + (x.a ? " amber" : "") + (x.n ? " note" : "");
+          el.textContent = x.t;
+          tags.appendChild(el);
+        });
+      }
+
+      function restorePlanPage() {
+        var raw = sessionStorage.getItem(SESSION_KEY);
+        if (!raw) return false;
+        var o;
+        try {
+          o = JSON.parse(raw);
+        } catch (_) {
+          return false;
+        }
+        if (!o.quiz || !o.quiz.goal) return false;
+        Object.assign(A, o.quiz);
+        if (o.recommendation) {
+          recType = o.recommendation.planType || recType;
+          recDur = o.recommendation.durationMonths || recDur;
+        }
+        var ch = o.checkout || {};
+        selectedPlanType = ch.type || recType;
+        var cdur = ch.dur || recDur;
+        modalMeta = { type: selectedPlanType, dur: cdur };
+        fillPlanBanner();
+        buildDurTabs(recDur);
+        buildCards(recDur);
+        syncCheckoutPanel(selectedPlanType, cdur, {
+          keepOtp: true,
+          silentDl: true,
+        });
+        return true;
+      }
+
+      var activeDur = 6;
+      function buildDurTabs(selected) {
+        activeDur = selected;
+        var row = document.getElementById("dur-tabs");
+        row.innerHTML = "";
+        [3, 6, 12, 18].forEach(function (d) {
+          var b = document.createElement("button");
+          b.className = "dtab" + (d === selected ? " on" : "");
+          var label =
+            DLB[d] +
+            (d === 12 ? " · Best Value" : "") +
+            (d === recDur && d !== 12 ? " · Recommended" : "");
+          b.textContent = label;
+          b.onclick = function () {
+            activeDur = d;
+            var tabs = row.querySelectorAll(".dtab");
+            for (var i = 0; i < tabs.length; i++)
+              tabs[i].classList.remove("on");
+            b.classList.add("on");
+            buildCards(d);
+            syncCheckoutPanel(selectedPlanType, d);
+          };
+          row.appendChild(b);
+        });
+      }
+
+      function buildCards(dur) {
+        var grid = document.getElementById("pgrid");
+        grid.innerHTML = "";
+        var order = [recType].concat(
+          Object.keys(PLANS).filter(function (k) {
+            return k !== recType;
+          }),
+        );
+
+        order.forEach(function (type) {
+          var plan = PLANS[type];
+          var d = plan.durations[dur];
+          var pm = PM(d.sell, dur);
+          var sp = PCT(d.base, d.sell);
+          var isRec = type === recType;
+          var isDurRec = dur === recDur;
+
+          var card = document.createElement("div");
+          card.className =
+            "pc" +
+            (isRec ? " rec-match" : "") +
+            (isDurRec && !isRec ? " dur-match" : "");
+
+          var ribbon = isRec
+            ? '<div class="pc-ribbon">⭐ Your Best Match</div>'
+            : "";
+          var band = plan.twoCoach
+            ? '<div class="two-band">' +
+              '<div class="two-avs">' +
+              '<div class="tav tav1">🧘</div>' +
+              '<div class="tav tav2">🥗</div>' +
+              "</div>" +
+              '<div class="two-band-txt"><em>2 Dedicated Coaches</em> — fitness + nutrition, working as your team</div>' +
+              "</div>"
+            : "";
+
+          var sessY =
+            d.yoga > 0
+              ? '<div class="srow"><div class="sico sico-a">🧘</div><strong>' +
+                d.yoga +
+                "</strong>&nbsp;Yoga/Fitness Sessions (" +
+                d.ymin +
+                " min)</div>"
+              : "";
+          var sessN =
+            d.nut > 0
+              ? '<div class="srow"><div class="sico sico-l">🥗</div><strong>' +
+                d.nut +
+                "</strong>&nbsp;Nutrition Sessions (" +
+                d.nmin +
+                " min)</div>"
+              : "";
+
+          var feats = FEATURES[type]
+            .map(function (f) {
+              return "<li>" + f + "</li>";
+            })
+            .join("");
+
+          card.innerHTML =
+            ribbon +
+            band +
+            '<div class="pc-top">' +
+            '<div class="pc-dur-tag">✦ ' +
+            DLB[dur] +
+            "</div>" +
+            '<div class="pc-name">' +
+            plan.name +
+            "</div>" +
+            '<div class="pc-coach-line">' +
+            plan.coachLine +
+            "</div>" +
+            '<div class="pc-prices">' +
+            '<div><div class="pc-pm">' +
+            INR(pm) +
+            '</div><div class="pc-pm-lbl">/ month effective</div></div>' +
+            '<div><div class="pc-orig">' +
+            INR(d.base) +
+            '</div><div class="pc-save">Save ' +
+            sp +
+            "%</div></div>" +
+            "</div>" +
+            "</div>" +
+            '<div class="pc-mid">' +
+            '<div class="sess">' +
+            sessY +
+            sessN +
+            "</div>" +
+            '<ul class="feats">' +
+            feats +
+            "</ul>" +
+            "</div>" +
+            '<div class="pc-bot">' +
+            '<div class="pc-total">Full plan: <span>' +
+            INR(d.sell) +
+            "</span> for " +
+            dur +
+            " months</div>" +
+            '<a class="pc-cta ' +
+            (isRec ? "prime" : "ghost") +
+            '" href="' +
+            PAYMENT_PAGE_URL +
+            '" data-track="plan_card_lock_' +
+            type +
+            '" onclick="return iplGoPayment(this,\'' +
+            type +
+            "'," +
+            dur +
+            ')">' +
+            "🔒 Lock for ₹499 — Pay Balance After Call" +
+            "</a>" +
+            '<div class="pc-cta-note">Free consultation · 100% refund if you change your mind</div>' +
+            "</div>";
+          grid.appendChild(card);
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!sessionStorage.getItem(SESSION_KEY)) {
+          window.location.href =
+            typeof window.iplRouteWithTracking === "function"
+              ? window.iplRouteWithTracking("index")
+              : "PHC-index.html";
+          return;
+        }
+        try {
+          var o = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+          if (!o.quiz || !o.quiz.goal) throw new Error("no quiz");
+        } catch (_) {
+          window.location.href =
+            typeof window.iplRouteWithTracking === "function"
+              ? window.iplRouteWithTracking("index")
+              : "PHC-index.html";
+          return;
+        }
+        restorePlanPage();
+        pushDL({ event: "campaign_virtual_page_view", campaign_page: "plan" });
+        if (typeof window.unlimitrPushFunnel === "function") {
+          window.unlimitrPushFunnel(6, "plan_selection", {
+            form_id: "indian_price_lock_quiz",
+            campaign: CAMPAIGN_ID,
+          });
+        }
+      });
+    </script>
+      <script>
+      /* GHL nests the embed in section > row > column > wrapper divs, several of
+         which carry side padding and a max-width. The CSS reset can only reach
+         the ones with known class names — GHL also uses unclassed divs and
+         renames containers between builder versions. So walk the real ancestor
+         chain and force the styles inline, which beats any stylesheet. */
+      (function () {
+        function clearGhlShells() {
+          var r = document.getElementById("app-root");
+          if (!r) return;
+          for (
+            var n = r.parentElement, d = 0;
+            n && n !== document.body && d < 12;
+            n = n.parentElement, d++
+          ) {
+            n.classList.add("unlimitr-ghl-shell");
+            n.style.setProperty("padding-left", "0", "important");
+            n.style.setProperty("padding-right", "0", "important");
+            n.style.setProperty("margin-left", "0", "important");
+            n.style.setProperty("margin-right", "0", "important");
+            n.style.setProperty("max-width", "none", "important");
+            n.style.setProperty("width", "100%", "important");
+          }
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", clearGhlShells);
+        else clearGhlShells();
+        window.addEventListener("load", clearGhlShells);
+        /* GHL re-renders on breakpoint changes, which restores its own styles. */
+        window.addEventListener("resize", clearGhlShells);
+        window.addEventListener("orientationchange", clearGhlShells);
+        setTimeout(clearGhlShells, 600);
+        setTimeout(clearGhlShells, 2000);
+      })();
+    </script>
+</body>
+</html>

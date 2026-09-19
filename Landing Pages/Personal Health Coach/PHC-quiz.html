@@ -1,0 +1,5952 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Find Your Plan — Unlimitr Personal Health Coach</title>
+    <meta
+      name="description"
+      content="Get your personalised fitness and nutrition plan designed by expert coaches in India. Take a 2-minute quiz, lock your plan for ₹499, and start your transformation today."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d3256" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Unlimitr" />
+    <meta
+      property="og:title"
+      content="Unlimitr | Personal Coaching Plan Quiz (₹499 Lock)"
+    />
+    <meta
+      property="og:description"
+      content="Take the 2‑minute Unlimitr quiz to get your personalised coaching plan. Lock your discounted price for ₹499 and pay the balance after a free consultation."
+    />
+    <meta
+      property="og:url"
+      content="https://go.unlimitr.com/personal-health-coach-online"
+    />
+    <link
+      rel="canonical"
+      href="https://go.unlimitr.com/personal-health-coach-online/quiz"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Unlimitr | Personal Coaching Plan Quiz (₹499 Lock)"
+    />
+    <meta
+      name="twitter:description"
+      content="Take the 2‑minute Unlimitr quiz to get your personalised coaching plan. Lock your discounted price for ₹499 and pay the balance after a free consultation."
+    />
+
+    <!-- Favicons (Google Search / browsers) — aligned with other Unlimitr landings -->
+    <link rel="icon" type="image/x-icon" href="https://unlimitr.com/favicon.ico?v=3" />
+    <link rel="shortcut icon" type="image/x-icon" href="https://unlimitr.com/favicon.ico?v=3" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="https://unlimitr.com/img/favicon-192x192.png?v=3"
+    />
+    <link rel="icon" type="image/svg+xml" href="https://unlimitr.com/img/favicon.svg?v=3" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="https://unlimitr.com/img/apple-touch-icon.png?v=3"
+    />
+
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+
+    <!-- Early: analytics (shared IPL dataLayer + funnel + Meta bridges) -->
+    <script>
+    window.UNLIMITR_IS_PROD = /(?:^|\.)go\.unlimitr\.com$/i.test(location.hostname);
+    /* ipl-analytics.js — inlined for GHL (no external .js host) */
+(function () {
+  "use strict";
+
+  window.dataLayer = window.dataLayer || [];
+  window.UNLIMITR_GA4_MEASUREMENT_ID =
+    window.UNLIMITR_GA4_MEASUREMENT_ID || "G-8C9V2JWQML";
+  window.IPL_CAMPAIGN_ID = window.IPL_CAMPAIGN_ID || "indian-price-lock";
+  window.IPL_FORM_ID = window.IPL_FORM_ID || "indian_price_lock_quiz";
+  window.IPL_PAGE_TYPE = window.IPL_PAGE_TYPE || "indian_price_lock";
+  window.IPL_FUNNEL_NAME = window.IPL_FUNNEL_NAME || "indian_price_lock";
+  window.IPL_DL_FORM_KEY = window.IPL_DL_FORM_KEY || "ul_dl_form_submitted";
+  window.IPL_DL_PURCHASE_KEY = window.IPL_DL_PURCHASE_KEY || "ul_dl_purchase_fired";
+
+  var _dlQueue = [];
+  var _dlFlushScheduled = false;
+  var _dlIdleTimeoutMs = 400;
+
+  function flushDlQueue() {
+    _dlFlushScheduled = false;
+    if (!_dlQueue.length) return;
+    window.dataLayer = window.dataLayer || [];
+    var batch = _dlQueue.splice(0);
+    batch.forEach(function (entry) {
+      if (entry.pre) window.dataLayer.push(entry.pre);
+      window.dataLayer.push(entry.obj);
+    });
+  }
+
+  function scheduleDlFlush(timeoutMs) {
+    if (_dlFlushScheduled) return;
+    _dlFlushScheduled = true;
+    var t = typeof timeoutMs === "number" ? timeoutMs : _dlIdleTimeoutMs;
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(flushDlQueue, { timeout: t });
+    } else {
+      setTimeout(flushDlQueue, 0);
+    }
+  }
+
+  function pushDl(obj, opts) {
+    opts = opts || {};
+    var entry = {
+      pre: opts.skipEcommerceClear ? null : { ecommerce: null },
+      obj: obj,
+    };
+    /* Bypass the idle queue when a navigation may follow: whatever is still
+       queued at unload never reaches the tag. */
+    if (opts.immediate) {
+      flushDlQueue();
+      window.dataLayer = window.dataLayer || [];
+      if (entry.pre) window.dataLayer.push(entry.pre);
+      window.dataLayer.push(entry.obj);
+      return;
+    }
+    _dlQueue.push(entry);
+    scheduleDlFlush(opts.idleTimeout);
+  }
+
+  window.unlimitrFlushDataLayer = function (timeoutMs) {
+    return new Promise(function (resolve) {
+      flushDlQueue();
+      var done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        resolve();
+      }
+      if (typeof requestIdleCallback === "function") {
+        requestIdleCallback(finish, { timeout: timeoutMs || 800 });
+      } else {
+        setTimeout(finish, timeoutMs || 200);
+      }
+      setTimeout(finish, Math.max(1200, timeoutMs || 800));
+    });
+  };
+
+  /* One contiguous sequence, landing → thank you. Renumbered after the quiz
+     was shortened to 4 steps; the old map left gaps at 5-7 and disagreed
+     between pages (step 1 meant contact on the quiz but goal on the plan). */
+  window.UNLIMITR_FUNNEL_STEP_NAMES = {
+    0: "landing",
+    1: "contact_details",
+    2: "goal_selection",
+    3: "obstacles",
+    4: "duration",
+    5: "quiz_complete",
+    6: "plan_selection",
+    7: "payment_checkout",
+    8: "thank_you",
+  };
+  window.UNLIMITR_FUNNEL_LAST_STEP = 8;
+
+  window.unlimitrPushFunnel = function (stepNum, stepName, extra) {
+    var n = parseInt(stepNum, 10);
+    if (isNaN(n)) return;
+    var name =
+      stepName ||
+      window.UNLIMITR_FUNNEL_STEP_NAMES[n] ||
+      "step_" + n;
+    var maxKey = "unlimitr_ipl_funnel_max";
+    var prevMax = 0;
+    try {
+      prevMax = parseInt(sessionStorage.getItem(maxKey), 10) || 0;
+    } catch (e) {}
+    /* Clamp to the last defined step so a stale session carrying the old
+       numbering (which went to 10) cannot inflate funnel_max_step. */
+    var lastStep = window.UNLIMITR_FUNNEL_LAST_STEP || 8;
+    var maxStep = Math.min(Math.max(prevMax, n), lastStep);
+    if (n > lastStep) n = lastStep;
+    try {
+      sessionStorage.setItem(maxKey, String(maxStep));
+    } catch (e2) {}
+    var o = {
+      event: "form_funnel",
+      funnel_step: n,
+      funnel_step_name: name,
+      funnel_max_step: maxStep,
+      form_id: window.IPL_FORM_ID,
+      funnel_name: window.IPL_FUNNEL_NAME,
+      page_type: window.IPL_PAGE_TYPE,
+      campaign: window.IPL_CAMPAIGN_ID,
+      measurement_id: window.UNLIMITR_GA4_MEASUREMENT_ID,
+    };
+    if (extra && typeof extra === "object") {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) o[k] = extra[k];
+      }
+    }
+    pushDl(o);
+  };
+
+  window.unlimitrPushFunnelMilestone = function (milestone, extra) {
+    var o = {
+      event: "form_funnel_milestone",
+      funnel_milestone: String(milestone),
+      form_id: window.IPL_FORM_ID,
+      funnel_name: window.IPL_FUNNEL_NAME,
+      page_type: window.IPL_PAGE_TYPE,
+      campaign: window.IPL_CAMPAIGN_ID,
+      measurement_id: window.UNLIMITR_GA4_MEASUREMENT_ID,
+    };
+    if (extra && typeof extra === "object") {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) o[k] = extra[k];
+      }
+    }
+    pushDl(o);
+  };
+
+  window.unlimitrTrack = function (eventName, payload, opts) {
+    var o = { event: eventName, unlimitr_event: true, campaign: window.IPL_CAMPAIGN_ID };
+    if (payload && typeof payload === "object") {
+      for (var k in payload) {
+        if (Object.prototype.hasOwnProperty.call(payload, k)) o[k] = payload[k];
+      }
+    }
+    pushDl(o, {
+      idleTimeout: eventName === "unlimitr_lead_success" ? 100 : _dlIdleTimeoutMs,
+      immediate: !!(opts && opts.immediate),
+    });
+
+    if (eventName === "unlimitr_form_step" && payload && payload.step != null) {
+      window.unlimitrPushFunnel(payload.step, null, {
+        form_id: payload.form_id || window.IPL_FORM_ID,
+      });
+    }
+    /* No step 0 here: the quiz is its own page, not the funnel landing. The
+       landing page owns step 0; the entry step on this page is 1
+       (contact_details), pushed by iplShowStep. Mapping the view to 0 would
+       double-count landing and leave step 1 permanently empty. */
+    if (eventName === "unlimitr_form_start") {
+      window.unlimitrPushFunnelMilestone("form_start", payload);
+    }
+    if (eventName === "unlimitr_otp_verified") {
+      window.unlimitrPushFunnelMilestone("otp_verified", payload);
+    }
+    if (eventName === "unlimitr_lead_submit_attempt") {
+      window.unlimitrPushFunnelMilestone("submit_attempt", payload);
+    }
+    if (eventName === "unlimitr_lead_success") {
+      window.unlimitrPushFunnel(5, "quiz_complete", payload);
+    }
+    if (eventName === "unlimitr_thankyou_view") {
+      window.unlimitrPushFunnel(8, "thank_you", payload);
+    }
+    /* purchase_success deliberately does not push the funnel step —
+       thankyou_view above already reports step 8, and both fire together on
+       the thank-you page, which would count the final step twice. */
+
+    if (typeof window.fbq !== "function") return;
+
+    if (eventName === "unlimitr_lead_success") {
+      if (!window._unlimitrPixelInit) {
+        try {
+          window.fbq("init", "343772743533423");
+        } catch (e) {}
+        window._unlimitrPixelInit = true;
+      }
+      var leadParams = { content_name: "Price Lock", status: true };
+      if (payload && payload.value != null && payload.value !== "")
+        leadParams.value = payload.value;
+      if (payload && payload.currency) leadParams.currency = payload.currency;
+      if (payload && payload.event_id) {
+        window.fbq("track", "Lead", leadParams, { eventID: payload.event_id });
+      } else {
+        window.fbq("track", "Lead", leadParams);
+      }
+      return;
+    }
+    if (eventName === "unlimitr_otp_verified") {
+      window.fbq("track", "CompleteRegistration", {
+        content_name: "Phone verified",
+      });
+      return;
+    }
+    if (eventName === "unlimitr_thankyou_view") {
+      window.fbq("track", "Lead", { content_name: "Price Lock Thank You" });
+      return;
+    }
+    if (eventName === "unlimitr_purchase_success") {
+      if (!window._unlimitrPixelInit) {
+        try {
+          window.fbq("init", "343772743533423");
+        } catch (e2) {}
+        window._unlimitrPixelInit = true;
+      }
+      var purchaseParams = { content_name: "Price Lock ₹499", currency: "INR" };
+      if (payload && payload.value != null) purchaseParams.value = payload.value;
+      if (payload && payload.event_id) {
+        window.fbq("track", "Purchase", purchaseParams, {
+          eventID: payload.event_id,
+        });
+      } else {
+        window.fbq("track", "Purchase", purchaseParams);
+      }
+    }
+  };
+
+  window.iplPushDL = function (obj) {
+    var o = { campaign: window.IPL_CAMPAIGN_ID };
+    if (obj && typeof obj === "object") {
+      for (var k in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, k)) o[k] = obj[k];
+      }
+    }
+    pushDl(o);
+  };
+
+  window.ulPushFormSubmitted = function (ev) {
+    pushDl(ev, { idleTimeout: 100, skipEcommerceClear: true });
+    window.ulSaveFormSubmittedSnapshot(ev);
+  };
+
+  window.ulSaveFormSubmittedSnapshot = function (ev) {
+    try {
+      sessionStorage.setItem(window.IPL_DL_FORM_KEY, JSON.stringify(ev));
+    } catch (e) {}
+  };
+
+  window.ulGetFormSubmittedSnapshot = function () {
+    try {
+      var raw = sessionStorage.getItem(window.IPL_DL_FORM_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  };
+
+  window.ulPushFormSubmittedFromSession = function () {
+    var snap = window.ulGetFormSubmittedSnapshot();
+    if (!snap) return false;
+    pushDl(snap, { idleTimeout: 100, skipEcommerceClear: true });
+    return true;
+  };
+
+  window.iplPushThankYouDataLayer = function (opts) {
+    opts = opts || {};
+    var sessionSnap = opts.session || null;
+    var paymentId = opts.paymentId || "";
+    var lockAmount = opts.lockAmount != null ? opts.lockAmount : 499;
+    var firedPurchase = false;
+    try {
+      firedPurchase = sessionStorage.getItem(window.IPL_DL_PURCHASE_KEY) === "1";
+    } catch (e) {}
+
+    window.ulPushFormSubmittedFromSession();
+
+    var lead =
+      (sessionSnap && sessionSnap.lead) ||
+      (opts.lead ? opts.lead : undefined);
+    var quiz =
+      (sessionSnap && sessionSnap.quiz) ||
+      (opts.quiz ? opts.quiz : undefined);
+    var checkout =
+      (sessionSnap && sessionSnap.checkout) ||
+      (opts.checkout ? opts.checkout : undefined);
+    var leadId =
+      (sessionSnap && sessionSnap.lead_id) ||
+      opts.leadId ||
+      "";
+    var eventId =
+      (sessionSnap && sessionSnap.event_id) ||
+      opts.eventId ||
+      paymentId ||
+      "";
+
+    var ch = checkout || {};
+    var type = ch.type || ch.planType || "total";
+    var dur = ch.dur || ch.durationMonths || 6;
+    var planLabels = opts.planLabels || {
+      total: "FitStart – Total Wellness",
+      nutrition: "FitStart – Nutrition",
+      fitness: "FitStart – Yoga/Fitness",
+    };
+    var dlb = opts.dlb || {
+      3: "3 Months",
+      6: "6 Months",
+      12: "12 Months",
+      18: "18 Months",
+    };
+    var planName = planLabels[type] || type;
+    var itemName = planName + " · " + (dlb[dur] || dur + "m");
+    var txnId = paymentId || leadId || eventId || undefined;
+
+    var ecommerce = {
+      currency: "INR",
+      value: lockAmount,
+      transaction_id: txnId,
+      items: [
+        {
+          item_name: itemName,
+          item_category: type,
+          item_variant: String(dur) + "m",
+          price: lockAmount,
+          quantity: 1,
+        },
+      ],
+    };
+
+    var shared = {
+      campaign_step: 3,
+      payment_reference: paymentId || undefined,
+      payment_provider: "razorpay",
+      lead_id: leadId || undefined,
+      event_id: eventId || undefined,
+      lead: lead,
+      quiz: quiz,
+      checkout: checkout,
+      ecommerce: ecommerce,
+      has_funnel_session: !!sessionSnap,
+    };
+
+    window.iplPushDL(
+      Object.assign({ event: "campaign_virtual_page_view", campaign_page: "thanks" }, shared),
+    );
+    window.iplPushDL(Object.assign({ event: "campaign_thank_you" }, shared));
+    window.iplPushDL(Object.assign({ event: "campaign_checkout_submit" }, shared));
+    window.iplPushDL(Object.assign({ event: "campaign_payment_success" }, shared));
+    window.iplPushDL({
+      event: "purchase",
+      ecommerce: ecommerce,
+      lead: lead,
+      quiz: quiz,
+      checkout: checkout,
+      lead_id: leadId || undefined,
+      event_id: eventId || undefined,
+      payment_reference: paymentId || undefined,
+    });
+
+    if (!firedPurchase) {
+      if (typeof window.unlimitrTrack === "function") {
+        window.unlimitrTrack("unlimitr_purchase_success", {
+          form_id: window.IPL_FORM_ID,
+          lead_id: leadId || "",
+          event_id: txnId || eventId || "",
+          value: lockAmount,
+          currency: "INR",
+          payment_reference: paymentId || undefined,
+        });
+        window.unlimitrTrack("unlimitr_thankyou_view", {
+          form_id: window.IPL_FORM_ID,
+          lead_id: leadId || "",
+          step: "payment_confirmed",
+          payment_reference: paymentId || undefined,
+          value: lockAmount,
+          currency: "INR",
+        });
+      }
+      try {
+        sessionStorage.setItem(window.IPL_DL_PURCHASE_KEY, "1");
+      } catch (e2) {}
+    }
+  };
+
+  /* ── GHL funnel routes (go.unlimitr.com) ───────────────────────────────
+     index    → https://go.unlimitr.com/personal-health-coach-online
+     plan     → https://go.unlimitr.com/personal-health-coach-online/plan
+     payment  → https://go.unlimitr.com/personal-health-coach-online/plan/payment
+     thankYou → https://go.unlimitr.com/personal-health-coach-online/plan/payment/thank-you
+     Set Razorpay Payment Link redirect URL to IPL_ROUTES_PROD.thankYou
+     Always pin absolute prod URLs — relative "plan" against a slug path
+     (no trailing slash) collapses to https://go.unlimitr.com/plan.
+  ─────────────────────────────────────────────────────────────────────── */
+  window.IPL_FUNNEL_BASE =
+    "https://go.unlimitr.com/personal-health-coach-online";
+  window.IPL_ROUTES_PROD = {
+    index: window.IPL_FUNNEL_BASE,
+    quiz: window.IPL_FUNNEL_BASE + "/quiz",
+    plan: window.IPL_FUNNEL_BASE + "/plan",
+    payment: window.IPL_FUNNEL_BASE + "/plan/payment",
+    thankYou: window.IPL_FUNNEL_BASE + "/plan/payment/thank-you",
+  };
+
+  window.IPL_ROUTES_LOCAL = window.IPL_ROUTES_LOCAL || {
+    index: "PHC-index.html",
+    quiz: "PHC-quiz.html",
+    plan: "PHC-plan.html",
+    payment: "PHC-payment.html",
+    thankYou: "PHC-thank-you.html",
+  };
+
+  window.iplIsProdHost = function () {
+    if (window.UNLIMITR_IS_PROD === true) return true;
+    if (window.UNLIMITR_IS_PROD === false) return false;
+    try {
+      return /(?:^|\.)go\.unlimitr\.com$/i.test(window.location.hostname);
+    } catch (e) {
+      return false;
+    }
+  };
+
+  /* Resolve relatives as siblings. Slug paths keep a trailing slash;
+     *.html paths strip the filename. Avoids /personal-health-coach-online → /plan. */
+  window.iplDirBaseHref = function () {
+    try {
+      var path = window.location.pathname || "/";
+      if (/\.html?$/i.test(path)) {
+        path = path.replace(/\/[^/]*$/, "/");
+      } else if (!/\/$/.test(path)) {
+        path = path + "/";
+      }
+      if (!path) path = "/";
+      return window.location.origin + path;
+    } catch (e) {
+      return window.location.href;
+    }
+  };
+
+  window.iplRouteMap = function () {
+    return window.iplIsProdHost()
+      ? window.IPL_ROUTES_PROD
+      : window.IPL_ROUTES_LOCAL;
+  };
+
+  window.iplRoute = function (key) {
+    var map = window.iplRouteMap();
+    var url = map[key] || map.index;
+    /* Prod must always be absolute — never relative plan/plan.html */
+    if (window.iplIsProdHost() && url && !/^https?:\/\//i.test(url)) {
+      return window.IPL_ROUTES_PROD[key] || window.IPL_ROUTES_PROD.index;
+    }
+    return url;
+  };
+
+  window.iplAppendTrackingParams = function (url) {
+    var tracking = null;
+    try {
+      tracking = (window.UNLIMITR_STORAGE || localStorage).getItem(
+        "tracking_params",
+      );
+    } catch (e) {}
+    var abs = url;
+    try {
+      if (url && !/^https?:\/\//i.test(url)) {
+        abs = new URL(url, window.iplDirBaseHref()).href;
+      }
+    } catch (eAbs) {
+      abs = url;
+    }
+    if (!tracking) return abs;
+    try {
+      var u = new URL(abs, window.location.href);
+      var utmObj = JSON.parse(tracking);
+      Object.keys(utmObj).forEach(function (key) {
+        if (!u.searchParams.has(key)) u.searchParams.set(key, utmObj[key]);
+      });
+      return u.href;
+    } catch (e2) {
+      return abs;
+    }
+  };
+
+  window.iplRouteWithTracking = function (key) {
+    return window.iplAppendTrackingParams(window.iplRoute(key));
+  };
+
+  /* Privacy-safe interaction tracking. Values typed into form/payment fields are
+     deliberately never read or sent to analytics. */
+  if (!window.__unlimitrInteractionTrackingBound) {
+    window.__unlimitrInteractionTrackingBound = true;
+    (function () {
+      var focused = typeof WeakSet === "function" ? new WeakSet() : null;
+      var scrollSent = {};
+      var maxScroll = 0;
+      var visibleSeconds = 0;
+      var timeMarks = { 15: 1, 30: 1, 60: 1, 120: 1, 300: 1 };
+      var clickNumber = 0;
+      var scrollPending = false;
+
+      function clean(value, limit) {
+        return String(value || "")
+          .replace(/[^a-zA-Z0-9_-]+/g, " ")
+          .trim()
+          .slice(0, limit || 80);
+      }
+
+      function send(name, data) {
+        data = data || {};
+        data.page = location.pathname;
+        data.page_title = document.title || "";
+        data.quiz_step =
+          window.iplCurrentStep ||
+          parseInt(new URLSearchParams(location.search).get("step"), 10) ||
+          undefined;
+        if (typeof window.unlimitrTrack === "function") {
+          window.unlimitrTrack(name, data, {
+            immediate: name === "unlimitr_click" || name === "unlimitr_cta_click",
+          });
+        } else {
+          window.dataLayer = window.dataLayer || [];
+          data.event = name;
+          data.campaign = window.IPL_CAMPAIGN_ID || "indian_price_lock";
+          window.dataLayer.push(data);
+        }
+      }
+
+      function elementData(el) {
+        if (!el || el.nodeType !== 1) return {};
+        var anchor = el.closest && el.closest("a[href]");
+        var linkType = "";
+        var linkPath = "";
+        if (anchor) {
+          var href = anchor.getAttribute("href") || "";
+          if (/^mailto:/i.test(href)) linkType = "email";
+          else if (/^tel:/i.test(href)) linkType = "phone";
+          else if (href.charAt(0) === "#") linkType = "anchor";
+          else {
+            try {
+              var url = new URL(href, location.href);
+              linkType = url.origin === location.origin ? "internal" : "outbound";
+              /* Never send query strings: they may contain contact/UTM data. */
+              linkPath = url.pathname;
+            } catch (_) {
+              linkType = "other";
+            }
+          }
+        }
+        var interactive = el.matches(
+          "a,button,input,select,textarea,label,summary,[role=button],[role=link],[data-track]",
+        );
+        var text = "";
+        if (interactive && !el.matches("input,select,textarea")) {
+          text = String(el.getAttribute("aria-label") || el.textContent || "")
+            .replace(/\s+/g, " ")
+            .trim()
+            .slice(0, 80);
+        }
+        return {
+          element_tag: String(el.tagName || "").toLowerCase(),
+          element_id: clean(el.id, 80) || undefined,
+          element_classes: clean(el.className, 120) || undefined,
+          element_role: clean(el.getAttribute("role"), 40) || undefined,
+          element_text: text || undefined,
+          data_track: clean(el.getAttribute("data-track"), 100) || undefined,
+          interaction_type: interactive ? "action" : "content",
+          link_type: linkType || undefined,
+          link_path: linkPath || undefined,
+        };
+      }
+
+      function fieldData(el) {
+        var form = el && el.form;
+        return {
+          field_id: clean(el && el.id, 80) || undefined,
+          field_name: clean(el && el.name, 80) || undefined,
+          field_type: clean((el && (el.type || el.tagName)) || "", 40).toLowerCase(),
+          form_id:
+            clean(form && (form.id || form.getAttribute("name")), 80) || undefined,
+          required: !!(el && el.required),
+          valid: el && el.validity ? !!el.validity.valid : undefined,
+          checked:
+            el && /^(checkbox|radio)$/i.test(el.type || "")
+              ? !!el.checked
+              : undefined,
+        };
+      }
+
+      document.addEventListener(
+        "click",
+        function (event) {
+          var target = event.target && event.target.nodeType === 1 ? event.target : null;
+          if (!target) return;
+          var el =
+            target.closest(
+              "[data-track],a,button,input,select,textarea,label,summary,[role=button],[role=link]",
+            ) || target;
+          var data = elementData(el);
+          clickNumber += 1;
+          data.click_id =
+            window.crypto && crypto.randomUUID
+              ? crypto.randomUUID()
+              : Date.now().toString(36) + "_" + clickNumber;
+          data.mouse_button = typeof event.button === "number" ? event.button : undefined;
+          data.x_percent = Math.max(
+            0,
+            Math.min(100, Math.round((event.clientX / Math.max(1, innerWidth)) * 100)),
+          );
+          data.y_percent = Math.max(
+            0,
+            Math.min(100, Math.round((event.clientY / Math.max(1, innerHeight)) * 100)),
+          );
+          send("unlimitr_click", data);
+
+          var ctaId = el.getAttribute("data-track");
+          if (ctaId) {
+            send("unlimitr_cta_click", {
+              cta_id: clean(ctaId, 100),
+              cta_text: data.element_text,
+              link_type: data.link_type,
+              link_path: data.link_path,
+              click_id: data.click_id,
+            });
+          }
+        },
+        true,
+      );
+
+      document.addEventListener(
+        "focusin",
+        function (event) {
+          var el = event.target;
+          if (!el || !el.matches("input,select,textarea")) return;
+          if (focused && focused.has(el)) return;
+          if (focused) focused.add(el);
+          send("unlimitr_form_field_focus", fieldData(el));
+        },
+        true,
+      );
+
+      document.addEventListener(
+        "change",
+        function (event) {
+          var el = event.target;
+          if (el && el.matches("input,select,textarea"))
+            send("unlimitr_form_field_change", fieldData(el));
+        },
+        true,
+      );
+
+      document.addEventListener(
+        "invalid",
+        function (event) {
+          send("unlimitr_form_field_invalid", fieldData(event.target));
+        },
+        true,
+      );
+
+      document.addEventListener(
+        "submit",
+        function (event) {
+          var form = event.target;
+          send("unlimitr_form_submit", {
+            form_id:
+              clean(form && (form.id || form.getAttribute("name")), 80) ||
+              "unnamed_form",
+          });
+        },
+        true,
+      );
+
+      document.addEventListener("copy", function () {
+        send("unlimitr_content_copy", {});
+      });
+
+      function checkScroll() {
+        scrollPending = false;
+        var root = document.documentElement;
+        var height = Math.max(
+          root.scrollHeight,
+          document.body ? document.body.scrollHeight : 0,
+        );
+        var depth = Math.min(
+          100,
+          Math.round((scrollY / Math.max(1, height - innerHeight)) * 100),
+        );
+        maxScroll = Math.max(maxScroll, depth);
+        [25, 50, 75, 90, 100].forEach(function (mark) {
+          if (depth >= mark && !scrollSent[mark]) {
+            scrollSent[mark] = true;
+            send("unlimitr_scroll_depth", { scroll_percent: mark });
+          }
+        });
+      }
+      addEventListener(
+        "scroll",
+        function () {
+          if (scrollPending) return;
+          scrollPending = true;
+          (window.requestAnimationFrame || setTimeout)(checkScroll);
+        },
+        { passive: true },
+      );
+      checkScroll();
+
+      setInterval(function () {
+        if (document.visibilityState !== "visible") return;
+        visibleSeconds += 1;
+        if (timeMarks[visibleSeconds]) {
+          delete timeMarks[visibleSeconds];
+          send("unlimitr_engagement_time", {
+            engagement_seconds: visibleSeconds,
+            max_scroll_percent: maxScroll,
+          });
+        }
+      }, 1000);
+
+      document.addEventListener("visibilitychange", function () {
+        send("unlimitr_page_visibility", {
+          visibility_state: document.visibilityState,
+          engagement_seconds: visibleSeconds,
+          max_scroll_percent: maxScroll,
+        });
+      });
+
+      addEventListener(
+        "error",
+        function (event) {
+          var target = event && event.target;
+          if (target && target !== window) {
+            var src = target.src || target.href || "";
+            var host = "";
+            var path = "";
+            try {
+              var url = new URL(src, location.href);
+              host = url.hostname;
+              path = url.pathname;
+            } catch (_) {}
+            send("unlimitr_resource_error", {
+              resource_tag: String(target.tagName || "").toLowerCase(),
+              resource_host: host || undefined,
+              resource_path: path || undefined,
+            });
+            return;
+          }
+          send("unlimitr_javascript_error", {
+            error_message: String((event && event.message) || "Script error").slice(0, 160),
+            error_line: (event && event.lineno) || undefined,
+            error_column: (event && event.colno) || undefined,
+          });
+        },
+        true,
+      );
+
+      addEventListener("unhandledrejection", function (event) {
+        var reason = event && event.reason;
+        send("unlimitr_promise_rejection", {
+          error_message: String(
+            (reason && (reason.message || reason.name)) || "Unhandled promise rejection",
+          ).slice(0, 160),
+        });
+      });
+    })();
+  }
+
+  window.iplApplyRoutes = function () {
+    document.querySelectorAll("[data-ipl-route]").forEach(function (el) {
+      var key = el.getAttribute("data-ipl-route");
+      if (!key) return;
+      var href = window.iplRouteWithTracking(key);
+      if (href) el.setAttribute("href", href);
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", window.iplApplyRoutes);
+  } else {
+    window.iplApplyRoutes();
+  }
+})();
+    </script>
+
+    <!-- Tag gate — marketing tags wait for the first user interaction or 3s,
+         whichever comes first. Loading them up front pulled ~930 KB of script
+         (gtm.js plus four gtag containers) and accounted for every millisecond
+         of the page's blocking time. dataLayer is created and pushed to on the
+         first line below, so anything raised before the gate opens is queued
+         and replayed by GTM as soon as it initialises. -->
+    <script>
+      (function (w) {
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+
+        var queue = [];
+        var opened = false;
+        var timer;
+        var events = ["pointerdown", "keydown", "touchstart", "wheel", "scroll"];
+
+        function openGate() {
+          if (opened) return;
+          opened = true;
+          clearTimeout(timer);
+          events.forEach(function (e) {
+            w.removeEventListener(e, openGate, true);
+          });
+          while (queue.length) queue.shift()();
+        }
+
+        /* Anything that loads a third-party tag goes through here. */
+        w.unlimitrLoadTag = function (fn) {
+          opened ? fn() : queue.push(fn);
+        };
+
+        events.forEach(function (e) {
+          w.addEventListener(e, openGate, {
+            capture: true,
+            passive: true,
+            once: true,
+          });
+        });
+        timer = setTimeout(openGate, 3000);
+      })(window);
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>
+      unlimitrLoadTag(function () {
+        var f = document.getElementsByTagName("script")[0],
+          j = document.createElement("script");
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=GTM-PCWCPZJS";
+        f.parentNode.insertBefore(j, f);
+      });
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Client IP + geo capture (Meta CAPI / Enhanced Conversions: client_ip_address + city/region/zip/country) -->
+    <script>
+    (function () {
+      'use strict';
+      window.UNLIMITR_CLIENT_IP = window.UNLIMITR_CLIENT_IP || '';
+      window.UNLIMITR_GEO = window.UNLIMITR_GEO || { ip: '', city: '', region: '', country: '', postal_code: '' };
+
+      /* Both ipwho.is and ipapi.co return ip + city + region + country_code + postal,
+         so a single mapper handles both. postal can live under connection.postal on ipwho.is. */
+      function mapGeo(d) {
+        if (!d) return null;
+        return {
+          ip: d.ip || '',
+          city: d.city || '',
+          region: d.region || '',
+          country: d.country_code || '',
+          postal_code: d.postal || (d.connection && d.connection.postal) || ''
+        };
+      }
+      function hasUsableGeo(g) { return !!(g && g.city && g.country); }
+      function applyGeo(g) {
+        if (!g) return false;
+        window.UNLIMITR_GEO = g;
+        if (g.ip) window.UNLIMITR_CLIENT_IP = g.ip;
+        return true;
+      }
+      /* Fetch one provider; resolves to a mapped geo object or null (never rejects). */
+      function fetchGeo(url, isFailure) {
+        try {
+          return fetch(url, { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+              if (isFailure && isFailure(d)) return null;
+              return mapGeo(d);
+            })
+            .catch(function () { return null; });
+        } catch (e) {
+          return Promise.resolve(null);
+        }
+      }
+
+      try {
+        /* Primary: ipwho.is (treat success === false as failure).
+           Fallback: ipapi.co — used if primary fails or returns empty city/country.
+           Single settle-only promise that the submit flow awaits; it never rejects. */
+        window.UNLIMITR_CLIENT_IP_PROMISE = fetchGeo('https://ipwho.is/', function (d) {
+          return !d || d.success === false;
+        }).then(function (primary) {
+          if (hasUsableGeo(primary)) { applyGeo(primary); return; }
+          /* Keep any partial primary IP we may have, but try the fallback for full geo. */
+          return fetchGeo('https://ipapi.co/json/', function (d) {
+            return !d || d.error === true;
+          }).then(function (fallback) {
+            if (hasUsableGeo(fallback)) { applyGeo(fallback); return; }
+            /* Neither provider gave usable city/country — keep whatever IP/partial we got. */
+            applyGeo(primary || fallback);
+          });
+        }).catch(function () {});
+      } catch (e) {}
+    })();
+    </script>
+
+    <!-- UTM / click IDs — persist like India Free Weight Loss & Global Assessment landings -->
+    <script>
+      (function () {
+        function resolveStorage() {
+          try {
+            var s = window.localStorage;
+            s.setItem("__unlimitr_test", "1");
+            s.removeItem("__unlimitr_test");
+            return s;
+          } catch (e) {
+            return window.sessionStorage;
+          }
+        }
+        var storage = resolveStorage();
+        window.UNLIMITR_STORAGE = storage;
+        var allowedKeys = [
+          "gclid",
+          "fbclid",
+          "msclkid",
+          "ttclid",
+          "wbraid",
+          "gbraid",
+          "li_fat_id",
+          "matchtype",
+          "network",
+          "device",
+          "campaign_id",
+          "adset_id",
+          "ad_id",
+          "placement",
+          "site_source_name",
+        ];
+        var params = new URLSearchParams(window.location.search);
+        var obj = {};
+        params.forEach(function (value, key) {
+          var k = key.toLowerCase();
+          if (k.indexOf("utm_") === 0 || allowedKeys.indexOf(k) !== -1)
+            obj[key] = value;
+        });
+        var isFirstPage = !storage.getItem("visited_indian_price_lock");
+        if (Object.keys(obj).length > 0) {
+          /* Merge, never replace: a mid-funnel URL carrying only a subset of
+             params must not wipe the attribution captured on the ad landing. */
+          var prevParams = {};
+          if (!isFirstPage) {
+            try {
+              prevParams = JSON.parse(storage.getItem("tracking_params") || "{}");
+            } catch (ePrev) {
+              prevParams = {};
+            }
+          }
+          storage.setItem(
+            "tracking_params",
+            JSON.stringify(Object.assign(prevParams, obj)),
+          );
+        } else if (isFirstPage) storage.removeItem("tracking_params");
+        storage.setItem("visited_indian_price_lock", "1");
+        var tracking = storage.getItem("tracking_params");
+        if (tracking) {
+          try {
+            var utmObj = JSON.parse(tracking);
+            var url = new URL(window.location.href);
+            var changed = false;
+            Object.keys(utmObj).forEach(function (key) {
+              if (!url.searchParams.has(key)) {
+                url.searchParams.set(key, utmObj[key]);
+                changed = true;
+              }
+            });
+            if (changed) window.history.replaceState({}, "", url.toString());
+          } catch (e) {}
+        }
+        window.UNLIMITR_RESOLVE_UTM_PARAM = function (sp, name) {
+          var fromUrl = sp.get(name);
+          if (fromUrl) return fromUrl;
+          try {
+            var raw = storage.getItem("tracking_params");
+            if (!raw) return "";
+            var o = JSON.parse(raw);
+            var want = name.toLowerCase();
+            for (var k in o) {
+              if (k.toLowerCase() === want) return o[k];
+            }
+          } catch (e) {}
+          return "";
+        };
+      })();
+    </script>
+
+    <!-- Meta Pixel stub + init — runs immediately/synchronously so fbq has a
+         registered pixel ID before any GTM tag (e.g. Meta Pixel || Page View || Tag)
+         can fire. This is a synchronous, in-memory operation and does not need
+         fbevents.js to have loaded yet. -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+      })(window, document, "script");
+      fbq("init", "343772743533423");
+      /* fbq("track", "PageView"); — still owned by GTM (Meta Pixel || Page View || Tag) */
+    </script>
+
+    <!-- Clarity + Meta Pixel script load — deferred after load (GTM loads synchronously from <head> above) -->
+    <script>
+      function loadThirdPartyAfterLoad() {
+        var w = window,
+          d = document;
+        w.dataLayer = w.dataLayer || [];
+        (function (c, l, a, r, i, t, y) {
+          c[a] =
+            c[a] ||
+            function () {
+              (c[a].q = c[a].q || []).push(arguments);
+            };
+          t = l.createElement(r);
+          t.async = 1;
+          t.src = "https://www.clarity.ms/tag/" + i;
+          y = l.getElementsByTagName(r)[0];
+          y.parentNode.insertBefore(t, y);
+        })(w, d, "clarity", "script", "su0mrtxrtc");
+        /* fbq stub + init already ran synchronously above — only load the
+           actual fbevents.js network script here, deferred for performance. */
+        var t = d.createElement("script");
+        t.async = true;
+        t.src = "https://connect.facebook.net/en_US/fbevents.js";
+        var s = d.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(t, s);
+      }
+      unlimitrLoadTag(loadThirdPartyAfterLoad);
+    </script>
+    <noscript
+      ><img
+        height="1"
+        width="1"
+        style="display: none"
+        alt=""
+        src="https://www.facebook.com/tr?id=343772743533423&amp;ev=PageView&amp;noscript=1"
+    /></noscript>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ─── TOKENS (Unlimitr light) ────────────────────────── */
+      :root {
+        --btn: #0d3256;
+        --btn-rgb: 13, 50, 86;
+        --accent: #008944;
+        --sky: #23d2ff;
+        --pink: #ffa1e6;
+        --bluegray: #0080dd;
+        --almond: #f1dacc;
+        --yellow: #ffc305;
+        --bg: #ffffff;
+        --bg2: #f6f8fb;
+        --bg3: #ffffff;
+        --bg4: #eef2f7;
+        --amber: var(--accent);
+        --amber2: #23d2ff;
+        --amber-glow: rgba(var(--btn-rgb), 0.12);
+        --amber-pale: rgba(241, 218, 204, 0.45);
+        --amber-border: rgba(var(--btn-rgb), 0.2);
+        --lime: #008944;
+        --lime-bg: rgba(0, 137, 68, 0.1);
+        --white: #fff;
+        --off: #fafbfc;
+        --ink: #0d3256;
+        --ink2: #0d3256;
+        --t1: #142a40;
+        --t2: rgba(20, 42, 64, 0.72);
+        --t3: rgba(20, 42, 64, 0.45);
+        --bd: rgba(13, 50, 86, 0.1);
+        --lt-t1: #142a40;
+        --lt-t2: #4a5f73;
+        --lt-bd: rgba(13, 50, 86, 0.12);
+        --r: 12px;
+        --r2: 20px;
+        --r3: 28px;
+        --ff: "Outfit", system-ui, sans-serif;
+        --nav-h: 60px;
+        --ann-h: 50px;
+        /* UI buttons — spec: 64px height, 12px radius, navy / white */
+        --btn-ui-r: 12px;
+        --btn-ui-h: 64px;
+        --btn-ui-h-md: 52px;
+        --btn-ui-h-nav: 44px;
+        --btn-ui-h-sticky: 48px;
+        --btn-ui-h-tight: 44px;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      /* ═══ GHL / funnel builder isolation ═══ */
+      html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+        max-width: 100%;
+        scroll-padding-top: min(120px, 22vw);
+      }
+      @media (max-width: 768px) {
+        html {
+          scroll-padding-top: min(72px, 18vw);
+        }
+      }
+      body {
+        font-family: var(--ff);
+        font-weight: 400;
+        background: var(--bg);
+        color: var(--t1);
+        overflow-x: clip;
+        max-width: 100%;
+        -webkit-font-smoothing: antialiased;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      /* GHL: horizontal scroll + don’t clip fixed sticky CTA */
+      html,
+      body {
+        overflow-x: hidden !important;
+      }
+      #app-root {
+        position: relative;
+        isolation: isolate;
+        overflow: visible !important;
+        max-width: 100%;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .container:has(#app-root),
+      .container-fluid:has(#app-root),
+      .row:has(#app-root),
+      .c-row:has(#app-root),
+      [class^="col"]:has(#app-root),
+      [class*=" col-"]:has(#app-root),
+      .c-column:has(#app-root) {
+        max-width: none !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        flex: none !important;
+        overflow: visible !important;
+      }
+      /* JS adds this to parents of #app-root when :has() or GHL DOM breaks isolation */
+      .unlimitr-ghl-shell {
+        max-width: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        flex: 0 0 100% !important;
+        flex-basis: 100% !important;
+        overflow-x: visible !important;
+        box-sizing: border-box !important;
+      }
+      #app-root .container,
+      #app-root .container-fluid {
+        max-width: none !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+      #app-root .row,
+      #app-root .c-row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        max-width: none !important;
+        width: 100% !important;
+      }
+      #app-root .col,
+      #app-root [class*="col-"],
+      #app-root .c-column {
+        flex: 0 0 auto !important;
+        max-width: none !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      .section {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      .container-custom {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      #app-root img {
+        max-width: 100%;
+        height: auto;
+      }
+      #app-root .hero-photo img {
+        height: 100%;
+        max-width: none;
+      }
+      .ghl-sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 1001;
+        width: 100%;
+        max-width: 100%;
+      }
+      #top,
+      #quiz-sec {
+        scroll-margin-top: 12px;
+      }
+      .page-plan-wrap {
+        padding-top: max(12px, env(safe-area-inset-top));
+        min-height: 100vh;
+      }
+      .checkout-panel {
+        max-width: 560px;
+        margin: 48px auto 80px;
+        padding: 0 6vw;
+      }
+      .checkout-card {
+        background: #fff;
+        border-radius: var(--r3);
+        border: 1.5px solid var(--bd);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.09);
+        padding: 28px 32px;
+      }
+      .checkout-card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--lt-t1);
+        margin-bottom: 6px;
+      }
+      .checkout-card .ch-sub {
+        font-size: 12.5px;
+        color: var(--lt-t2);
+        margin-bottom: 22px;
+        line-height: 1.55;
+      }
+      .pay-block {
+        margin-top: 22px;
+        padding-top: 22px;
+        border-top: 1px solid var(--bd);
+      }
+      .pay-block.disabled {
+        opacity: 0.45;
+        pointer-events: none;
+      }
+      .thanks-hero {
+        min-height: clamp(480px, 88dvh, 900px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 48px 0 80px;
+      }
+      .thanks-hero .suc-ico {
+        margin-bottom: 20px;
+      }
+      .thanks-hero .suc-h {
+        font-size: clamp(26px, 5vw, 40px);
+      }
+      .thanks-next {
+        max-width: 420px;
+        margin: 20px auto 0;
+        font-size: 14px;
+        color: var(--t2);
+        line-height: 1.65;
+      }
+      body.plan-page,
+      body.thanks-page {
+        padding-top: 0 !important;
+      }
+
+      /* ─── TOP NAV ───────────────────────────────────────── */
+      .top-nav {
+        position: relative;
+        left: auto;
+        right: auto;
+        top: auto;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--bd);
+        box-shadow: 0 1px 0 rgba(var(--btn-rgb), 0.04);
+        width: 100%;
+        max-width: 100%;
+      }
+      .top-nav-inner {
+        max-width: none;
+        margin: 0;
+        padding: 10px 0;
+        padding-inline: max(0px, env(safe-area-inset-left))
+          max(0px, env(safe-area-inset-right));
+        min-height: var(--nav-h);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .top-nav-logo {
+        display: flex;
+        align-items: center;
+        flex: 0 1 auto;
+        min-width: 0;
+        text-decoration: none;
+      }
+      /* Beats #app-root img (one ID) — needs ID + .class so logo height isn’t reset to auto */
+      #app-root .top-nav-logo img {
+        height: 26px;
+        width: auto;
+        max-width: min(158px, 33vw);
+        object-fit: contain;
+        object-position: left center;
+        display: block;
+      }
+      .top-nav-cta {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: var(--btn-ui-h-nav);
+        padding: 0 24px;
+        border-radius: var(--btn-ui-r);
+        background: #008944;
+        color: #fff;
+        font-family: var(--ff);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        border: none;
+        box-shadow: 0 4px 18px rgba(0, 137, 68, 0.22);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          background 0.2s;
+      }
+      .top-nav-cta:hover {
+        background: #006432;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 137, 68, 0.3);
+      }
+      @media (max-width: 380px) {
+        .top-nav-cta {
+          min-height: 40px;
+          padding: 0 18px;
+          font-size: 13px;
+        }
+        #app-root .top-nav-logo img {
+          height: 24px;
+          max-width: min(127px, 40vw);
+        }
+      }
+      b,
+      strong {
+        font-weight: 700;
+      }
+
+      /* Subtle full-page graphics */
+      .page-deco {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .deco-blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(72px);
+        opacity: 0.55;
+        will-change: transform;
+      }
+      .deco-blob1 {
+        width: min(72vw, 620px);
+        height: min(72vw, 620px);
+        left: -12%;
+        top: 8%;
+        background: radial-gradient(
+          circle,
+          rgba(35, 210, 255, 0.35) 0%,
+          transparent 70%
+        );
+        animation: blobDrift 22s ease-in-out infinite;
+      }
+      .deco-blob2 {
+        width: min(55vw, 480px);
+        height: min(55vw, 480px);
+        right: -8%;
+        top: 35%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 161, 230, 0.28) 0%,
+          transparent 68%
+        );
+        animation: blobDrift 18s ease-in-out infinite reverse;
+      }
+      .deco-blob3 {
+        width: min(90vw, 900px);
+        height: min(90vw, 900px);
+        left: 20%;
+        bottom: -25%;
+        background: radial-gradient(
+          circle,
+          rgba(241, 218, 204, 0.55) 0%,
+          rgba(0, 128, 221, 0.12) 45%,
+          transparent 70%
+        );
+        animation: blobDrift 26s ease-in-out infinite;
+      }
+      .deco-grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(var(--btn-rgb), 0.07) 1px,
+          transparent 1px
+        );
+        background-size: 28px 28px;
+        opacity: 0.4;
+        animation: gridShift 48s linear infinite;
+      }
+      @keyframes blobDrift {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        40% {
+          transform: translate(4%, -3%) scale(1.04);
+        }
+        70% {
+          transform: translate(-3%, 2%) scale(0.98);
+        }
+      }
+      @keyframes gridShift {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: 28px 28px;
+        }
+      }
+
+      /* ─── ANN BAR ───────────────────────────────────────── */
+      .ann {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        z-index: 1002;
+        min-height: var(--ann-h);
+        background: linear-gradient(90deg, #00632f 0%, #008944 60%, #00a352 100%);
+        padding: 9px 0;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #fff;
+        letter-spacing: 0.2px;
+        width: 100%;
+        max-width: 100%;
+      }
+      .ann-inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        text-align: center;
+      }
+      .ann-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #fff;
+        color: #00703a;
+        padding: 3px 11px;
+        border-radius: 100px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+      .ann-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #00a352;
+        animation: annPulse 1.8s ease-in-out infinite;
+      }
+      @keyframes annPulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.72); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ann-dot { animation: none; }
+      }
+      .ann-copy strong { font-weight: 800; }
+      .ann-sep { opacity: 0.45; }
+      .ann-timer-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 3px 10px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+      }
+      #ann-timer {
+        font-family: var(--ff);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ─── HERO ───────────────────────────────────────────── */
+      .hero {
+        min-height: clamp(560px, 85dvh, 920px);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 28px 0 60px;
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        max-width: 100%;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr min(38vw, 480px);
+        grid-template-areas:
+          "lead visual"
+          "pill visual"
+          "mid visual"
+          "rest visual";
+        column-gap: clamp(28px, 5vw, 56px);
+        row-gap: clamp(10px, 1.5vw, 18px);
+        align-items: start;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+      .hero .container-custom {
+        position: relative;
+        z-index: 2;
+        flex: 1 0 auto;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero-copy-lead {
+        grid-area: lead;
+        min-width: 0;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-copy-pill {
+        grid-area: pill;
+        min-width: 0;
+        position: relative;
+        z-index: 2;
+      }
+      /* Row gap already separates the pill from the CTAs below it */
+      .hero-copy-pill .lock-pill {
+        margin-bottom: 18px;
+      }
+      .hero-copy-mid {
+        grid-area: mid;
+        min-width: 0;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-copy-rest {
+        grid-area: rest;
+        min-width: 0;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-visual {
+        grid-area: visual;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+        align-self: center;
+      }
+      .hero-photo {
+        margin: 0;
+        aspect-ratio: 1/1;
+        width: 100%;
+        max-width: 520px;
+        border-radius: var(--r3);
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(var(--btn-rgb), 0.14);
+        border: 1px solid var(--bd);
+        background: var(--bg2);
+      }
+      .hero-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .hero-noise {
+        position: absolute;
+        inset: 0;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 200px;
+      }
+      .hero-orb {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        will-change: transform;
+      }
+      .hero-orb1 {
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(
+          circle,
+          rgba(0, 128, 221, 0.14) 0%,
+          transparent 68%
+        );
+        top: -250px;
+        right: -150px;
+        animation: orbFloat 20s ease-in-out infinite;
+      }
+      .hero-orb2 {
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(0, 137, 68, 0.1) 0%,
+          transparent 65%
+        );
+        bottom: -100px;
+        left: -100px;
+        animation: orbFloat 16s ease-in-out infinite reverse;
+      }
+      @keyframes orbFloat {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(-16px, 12px);
+        }
+      }
+
+      .hero h1 {
+        font-size: clamp(35px, 6.46vw, 73px);
+        font-weight: 850;
+        line-height: 1;
+        letter-spacing: normal;
+        position: relative;
+        z-index: 2;
+        max-width: 960px;
+        margin-bottom: 14px;
+        color: var(--btn);
+      }
+      .hero h1 .hero-h1-line2 {
+        color: #008944;
+      }
+      .hero h1 .glow {
+        color: var(--btn);
+        text-shadow: 0 0 48px rgba(var(--btn-rgb), 0.2);
+      }
+
+      .hero-sub {
+        font-size: 16px;
+        color: var(--t2);
+        line-height: 1.65;
+        max-width: 560px;
+        margin-bottom: 12px;
+        position: relative;
+        z-index: 2;
+        font-weight: 400;
+      }
+
+      /* Lock pill */
+      .lock-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: rgba(241, 218, 204, 0.35);
+        border: 1px solid var(--bd);
+        border-radius: 14px;
+        padding: 14px 20px;
+        margin-bottom: 36px;
+        position: relative;
+        z-index: 2;
+        max-width: 520px;
+      }
+      .lock-pill-icon {
+        font-size: 24px;
+      }
+      .lock-pill-body {
+        font-size: 14px;
+        color: var(--t2);
+        line-height: 1.45;
+      }
+      .lock-pill-body strong {
+        color: var(--t1);
+        font-weight: 700;
+      }
+      .lock-amt {
+        color: var(--btn);
+        font-family: var(--ff);
+      }
+
+      .hero-ctas {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: clamp(8px, 2.5vw, 16px);
+        flex-wrap: nowrap;
+        position: relative;
+        z-index: 2;
+        margin-bottom: 56px;
+      }
+
+      .btn-a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        flex: 0 1 auto;
+        min-height: var(--btn-ui-h);
+        padding: 0 36px;
+        border-radius: var(--btn-ui-r);
+        background: #008944;
+        color: #fff;
+        font-family: var(--ff);
+        font-size: 16px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          background 0.2s;
+        box-shadow: 0 8px 28px rgba(0, 137, 68, 0.28);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .btn-a:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 38px rgba(0, 137, 68, 0.38);
+        background: #006432;
+      }
+      .btn-a .arr {
+        display: inline-block;
+        transition: transform 0.2s;
+      }
+      .btn-a:hover .arr {
+        transform: translateX(4px);
+      }
+
+      .btn-b {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 1 auto;
+        min-height: var(--btn-ui-h);
+        padding: 0 32px;
+        border-radius: var(--btn-ui-r);
+        font-family: var(--ff);
+        font-size: 16px;
+        font-weight: 700;
+        color: #008944;
+        background: #fff;
+        border: 1.5px solid #008944;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s,
+          border-color 0.2s,
+          transform 0.2s;
+        white-space: nowrap;
+      }
+      .btn-b:hover {
+        background: #008944;
+        color: #fff;
+      }
+      .hero-ctas .btn-a {
+        min-height: clamp(48px, 12vw, var(--btn-ui-h));
+        padding: 0 clamp(20px, 5vw, 36px);
+        font-size: clamp(14px, 3.4vw, 16px);
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
+        line-height: 1.15;
+      }
+      .hero-ctas .btn-a .btn-sub {
+        font-size: 12px;
+        font-weight: 700;
+        opacity: 0.85;
+      }
+      .hero-ctas .btn-b {
+        min-height: clamp(48px, 12vw, var(--btn-ui-h));
+        padding: 0 clamp(18px, 4.5vw, 32px);
+        font-size: clamp(13px, 3.2vw, 16px);
+      }
+      @media (max-width: 640px) {
+        .btn-a,
+        .btn-b {
+          min-height: var(--btn-ui-h-md);
+          font-size: 15px;
+        }
+        .btn-a {
+          padding: 0 28px;
+        }
+        .btn-b {
+          padding: 0 24px;
+        }
+      }
+      @media (max-width: 360px) {
+        .hero-ctas {
+          gap: 6px;
+        }
+      }
+
+      .hero-stats {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        position: relative;
+        z-index: 2;
+      }
+      .hstat {
+        text-align: center;
+        padding: 0 28px;
+      }
+      .hstat:first-child {
+        padding-left: 0;
+      }
+      .hstat-n {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--btn);
+      }
+      .hstat-l {
+        font-size: 10px;
+        font-weight: 400;
+        color: var(--t3);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 3px;
+      }
+      .hstat-div {
+        width: 1px;
+        height: 40px;
+        background: var(--bd);
+      }
+
+      /* ─── TRUST ──────────────────────────────────────────── */
+      .trust {
+        background: rgba(246, 248, 251, 0.85);
+        border-top: 1px solid var(--bd);
+        border-bottom: 1px solid var(--bd);
+        padding: 13px 0;
+      }
+      .trust-inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+      .tp {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--t2);
+      }
+      .tp-dot {
+        width: 5px;
+        height: 5px;
+        background: var(--lime);
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* ─── SECTION CHROME ─────────────────────────────────── */
+      .sec-h2 {
+        font-size: clamp(26px, 3.8vw, 46px);
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: normal;
+        margin-bottom: 10px;
+        color: var(--btn);
+      }
+      .sec-sub {
+        font-size: 14.5px;
+        line-height: 1.65;
+        font-weight: 400;
+      }
+
+      /* ─── QUIZ SECTION ───────────────────────────────────── */
+      .quiz-sec {
+        background: linear-gradient(180deg, #fff 0%, var(--off) 100%);
+        padding: 80px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .quiz-sec .container-custom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .quiz-sec .sec-h2 {
+        color: var(--lt-t1);
+        text-align: center;
+        width: 100%;
+        max-width: 760px;
+        font-size: clamp(24px, 3.2vw, 32px);
+        font-weight: 700;
+        line-height: 1.2;
+        margin: 0 0 22px;
+      }
+      .quiz-sec .sec-sub {
+        color: var(--lt-t2);
+        max-width: 560px;
+        margin: 0 auto 44px;
+        text-align: center;
+      }
+
+      /* Quiz card */
+      #qcard {
+        background: #fff;
+        border-radius: var(--r3);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.09);
+        max-width: 760px;
+        width: 100%;
+        margin: 0 auto;
+        overflow: hidden;
+        text-align: left;
+      }
+      .qprog {
+        height: 3px;
+        background: #0d3256;
+      }
+      .qpbar {
+        height: 100%;
+        background: #008944;
+        border-radius: 2px;
+        transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .qmeta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 34px 0;
+      }
+      .qstep-txt {
+        font-size: 10px;
+        font-weight: 400;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--t3);
+      }
+      .qbody {
+        padding: 22px 34px 34px;
+      }
+
+      .qQ {
+        font-size: 21px;
+        font-weight: 700;
+        color: var(--lt-t1);
+        margin-bottom: 5px;
+        line-height: 1.2;
+        letter-spacing: normal;
+      }
+      .qHint {
+        font-size: 12px;
+        color: var(--lt-t2);
+        margin-bottom: 22px;
+      }
+
+      .opts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-bottom: 26px;
+      }
+
+      .opt {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+        border: 1.5px solid #008944;
+        border-radius: var(--r);
+        background: #fff;
+        cursor: pointer;
+        text-align: left;
+        font-family: var(--ff);
+        transition: all 0.15s;
+      }
+      .opt:hover {
+        border-color: #008944;
+        background: rgba(0, 137, 68, 0.05);
+      }
+      .opt.sel {
+        border-color: #008944;
+        background: rgba(0, 137, 68, 0.08);
+        box-shadow: 0 0 0 3px rgba(0, 137, 68, 0.12);
+      }
+      .opt-ico {
+        font-size: 18px;
+        line-height: 1;
+        margin-top: 1px;
+        flex-shrink: 0;
+      }
+      .opt-lbl {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--lt-t1);
+      }
+      .opt-sub {
+        font-size: 11.5px;
+        color: var(--lt-t2);
+        margin-top: 2px;
+        font-weight: 400;
+      }
+
+      .qnav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .btn-nx {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: var(--btn-ui-h);
+        padding: 0 32px;
+        border-radius: var(--btn-ui-r);
+        background: #008944;
+        border: none;
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+        cursor: pointer;
+        font-family: var(--ff);
+        transition: all 0.2s;
+        box-shadow: 0 4px 16px rgba(0, 137, 68, 0.25);
+      }
+      .btn-nx:hover {
+        background: #006432;
+        color: #fff;
+      }
+      .btn-nx:disabled {
+        background: #d9dfe4;
+        color: #8b98a4;
+        box-shadow: none;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+      @media (max-width: 640px) {
+        .btn-nx {
+          min-height: var(--btn-ui-h-md);
+          font-size: 14px;
+          padding: 0 26px;
+        }
+      }
+
+      .igrp {
+        margin-bottom: 13px;
+      }
+      .ilbl {
+        font-size: 11.5px;
+        font-weight: 400;
+        color: var(--lt-t2);
+        margin-bottom: 6px;
+        display: block;
+        letter-spacing: 0.3px;
+      }
+      .ifield {
+        width: 100%;
+        border: 1.5px solid #008944;
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 14px;
+        font-family: var(--ff);
+        color: var(--lt-t1);
+        outline: none;
+        transition: border-color 0.15s;
+        background: #fff;
+      }
+      .ifield:focus {
+        border-color: #008944;
+        outline-color: #008944;
+      }
+      .igrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .ipl-quiz-form {
+        display: block;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .igrid .igrp.span2 {
+        grid-column: 1/-1;
+      }
+      .ipl-field-err {
+        font-size: 12px;
+        color: #b91c1c;
+      }
+      /* Only take up space once an error is actually shown */
+      .ipl-field-err:not(:empty) {
+        margin-top: 6px;
+      }
+      .ipl-phone-row {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+      }
+      .ipl-cc {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        border: 1.5px solid #008944;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--btn);
+        background: var(--bg4);
+      }
+      .ipl-phone-row .ifield {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto;
+      }
+      @media (max-width: 520px) {
+        .ipl-phone-row {
+          gap: 8px;
+        }
+        .ipl-cc {
+          padding: 0 10px;
+          font-size: 13px;
+        }
+      }
+
+      .slide {
+        display: none;
+      }
+      .slide.active {
+        display: block;
+        animation: sUp 0.28s ease;
+      }
+      @keyframes sUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ─── RECOMMENDATION SECTION ────────────────────────── */
+      #rec-sec {
+        background: var(--bg);
+        padding: 80px 6vw;
+      }
+
+      .rec-banner {
+        max-width: 1060px;
+        margin: 0 auto 52px;
+        background: linear-gradient(
+          135deg,
+          rgba(241, 218, 204, 0.5) 0%,
+          rgba(35, 210, 255, 0.08) 100%
+        );
+        border: 1px solid var(--amber-border);
+        border-radius: var(--r3);
+        padding: 28px 36px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+      .rec-banner-left {
+        flex: 1;
+        min-width: 240px;
+      }
+      .rec-banner-eyebrow {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .rec-banner-name {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--t1);
+        margin-bottom: 6px;
+        letter-spacing: normal;
+      }
+      .rec-banner-why {
+        font-size: 13px;
+        color: var(--t2);
+        line-height: 1.6;
+      }
+      .rec-banner-tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .rtag {
+        background: rgba(var(--btn-rgb), 0.06);
+        border: 1px solid var(--bd);
+        border-radius: 100px;
+        padding: 4px 12px;
+        font-size: 11px;
+        font-weight: 400;
+        color: var(--t2);
+      }
+      .rtag.amber {
+        background: rgba(var(--btn-rgb), 0.1);
+        border-color: rgba(var(--btn-rgb), 0.2);
+        color: var(--btn);
+      }
+
+      .rec-banner-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .rec-price-block {
+        text-align: right;
+      }
+      .rec-pm {
+        font-family: var(--ff);
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--btn);
+      }
+      .rec-pm-lbl {
+        font-size: 11px;
+        color: var(--t3);
+        margin-top: 2px;
+      }
+      .rec-total {
+        font-size: 12px;
+        color: var(--t3);
+        margin-top: 4px;
+      }
+      .rec-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: var(--btn-ui-h);
+        padding: 0 32px;
+        border-radius: var(--btn-ui-r);
+        background: var(--btn);
+        color: #fff;
+        font-family: var(--ff);
+        font-size: 15px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 6px 22px rgba(var(--btn-rgb), 0.28);
+        white-space: nowrap;
+      }
+      .rec-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(0, 137, 68, 0.38);
+        background: #006432;
+      }
+
+      /* ─── ALL PLANS ──────────────────────────────────────── */
+      .plans-sec {
+        background: var(--bg);
+        padding: 0 6vw 80px;
+      }
+      .plans-header {
+        max-width: 1060px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .plans-header h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--t2);
+        letter-spacing: normal;
+      }
+
+      /* Duration tabs — always 2x2; labels wrap inside a pill */
+      .dur-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+        gap: 10px;
+        width: 100%;
+        max-width: 440px;
+      }
+      .dtab {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: var(--btn-ui-h-nav);
+        padding: 10px 14px;
+        border-radius: var(--btn-ui-r);
+        border: 1.5px solid var(--bd);
+        background: #fff;
+        font-family: var(--ff);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.25;
+        text-align: center;
+        text-wrap: balance;
+        overflow-wrap: break-word;
+        color: var(--t3);
+        cursor: pointer;
+        transition: all 0.18s;
+      }
+      @media (max-width: 359px) {
+        .dur-tabs {
+          gap: 8px;
+        }
+        .dtab {
+          padding: 10px 8px;
+        }
+      }
+
+      /* plan grid */
+      .pgrid {
+        max-width: 1060px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      /* Plan card */
+      .pc {
+        background: var(--bg3);
+        border: 1.5px solid var(--bd);
+        border-radius: var(--r2);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.22s,
+          border-color 0.22s,
+          box-shadow 0.22s;
+        position: relative;
+        box-shadow: 0 4px 24px rgba(var(--btn-rgb), 0.06);
+      }
+      .pc:hover {
+        transform: translateY(-4px);
+        border-color: rgba(var(--btn-rgb), 0.22);
+        box-shadow: 0 16px 44px rgba(var(--btn-rgb), 0.1);
+      }
+      .pc.rec-match {
+        border-color: var(--btn);
+        box-shadow:
+          0 0 0 3px rgba(var(--btn-rgb), 0.1),
+          0 16px 44px rgba(var(--btn-rgb), 0.12);
+      }
+      .pc.dur-match {
+        border-color: rgba(var(--btn-rgb), 0.35);
+      }
+
+      /* rec ribbon */
+      .pc-ribbon {
+        position: absolute;
+        top: -1px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--btn);
+        color: #fff;
+        font-family: var(--ff);
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        padding: 4px 14px 6px;
+        border-radius: 0 0 9px 9px;
+        white-space: nowrap;
+      }
+
+      /* 2-coach band */
+      .two-band {
+        background: linear-gradient(
+          90deg,
+          rgba(35, 210, 255, 0.12),
+          rgba(241, 218, 204, 0.4)
+        );
+        border-bottom: 1px solid rgba(var(--btn-rgb), 0.1);
+        padding: 9px 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .two-avs {
+        display: flex;
+      }
+      .tav {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff;
+      }
+      .tav:first-child {
+        margin-left: 0;
+      }
+      .tav + .tav {
+        margin-left: -6px;
+      }
+      .tav1 {
+        background: linear-gradient(135deg, #0080dd, #23d2ff);
+      }
+      .tav2 {
+        background: linear-gradient(135deg, #008944, #4ade80);
+      }
+      .two-band-txt {
+        font-size: 11.5px;
+        font-weight: 400;
+        color: var(--lt-t2);
+      }
+      .two-band-txt em {
+        font-style: normal;
+        color: var(--btn);
+      }
+
+      /* card top */
+      .pc-top {
+        padding: 18px 20px 14px;
+        border-bottom: 1px solid var(--bd);
+      }
+      .pc-dur-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(var(--btn-rgb), 0.08);
+        color: var(--btn);
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 3px 10px;
+        border-radius: 100px;
+        margin-bottom: 10px;
+      }
+      .pc-name {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--t1);
+        margin-bottom: 2px;
+        line-height: 1.2;
+        letter-spacing: normal;
+      }
+      .pc-coach-line {
+        font-size: 11px;
+        color: var(--t3);
+        margin-bottom: 13px;
+      }
+      .pc-prices {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .pc-pm {
+        font-family: var(--ff);
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--btn);
+        line-height: 1;
+      }
+      .pc-pm-lbl {
+        font-size: 10.5px;
+        color: var(--t3);
+        margin-bottom: 2px;
+      }
+      .pc-orig {
+        font-size: 12px;
+        color: var(--t3);
+        text-decoration: line-through;
+        margin-bottom: 2px;
+      }
+      .pc-save {
+        background: var(--lime-bg);
+        color: var(--lime);
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 100px;
+      }
+
+      /* card mid */
+      .pc-mid {
+        padding: 15px 20px;
+        flex: 1;
+      }
+      .sess {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        margin-bottom: 14px;
+      }
+      .srow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--t2);
+      }
+      .sico {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        flex-shrink: 0;
+      }
+      .sico-a {
+        background: rgba(0, 128, 221, 0.12);
+      }
+      .sico-l {
+        background: rgba(0, 137, 68, 0.1);
+      }
+      .feats {
+        list-style: none;
+      }
+      .feats li {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        font-size: 11.5px;
+        color: var(--t3);
+        padding: 3.5px 0;
+        border-bottom: 1px solid rgba(var(--btn-rgb), 0.06);
+      }
+      .feats li:last-child {
+        border-bottom: none;
+      }
+      .feats li::before {
+        content: "✓";
+        color: var(--lime);
+        font-size: 10px;
+        font-weight: 400;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      /* card bottom */
+      .pc-bot {
+        padding: 14px 20px 20px;
+      }
+      .pc-total {
+        font-size: 11px;
+        color: var(--t3);
+        text-align: center;
+        margin-bottom: 9px;
+      }
+      .pc-total span {
+        color: var(--btn);
+        font-weight: 700;
+      }
+      .pc-cta {
+        width: 100%;
+        min-height: var(--btn-ui-h-md);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 20px;
+        border-radius: var(--btn-ui-r);
+        border: none;
+        font-family: var(--ff);
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .pc-cta.prime {
+        background: var(--btn);
+        color: #fff;
+        box-shadow: 0 5px 18px rgba(var(--btn-rgb), 0.28);
+      }
+      .pc-cta.prime:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 9px 26px rgba(0, 137, 68, 0.38);
+        background: #006432;
+      }
+      .pc-cta.ghost {
+        background: #fff;
+        color: var(--btn);
+        border: 1.5px solid var(--btn);
+      }
+      .pc-cta.ghost:hover {
+        border-color: var(--btn);
+        background: rgba(var(--btn-rgb), 0.06);
+        color: var(--btn);
+      }
+      .pc-cta-note {
+        font-size: 10px;
+        color: var(--t3);
+        text-align: center;
+        margin-top: 6px;
+      }
+
+      /* ─── HOW IT WORKS ───────────────────────────────────── */
+      .hiw {
+        background: var(--bg2);
+        border-top: 1px solid var(--bd);
+        padding: 72px 0;
+      }
+      .hiw-inner {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .hiw-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        margin-top: 44px;
+      }
+      .hiw-step {
+        text-align: center;
+      }
+      .hiw-num {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--btn);
+        color: #fff;
+        font-size: 17px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+      }
+      .hiw-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--t1);
+        margin-bottom: 6px;
+      }
+      .hiw-desc {
+        font-size: 12px;
+        color: var(--t3);
+        line-height: 1.6;
+      }
+      .hiw-intro {
+        color: var(--t2);
+        max-width: 500px;
+      }
+      .hiw-connector {
+        display: none;
+      }
+
+      /* ─── TESTIMONIALS ───────────────────────────────────── */
+      .testi {
+        background: var(--bg);
+        border-top: 1px solid var(--bd);
+        padding: 72px 0;
+      }
+      .tgrid {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .tc {
+        background: var(--bg3);
+        border: 1px solid var(--bd);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 4px 20px rgba(var(--btn-rgb), 0.05);
+      }
+      .tc-stars {
+        color: var(--yellow);
+        font-size: 11px;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+      }
+      .tc-txt {
+        font-size: 13px;
+        color: var(--t2);
+        line-height: 1.7;
+        margin-bottom: 18px;
+        font-style: italic;
+      }
+      .tc-foot {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .tc-av {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          rgba(35, 210, 255, 0.25),
+          rgba(0, 128, 221, 0.2)
+        );
+        border: 1.5px solid rgba(var(--btn-rgb), 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--btn);
+        flex-shrink: 0;
+      }
+      .tc-name {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--t1);
+      }
+      .tc-meta {
+        font-size: 11px;
+        color: var(--t3);
+        margin-top: 1px;
+      }
+
+      /* ─── FAQ ────────────────────────────────────────────── */
+      .faq {
+        background: var(--off);
+        padding: 72px 0;
+      }
+      .faq-inner {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+      .faq-item {
+        background: transparent;
+        border-radius: 10px;
+        margin-bottom: 8px;
+        border: none;
+      }
+      .faq-q {
+        width: 100%;
+        background: #fff;
+        border: 1.5px solid var(--lt-bd);
+        border-radius: 10px;
+        padding: 16px 20px;
+        text-align: left;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--ff);
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--lt-t1);
+        cursor: pointer;
+        gap: 10px;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+      }
+      .faq-q:hover {
+        border-color: rgba(var(--btn-rgb), 0.25);
+        background: rgba(var(--btn-rgb), 0.03);
+      }
+      .faq-ch {
+        font-size: 18px;
+        color: var(--btn);
+        transition: transform 0.2s;
+        flex-shrink: 0;
+      }
+      .faq-item.open .faq-ch {
+        transform: rotate(45deg);
+      }
+      .faq-a {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        padding: 0 20px;
+        font-size: 13px;
+        color: var(--lt-t2);
+        line-height: 1.7;
+      }
+      .faq-item.open .faq-a {
+        max-height: 200px;
+        padding: 0 20px 16px;
+      }
+
+      /* ─── FOOTER CTA ─────────────────────────────────────── */
+      .fcta {
+        background: linear-gradient(
+          180deg,
+          #fff 0%,
+          rgba(241, 218, 204, 0.35) 100%
+        );
+        border-top: 1px solid var(--bd);
+        padding: 40px 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .fcta::before {
+        content: "";
+        position: absolute;
+        width: min(90vw, 640px);
+        height: min(90vw, 640px);
+        background: radial-gradient(
+          circle,
+          rgba(35, 210, 255, 0.2) 0%,
+          transparent 65%
+        );
+        top: -35%;
+        left: 50%;
+        transform: translateX(-50%);
+        pointer-events: none;
+        animation: orbFloat 24s ease-in-out infinite;
+      }
+      .fcta h2 {
+        font-family: var(--ff);
+        font-size: clamp(28px, 4.5vw, 56px);
+        font-weight: 700;
+        color: var(--btn);
+        letter-spacing: normal;
+        margin-bottom: 12px;
+        position: relative;
+        z-index: 2;
+      }
+      .fcta p {
+        font-size: 14px;
+        color: var(--t2);
+        margin-bottom: 28px;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* ─── STICKY BAR (GHL: fixed + stacking; .up animation unchanged) ─── */
+      .sticky {
+        position: fixed !important;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid rgba(var(--btn-rgb), 0.12);
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        z-index: 99999 !important;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+        box-shadow: 0 -8px 32px rgba(var(--btn-rgb), 0.08);
+        box-sizing: border-box;
+      }
+      .sticky.up {
+        transform: translateY(0);
+      }
+      .sticky-txt {
+        font-size: 13px;
+        color: var(--t2);
+      }
+      .sticky-txt .s-amt {
+        font-family: var(--ff);
+        color: var(--btn);
+      }
+      .sticky .btn-a {
+        min-height: var(--btn-ui-h-sticky);
+        padding: 0 22px;
+        font-size: 14px;
+        border-radius: var(--btn-ui-r);
+        flex-shrink: 0;
+        box-sizing: border-box;
+      }
+      @media (max-width: 640px) {
+        .sticky {
+          flex-direction: column-reverse;
+          flex-wrap: nowrap;
+          gap: 8px;
+        }
+        .sticky-txt {
+          text-align: center;
+        }
+      }
+
+      /* ─── MODAL ──────────────────────────────────────────── */
+      .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.82);
+        backdrop-filter: blur(10px);
+        z-index: 100000;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        max-width: 100vw;
+        box-sizing: border-box;
+      }
+      .overlay.on {
+        display: flex;
+      }
+      .modal {
+        background: #fff;
+        border-radius: 22px;
+        padding: 32px;
+        max-width: 450px;
+        width: 100%;
+        position: relative;
+        animation: mIn 0.28s ease;
+      }
+      @keyframes mIn {
+        from {
+          opacity: 0;
+          transform: scale(0.96) translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      .mx {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: rgba(var(--btn-rgb), 0.08);
+        border: 1.5px solid var(--lt-bd);
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+        color: var(--btn);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+        font-family: var(--ff);
+      }
+      .mx:hover {
+        background: rgba(var(--btn-rgb), 0.14);
+        border-color: var(--btn);
+        color: var(--btn);
+      }
+      .m-ptag {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(var(--btn-rgb), 0.1);
+        color: var(--btn);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        padding: 3px 10px;
+        border-radius: 100px;
+        margin-bottom: 14px;
+      }
+      .modal h3 {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--lt-t1);
+        margin-bottom: 6px;
+        letter-spacing: normal;
+      }
+      .modal .msub {
+        font-size: 12.5px;
+        color: var(--lt-t2);
+        margin-bottom: 18px;
+        line-height: 1.55;
+      }
+      .m-pricebox {
+        background: var(--off);
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-bottom: 18px;
+      }
+      .mpb-row1 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+      .mpb-plan {
+        font-size: 11.5px;
+        font-weight: 400;
+        color: var(--lt-t2);
+      }
+      .mpb-save {
+        background: #f0fdf4;
+        color: #166534;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 9px;
+        border-radius: 100px;
+      }
+      .mpb-div {
+        height: 1px;
+        background: #e4ddd5;
+        margin-bottom: 8px;
+      }
+      .mpb-row2 {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+      }
+      .mpb-tl {
+        font-size: 10.5px;
+        color: #b0a8a0;
+        margin-bottom: 2px;
+      }
+      .mpb-tv {
+        font-family: var(--ff);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--lt-t1);
+      }
+      .mpb-arrow {
+        font-size: 16px;
+        color: #c8bfb5;
+        margin: 0 4px 3px;
+      }
+      .mpb-ll {
+        font-size: 10.5px;
+        color: #b0a8a0;
+        margin-bottom: 2px;
+      }
+      .mpb-lv {
+        font-family: var(--ff);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--btn);
+      }
+      .mpb-note {
+        font-size: 10.5px;
+        color: #b0a8a0;
+        margin-top: 6px;
+      }
+      .m-igrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 11px;
+        margin-bottom: 11px;
+      }
+      .m-igrp {
+        margin-bottom: 11px;
+      }
+      .m-ilbl {
+        font-size: 11px;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 5px;
+        display: block;
+      }
+      .m-ifield {
+        width: 100%;
+        border: 1.5px solid #008944;
+        border-radius: 8px;
+        padding: 11px 13px;
+        font-size: 13.5px;
+        font-family: var(--ff);
+        color: var(--lt-t1);
+        outline: none;
+        transition: border-color 0.15s;
+      }
+      .m-ifield:focus {
+        border-color: #008944;
+        outline-color: #008944;
+      }
+      .m-wa {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 15px;
+        font-size: 11.5px;
+        color: #a0988f;
+        line-height: 1.5;
+      }
+      .m-wa input {
+        accent-color: var(--btn);
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+      .m-sub {
+        width: 100%;
+        min-height: var(--btn-ui-h-md);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 24px;
+        background: var(--btn);
+        color: #fff;
+        border: none;
+        border-radius: var(--btn-ui-r);
+        font-family: var(--ff);
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 5px 18px rgba(var(--btn-rgb), 0.28);
+      }
+      .m-sub:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 9px 26px rgba(0, 137, 68, 0.38);
+        background: #006432;
+      }
+      .m-secure {
+        text-align: center;
+        font-size: 10.5px;
+        color: #c8bfb5;
+        margin-top: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+      #suc-v {
+        display: none;
+        text-align: center;
+        padding: 14px 0 6px;
+      }
+      .suc-ico {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: #f0fdf4;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+      }
+      .suc-h {
+        font-size: 21px;
+        font-weight: 700;
+        color: var(--lt-t1);
+        letter-spacing: normal;
+        margin-bottom: 7px;
+      }
+      .suc-p {
+        font-size: 13px;
+        color: var(--lt-t2);
+        line-height: 1.6;
+      }
+
+      /* ─── RESPONSIVE ─────────────────────────────────────── */
+      @media (max-width: 768px) {
+        .ann {
+          display: none;
+        }
+        .opts {
+          grid-template-columns: 1fr;
+          gap: 9px;
+        }
+        .trust-inner {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          justify-content: start;
+          align-items: start;
+          gap: 18px 22px;
+        }
+        .tp {
+          justify-content: flex-start;
+        }
+        /* Reorder trust points on mobile:
+     swap 1st column's 2nd and 3rd points (Balance ↔ No Gym) */
+        .trust-inner .tp:nth-child(1) {
+          order: 1;
+        }
+        .trust-inner .tp:nth-child(2) {
+          order: 2;
+        }
+        .trust-inner .tp:nth-child(3) {
+          order: 5;
+        }
+        .trust-inner .tp:nth-child(4) {
+          order: 4;
+        }
+        .trust-inner .tp:nth-child(5) {
+          order: 3;
+        }
+        .trust-inner .tp:nth-child(6) {
+          order: 6;
+        }
+      }
+      @media (max-width: 900px) {
+        .pgrid {
+          grid-template-columns: 1fr;
+        }
+        .hiw-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .tgrid {
+          grid-template-columns: 1fr;
+        }
+        .hero h1 {
+          font-size: calc(1.2 * clamp(35px, 5.46vw, 70px));
+        }
+        .hero {
+          padding-top: 36px;
+          padding-bottom: 48px;
+        }
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas:
+            "lead"
+            "mid"
+            "visual"
+            "pill"
+            "rest";
+          row-gap: 20px;
+          max-width: none;
+        }
+        .hero-copy-pill .lock-pill {
+          margin-bottom: 0;
+        }
+        .hero-copy-mid .hero-ctas {
+          margin-bottom: 4px;
+        }
+        .hero-visual {
+          align-self: stretch;
+          width: 100%;
+          max-width: none;
+          margin: 0;
+        }
+        .hero-photo {
+          max-width: min(100%, 400px);
+          margin-inline: auto;
+        }
+      }
+      @media (max-width: 640px) {
+        .opts {
+          gap: 8px;
+        }
+        .qbody {
+          padding: 18px 20px 28px;
+        }
+        .qmeta {
+          padding: 18px 20px 0;
+        }
+        .igrid {
+          grid-template-columns: 1fr;
+        }
+        .m-igrid {
+          grid-template-columns: 1fr;
+        }
+        .hstat {
+          padding: 0 14px;
+        }
+        .hstat-n {
+          font-size: 22px;
+        }
+        .rec-banner {
+          flex-direction: column;
+          gap: 16px;
+        }
+        .rec-banner-right {
+          align-items: flex-start;
+        }
+        .modal {
+          padding: 24px 18px;
+        }
+
+        /* How it works — vertical timeline (mobile) */
+        .hiw {
+          padding-top: 56px;
+          padding-bottom: 56px;
+        }
+        .hiw-inner {
+          text-align: left;
+        }
+        .hiw-inner .sec-h2 {
+          text-align: left;
+        }
+        .hiw-inner .sec-sub {
+          max-width: none;
+          margin-left: 0;
+          margin-right: 0;
+        }
+        .hiw-grid {
+          display: block;
+          position: relative;
+          margin-top: 32px;
+          padding-left: 0;
+        }
+        .hiw-grid::before {
+          content: "";
+          position: absolute;
+          left: 15px;
+          top: 16px;
+          bottom: 20px;
+          width: 2px;
+          background: var(--accent);
+          border-radius: 1px;
+        }
+        .hiw-step {
+          display: grid;
+          grid-template-columns: 32px 1fr;
+          grid-template-rows: auto auto;
+          column-gap: 16px;
+          row-gap: 4px;
+          align-items: start;
+          text-align: left;
+          padding: 0 0 26px;
+          position: relative;
+        }
+        .hiw-step:last-child {
+          padding-bottom: 0;
+        }
+        .hiw-num {
+          grid-column: 1;
+          grid-row: 1 / -1;
+          align-self: start;
+          width: 32px;
+          height: 32px;
+          font-size: 14px;
+          margin: 0;
+          position: relative;
+          z-index: 1;
+        }
+        .hiw-title {
+          grid-column: 2;
+          grid-row: 1;
+          margin-bottom: 0;
+          text-align: left;
+        }
+        .hiw-desc {
+          grid-column: 2;
+          grid-row: 2;
+          text-align: left;
+        }
+      }
+      .ipl-hp {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .grecaptcha-badge {
+        visibility: hidden !important;
+      }
+    </style>
+  
+    <style id="phc-quiz-page">
+      html body #app-root .quiz-sec {
+        padding-top: 28px;
+        padding-bottom: 64px;
+        min-height: calc(100vh - var(--ann-h) - var(--nav-h));
+      }
+      html body #app-root .quiz-sec .sec-h2 {
+        max-width: 28ch;
+        margin-bottom: 22px;
+      }
+    </style>
+
+    <!-- Single source of truth for button styling on this page. Must stay last
+         in <head> so it wins over the base rules above without !important. -->
+    <style id="phc-buttons">
+      /* Primary CTAs: solid green fill, white text, no rim */
+      .top-nav-cta,
+      .btn-a,
+      .btn-nx,
+      .rec-cta,
+      .pc-cta.prime,
+      .m-sub {
+        background: #008944;
+        color: #fff;
+        border: none;
+        outline: none;
+        box-shadow: 0 6px 22px rgba(0, 137, 68, 0.22);
+      }
+      .top-nav-cta:visited,
+      .btn-a:visited,
+      .pc-cta.prime:visited {
+        color: #fff;
+      }
+      .top-nav-cta:hover,
+      .btn-a:hover,
+      .btn-nx:hover,
+      .rec-cta:hover,
+      .pc-cta.prime:hover,
+      .m-sub:hover {
+        background: #006432;
+        color: #fff;
+        border: none;
+        box-shadow: 0 10px 28px rgba(0, 137, 68, 0.3);
+      }
+      .btn-nx:disabled,
+      .btn-nx:disabled:hover {
+        background: #d9dfe4;
+        color: #8b98a4;
+        box-shadow: none;
+        transform: none;
+        cursor: not-allowed;
+      }
+
+      /* Secondary outline CTAs */
+      .btn-b,
+      .pc-cta.ghost {
+        color: #008944;
+        background: #fff;
+        border-color: #008944;
+      }
+      .pc-cta.ghost:hover {
+        color: #008944;
+        background: rgba(0, 137, 68, 0.07);
+        border-color: #008944;
+      }
+      .btn-b:hover {
+        color: #fff;
+        background: #008944;
+        border-color: #008944;
+      }
+
+      /* Duration pills: outlined at rest, solid green when selected */
+      .dtab:hover {
+        background: rgba(0, 137, 68, 0.07);
+        border-color: #008944;
+        color: #008944;
+      }
+      .dtab.on {
+        background: #008944;
+        border-color: #008944;
+        color: #fff;
+      }
+      .dtab.on:hover {
+        background: #006432;
+        border-color: #006432;
+        color: #fff;
+      }
+
+      /* Header Back: compact text-style link, not a filled or washed-out pill */
+      .top-nav-back {
+        min-height: 0;
+        padding: 6px 10px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--lt-t1);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        box-shadow: none;
+        text-decoration: none;
+        transition:
+          background 0.18s,
+          color 0.18s;
+      }
+      .top-nav-back:visited {
+        color: var(--lt-t1);
+      }
+      .top-nav-back:hover,
+      .top-nav-back:focus-visible {
+        background: rgba(0, 137, 68, 0.08);
+        color: #008944;
+        box-shadow: none;
+        transform: none;
+      }
+      @media (max-width: 380px) {
+        .top-nav-back {
+          min-height: 0;
+          padding: 6px 8px;
+          font-size: 13px;
+        }
+      }
+    </style>
+
+  </head>
+<body>
+    
+    <div id="app-root">
+      <div class="ghl-sticky-header">
+        <!-- ANN BAR -->
+        <div class="ann">
+          <div class="container-custom ann-inner">
+            <span class="ann-pill"><i class="ann-dot" aria-hidden="true"></i>Limited Offer</span>
+            <span class="ann-copy">
+              Lock your plan today for just <strong>₹499</strong> — only
+              <strong id="ann-slots">11</strong> spots left
+            </span>
+            <span class="ann-sep" aria-hidden="true">·</span>
+            <span class="ann-timer-wrap">
+              Expires in <strong id="ann-timer">23:59:59</strong>
+            </span>
+          </div>
+        </div>
+
+        <header class="top-nav" role="banner">
+          <div class="container-custom">
+            <div class="top-nav-inner">
+              <a
+                class="top-nav-logo"
+                href="PHC-index.html"
+                data-ipl-route="index"
+                aria-label="Unlimitr — home"
+              >
+                <img
+                  src="https://healthclickaway.com/new_cms/uploads/media_files/1767703992_695d05b8088f2.png"
+                  alt="Unlimitr"
+                  width="127"
+                  height="32"
+                  decoding="async"
+                />
+              </a>
+              <a
+                class="top-nav-cta top-nav-back"
+                id="navBack"
+                href="PHC-index.html"
+                data-ipl-route="index"
+                onclick="return iplNavBack(event)"
+                >← Back</a
+              >
+            </div>
+          </div>
+        </header>
+      </div>
+      <!-- .ghl-sticky-header -->
+
+      <div class="page-deco" aria-hidden="true">
+        <div class="deco-blob deco-blob1"></div>
+        <div class="deco-blob deco-blob2"></div>
+        <div class="deco-blob deco-blob3"></div>
+        <div class="deco-grid"></div>
+      </div>
+
+      <section class="quiz-sec section" id="quiz-sec">
+        <div class="container-custom">
+          <h2 class="sec-h2">Get Your Personalized Plan<br />In Just 30 Seconds</h2>
+          <div id="qcard">
+            <div class="qprog">
+              <div class="qpbar" id="qpbar" style="width: 25%"></div>
+            </div>
+            <div class="qmeta">
+              <span class="qstep-txt" id="qstep">Step 1 of 4</span>
+            </div>
+            <div class="qbody">
+              <form
+                id="iplCampaignForm"
+                class="ipl-quiz-form"
+                novalidate
+                action="#"
+                method="post"
+                autocomplete="on"
+                data-ipl-quiz-json=""
+                data-tag-data=""
+              >
+                <!-- CRM/widget: full quiz snapshot (updated live via iplSyncFormTagData — does not replace API payload in script) -->
+                <input
+                  type="hidden"
+                  name="quiz_answers_json"
+                  id="ipl_quiz_json_dump"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="tag_data"
+                  id="ipl_tag_data_dump"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="country_code"
+                  id="hf_country_code_dup"
+                  value="+91"
+                />
+                <!-- Hidden quiz + tracking fields (name + id aligned with iplBuildCampaignBody → save_campaign_form_data) -->
+                <input
+                  type="hidden"
+                  name="cf_primary_goal"
+                  id="hf_cf_primary_goal"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_activity_level"
+                  id="hf_cf_activity_level"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_eating_pattern"
+                  id="hf_cf_eating_pattern"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_session_time"
+                  id="hf_cf_session_time"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_any_obstacles"
+                  id="hf_cf_any_obstacles"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_weekly_availability"
+                  id="hf_cf_weekly_availability"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_comments"
+                  id="hf_cf_comments"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_subscribed_plan"
+                  id="hf_cf_subscribed_plan"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="landing_page"
+                  id="hiddenLandingPage"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="referrer"
+                  id="hiddenReferrer"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="device_type"
+                  id="hiddenDevice"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="latest_source"
+                  id="hiddenUTM_source"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="latest_medium"
+                  id="hiddenUTM_medium"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="first_campaign"
+                  id="hiddenUTM_campaign"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_utm_term"
+                  id="hiddenUTM_term"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_utm_content"
+                  id="hiddenUTM_content"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_meta_campaign_id"
+                  id="hiddenMetaCampaignId"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_adset_id"
+                  id="hiddenAdsetId"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_ad_id"
+                  id="hiddenAdId"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_placement"
+                  id="hiddenPlacement"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_site_source_name"
+                  id="hiddenSiteSourceName"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_gclid"
+                  id="hiddenGclid"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="cf_fbclid"
+                  id="hiddenFbclid"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="matchtype"
+                  id="hiddenMatchtype"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="network"
+                  id="hiddenNetwork"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  name="form_version"
+                  id="hiddenFormVersion"
+                  value="Indian Price Lock Quiz"
+                />
+                <input
+                  type="hidden"
+                  id="iplRecaptchaToken"
+                  name="g-recaptcha-response"
+                  value=""
+                />
+                <div class="ipl-hp" aria-hidden="true">
+                  <label for="iplWebsite">Website</label>
+                  <input
+                    type="text"
+                    id="iplWebsite"
+                    name="website"
+                    tabindex="-1"
+                    autocomplete="off"
+                    value=""
+                  />
+                </div>
+
+                <!-- S1: Contact -->
+                <div class="slide active" id="s1">
+                  <div class="qQ">
+                    Let's start — where do we send your plan?
+                  </div>
+                  <div class="qHint">
+                    Your dedicated health counsellor will call within 2 hours
+                    with your personalised programme and pricing.
+                  </div>
+                  <div class="igrid">
+                    <div class="igrp">
+                      <label class="ilbl" for="qname">Your Name</label
+                      ><input
+                        class="ifield"
+                        id="qname"
+                        name="first_name"
+                        type="text"
+                        placeholder="e.g. Rahul Sharma"
+                        autocomplete="name"
+                        oninput="chkC()"
+                      />
+                    </div>
+                    <div class="igrp">
+                      <label class="ilbl" for="qemail">Email</label
+                      ><input
+                        class="ifield"
+                        id="qemail"
+                        name="emails"
+                        type="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        oninput="chkC()"
+                      />
+                    </div>
+                    <div class="igrp span2">
+                      <label class="ilbl" for="qphone">WhatsApp / Mobile</label>
+                      <div class="ipl-phone-row">
+                        <span class="ipl-cc" aria-hidden="true">+91</span>
+                        <input
+                          class="ifield"
+                          id="qphone"
+                          name="mobile_number"
+                          type="tel"
+                          inputmode="numeric"
+                          maxlength="10"
+                          autocomplete="tel-national"
+                          placeholder="98765 43210"
+                          aria-describedby="iplPhoneErr"
+                          oninput="iplOnPhoneInput()"
+                        />
+                      </div>
+                      <p
+                        class="ipl-field-err"
+                        id="iplPhoneErr"
+                        role="status"
+                        aria-live="polite"
+                      ></p>
+                    </div>
+                  </div>
+                  <div class="igrp">
+                    <label class="ilbl" for="qcity">City</label
+                    ><input
+                      class="ifield"
+                      id="qcity"
+                      name="city"
+                      type="text"
+                      placeholder="e.g. Mumbai, Delhi, Bengaluru"
+                      autocomplete="address-level2"
+                      required
+                      minlength="2"
+                      maxlength="120"
+                      oninput="chkC()"
+                    />
+                  </div>
+                  <div class="qnav">
+                    <div></div>
+                    <button
+                      type="button"
+                      class="btn-nx"
+                      id="nx1"
+                      data-track="quiz_step1_continue"
+                      onclick="iplContactContinue()"
+                      disabled
+                    >
+                      Continue →
+                    </button>
+                  </div>
+                </div>
+
+                <!-- S2: Goal -->
+                <div class="slide" id="s2">
+                  <div class="qQ">What's your #1 goal right now?</div>
+                  <div class="qHint">
+                    Pick the one that matters most — your plan is built around
+                    this.
+                  </div>
+                  <div class="opts">
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_goal_weightloss"
+                      onclick="pick(this, 'goal', 'weightloss')"
+                    >
+                      <span class="opt-ico">🔥</span>
+                      <div>
+                        <div class="opt-lbl">Lose Weight</div>
+                        <div class="opt-sub">Shed fat and get lean</div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_goal_muscle"
+                      onclick="pick(this, 'goal', 'muscle')"
+                    >
+                      <span class="opt-ico">💪</span>
+                      <div>
+                        <div class="opt-lbl">Build Strength</div>
+                        <div class="opt-sub">Tone up and gain muscle</div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_goal_yoga"
+                      onclick="pick(this, 'goal', 'yoga')"
+                    >
+                      <span class="opt-ico">🧘</span>
+                      <div>
+                        <div class="opt-lbl">Flexibility & Yoga</div>
+                        <div class="opt-sub">Mobility, balance, calm</div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_goal_energy"
+                      onclick="pick(this, 'goal', 'energy')"
+                    >
+                      <span class="opt-ico">⚡</span>
+                      <div>
+                        <div class="opt-lbl">Energy & Stamina</div>
+                        <div class="opt-sub">Fight fatigue, feel alive</div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_goal_diet"
+                      onclick="pick(this, 'goal', 'diet')"
+                    >
+                      <span class="opt-ico">🥗</span>
+                      <div>
+                        <div class="opt-lbl">Fix My Diet</div>
+                        <div class="opt-sub">Eat right for my body</div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_goal_holistic"
+                      onclick="pick(this, 'goal', 'holistic')"
+                    >
+                      <span class="opt-ico">🌿</span>
+                      <div>
+                        <div class="opt-lbl">Overall Wellness</div>
+                        <div class="opt-sub">Mind, body & nutrition</div>
+                      </div>
+                    </button>
+                  </div>
+                  <div class="qnav">
+                    <div></div>
+                    <button
+                      type="button"
+                      class="btn-nx"
+                      id="nx2"
+                      data-track="quiz_step2_continue"
+                      onclick="qNext(3)"
+                      disabled
+                    >
+                      Continue →
+                    </button>
+                  </div>
+                </div>
+
+                <!-- S3: Biggest challenge -->
+                <div class="slide" id="s3">
+                  <div class="qQ">
+                    What's been your biggest roadblock so far?
+                  </div>
+                  <div class="qHint">
+                    Pick what's held you back the most — your coach will address
+                    this first.
+                  </div>
+                  <div class="opts">
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_block_consistency"
+                      onclick="pick(this, 'block', 'consistency')"
+                    >
+                      <span class="opt-ico">📅</span>
+                      <div>
+                        <div class="opt-lbl">Staying consistent</div>
+                        <div class="opt-sub">I start but can't keep going</div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_block_diet_cheat"
+                      onclick="pick(this, 'block', 'diet_cheat')"
+                    >
+                      <span class="opt-ico">🍫</span>
+                      <div>
+                        <div class="opt-lbl">Controlling my diet</div>
+                        <div class="opt-sub">
+                          Cravings and social eating derail me
+                        </div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_block_no_plan"
+                      onclick="pick(this, 'block', 'no_plan')"
+                    >
+                      <span class="opt-ico">🗺️</span>
+                      <div>
+                        <div class="opt-lbl">No clear plan</div>
+                        <div class="opt-sub">
+                          I don't know what to do or where to start
+                        </div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_block_time"
+                      onclick="pick(this, 'block', 'time')"
+                    >
+                      <span class="opt-ico">⏰</span>
+                      <div>
+                        <div class="opt-lbl">No time</div>
+                        <div class="opt-sub">
+                          Work and family leave me with nothing left
+                        </div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_block_plateau"
+                      onclick="pick(this, 'block', 'plateau')"
+                    >
+                      <span class="opt-ico">📉</span>
+                      <div>
+                        <div class="opt-lbl">Hit a plateau</div>
+                        <div class="opt-sub">
+                          Was making progress but stopped seeing results
+                        </div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_block_motivation"
+                      onclick="pick(this, 'block', 'motivation')"
+                    >
+                      <span class="opt-ico">🔋</span>
+                      <div>
+                        <div class="opt-lbl">Low motivation</div>
+                        <div class="opt-sub">
+                          Know what to do but can't get myself to do it
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+                  <div class="qnav">
+                    <div></div>
+                    <button
+                      type="button"
+                      class="btn-nx"
+                      id="nx3"
+                      data-track="quiz_step3_continue"
+                      onclick="qNext(4)"
+                      disabled
+                    >
+                      Continue →
+                    </button>
+                  </div>
+                </div>
+
+                <!-- S4: Commitment -->
+                <div class="slide" id="s4">
+                  <div class="qQ">How long are you ready to commit?</div>
+                  <div class="qHint">
+                    Longer plans unlock deeper transformation and significantly
+                    better value per month.
+                  </div>
+                  <div class="opts">
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_dur_3"
+                      onclick="pick(this, 'dur', '3')"
+                    >
+                      <span class="opt-ico">🌱</span>
+                      <div>
+                        <div class="opt-lbl">
+                          3 Months — Start and test the waters
+                        </div>
+                        <div class="opt-sub">
+                          Great for early results and building habits
+                        </div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_dur_6"
+                      onclick="pick(this, 'dur', '6')"
+                    >
+                      <span class="opt-ico">🌿</span>
+                      <div>
+                        <div class="opt-lbl">
+                          6 Months — Real, lasting transformation
+                        </div>
+                        <div class="opt-sub">
+                          Best for sustainable fat loss and lifestyle change
+                        </div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_dur_12"
+                      onclick="pick(this, 'dur', '12')"
+                    >
+                      <span class="opt-ico">🌳</span>
+                      <div>
+                        <div class="opt-lbl">
+                          12 Months — Full body and habit reset
+                        </div>
+                        <div class="opt-sub">
+                          Complete lifestyle overhaul at best per-month value
+                        </div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      class="opt"
+                      data-track="quiz_dur_18"
+                      onclick="pick(this, 'dur', '18')"
+                    >
+                      <span class="opt-ico">🏅</span>
+                      <div>
+                        <div class="opt-lbl">
+                          18 Months — All-in, maximum savings
+                        </div>
+                        <div class="opt-sub">
+                          Deepest results, lowest per-month cost across all
+                          plans
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+                  <div class="qnav">
+                    <div></div>
+                    <button type="submit" class="btn-nx" id="nx4" data-track="quiz_submit" disabled>
+                      Show My Plan →
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+            </section>
+    </div>
+<script>
+      /* Shared campaign data & helpers — Indian Price Lock funnel */
+      window.dataLayer = window.dataLayer || [];
+
+      var PLANS = {
+        total: {
+          name: "FitStart – Total Wellness",
+          short: "Total Wellness",
+          coaches: "2 Dedicated Coaches",
+          coachLine: "Personal Fitness/Yoga Coach + Personal Nutritionist",
+          twoCoach: true,
+          durations: {
+            3: {
+              base: 18000,
+              sell: 16200,
+              yoga: 36,
+              nut: 12,
+              ymin: 45,
+              nmin: 30,
+            },
+            6: {
+              base: 36000,
+              sell: 30600,
+              yoga: 72,
+              nut: 24,
+              ymin: 45,
+              nmin: 30,
+            },
+            12: {
+              base: 72000,
+              sell: 57600,
+              yoga: 144,
+              nut: 48,
+              ymin: 45,
+              nmin: 30,
+            },
+            18: {
+              base: 108000,
+              sell: 75600,
+              yoga: 216,
+              nut: 72,
+              ymin: 45,
+              nmin: 30,
+            },
+          },
+        },
+        nutrition: {
+          name: "FitStart – Nutrition",
+          short: "Nutrition",
+          coaches: "1 Dedicated Nutritionist",
+          coachLine: "Personal Nutritionist · Diet & Meal Planning",
+          twoCoach: false,
+          durations: {
+            3: { base: 7500, sell: 6750, yoga: 0, nut: 12, ymin: 0, nmin: 30 },
+            6: {
+              base: 15000,
+              sell: 12750,
+              yoga: 0,
+              nut: 24,
+              ymin: 0,
+              nmin: 30,
+            },
+            12: {
+              base: 30000,
+              sell: 24000,
+              yoga: 0,
+              nut: 48,
+              ymin: 0,
+              nmin: 30,
+            },
+            18: {
+              base: 45000,
+              sell: 31500,
+              yoga: 0,
+              nut: 72,
+              ymin: 0,
+              nmin: 30,
+            },
+          },
+        },
+        fitness: {
+          name: "FitStart – Yoga/Fitness",
+          short: "Yoga/Fitness",
+          coaches: "1 Dedicated Coach",
+          coachLine: "Personal Yoga Therapist or Fitness Trainer",
+          twoCoach: false,
+          durations: {
+            3: {
+              base: 12000,
+              sell: 10800,
+              yoga: 36,
+              nut: 0,
+              ymin: 45,
+              nmin: 0,
+            },
+            6: {
+              base: 24000,
+              sell: 20400,
+              yoga: 72,
+              nut: 0,
+              ymin: 45,
+              nmin: 0,
+            },
+            12: {
+              base: 48000,
+              sell: 38400,
+              yoga: 144,
+              nut: 0,
+              ymin: 45,
+              nmin: 0,
+            },
+            18: {
+              base: 72000,
+              sell: 50400,
+              yoga: 216,
+              nut: 0,
+              ymin: 45,
+              nmin: 0,
+            },
+          },
+        },
+      };
+
+      var FEATURES = {
+        total: [
+          "Your personal fitness coach + your personal nutritionist",
+          "Both coaches coordinate on your progress together",
+          "Custom Indian meal plan & calorie guidance",
+          "PCOS, weight-loss or strength-specific yoga/fitness",
+          "Weekly dual check-ins — coach + nutritionist",
+          "WhatsApp access to both coaches 6 days/week",
+        ],
+        nutrition: [
+          "Your dedicated personal nutritionist",
+          "Personalised Indian meal plans & recipes",
+          "Glycaemic & macro-based food guidance",
+          "Weekly food diary review & feedback",
+          "WhatsApp support 6 days/week",
+          "Practical swaps for your favourite foods",
+        ],
+        fitness: [
+          "Your dedicated personal yoga/fitness coach",
+          "Programme tailored to your body & goal",
+          "Progressive intensity adaptation",
+          "Session recordings for replay",
+          "WhatsApp support 6 days/week",
+          "Home workout — no gym needed",
+        ],
+      };
+
+      var GOAL_WHY = {
+        weightloss:
+          "Your goal is weight loss, which needs both targeted exercise and nutrition — your quiz answers point to this as your core driver.",
+        muscle:
+          "Building strength calls for structured resistance training paired with protein-focused nutrition coaching.",
+        yoga: "For flexibility and yoga as your primary goal, a dedicated yoga therapist will progress you faster than any generic plan.",
+        energy:
+          "Boosting energy and stamina requires a combination of movement, sleep habits and diet — a holistic approach works best.",
+        diet: "Your diet is the biggest lever for your goals. A dedicated nutritionist is the highest-ROI coach for you right now.",
+        holistic:
+          "Overall wellness needs both movement and nutrition working in sync — a coordinated dual-coach approach is your best path.",
+      };
+
+      var DUR_WHY = {
+        3: "3 months gives you a strong foundation and early visible results.",
+        6: "6 months is the sweet spot for sustainable fat loss and habit formation.",
+        12: "12 months delivers a complete lifestyle and body reset at the best per-month value.",
+        18: "18 months is the deepest transformation journey with the lowest per-month cost.",
+      };
+
+      var CAMPAIGN_ID = "indian-price-lock";
+      var FUNNEL_PLAN_FALLBACK =
+        "https://go.unlimitr.com/personal-health-coach-online/plan";
+      function getFunnelPlanUrl() {
+        var onProd =
+          typeof window.iplIsProdHost === "function"
+            ? window.iplIsProdHost()
+            : /(?:^|\.)go\.unlimitr\.com$/i.test(location.hostname);
+        if (!onProd) {
+          var localPlan = "PHC-plan.html";
+          return typeof window.iplAppendTrackingParams === "function"
+            ? window.iplAppendTrackingParams(localPlan)
+            : new URL(localPlan, window.iplDirBaseHref()).href;
+        }
+        var url =
+          typeof window.iplRouteWithTracking === "function"
+            ? window.iplRouteWithTracking("plan")
+            : "";
+        if (
+          !url ||
+          url.indexOf("/personal-health-coach-online/plan") === -1
+        ) {
+          url =
+            typeof window.iplAppendTrackingParams === "function"
+              ? window.iplAppendTrackingParams(FUNNEL_PLAN_FALLBACK)
+              : FUNNEL_PLAN_FALLBACK;
+        }
+        return url;
+      }
+      var SESSION_KEY = "ul_campaign_v1";
+
+      /* Healthclickaway V6 APIs — same endpoints as Indian-Diaspora-Nutrition.html */
+      var HC_DOMAIN = "https://healthclickaway.com";
+      var API_SAVE_CAMPAIGN =
+        HC_DOMAIN + "/user-web-service/V6/utilities/save_campaign_form_data";
+
+      /* Disabled: "6LeBg1saAAAAALaJhgaYJeOjFEZARmQBZAxNDlgQ" is a reCAPTCHA v2
+         key. Loading it via api.js?render= and calling grecaptcha.execute()
+         pops a "select all images with…" challenge over the quiz. Leave blank
+         (helper short-circuits, no script loads) until a v3 key is issued. */
+      var IPL_RECAPTCHA_SITE_KEY = "";
+      var iplRecaptchaReady = false;
+      var iplRecaptchaLoading = false;
+
+      /* Conversion value for Meta Lead + Google Ads. A free quiz/price-lock lead has no
+         real revenue — leave 0 to report the conversion without a monetary value. */
+      var LEAD_CONVERSION_VALUE = 0;
+      var LEAD_CONVERSION_CURRENCY = "INR";
+
+      /* RFC4122 v4 — shared dedup key across Meta Pixel (eventID) + CAPI + Google Ads (transaction_id). */
+      function generateEventId() {
+        try {
+          if (window.crypto && typeof window.crypto.randomUUID === "function")
+            return window.crypto.randomUUID();
+        } catch (e) {}
+        return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(
+          /[xy]/g,
+          function (c) {
+            var r = (Math.random() * 16) | 0;
+            var v = c === "x" ? r : (r & 0x3) | 0x8;
+            return v.toString(16);
+          },
+        );
+      }
+
+      /* Stable conversion event_id per submission, keyed (e.g. by phone) so retries
+         reuse the same id — keeps Google Ads transaction_id + Meta eventID deduped. */
+      function getOrCreateConversionEventId(key) {
+        try {
+          var sk = "unlimitr_evt_" + (key || "anon");
+          var v = window.sessionStorage.getItem(sk);
+          if (!v) {
+            v = generateEventId();
+            window.sessionStorage.setItem(sk, v);
+          }
+          return v;
+        } catch (e) {
+          return generateEventId();
+        }
+      }
+
+      function readCookie(name) {
+        try {
+          var m = document.cookie.match(
+            "(^|;)\\s*" + name + "\\s*=\\s*([^;]+)",
+          );
+          return m ? decodeURIComponent(m.pop()) : "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      /* Meta _fbp / _fbc. Falls back to building _fbc from a fbclid in the URL/storage. */
+      function getFbp() {
+        return readCookie("_fbp");
+      }
+      function getFbc() {
+        var fbc = readCookie("_fbc");
+        if (fbc) return fbc;
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          var resolve =
+            window.UNLIMITR_RESOLVE_UTM_PARAM ||
+            function (s, n) {
+              return s.get(n) || "";
+            };
+          var fbclid = sp.get("fbclid") || resolve(sp, "fbclid");
+          if (fbclid) return "fb.1." + Date.now() + "." + fbclid;
+        } catch (e) {}
+        return "";
+      }
+
+      /* Stable per-browser external_id (persisted) for Meta advanced matching. */
+      function getExternalId() {
+        var KEY = "unlimitr_external_id";
+        try {
+          var s = window.UNLIMITR_STORAGE || window.localStorage;
+          var v = s.getItem(KEY);
+          if (!v) {
+            v = generateEventId();
+            s.setItem(KEY, v);
+          }
+          return v;
+        } catch (e) {
+          return "";
+        }
+      }
+
+      /** SHA-256 → lowercase hex (GTM leadsUserData / hashed fields). */
+      function sha256Hex(str) {
+        if (!str || !window.crypto || !window.crypto.subtle)
+          return Promise.resolve("");
+        var enc = new TextEncoder();
+        return crypto.subtle
+          .digest("SHA-256", enc.encode(str))
+          .then(function (buf) {
+            return Array.prototype.map
+              .call(new Uint8Array(buf), function (b) {
+                return ("0" + b.toString(16)).slice(-2);
+              })
+              .join("");
+          });
+      }
+
+      function countryIsoFromDial(dial) {
+        var d = (dial || "").trim();
+        var map = {
+          "+91": "IN",
+          "+1": "US",
+          "+44": "GB",
+          "+61": "AU",
+          "+971": "AE",
+          "+65": "SG",
+        };
+        return map[d] || "";
+      }
+
+      /**
+       * Push formSubmitted + leadsUserData to dataLayer (GTM).
+       * - event_id / transaction_id / lead_id: shared dedup + order keys for Meta + Google Ads.
+       * - leadsUserData: Meta CAPI shape (plaintext email/phone, external_id, fbp, fbc,
+       *   client_ip_address) with ALL sha256_* hashes consolidated under address{}.
+       * - enhanced_conversion_data: Google Ads Enhanced Conversions for Leads shape (FLAT).
+       * @param {string} leadId  CRM lead id (becomes transaction_id / lead_id).
+       * @param {string} eventId Shared dedup id (Meta eventID === this).
+       */
+      async function pushFormSubmittedDataLayer(leadId, eventId) {
+        window.dataLayer = window.dataLayer || [];
+        var nameEl = document.getElementById("qname");
+        var emailEl = document.getElementById("qemail");
+        var nameRaw = nameEl ? nameEl.value.trim() : "";
+        var parts = nameRaw.split(/\s+/).filter(Boolean);
+        var firstName = parts[0] || "";
+        var lastName = parts.length > 1 ? parts.slice(1).join(" ") : "";
+        var emailRaw = emailEl ? emailEl.value.trim() : "";
+        var phoneE164 = iplGetVerifiedPhoneE164();
+        var dial = "+91";
+        var countryIso = countryIsoFromDial(dial);
+        var externalId = getExternalId();
+        var fbp = getFbp();
+        var fbc = getFbc();
+        var leadStr = leadId != null && leadId !== "" ? String(leadId) : "";
+        var txnId = leadStr || eventId;
+
+        /* Geo from IP lookup (city/region/postal/country) — street is not available from IP.
+           City prefers the user-entered quiz city, then falls back to IP geo. */
+        var geo = window.UNLIMITR_GEO || {};
+        var qcityEl = document.getElementById("qcity");
+        var city = (qcityEl ? qcityEl.value.trim() : "") || geo.city || "";
+        var region = geo.region || "";
+        var postal = geo.postal_code || "";
+        var country = geo.country || countryIso;
+
+        var hEmail = "",
+          hPhone = "",
+          hFirst = "",
+          hLast = "",
+          hCity = "",
+          hRegion = "",
+          hPostal = "";
+        try {
+          if (emailRaw) hEmail = await sha256Hex(emailRaw.toLowerCase().trim());
+          if (phoneE164)
+            hPhone = await sha256Hex(String(phoneE164).replace(/\s/g, ""));
+          if (firstName) hFirst = await sha256Hex(firstName.toLowerCase().trim());
+          if (lastName) hLast = await sha256Hex(lastName.toLowerCase().trim());
+          if (city) hCity = await sha256Hex(city.toLowerCase().replace(/\s/g, ""));
+          if (region)
+            hRegion = await sha256Hex(region.toLowerCase().replace(/\s/g, ""));
+          if (postal)
+            hPostal = await sha256Hex(
+              String(postal).toLowerCase().replace(/\s/g, ""),
+            );
+        } catch (e) {
+          /* crypto blocked — plaintext still available */
+        }
+
+        /* All hashed identifiers consolidated under address{} (per GTM variable mapping). */
+        var address = {
+          first_name: firstName,
+          last_name: lastName,
+          street: "",
+          city: city,
+          region: region,
+          country: country,
+          postal_code: postal,
+          sha256_first_name: hFirst,
+          sha256_last_name: hLast,
+          sha256_email_address: hEmail,
+          sha256_phone_number: hPhone,
+          sha256_city: hCity,
+          sha256_region: hRegion,
+          sha256_postal_code: hPostal,
+        };
+
+        var leadsUserData = {
+          email: emailRaw || "",
+          phone_number: phoneE164 || "",
+          external_id: externalId || "",
+          fbp: fbp || "",
+          fbc: fbc || "",
+          client_ip_address: window.UNLIMITR_CLIENT_IP || "",
+          address: address,
+        };
+
+        /* Google Ads Enhanced Conversions for Leads (hashed user-provided data).
+           EC4L reads flat root-level keys — name hashes must NOT be nested. */
+        var enhanced_conversion_data = {
+          sha256_email_address: hEmail,
+          sha256_phone_number: hPhone,
+          sha256_first_name: hFirst,
+          sha256_last_name: hLast,
+        };
+
+        var ev = {
+          event: "formSubmitted",
+          event_id: eventId,
+          transaction_id: txnId,
+          lead_id: leadStr,
+          value: LEAD_CONVERSION_VALUE,
+          currency: LEAD_CONVERSION_CURRENCY,
+          content_name: "Price Lock",
+          leadsUserData: leadsUserData,
+          enhanced_conversion_data: enhanced_conversion_data,
+        };
+        if (typeof window.ulPushFormSubmitted === "function") {
+          window.ulPushFormSubmitted(ev);
+        } else {
+          window.dataLayer.push(ev);
+          if (typeof window.ulSaveFormSubmittedSnapshot === "function") {
+            window.ulSaveFormSubmittedSnapshot(ev);
+          }
+        }
+      }
+
+      function INR(n) {
+        return "₹" + n.toLocaleString("en-IN");
+      }
+      function PCT(b, s) {
+        return Math.round((1 - s / b) * 100);
+      }
+      function PM(s, d) {
+        return Math.round(s / d);
+      }
+      var DLB = {
+        3: "3 Months",
+        6: "6 Months",
+        12: "12 Months",
+        18: "18 Months",
+      };
+
+      /* 3-question engine: goal + roadblock + duration (no activity/diet/time). */
+      function computeRecommendation(A) {
+        var goal = A.goal;
+        var block = A.block;
+        var sugDur = parseInt(A.dur, 10) || 6;
+        var recType = "total";
+
+        if (goal === "yoga") recType = "fitness";
+        else if (goal === "diet" || goal === "energy") recType = "nutrition";
+        else if (["weightloss", "muscle", "holistic"].indexOf(goal) !== -1)
+          recType = "total";
+
+        if (block === "diet_cheat") {
+          if (recType === "fitness") recType = "total";
+          if (goal === "energy") recType = "total";
+        }
+        if (block === "no_plan" || block === "plateau") {
+          if (recType === "fitness" || recType === "nutrition") recType = "total";
+        }
+
+        if (
+          sugDur === 3 &&
+          ["weightloss", "muscle", "holistic"].indexOf(goal) !== -1
+        ) {
+          sugDur = 6;
+        }
+        if (sugDur === 3 && block === "plateau") sugDur = 6;
+
+        return { recType: recType, recDur: sugDur };
+      }
+
+      /* CRM stores UI labels, not internal option codes. Codes stay in A for recommendation logic. */
+      var QUIZ_LABELS = {
+        goal: {
+          weightloss: "Lose Weight",
+          muscle: "Build Strength",
+          yoga: "Flexibility & Yoga",
+          energy: "Energy & Stamina",
+          diet: "Fix My Diet",
+          holistic: "Overall Wellness",
+        },
+        activity: {
+          none: "Mostly sedentary",
+          light: "Lightly active",
+          moderate: "Moderately active",
+          high: "Very active",
+        },
+        diet: {
+          junk: "Lots of outside food",
+          mixed: "Hit or miss",
+          home: "Mostly home-cooked",
+          clean: "Fairly mindful",
+        },
+        time: {
+          short: "Under 30 minutes",
+          mid: "30–45 minutes",
+          long: "45–60 minutes",
+        },
+        block: {
+          consistency: "Staying consistent",
+          diet_cheat: "Controlling my diet",
+          no_plan: "No clear plan",
+          time: "No time",
+          plateau: "Hit a plateau",
+          motivation: "Low motivation",
+        },
+        dur: {
+          "3": "3 Months — Start and test the waters",
+          "6": "6 Months — Real, lasting transformation",
+          "12": "12 Months — Full body and habit reset",
+          "18": "18 Months — All-in, maximum savings",
+        },
+      };
+      var PLAN_TYPE_LABELS = {
+        total: "FitStart – Total Wellness",
+        nutrition: "FitStart – Nutrition",
+        fitness: "FitStart – Yoga/Fitness",
+      };
+      function iplQuizLabel(key, val) {
+        var map = QUIZ_LABELS[key];
+        if (map && val != null && map[String(val)]) return map[String(val)];
+        return val != null ? String(val) : "";
+      }
+
+      function pushDL(obj) {
+        if (typeof window.iplPushDL === "function") {
+          window.iplPushDL(obj);
+          return;
+        }
+        window.dataLayer = window.dataLayer || [];
+        var o = {};
+        for (var k in obj) {
+          if (Object.prototype.hasOwnProperty.call(obj, k)) o[k] = obj[k];
+        }
+        o.campaign = CAMPAIGN_ID;
+        dataLayer.push(o);
+      }
+
+      /* Quiz page — load after unlimitr-campaign-data.js */
+      var QUIZ_TOTAL_STEPS = 4;
+      var QUIZ_DRAFT_KEY = "ul_phc_quiz_draft_v1";
+
+      function iplGetUrlStep() {
+        try {
+          var s = parseInt(new URLSearchParams(location.search).get("step"), 10);
+          if (s >= 1 && s <= QUIZ_TOTAL_STEPS) return s;
+        } catch (e) {}
+        return 1;
+      }
+
+      function iplWriteQuizDraft() {
+        try {
+          sessionStorage.setItem(
+            QUIZ_DRAFT_KEY,
+            JSON.stringify({
+              answers: A,
+              step: iplGetUrlStep(),
+              name: (document.getElementById("qname") || {}).value || "",
+              email: (document.getElementById("qemail") || {}).value || "",
+              phone: (document.getElementById("qphone") || {}).value || "",
+              city: (document.getElementById("qcity") || {}).value || "",
+            }),
+          );
+        } catch (e) {}
+      }
+
+      function iplReadQuizDraft() {
+        try {
+          var raw = sessionStorage.getItem(QUIZ_DRAFT_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function iplSetUrlStep(n, replace) {
+        n = Math.max(1, Math.min(QUIZ_TOTAL_STEPS, parseInt(n, 10) || 1));
+        try {
+          var u = new URL(location.href);
+          u.searchParams.set("step", String(n));
+          if (replace) history.replaceState({ phcStep: n }, "", u.href);
+          else history.pushState({ phcStep: n }, "", u.href);
+        } catch (e) {}
+        iplWriteQuizDraft();
+      }
+
+      function iplShowStep(n, opts) {
+        opts = opts || {};
+        n = Math.max(1, Math.min(QUIZ_TOTAL_STEPS, parseInt(n, 10) || 1));
+        window.iplCurrentStep = n;
+        for (var i = 1; i <= QUIZ_TOTAL_STEPS; i++) {
+          var slide = document.getElementById("s" + i);
+          if (slide) slide.classList.toggle("active", i === n);
+        }
+        setP(n, true);
+        if (!opts.skipUrl) iplSetUrlStep(n, !!opts.replace);
+        if (typeof window.unlimitrTrack === "function" && !opts.skipTrack) {
+          window.unlimitrTrack("unlimitr_form_step", {
+            form_id: "indian_price_lock_quiz",
+            step: n,
+            campaign: CAMPAIGN_ID,
+          });
+        }
+      }
+
+      var A = {};
+      var quizStarted = false;
+      var iplQuizAdvanceTimer = null;
+
+      function pick(el, key, val) {
+        if (!quizStarted) {
+          quizStarted = true;
+          pushDL({ event: "campaign_quiz_start" });
+          if (typeof window.unlimitrTrack === "function")
+            window.unlimitrTrack("unlimitr_form_start", {
+              form_id: "indian_price_lock_quiz",
+              campaign: CAMPAIGN_ID,
+            });
+        }
+        var opts = el.closest(".opts").querySelectorAll(".opt");
+        for (var i = 0; i < opts.length; i++) opts[i].classList.remove("sel");
+        el.classList.add("sel");
+        A[key] = val;
+        var quizHiddenMap = {
+          goal: "hf_cf_primary_goal",
+          block: "hf_cf_any_obstacles",
+          dur: "hf_cf_weekly_availability",
+        };
+        var hidEl = document.getElementById(quizHiddenMap[key]);
+        if (hidEl) hidEl.value = iplQuizLabel(key, val);
+        var sn = el.closest(".slide").id.replace("s", "");
+        var stepNum = parseInt(sn, 10);
+        var nx = document.getElementById("nx" + sn);
+        if (nx) nx.removeAttribute("disabled");
+        if (iplQuizAdvanceTimer) clearTimeout(iplQuizAdvanceTimer);
+        iplWriteQuizDraft();
+        /* Auto-advance goal (2) and roadblock (3); duration (4) waits for submit. */
+        if (stepNum >= 2 && stepNum <= 3) {
+          iplQuizAdvanceTimer = setTimeout(function () {
+            iplQuizAdvanceTimer = null;
+            qNext(stepNum + 1);
+          }, 220);
+        }
+      }
+
+      function qNext(n) {
+        iplShowStep(n);
+      }
+      function qBack(n) {
+        iplShowStep(n);
+      }
+      /* Header Back: step 2-4 walk back through the quiz, step 1 leaves for the landing page. */
+      function iplNavBack(e) {
+        var cur = window.iplCurrentStep || iplGetUrlStep();
+        if (cur > 1) {
+          if (e && e.preventDefault) e.preventDefault();
+          qBack(cur - 1);
+          return false;
+        }
+        return true;
+      }
+      window.iplNavBack = iplNavBack;
+      function setP(n, _fromShow) {
+        document.getElementById("qpbar").style.width = (n / 4) * 100 + "%";
+        document.getElementById("qstep").textContent = "Step " + n + " of 4";
+      }
+
+      function iplValidateEmail(v) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(String(v || "").trim());
+      }
+      function chkC() {
+        var n = document.getElementById("qname").value.trim();
+        var p = document.getElementById("qphone").value.replace(/\D/g, "");
+        var em = document.getElementById("qemail").value.trim();
+        var qc = document.getElementById("qcity");
+        var city = qc ? qc.value.trim() : "";
+        var b = document.getElementById("nx1");
+        var ok =
+          n.length > 1 &&
+          p.length === 10 &&
+          iplValidateEmail(em) &&
+          city.length >= 2;
+        if (ok) b.removeAttribute("disabled");
+        else b.setAttribute("disabled", true);
+      }
+
+      function iplContactContinue() {
+        var name = document.getElementById("qname").value.trim();
+        var phone = document.getElementById("qphone").value.replace(/\D/g, "");
+        var email = document.getElementById("qemail").value.trim();
+        var city = document.getElementById("qcity").value.trim();
+        if (name.length < 2) {
+          alert("Please enter your name.");
+          return;
+        }
+        if (!iplValidateEmail(email)) {
+          alert("Please enter a valid email address.");
+          return;
+        }
+        if (phone.length !== 10) {
+          alert("Please enter a valid 10-digit mobile number.");
+          return;
+        }
+        if (city.length < 2) {
+          alert("Please enter your city.");
+          return;
+        }
+        if (!quizStarted) {
+          quizStarted = true;
+          pushDL({ event: "campaign_quiz_start" });
+          if (typeof window.unlimitrTrack === "function")
+            window.unlimitrTrack("unlimitr_form_start", {
+              form_id: "indian_price_lock_quiz",
+              campaign: CAMPAIGN_ID,
+            });
+        }
+        iplWriteQuizDraft();
+        qNext(2);
+      }
+
+      function fetchFormDataParsed(url, fd, timeoutMs) {
+        timeoutMs = timeoutMs || 32000;
+        var ctrl = new AbortController();
+        var tid = setTimeout(function () {
+          ctrl.abort();
+        }, timeoutMs);
+        return fetch(url, { method: "POST", body: fd, signal: ctrl.signal })
+          .finally(function () {
+            clearTimeout(tid);
+          })
+          .then(function (r) {
+            return r.text().then(function (text) {
+              var data = null;
+              if (text) {
+                try {
+                  data = JSON.parse(text);
+                } catch (e) {}
+              }
+              return { httpOk: r.ok, status: r.status, data: data, raw: text };
+            });
+          })
+          .catch(function (err) {
+            if (err && err.name === "AbortError")
+              return { httpOk: false, status: 0, data: null, error: "timeout" };
+            return { httpOk: false, status: 0, data: null, error: "network" };
+          });
+      }
+      function iplGetVerifiedPhoneE164() {
+        var d = document.getElementById("qphone").value.replace(/\D/g, "");
+        return d.length === 10 ? "+91" + d : "";
+      }
+      function iplOnPhoneInput() {
+        var el = document.getElementById("qphone");
+        if (!el) return;
+        el.value = el.value.replace(/\D/g, "").slice(0, 10);
+        chkC();
+      }
+
+      /** Resolve a tracking param by trying multiple aliases (URL → persisted storage). */
+      function iplResolveTrackingParam(p, names) {
+        var resolve =
+          window.UNLIMITR_RESOLVE_UTM_PARAM ||
+          function (sp, n) {
+            return sp.get(n) || "";
+          };
+        for (var i = 0; i < names.length; i++) {
+          var v = p.get(names[i]) || resolve(p, names[i]);
+          if (v) return v;
+        }
+        return "";
+      }
+
+      /** Sync hidden fields before CRM submit — mirrors Indian-Diaspora-Nutrition.html syncHiddenTracking */
+      function syncIplHiddenTracking() {
+        var p = new URLSearchParams(window.location.search);
+        var resolve =
+          window.UNLIMITR_RESOLVE_UTM_PARAM ||
+          function (sp, n) {
+            return sp.get(n) || "";
+          };
+        function set(id, val) {
+          var el = document.getElementById(id);
+          if (el) el.value = val;
+        }
+        set("hiddenLandingPage", window.location.href.split("#")[0]);
+        var refVal = document.referrer || "";
+        if (!refVal) {
+          var src = (
+            resolve(p, "utm_source") ||
+            p.get("utm_source") ||
+            ""
+          ).toLowerCase();
+          if (
+            p.get("fbclid") ||
+            src === "meta" ||
+            src === "facebook"
+          )
+            refVal = "https://www.facebook.com/";
+          else if (
+            p.get("gclid") ||
+            src === "google" ||
+            src === "googleads"
+          )
+            refVal = "https://www.google.com/";
+        }
+        set("hiddenReferrer", refVal);
+        var deviceFromUrl = iplResolveTrackingParam(p, ["device", "utm_device"]);
+        set(
+          "hiddenDevice",
+          deviceFromUrl ||
+            (/Mobile|Android|iPhone|iPad/i.test(navigator.userAgent || "")
+              ? "Mobile"
+              : "Desktop"),
+        );
+        set(
+          "hiddenUTM_source",
+          resolve(p, "utm_source") || p.get("utm_source") || "",
+        );
+        set(
+          "hiddenUTM_medium",
+          resolve(p, "utm_medium") || p.get("utm_medium") || "",
+        );
+        set(
+          "hiddenUTM_campaign",
+          resolve(p, "utm_campaign") || p.get("utm_campaign") || "",
+        );
+        set("hiddenUTM_term", iplResolveTrackingParam(p, ["utm_term"]));
+        set("hiddenUTM_content", iplResolveTrackingParam(p, ["utm_content"]));
+        /* Meta dynamic URL params — IDs/placement (do NOT overwrite Freshworks campaign_id). */
+        set(
+          "hiddenMetaCampaignId",
+          iplResolveTrackingParam(p, ["campaign_id", "meta_campaign_id"]),
+        );
+        set(
+          "hiddenAdsetId",
+          iplResolveTrackingParam(p, ["adset_id", "meta_adset_id"]),
+        );
+        set("hiddenAdId", iplResolveTrackingParam(p, ["ad_id", "meta_ad_id"]));
+        set(
+          "hiddenPlacement",
+          iplResolveTrackingParam(p, ["placement", "utm_placement"]),
+        );
+        set(
+          "hiddenSiteSourceName",
+          iplResolveTrackingParam(p, [
+            "site_source_name",
+            "utm_site_source_name",
+          ]),
+        );
+        set("hiddenGclid", iplResolveTrackingParam(p, ["gclid"]));
+        set("hiddenFbclid", iplResolveTrackingParam(p, ["fbclid"]));
+        set(
+          "hiddenMatchtype",
+          iplResolveTrackingParam(p, ["matchtype", "utm_matchtype"]),
+        );
+        set(
+          "hiddenNetwork",
+          iplResolveTrackingParam(p, ["network", "utm_network"]),
+        );
+      }
+
+      /** Bot protection — honeypot + invisible reCAPTCHA v3 (ported from Weight-Loss-V2.html) */
+      function iplIsHoneypotTripped() {
+        var el = document.getElementById("iplWebsite");
+        return !!(el && el.value && el.value.trim());
+      }
+
+      function iplLoadRecaptchaScript() {
+        if (
+          !IPL_RECAPTCHA_SITE_KEY ||
+          iplRecaptchaReady ||
+          iplRecaptchaLoading
+        )
+          return;
+        iplRecaptchaLoading = true;
+        var s = document.createElement("script");
+        s.src =
+          "https://www.google.com/recaptcha/api.js?render=" +
+          encodeURIComponent(IPL_RECAPTCHA_SITE_KEY);
+        s.async = true;
+        s.onload = function () {
+          iplRecaptchaReady = true;
+        };
+        s.onerror = function () {
+          iplRecaptchaLoading = false;
+        };
+        document.head.appendChild(s);
+      }
+
+      function iplGetRecaptchaToken(action) {
+        if (!IPL_RECAPTCHA_SITE_KEY) return Promise.resolve("");
+        iplLoadRecaptchaScript();
+        return new Promise(function (resolve) {
+          var tries = 0;
+          var settled = false;
+          function finish(token) {
+            if (settled) return;
+            settled = true;
+            resolve(token || "");
+          }
+          /* Hard deadline. grecaptcha.ready() and grecaptcha.execute() can both
+             stay pending forever when the site key is not registered for the
+             current host, which would otherwise freeze the submit on "Saving…".
+             A missing token must never cost us a lead. */
+          setTimeout(function () {
+            finish("");
+          }, 4000);
+          function attempt() {
+            if (settled) return;
+            if (
+              typeof grecaptcha !== "undefined" &&
+              typeof grecaptcha.execute === "function"
+            ) {
+              grecaptcha.ready(function () {
+                if (settled) return;
+                try {
+                  grecaptcha
+                    .execute(IPL_RECAPTCHA_SITE_KEY, {
+                      action: action || "indian_price_lock_quiz",
+                    })
+                    .then(finish)
+                    .catch(function () {
+                      finish("");
+                    });
+                } catch (e) {
+                  finish("");
+                }
+              });
+              return;
+            }
+            if (tries++ < 30) setTimeout(attempt, 100);
+            else finish("");
+          }
+          attempt();
+        });
+      }
+
+      function iplIsBotSubmission() {
+        return iplIsHoneypotTripped();
+      }
+
+      iplLoadRecaptchaScript();
+
+      /**
+       * Exposes full quiz + contact + recommendation on the <form> for Freshworks/CRM scripts (data-ipl-quiz-json, quiz_answers_json).
+       * Does not alter A, computeRecommendation, or the iplBuildCampaignBody return object.
+       */
+      function iplSyncFormTagData(recOptional) {
+        var form = document.getElementById("iplCampaignForm");
+        if (!form) return;
+        var qn = document.getElementById("qname");
+        var qe = document.getElementById("qemail");
+        var qp = document.getElementById("qphone");
+        var qc = document.getElementById("qcity");
+        var cityVal = qc ? qc.value.trim() : "";
+        var summaryPipe =
+          "goal=" +
+          iplQuizLabel("goal", A.goal) +
+          "|block=" +
+          iplQuizLabel("block", A.block) +
+          "|dur=" +
+          iplQuizLabel("dur", A.dur) +
+          "|city=" +
+          (cityVal || "");
+        if (
+          recOptional &&
+          recOptional.recType != null &&
+          recOptional.recDur != null
+        ) {
+          summaryPipe +=
+            "|rec=" +
+            (PLAN_TYPE_LABELS[recOptional.recType] || recOptional.recType) +
+            "_" +
+            iplQuizLabel("dur", String(recOptional.recDur));
+        }
+        var payload = {
+          quiz: {
+            goal: iplQuizLabel("goal", A.goal),
+            block: iplQuizLabel("block", A.block),
+            dur: iplQuizLabel("dur", A.dur),
+            summaryPipe: summaryPipe,
+          },
+          contact: {
+            first_name: qn ? qn.value.trim() : "",
+            emails: qe ? qe.value.trim() : "",
+            mobile_number: qp ? qp.value.replace(/\D/g, "") : "",
+            city: cityVal,
+          },
+        };
+        if (recOptional && typeof recOptional.recType !== "undefined") {
+          payload.recommendation = {
+            planType: recOptional.recType,
+            durationMonths: recOptional.recDur,
+          };
+        }
+        var jsonStr = "";
+        try {
+          jsonStr = JSON.stringify(payload);
+          form.setAttribute("data-ipl-quiz-json", jsonStr);
+          form.setAttribute("data-tag-data", jsonStr);
+        } catch (err) {
+          form.setAttribute("data-ipl-quiz-json", "");
+          form.setAttribute("data-tag-data", "");
+        }
+        var dump = document.getElementById("ipl_quiz_json_dump");
+        if (dump) dump.value = jsonStr;
+        var tagDump = document.getElementById("ipl_tag_data_dump");
+        if (tagDump) tagDump.value = jsonStr;
+      }
+
+      /**
+       * save_campaign_form_data payload — aligned with Indian-Diaspora-Nutrition.html buildBody().
+       * IMPORTANT: cf_preferred_language MUST be sent as an array ('cf_preferred_language[]': ['en']). The CRM runs PHP implode() on this field, so a scalar value throws "implode(): Invalid arguments passed" and creates no lead.
+       */
+      function iplBuildCampaignBody(rec, eventId, recaptchaToken) {
+        var params = new URLSearchParams(window.location.search);
+        var resolve =
+          window.UNLIMITR_RESOLVE_UTM_PARAM ||
+          function (sp, n) {
+            return sp.get(n) || "";
+          };
+        function pickParam(names) {
+          for (var i = 0; i < names.length; i++) {
+            var v = params.get(names[i]) || resolve(params, names[i]);
+            if (v) return v;
+          }
+          return "";
+        }
+        var geo = window.UNLIMITR_GEO || {};
+        var phoneDigits = document
+          .getElementById("qphone")
+          .value.replace(/\D/g, "")
+          .slice(0, 10);
+        var emailVal = document.getElementById("qemail").value.trim();
+        var cityVal = document.getElementById("qcity").value.trim();
+        var hiddenLanding = document.getElementById("hiddenLandingPage");
+        var hiddenRef = document.getElementById("hiddenReferrer");
+        var hiddenDev = document.getElementById("hiddenDevice");
+        var hiddenFv = document.getElementById("hiddenFormVersion");
+        var deviceFromUrl = iplResolveTrackingParam(params, [
+          "device",
+          "utm_device",
+        ]);
+        /* Pipe-separated snapshot — backup if individual cf_quiz_* fields are not mapped yet */
+        var quizSummary =
+          "goal=" +
+          iplQuizLabel("goal", A.goal) +
+          "|block=" +
+          iplQuizLabel("block", A.block) +
+          "|dur=" +
+          iplQuizLabel("dur", A.dur) +
+          "|city=" +
+          (cityVal || "") +
+          "|rec=" +
+          (PLAN_TYPE_LABELS[rec.recType] || rec.recType) +
+          "_" +
+          iplQuizLabel("dur", String(rec.recDur));
+        var body = {
+          first_name: document.getElementById("qname").value.trim(),
+          emails: emailVal,
+          country_code: "+91",
+          mobile_number: phoneDigits,
+          cf_gender: "Other",
+          cf_age: 1,
+          cf_weight: 1,
+          cf_height: 1,
+          "cf_preferred_language[]": ["en"],
+          /* Individual quiz answers — store UI labels (not internal codes) */
+          cf_primary_goal: iplQuizLabel("goal", A.goal),
+          cf_activity_level: "",
+          cf_eating_pattern: "",
+          cf_session_time: "",
+          cf_any_obstacles: iplQuizLabel("block", A.block),
+          cf_weekly_availability: iplQuizLabel("dur", A.dur),
+          cf_comments: PLAN_TYPE_LABELS[rec.recType] || String(rec.recType || ""),
+          cf_subscribed_plan: iplQuizLabel("dur", String(rec.recDur)),
+          cf_goal_concern: quizSummary,
+          landing_page:
+            hiddenLanding && hiddenLanding.value
+              ? hiddenLanding.value
+              : window.location.href.split("#")[0],
+          /* Meta/direct opens often leave document.referrer empty — fall back from click IDs / utm_source. */
+          referrer: (function () {
+            var ref =
+              (hiddenRef && hiddenRef.value) || document.referrer || "";
+            if (ref) return ref;
+            var src = (pickParam(["utm_source"]) || "").toLowerCase();
+            if (pickParam(["fbclid"]) || src === "meta" || src === "facebook")
+              return "https://www.facebook.com/";
+            if (pickParam(["gclid"]) || src === "google" || src === "googleads")
+              return "https://www.google.com/";
+            return "";
+          })(),
+          /* CRM custom field "Client User Agent" — never sent before, so it stayed blank. */
+          cf_client_user_agent: navigator.userAgent || "",
+          device_type:
+            deviceFromUrl ||
+            (hiddenDev && hiddenDev.value ? hiddenDev.value : ""),
+          cf_lead_source: "Unlimitr Indian Price Lock",
+          cf_campaign_name: "Unlimitr Indian Price Lock",
+          lead_source_id: "16000610862",
+          /* Freshworks lead-source campaign id — NOT Meta's {{campaign.id}}. */
+          campaign_id: "16000610862",
+          form_version:
+            hiddenFv && hiddenFv.value
+              ? hiddenFv.value
+              : "Indian Price Lock Quiz",
+          htMatrix: "Cm",
+          wtMatrix: "Kg",
+          cf_gclid: pickParam(["gclid"]),
+          cf_fbclid: pickParam(["fbclid"]),
+          /* cf_network / cf_match_type / cf_device are set once, in the Source
+             information block below — Meta aliases first, then Google. */
+          cf_ip_address: window.UNLIMITR_CLIENT_IP || "",
+          cf_browser_id: getFbp() || "",
+          cf_event_id: eventId || "",
+          /* CRM field's actual API key is misspelled ("brower", no 's'). Do NOT "correct" to
+             cf_browser_external_id — the CRM silently drops the unknown key and the field stays empty. */
+          cf_brower_external_id: getExternalId() || "",
+          /* Geo address from IP lookup (street is not derivable from IP — left blank).
+             city prefers the user-entered quiz city, then falls back to IP geo. */
+          address: "",
+          city: cityVal || geo.city || "",
+          state: geo.region || "",
+          zipcode: geo.postal_code || "",
+          country: geo.country || countryIsoFromDial("+91"),
+          /*
+           Meta → Source information fields ONLY (no Motivation/Niches/etc).
+
+           {{campaign.name}}      → First/Latest Campaign
+           {{adset.name}}         → Keyword
+           {{ad.name}}            → Match Type
+           {{campaign.id}}        → Last Source
+           {{adset.id}}           → Last Medium
+           {{ad.id}}              → Last Campaign
+           {{placement}}          → Network
+           {{site_source_name}}   → Device
+
+           utm_source → First/Latest Source
+           utm_medium → Medium / First Medium / Latest Medium
+           fbclid → FBCLID
+           */
+          first_source: pickParam(["utm_source"]),
+          latest_source: pickParam(["utm_source"]),
+          medium: pickParam(["utm_medium"]),
+          first_medium: pickParam(["utm_medium"]),
+          latest_medium: pickParam(["utm_medium"]),
+          first_campaign: pickParam(["utm_campaign"]),
+          latest_campaign: pickParam(["utm_campaign"]),
+          keyword: pickParam(["utm_term", "utm_keyword"]),
+          cf_match_type: pickParam([
+            "utm_content",
+            "matchtype",
+            "utm_matchtype",
+          ]),
+          last_source: pickParam(["campaign_id", "meta_campaign_id"]),
+          last_medium: pickParam(["adset_id", "meta_adset_id"]),
+          last_campaign: pickParam(["ad_id", "meta_ad_id"]),
+          cf_network: pickParam([
+            "placement",
+            "utm_placement",
+            "network",
+            "utm_network",
+          ]),
+          cf_device: pickParam([
+            "site_source_name",
+            "utm_site_source_name",
+            "device",
+            "utm_device",
+          ]),
+          cf_preferred_consultation_day: "TBD",
+          cf_preferred_consultation_time: "TBD",
+        };
+        if (recaptchaToken) body["g-recaptcha-response"] = recaptchaToken;
+        return body;
+      }
+
+      /** Same nested shapes as USA Dual Market v4 extractLeadIdFromResponse */
+      function iplExtractLeadId(data) {
+        if (!data || typeof data !== "object") return null;
+        if (data.lead_id != null && data.lead_id !== "") return data.lead_id;
+        if (data.leadId != null && data.leadId !== "") return data.leadId;
+        if (
+          data.data &&
+          typeof data.data === "object" &&
+          data.data.lead_id != null
+        )
+          return data.data.lead_id;
+        if (
+          data.result &&
+          typeof data.result === "object" &&
+          data.result.lead_id != null
+        )
+          return data.result.lead_id;
+        return null;
+      }
+
+      async function reveal() {
+        if (iplIsBotSubmission()) return;
+
+        var name = document.getElementById("qname").value.trim();
+        var phone = document.getElementById("qphone").value.replace(/\D/g, "");
+        var email = document.getElementById("qemail").value.trim();
+        var city = document.getElementById("qcity").value.trim();
+        if (name.length < 2) {
+          alert("Please enter your name.");
+          return;
+        }
+        if (!iplValidateEmail(email)) {
+          alert("Please enter a valid email address.");
+          return;
+        }
+        if (phone.length !== 10) {
+          alert("Please enter a valid 10-digit mobile number.");
+          return;
+        }
+        if (city.length < 2) {
+          alert("Please enter your city.");
+          return;
+        }
+
+        A.name = name;
+        A.phone = phone;
+        A.email = email;
+        A.city = city;
+
+        /* Re-submitting (back to step 4 after a save) must not create a second
+           CRM lead — reuse the saved lead and go straight to the plan page. */
+        var savedLead = null;
+        try {
+          var savedRaw = sessionStorage.getItem(SESSION_KEY);
+          var saved = savedRaw ? JSON.parse(savedRaw) : null;
+          if (
+            saved &&
+            saved.quiz_contact_saved &&
+            saved.lead &&
+            saved.lead.phone === phone
+          )
+            savedLead = saved;
+        } catch (eSaved) {}
+
+        var rec = computeRecommendation(A);
+        var rt = rec.recType;
+        var rd = rec.recDur;
+        var hRecT = document.getElementById("hf_cf_comments");
+        var hRecD = document.getElementById("hf_cf_subscribed_plan");
+        if (hRecT) hRecT.value = PLAN_TYPE_LABELS[rt] || rt;
+        if (hRecD) hRecD.value = iplQuizLabel("dur", String(rd));
+        iplSyncFormTagData(rec);
+        var plan = PLANS[rt];
+        var d = plan.durations[rd];
+        var pm = PM(d.sell, rd);
+        var sp = PCT(d.base, d.sell);
+
+        var nxBtn = document.getElementById("nx4");
+        var prevLbl = nxBtn ? nxBtn.innerHTML : "";
+        if (nxBtn) {
+          nxBtn.disabled = true;
+          nxBtn.innerHTML = "Saving…";
+        }
+
+        /* Already saved for this phone: refresh the stored recommendation and
+           move on. No second POST, no second lead conversion event. */
+        if (savedLead) {
+          try {
+            savedLead.quiz = Object.assign({}, A);
+            savedLead.recommendation = { planType: rt, durationMonths: rd };
+            savedLead.checkout = { type: rt, dur: rd };
+            savedLead.updatedAt = new Date().toISOString();
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify(savedLead));
+          } catch (eRe) {}
+          window.location.href = getFunnelPlanUrl();
+          return;
+        }
+
+        var leadId = null;
+        var event_id = "";
+        try {
+          syncIplHiddenTracking();
+          if (typeof window.unlimitrTrack === "function")
+            window.unlimitrTrack("unlimitr_lead_submit_attempt", {
+              form_id: "indian_price_lock_quiz",
+              campaign: CAMPAIGN_ID,
+            });
+          /* Ensure client IP + geo resolve (CAPI match quality) without blocking submit > 1500ms. */
+          if (window.UNLIMITR_CLIENT_IP_PROMISE) {
+            try {
+              await Promise.race([
+                window.UNLIMITR_CLIENT_IP_PROMISE,
+                new Promise(function (r) {
+                  setTimeout(r, 1500);
+                }),
+              ]);
+            } catch (e) {}
+          }
+          /* Single conversion event_id generated BEFORE the body so the CRM
+             cf_event_id, the dataLayer push and unlimitr_lead_success all share it. */
+          var phoneKey =
+            iplGetVerifiedPhoneE164() ||
+            document.getElementById("qphone").value.replace(/\D/g, "");
+          event_id = getOrCreateConversionEventId(phoneKey);
+          /* No reCAPTCHA token is requested here on purpose. IPL_RECAPTCHA_SITE_KEY
+             is a v2 key, and grecaptcha.execute() on a v2 key renders an
+             interactive image challenge mid-submit instead of scoring silently.
+             Bot filtering is handled by the honeypot (iplIsBotSubmission).
+             Swap in a genuine v3 key before re-enabling the token. */
+          var body = iplBuildCampaignBody(rec, event_id);
+          var fd = new URLSearchParams();
+          fd.append("is_freshwork_acct_from_script", "0");
+          Object.keys(body).forEach(function (k) {
+            var v = body[k];
+            if (v != null && v !== "") {
+              if (Array.isArray(v))
+                v.forEach(function (x) {
+                  if (x) fd.append(k, x);
+                });
+              else fd.append(k, v);
+            }
+          });
+          /* Abort a hung request instead of leaving the button on "Saving…". */
+          var saveCtrl = new AbortController();
+          var saveTimer = setTimeout(function () {
+            saveCtrl.abort();
+          }, 32000);
+          var resp;
+          try {
+            resp = await fetch(API_SAVE_CAMPAIGN, {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: fd,
+              signal: saveCtrl.signal,
+            });
+          } finally {
+            clearTimeout(saveTimer);
+          }
+          var text = await resp.text();
+          var data = null;
+          try {
+            data = JSON.parse(text);
+          } catch (e) {}
+          var httpOk = resp.ok || (resp.status >= 200 && resp.status < 303);
+          leadId = iplExtractLeadId(data);
+          var localDev =
+            typeof window.iplIsProdHost === "function" &&
+            !window.iplIsProdHost();
+          if (!httpOk) {
+            if (!localDev) {
+              alert(
+                (data && data.message) ||
+                  (data && data.msg) ||
+                  "Could not save your details. Try again.",
+              );
+              if (nxBtn) {
+                nxBtn.disabled = false;
+                nxBtn.innerHTML = prevLbl;
+                if (A.dur) nxBtn.removeAttribute("disabled");
+              }
+              return;
+            }
+            console.warn("CRM save failed locally; continuing to plan", data);
+          } else if (
+            data &&
+            typeof data.code === "number" &&
+            data.code !== 200 &&
+            !leadId
+          ) {
+            if (!localDev) {
+              alert(data.message || data.msg || "Could not save your details.");
+              if (nxBtn) {
+                nxBtn.disabled = false;
+                nxBtn.innerHTML = prevLbl;
+                if (A.dur) nxBtn.removeAttribute("disabled");
+              }
+              return;
+            }
+            console.warn("CRM code != 200 locally; continuing", data);
+          } else if (data && data.success === false && !leadId) {
+            if (!localDev) {
+              alert(data.message || data.msg || "Could not save your details.");
+              if (nxBtn) {
+                nxBtn.disabled = false;
+                nxBtn.innerHTML = prevLbl;
+                if (A.dur) nxBtn.removeAttribute("disabled");
+              }
+              return;
+            }
+            console.warn("CRM success=false locally; continuing", data);
+          }
+        } catch (err) {
+          var localDevCatch =
+            typeof window.iplIsProdHost === "function" &&
+            !window.iplIsProdHost();
+          if (!localDevCatch) {
+            alert("Something went wrong. Please try again.");
+            if (nxBtn) {
+              nxBtn.disabled = false;
+              nxBtn.innerHTML = prevLbl;
+              if (A.dur) nxBtn.removeAttribute("disabled");
+            }
+            return;
+          }
+          console.warn("CRM error locally; continuing to plan", err);
+        }
+
+        try {
+          sessionStorage.setItem(
+            SESSION_KEY,
+            JSON.stringify({
+              campaignId: CAMPAIGN_ID,
+              updatedAt: new Date().toISOString(),
+              quiz: Object.assign({}, A),
+              recommendation: { planType: rt, durationMonths: rd },
+              quizCompletedAt: new Date().toISOString(),
+              checkout: { type: rt, dur: rd },
+              lead: {
+                name: A.name,
+                phone: A.phone,
+                email: A.email,
+                city: A.city,
+              },
+              lead_id: leadId,
+              event_id: event_id,
+              quiz_contact_saved: true,
+            }),
+          );
+        } catch (e) {
+          console.warn(e);
+        }
+
+        pushDL({
+          event: "campaign_quiz_complete",
+          quiz: Object.assign({}, A),
+          recommendation: {
+            plan_type: rt,
+            duration_months: rd,
+            plan_value: d.sell,
+            save_percent: sp,
+            per_month: pm,
+          },
+        });
+        try {
+          await pushFormSubmittedDataLayer(leadId, event_id);
+        } catch (dlErr) {}
+        if (typeof window.unlimitrTrack === "function") {
+          window.unlimitrTrack("unlimitr_lead_success", {
+            form_id: "indian_price_lock_quiz",
+            lead_id: leadId || "",
+            event_id: event_id,
+            value: LEAD_CONVERSION_VALUE,
+            currency: LEAD_CONVERSION_CURRENCY,
+            campaign: CAMPAIGN_ID,
+          });
+        }
+        var drain =
+          typeof window.unlimitrFlushDataLayer === "function"
+            ? window.unlimitrFlushDataLayer(900)
+            : Promise.resolve();
+        drain
+          .then(function () {
+            window.location.href = getFunnelPlanUrl();
+          })
+          .catch(function () {
+            window.location.href = getFunnelPlanUrl();
+          });
+      }
+
+      /* Landing tracking */
+      if (typeof window.unlimitrTrack === "function") {
+        var iplLandingParams = new URLSearchParams(window.location.search);
+        var iplResolve =
+          window.UNLIMITR_RESOLVE_UTM_PARAM ||
+          function (sp, n) {
+            return sp.get(n) || "";
+          };
+        window.unlimitrTrack("unlimitr_landing_view", {
+          page_type: "indian_price_lock",
+          utm_source: iplResolve(iplLandingParams, "utm_source"),
+          utm_medium: iplResolve(iplLandingParams, "utm_medium"),
+          utm_campaign: iplResolve(iplLandingParams, "utm_campaign"),
+          has_gclid: !!(
+            iplLandingParams.get("gclid") || iplResolve(iplLandingParams, "gclid")
+          ),
+          has_fbclid: !!(
+            iplLandingParams.get("fbclid") ||
+            iplResolve(iplLandingParams, "fbclid")
+          ),
+          has_msclkid: !!(
+            iplLandingParams.get("msclkid") ||
+            iplResolve(iplLandingParams, "msclkid")
+          ),
+          has_ttclid: !!(
+            iplLandingParams.get("ttclid") ||
+            iplResolve(iplLandingParams, "ttclid")
+          ),
+        });
+      }
+
+      (function () {
+        var f = document.getElementById("iplCampaignForm");
+        if (!f) return;
+        f.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var nx = document.getElementById("nx4");
+          if (nx && !nx.disabled && typeof reveal === "function") reveal();
+        });
+        function bump() {
+          setTimeout(function () {
+            iplSyncFormTagData();
+          }, 0);
+        }
+        f.addEventListener("click", bump);
+        f.addEventListener("input", bump);
+        f.addEventListener("change", bump);
+        iplSyncFormTagData();
+      })();
+
+      (function iplInitQuizStepFromUrl() {
+        var draft = iplReadQuizDraft();
+        var step = iplGetUrlStep();
+        if (step > 1) {
+          var hasProgress =
+            draft &&
+            draft.answers &&
+            (draft.answers.goal || draft.answers.block || draft.answers.dur);
+          var hasContact =
+            draft &&
+            ((draft.name && draft.name.length > 1) ||
+              (draft.answers && draft.answers.name));
+          if (!hasProgress && !hasContact && step > 1) {
+            step = 1;
+          } else if (draft) {
+            if (draft.answers) A = Object.assign({}, draft.answers);
+            ["qname", "qemail", "qphone", "qcity"].forEach(function (id) {
+              var el = document.getElementById(id);
+              var key = id.replace("q", "");
+              if (key === "name") key = "name";
+              if (el && draft[key]) el.value = draft[key];
+            });
+            if (draft.name && document.getElementById("qname"))
+              document.getElementById("qname").value = draft.name;
+            if (draft.email && document.getElementById("qemail"))
+              document.getElementById("qemail").value = draft.email;
+            if (draft.phone && document.getElementById("qphone"))
+              document.getElementById("qphone").value = draft.phone;
+            if (draft.city && document.getElementById("qcity"))
+              document.getElementById("qcity").value = draft.city;
+            if (typeof chkC === "function") chkC();
+            /* restore selected opts */
+            ["goal", "block", "dur"].forEach(function (key) {
+              if (!A[key]) return;
+              document.querySelectorAll(".opt").forEach(function (o) {
+                var oc = o.getAttribute("onclick") || "";
+                if (
+                  oc.indexOf("'" + key + "'") !== -1 &&
+                  oc.indexOf("'" + A[key] + "'") !== -1
+                )
+                  o.classList.add("sel");
+              });
+              var map = {
+                goal: "hf_cf_primary_goal",
+                block: "hf_cf_any_obstacles",
+                dur: "hf_cf_weekly_availability",
+              };
+              var hid = document.getElementById(map[key]);
+              if (hid) hid.value = iplQuizLabel(key, A[key]);
+              var slideId =
+                key === "goal" ? "2" : key === "block" ? "3" : "4";
+              var nx = document.getElementById("nx" + slideId);
+              if (nx) nx.removeAttribute("disabled");
+            });
+          }
+        }
+        /* Track the entry step too. This used to skip step 1 because the quiz
+           opened as a modal on the landing page, where step 0 already covered
+           the entry; as a standalone page it must report step 1 itself. */
+        iplShowStep(step, { replace: true });
+        window.addEventListener("popstate", function () {
+          iplShowStep(iplGetUrlStep(), { skipUrl: true });
+        });
+      })();
+
+
+      (function () {
+        var key = "ul_exp";
+        var exp = sessionStorage.getItem(key)
+          ? parseInt(sessionStorage.getItem(key), 10)
+          : Date.now() + 24 * 3600000;
+        if (!sessionStorage.getItem(key))
+          sessionStorage.setItem(key, String(exp));
+        function tick() {
+          var d = exp - Date.now();
+          var el = document.getElementById("ann-timer");
+          if (!el) return;
+          if (d <= 0) {
+            el.textContent = "00:00:00";
+            return;
+          }
+          var h = Math.floor(d / 3600000),
+            m = Math.floor((d % 3600000) / 60000),
+            s = Math.floor((d % 60000) / 1000);
+          el.textContent =
+            String(h).padStart(2, "0") +
+            ":" +
+            String(m).padStart(2, "0") +
+            ":" +
+            String(s).padStart(2, "0");
+        }
+        tick();
+        setInterval(tick, 1000);
+      })();
+
+      (function () {
+        var slots = sessionStorage.getItem("ul_slots")
+          ? parseInt(sessionStorage.getItem("ul_slots"), 10)
+          : Math.floor(Math.random() * 7) + 8;
+        sessionStorage.setItem("ul_slots", String(slots));
+        function setSlots() {
+          ["ann-slots", "sticky-slots"].forEach(function (id) {
+            var e = document.getElementById(id);
+            if (e) e.textContent = slots;
+          });
+        }
+        setSlots();
+        setTimeout(
+          function dec() {
+            if (slots > 3) {
+              slots--;
+              sessionStorage.setItem("ul_slots", String(slots));
+              setSlots();
+              setTimeout(dec, (150 + Math.random() * 200) * 1000);
+            }
+          },
+          (150 + Math.random() * 200) * 1000,
+        );
+      })();
+    </script>
+  
+    <script>
+      /* GHL nests the embed in section > row > column > wrapper divs, several of
+         which carry side padding and a max-width. The CSS reset can only reach
+         the ones with known class names — GHL also uses unclassed divs and
+         renames containers between builder versions. So walk the real ancestor
+         chain and force the styles inline, which beats any stylesheet. */
+      (function () {
+        function clearGhlShells() {
+          var r = document.getElementById("app-root");
+          if (!r) return;
+          for (
+            var n = r.parentElement, d = 0;
+            n && n !== document.body && d < 12;
+            n = n.parentElement, d++
+          ) {
+            n.classList.add("unlimitr-ghl-shell");
+            n.style.setProperty("padding-left", "0", "important");
+            n.style.setProperty("padding-right", "0", "important");
+            n.style.setProperty("margin-left", "0", "important");
+            n.style.setProperty("margin-right", "0", "important");
+            n.style.setProperty("max-width", "none", "important");
+            n.style.setProperty("width", "100%", "important");
+          }
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", clearGhlShells);
+        else clearGhlShells();
+        window.addEventListener("load", clearGhlShells);
+        /* GHL re-renders on breakpoint changes, which restores its own styles. */
+        window.addEventListener("resize", clearGhlShells);
+        window.addEventListener("orientationchange", clearGhlShells);
+        setTimeout(clearGhlShells, 600);
+        setTimeout(clearGhlShells, 2000);
+      })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,2001 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment Confirmed | Unlimitr – Step 3 of 3</title>
+    <meta
+      name="description"
+      content="Your ₹499 lock is confirmed — your personalised Unlimitr plan is underway. Here’s what happens next on WhatsApp and how your balance works."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#ffffff" />
+    <link
+      rel="canonical"
+      href="https://go.unlimitr.com/personal-health-coach-online/plan/payment/thank-you"
+    />
+
+    <!-- Favicons (Google Search / browsers) — aligned with other Unlimitr landings -->
+    <link rel="icon" type="image/x-icon" href="https://unlimitr.com/favicon.ico?v=3" />
+    <link rel="shortcut icon" type="image/x-icon" href="https://unlimitr.com/favicon.ico?v=3" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="https://unlimitr.com/img/favicon-192x192.png?v=3"
+    />
+    <link rel="icon" type="image/svg+xml" href="https://unlimitr.com/img/favicon.svg?v=3" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="https://unlimitr.com/img/apple-touch-icon.png?v=3"
+    />
+
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+
+    <script>
+    window.UNLIMITR_IS_PROD = /(?:^|\.)go\.unlimitr\.com$/i.test(location.hostname);
+    /* ipl-analytics.js — inlined for GHL (no external .js host) */
+(function () {
+  "use strict";
+
+  window.dataLayer = window.dataLayer || [];
+  window.UNLIMITR_GA4_MEASUREMENT_ID =
+    window.UNLIMITR_GA4_MEASUREMENT_ID || "G-8C9V2JWQML";
+  window.IPL_CAMPAIGN_ID = window.IPL_CAMPAIGN_ID || "indian-price-lock";
+  window.IPL_FORM_ID = window.IPL_FORM_ID || "indian_price_lock_quiz";
+  window.IPL_PAGE_TYPE = window.IPL_PAGE_TYPE || "indian_price_lock";
+  window.IPL_FUNNEL_NAME = window.IPL_FUNNEL_NAME || "indian_price_lock";
+  window.IPL_DL_FORM_KEY = window.IPL_DL_FORM_KEY || "ul_dl_form_submitted";
+  window.IPL_DL_PURCHASE_KEY = window.IPL_DL_PURCHASE_KEY || "ul_dl_purchase_fired";
+
+  var _dlQueue = [];
+  var _dlFlushScheduled = false;
+  var _dlIdleTimeoutMs = 400;
+
+  function flushDlQueue() {
+    _dlFlushScheduled = false;
+    if (!_dlQueue.length) return;
+    window.dataLayer = window.dataLayer || [];
+    var batch = _dlQueue.splice(0);
+    batch.forEach(function (entry) {
+      if (entry.pre) window.dataLayer.push(entry.pre);
+      window.dataLayer.push(entry.obj);
+    });
+  }
+
+  function scheduleDlFlush(timeoutMs) {
+    if (_dlFlushScheduled) return;
+    _dlFlushScheduled = true;
+    var t = typeof timeoutMs === "number" ? timeoutMs : _dlIdleTimeoutMs;
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(flushDlQueue, { timeout: t });
+    } else {
+      setTimeout(flushDlQueue, 0);
+    }
+  }
+
+  function pushDl(obj, opts) {
+    opts = opts || {};
+    var entry = {
+      pre: opts.skipEcommerceClear ? null : { ecommerce: null },
+      obj: obj,
+    };
+    /* Bypass the idle queue when a navigation may follow: whatever is still
+       queued at unload never reaches the tag. */
+    if (opts.immediate) {
+      flushDlQueue();
+      window.dataLayer = window.dataLayer || [];
+      if (entry.pre) window.dataLayer.push(entry.pre);
+      window.dataLayer.push(entry.obj);
+      return;
+    }
+    _dlQueue.push(entry);
+    scheduleDlFlush(opts.idleTimeout);
+  }
+
+  window.unlimitrFlushDataLayer = function (timeoutMs) {
+    return new Promise(function (resolve) {
+      flushDlQueue();
+      var done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        resolve();
+      }
+      if (typeof requestIdleCallback === "function") {
+        requestIdleCallback(finish, { timeout: timeoutMs || 800 });
+      } else {
+        setTimeout(finish, timeoutMs || 200);
+      }
+      setTimeout(finish, Math.max(1200, timeoutMs || 800));
+    });
+  };
+
+  /* One contiguous sequence, landing → thank you. Renumbered after the quiz
+     was shortened to 4 steps; the old map left gaps at 5-7 and disagreed
+     between pages (step 1 meant contact on the quiz but goal on the plan). */
+  window.UNLIMITR_FUNNEL_STEP_NAMES = {
+    0: "landing",
+    1: "contact_details",
+    2: "goal_selection",
+    3: "obstacles",
+    4: "duration",
+    5: "quiz_complete",
+    6: "plan_selection",
+    7: "payment_checkout",
+    8: "thank_you",
+  };
+  window.UNLIMITR_FUNNEL_LAST_STEP = 8;
+
+  window.unlimitrPushFunnel = function (stepNum, stepName, extra) {
+    var n = parseInt(stepNum, 10);
+    if (isNaN(n)) return;
+    var name =
+      stepName ||
+      window.UNLIMITR_FUNNEL_STEP_NAMES[n] ||
+      "step_" + n;
+    var maxKey = "unlimitr_ipl_funnel_max";
+    var prevMax = 0;
+    try {
+      prevMax = parseInt(sessionStorage.getItem(maxKey), 10) || 0;
+    } catch (e) {}
+    /* Clamp to the last defined step so a stale session carrying the old
+       numbering (which went to 10) cannot inflate funnel_max_step. */
+    var lastStep = window.UNLIMITR_FUNNEL_LAST_STEP || 8;
+    var maxStep = Math.min(Math.max(prevMax, n), lastStep);
+    if (n > lastStep) n = lastStep;
+    try {
+      sessionStorage.setItem(maxKey, String(maxStep));
+    } catch (e2) {}
+    var o = {
+      event: "form_funnel",
+      funnel_step: n,
+      funnel_step_name: name,
+      funnel_max_step: maxStep,
+      form_id: window.IPL_FORM_ID,
+      funnel_name: window.IPL_FUNNEL_NAME,
+      page_type: window.IPL_PAGE_TYPE,
+      campaign: window.IPL_CAMPAIGN_ID,
+      measurement_id: window.UNLIMITR_GA4_MEASUREMENT_ID,
+    };
+    if (extra && typeof extra === "object") {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) o[k] = extra[k];
+      }
+    }
+    pushDl(o);
+  };
+
+  window.unlimitrPushFunnelMilestone = function (milestone, extra) {
+    var o = {
+      event: "form_funnel_milestone",
+      funnel_milestone: String(milestone),
+      form_id: window.IPL_FORM_ID,
+      funnel_name: window.IPL_FUNNEL_NAME,
+      page_type: window.IPL_PAGE_TYPE,
+      campaign: window.IPL_CAMPAIGN_ID,
+      measurement_id: window.UNLIMITR_GA4_MEASUREMENT_ID,
+    };
+    if (extra && typeof extra === "object") {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) o[k] = extra[k];
+      }
+    }
+    pushDl(o);
+  };
+
+  window.unlimitrTrack = function (eventName, payload, opts) {
+    var o = { event: eventName, unlimitr_event: true, campaign: window.IPL_CAMPAIGN_ID };
+    if (payload && typeof payload === "object") {
+      for (var k in payload) {
+        if (Object.prototype.hasOwnProperty.call(payload, k)) o[k] = payload[k];
+      }
+    }
+    pushDl(o, {
+      idleTimeout: eventName === "unlimitr_lead_success" ? 100 : _dlIdleTimeoutMs,
+      immediate: !!(opts && opts.immediate),
+    });
+
+    if (eventName === "unlimitr_form_step" && payload && payload.step != null) {
+      window.unlimitrPushFunnel(payload.step, null, {
+        form_id: payload.form_id || window.IPL_FORM_ID,
+      });
+    }
+    if (eventName === "unlimitr_landing_view") {
+      window.unlimitrPushFunnel(0, "landing", payload);
+    }
+    if (eventName === "unlimitr_form_start") {
+      window.unlimitrPushFunnelMilestone("form_start", payload);
+    }
+    if (eventName === "unlimitr_otp_verified") {
+      window.unlimitrPushFunnelMilestone("otp_verified", payload);
+    }
+    if (eventName === "unlimitr_lead_submit_attempt") {
+      window.unlimitrPushFunnelMilestone("submit_attempt", payload);
+    }
+    if (eventName === "unlimitr_lead_success") {
+      window.unlimitrPushFunnel(5, "quiz_complete", payload);
+    }
+    if (eventName === "unlimitr_thankyou_view") {
+      window.unlimitrPushFunnel(8, "thank_you", payload);
+    }
+    /* purchase_success deliberately does not push the funnel step —
+       thankyou_view above already reports step 8, and both fire together on
+       the thank-you page, which would count the final step twice. */
+
+    if (typeof window.fbq !== "function") return;
+
+    if (eventName === "unlimitr_lead_success") {
+      if (!window._unlimitrPixelInit) {
+        try {
+          window.fbq("init", "343772743533423");
+        } catch (e) {}
+        window._unlimitrPixelInit = true;
+      }
+      var leadParams = { content_name: "Price Lock", status: true };
+      if (payload && payload.value != null && payload.value !== "")
+        leadParams.value = payload.value;
+      if (payload && payload.currency) leadParams.currency = payload.currency;
+      if (payload && payload.event_id) {
+        window.fbq("track", "Lead", leadParams, { eventID: payload.event_id });
+      } else {
+        window.fbq("track", "Lead", leadParams);
+      }
+      return;
+    }
+    if (eventName === "unlimitr_otp_verified") {
+      window.fbq("track", "CompleteRegistration", {
+        content_name: "Phone verified",
+      });
+      return;
+    }
+    if (eventName === "unlimitr_thankyou_view") {
+      window.fbq("track", "Lead", { content_name: "Price Lock Thank You" });
+      return;
+    }
+    if (eventName === "unlimitr_purchase_success") {
+      if (!window._unlimitrPixelInit) {
+        try {
+          window.fbq("init", "343772743533423");
+        } catch (e2) {}
+        window._unlimitrPixelInit = true;
+      }
+      var purchaseParams = { content_name: "Price Lock ₹499", currency: "INR" };
+      if (payload && payload.value != null) purchaseParams.value = payload.value;
+      if (payload && payload.event_id) {
+        window.fbq("track", "Purchase", purchaseParams, {
+          eventID: payload.event_id,
+        });
+      } else {
+        window.fbq("track", "Purchase", purchaseParams);
+      }
+    }
+  };
+
+  window.iplPushDL = function (obj) {
+    var o = { campaign: window.IPL_CAMPAIGN_ID };
+    if (obj && typeof obj === "object") {
+      for (var k in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, k)) o[k] = obj[k];
+      }
+    }
+    pushDl(o);
+  };
+
+  window.ulPushFormSubmitted = function (ev) {
+    pushDl(ev, { idleTimeout: 100, skipEcommerceClear: true });
+    window.ulSaveFormSubmittedSnapshot(ev);
+  };
+
+  window.ulSaveFormSubmittedSnapshot = function (ev) {
+    try {
+      sessionStorage.setItem(window.IPL_DL_FORM_KEY, JSON.stringify(ev));
+    } catch (e) {}
+  };
+
+  window.ulGetFormSubmittedSnapshot = function () {
+    try {
+      var raw = sessionStorage.getItem(window.IPL_DL_FORM_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  };
+
+  window.ulPushFormSubmittedFromSession = function () {
+    var snap = window.ulGetFormSubmittedSnapshot();
+    if (!snap) return false;
+    pushDl(snap, { idleTimeout: 100, skipEcommerceClear: true });
+    return true;
+  };
+
+  window.iplPushThankYouDataLayer = function (opts) {
+    opts = opts || {};
+    var sessionSnap = opts.session || null;
+    var paymentId = opts.paymentId || "";
+    var lockAmount = opts.lockAmount != null ? opts.lockAmount : 499;
+    var firedPurchase = false;
+    try {
+      firedPurchase = sessionStorage.getItem(window.IPL_DL_PURCHASE_KEY) === "1";
+    } catch (e) {}
+
+    window.ulPushFormSubmittedFromSession();
+
+    var lead =
+      (sessionSnap && sessionSnap.lead) ||
+      (opts.lead ? opts.lead : undefined);
+    var quiz =
+      (sessionSnap && sessionSnap.quiz) ||
+      (opts.quiz ? opts.quiz : undefined);
+    var checkout =
+      (sessionSnap && sessionSnap.checkout) ||
+      (opts.checkout ? opts.checkout : undefined);
+    var leadId =
+      (sessionSnap && sessionSnap.lead_id) ||
+      opts.leadId ||
+      "";
+    var eventId =
+      (sessionSnap && sessionSnap.event_id) ||
+      opts.eventId ||
+      paymentId ||
+      "";
+
+    var ch = checkout || {};
+    var type = ch.type || ch.planType || "total";
+    var dur = ch.dur || ch.durationMonths || 6;
+    var planLabels = opts.planLabels || {
+      total: "FitStart – Total Wellness",
+      nutrition: "FitStart – Nutrition",
+      fitness: "FitStart – Yoga/Fitness",
+    };
+    var dlb = opts.dlb || {
+      3: "3 Months",
+      6: "6 Months",
+      12: "12 Months",
+      18: "18 Months",
+    };
+    var planName = planLabels[type] || type;
+    var itemName = planName + " · " + (dlb[dur] || dur + "m");
+    var txnId = paymentId || leadId || eventId || undefined;
+
+    var ecommerce = {
+      currency: "INR",
+      value: lockAmount,
+      transaction_id: txnId,
+      items: [
+        {
+          item_name: itemName,
+          item_category: type,
+          item_variant: String(dur) + "m",
+          price: lockAmount,
+          quantity: 1,
+        },
+      ],
+    };
+
+    var shared = {
+      campaign_step: 3,
+      payment_reference: paymentId || undefined,
+      payment_provider: "razorpay",
+      lead_id: leadId || undefined,
+      event_id: eventId || undefined,
+      lead: lead,
+      quiz: quiz,
+      checkout: checkout,
+      ecommerce: ecommerce,
+      has_funnel_session: !!sessionSnap,
+    };
+
+    /* The page view is safe to repeat; the revenue events are not. A refresh or
+       a direct hit must never re-report the same purchase. */
+    window.iplPushDL(
+      Object.assign({ event: "campaign_virtual_page_view", campaign_page: "thanks" }, shared),
+    );
+
+    if (!firedPurchase) {
+      window.iplPushDL(Object.assign({ event: "campaign_thank_you" }, shared));
+      window.iplPushDL(Object.assign({ event: "campaign_checkout_submit" }, shared));
+      window.iplPushDL(Object.assign({ event: "campaign_payment_success" }, shared));
+      window.iplPushDL({
+        event: "purchase",
+        ecommerce: ecommerce,
+        lead: lead,
+        quiz: quiz,
+        checkout: checkout,
+        lead_id: leadId || undefined,
+        event_id: eventId || undefined,
+        payment_reference: paymentId || undefined,
+      });
+    }
+
+    if (!firedPurchase) {
+      if (typeof window.unlimitrTrack === "function") {
+        window.unlimitrTrack("unlimitr_purchase_success", {
+          form_id: window.IPL_FORM_ID,
+          lead_id: leadId || "",
+          event_id: txnId || eventId || "",
+          value: lockAmount,
+          currency: "INR",
+          payment_reference: paymentId || undefined,
+        });
+        window.unlimitrTrack("unlimitr_thankyou_view", {
+          form_id: window.IPL_FORM_ID,
+          lead_id: leadId || "",
+          step: "payment_confirmed",
+          payment_reference: paymentId || undefined,
+          value: lockAmount,
+          currency: "INR",
+        });
+      }
+      try {
+        sessionStorage.setItem(window.IPL_DL_PURCHASE_KEY, "1");
+      } catch (e2) {}
+    }
+  };
+
+  /* ── GHL funnel routes (go.unlimitr.com) ───────────────────────────────
+     index    → https://go.unlimitr.com/personal-health-coach-online
+     plan     → https://go.unlimitr.com/personal-health-coach-online/plan
+     payment  → https://go.unlimitr.com/personal-health-coach-online/plan/payment
+     thankYou → https://go.unlimitr.com/personal-health-coach-online/plan/payment/thank-you
+     Set Razorpay Payment Link redirect URL to IPL_ROUTES_PROD.thankYou
+     Always pin absolute prod URLs — relative "plan" against a slug path
+     (no trailing slash) collapses to https://go.unlimitr.com/plan.
+  ─────────────────────────────────────────────────────────────────────── */
+  window.IPL_FUNNEL_BASE =
+    "https://go.unlimitr.com/personal-health-coach-online";
+  window.IPL_ROUTES_PROD = {
+    index: window.IPL_FUNNEL_BASE,
+    quiz: window.IPL_FUNNEL_BASE + "/quiz",
+    plan: window.IPL_FUNNEL_BASE + "/plan",
+    payment: window.IPL_FUNNEL_BASE + "/plan/payment",
+    thankYou: window.IPL_FUNNEL_BASE + "/plan/payment/thank-you",
+  };
+
+  window.IPL_ROUTES_LOCAL = window.IPL_ROUTES_LOCAL || {
+    index: "PHC-index.html",
+    quiz: "PHC-quiz.html",
+    plan: "PHC-plan.html",
+    payment: "PHC-payment.html",
+    thankYou: "PHC-thank-you.html",
+  };
+
+  window.iplIsProdHost = function () {
+    if (window.UNLIMITR_IS_PROD === true) return true;
+    if (window.UNLIMITR_IS_PROD === false) return false;
+    try {
+      return /(?:^|\.)go\.unlimitr\.com$/i.test(window.location.hostname);
+    } catch (e) {
+      return false;
+    }
+  };
+
+  /* Resolve relatives as siblings. Slug paths keep a trailing slash;
+     *.html paths strip the filename. Avoids /personal-health-coach-online → /plan. */
+  window.iplDirBaseHref = function () {
+    try {
+      var path = window.location.pathname || "/";
+      if (/\.html?$/i.test(path)) {
+        path = path.replace(/\/[^/]*$/, "/");
+      } else if (!/\/$/.test(path)) {
+        path = path + "/";
+      }
+      if (!path) path = "/";
+      return window.location.origin + path;
+    } catch (e) {
+      return window.location.href;
+    }
+  };
+
+  window.iplRouteMap = function () {
+    return window.iplIsProdHost()
+      ? window.IPL_ROUTES_PROD
+      : window.IPL_ROUTES_LOCAL;
+  };
+
+  window.iplRoute = function (key) {
+    var map = window.iplRouteMap();
+    var url = map[key] || map.index;
+    /* Prod must always be absolute — never relative plan/plan.html */
+    if (window.iplIsProdHost() && url && !/^https?:\/\//i.test(url)) {
+      return window.IPL_ROUTES_PROD[key] || window.IPL_ROUTES_PROD.index;
+    }
+    return url;
+  };
+
+  window.iplAppendTrackingParams = function (url) {
+    var tracking = null;
+    try {
+      tracking = (window.UNLIMITR_STORAGE || localStorage).getItem(
+        "tracking_params",
+      );
+    } catch (e) {}
+    var abs = url;
+    try {
+      if (url && !/^https?:\/\//i.test(url)) {
+        abs = new URL(url, window.iplDirBaseHref()).href;
+      }
+    } catch (eAbs) {
+      abs = url;
+    }
+    if (!tracking) return abs;
+    try {
+      var u = new URL(abs, window.location.href);
+      var utmObj = JSON.parse(tracking);
+      Object.keys(utmObj).forEach(function (key) {
+        if (!u.searchParams.has(key)) u.searchParams.set(key, utmObj[key]);
+      });
+      return u.href;
+    } catch (e2) {
+      return abs;
+    }
+  };
+
+  window.iplRouteWithTracking = function (key) {
+    return window.iplAppendTrackingParams(window.iplRoute(key));
+  };
+
+  /* Privacy-safe interaction tracking. Values typed into form/payment fields are
+     deliberately never read or sent to analytics. */
+  if (!window.__unlimitrInteractionTrackingBound) {
+    window.__unlimitrInteractionTrackingBound = true;
+    (function () {
+      var focused = typeof WeakSet === "function" ? new WeakSet() : null;
+      var scrollSent = {};
+      var maxScroll = 0;
+      var visibleSeconds = 0;
+      var timeMarks = { 15: 1, 30: 1, 60: 1, 120: 1, 300: 1 };
+      var clickNumber = 0;
+      var scrollPending = false;
+
+      function clean(value, limit) {
+        return String(value || "")
+          .replace(/[^a-zA-Z0-9_-]+/g, " ")
+          .trim()
+          .slice(0, limit || 80);
+      }
+
+      function send(name, data) {
+        data = data || {};
+        data.page = location.pathname;
+        data.page_title = document.title || "";
+        data.quiz_step =
+          window.iplCurrentStep ||
+          parseInt(new URLSearchParams(location.search).get("step"), 10) ||
+          undefined;
+        if (typeof window.unlimitrTrack === "function") {
+          window.unlimitrTrack(name, data, {
+            immediate: name === "unlimitr_click" || name === "unlimitr_cta_click",
+          });
+        } else {
+          window.dataLayer = window.dataLayer || [];
+          data.event = name;
+          data.campaign = window.IPL_CAMPAIGN_ID || "indian_price_lock";
+          window.dataLayer.push(data);
+        }
+      }
+
+      function elementData(el) {
+        if (!el || el.nodeType !== 1) return {};
+        var anchor = el.closest && el.closest("a[href]");
+        var linkType = "";
+        var linkPath = "";
+        if (anchor) {
+          var href = anchor.getAttribute("href") || "";
+          if (/^mailto:/i.test(href)) linkType = "email";
+          else if (/^tel:/i.test(href)) linkType = "phone";
+          else if (href.charAt(0) === "#") linkType = "anchor";
+          else {
+            try {
+              var url = new URL(href, location.href);
+              linkType = url.origin === location.origin ? "internal" : "outbound";
+              /* Never send query strings: they may contain contact/UTM data. */
+              linkPath = url.pathname;
+            } catch (_) {
+              linkType = "other";
+            }
+          }
+        }
+        var interactive = el.matches(
+          "a,button,input,select,textarea,label,summary,[role=button],[role=link],[data-track]",
+        );
+        var text = "";
+        if (interactive && !el.matches("input,select,textarea")) {
+          text = String(el.getAttribute("aria-label") || el.textContent || "")
+            .replace(/\s+/g, " ")
+            .trim()
+            .slice(0, 80);
+        }
+        return {
+          element_tag: String(el.tagName || "").toLowerCase(),
+          element_id: clean(el.id, 80) || undefined,
+          element_classes: clean(el.className, 120) || undefined,
+          element_role: clean(el.getAttribute("role"), 40) || undefined,
+          element_text: text || undefined,
+          data_track: clean(el.getAttribute("data-track"), 100) || undefined,
+          interaction_type: interactive ? "action" : "content",
+          link_type: linkType || undefined,
+          link_path: linkPath || undefined,
+        };
+      }
+
+      function fieldData(el) {
+        var form = el && el.form;
+        return {
+          field_id: clean(el && el.id, 80) || undefined,
+          field_name: clean(el && el.name, 80) || undefined,
+          field_type: clean((el && (el.type || el.tagName)) || "", 40).toLowerCase(),
+          form_id:
+            clean(form && (form.id || form.getAttribute("name")), 80) || undefined,
+          required: !!(el && el.required),
+          valid: el && el.validity ? !!el.validity.valid : undefined,
+          checked:
+            el && /^(checkbox|radio)$/i.test(el.type || "")
+              ? !!el.checked
+              : undefined,
+        };
+      }
+
+      document.addEventListener(
+        "click",
+        function (event) {
+          var target = event.target && event.target.nodeType === 1 ? event.target : null;
+          if (!target) return;
+          var el =
+            target.closest(
+              "[data-track],a,button,input,select,textarea,label,summary,[role=button],[role=link]",
+            ) || target;
+          var data = elementData(el);
+          clickNumber += 1;
+          data.click_id =
+            window.crypto && crypto.randomUUID
+              ? crypto.randomUUID()
+              : Date.now().toString(36) + "_" + clickNumber;
+          data.mouse_button = typeof event.button === "number" ? event.button : undefined;
+          data.x_percent = Math.max(
+            0,
+            Math.min(100, Math.round((event.clientX / Math.max(1, innerWidth)) * 100)),
+          );
+          data.y_percent = Math.max(
+            0,
+            Math.min(100, Math.round((event.clientY / Math.max(1, innerHeight)) * 100)),
+          );
+          send("unlimitr_click", data);
+
+          var ctaId = el.getAttribute("data-track");
+          if (ctaId) {
+            send("unlimitr_cta_click", {
+              cta_id: clean(ctaId, 100),
+              cta_text: data.element_text,
+              link_type: data.link_type,
+              link_path: data.link_path,
+              click_id: data.click_id,
+            });
+          }
+        },
+        true,
+      );
+
+      document.addEventListener(
+        "focusin",
+        function (event) {
+          var el = event.target;
+          if (!el || !el.matches("input,select,textarea")) return;
+          if (focused && focused.has(el)) return;
+          if (focused) focused.add(el);
+          send("unlimitr_form_field_focus", fieldData(el));
+        },
+        true,
+      );
+
+      document.addEventListener(
+        "change",
+        function (event) {
+          var el = event.target;
+          if (el && el.matches("input,select,textarea"))
+            send("unlimitr_form_field_change", fieldData(el));
+        },
+        true,
+      );
+
+      document.addEventListener(
+        "invalid",
+        function (event) {
+          send("unlimitr_form_field_invalid", fieldData(event.target));
+        },
+        true,
+      );
+
+      document.addEventListener(
+        "submit",
+        function (event) {
+          var form = event.target;
+          send("unlimitr_form_submit", {
+            form_id:
+              clean(form && (form.id || form.getAttribute("name")), 80) ||
+              "unnamed_form",
+          });
+        },
+        true,
+      );
+
+      document.addEventListener("copy", function () {
+        send("unlimitr_content_copy", {});
+      });
+
+      function checkScroll() {
+        scrollPending = false;
+        var root = document.documentElement;
+        var height = Math.max(
+          root.scrollHeight,
+          document.body ? document.body.scrollHeight : 0,
+        );
+        var depth = Math.min(
+          100,
+          Math.round((scrollY / Math.max(1, height - innerHeight)) * 100),
+        );
+        maxScroll = Math.max(maxScroll, depth);
+        [25, 50, 75, 90, 100].forEach(function (mark) {
+          if (depth >= mark && !scrollSent[mark]) {
+            scrollSent[mark] = true;
+            send("unlimitr_scroll_depth", { scroll_percent: mark });
+          }
+        });
+      }
+      addEventListener(
+        "scroll",
+        function () {
+          if (scrollPending) return;
+          scrollPending = true;
+          (window.requestAnimationFrame || setTimeout)(checkScroll);
+        },
+        { passive: true },
+      );
+      checkScroll();
+
+      setInterval(function () {
+        if (document.visibilityState !== "visible") return;
+        visibleSeconds += 1;
+        if (timeMarks[visibleSeconds]) {
+          delete timeMarks[visibleSeconds];
+          send("unlimitr_engagement_time", {
+            engagement_seconds: visibleSeconds,
+            max_scroll_percent: maxScroll,
+          });
+        }
+      }, 1000);
+
+      document.addEventListener("visibilitychange", function () {
+        send("unlimitr_page_visibility", {
+          visibility_state: document.visibilityState,
+          engagement_seconds: visibleSeconds,
+          max_scroll_percent: maxScroll,
+        });
+      });
+
+      addEventListener(
+        "error",
+        function (event) {
+          var target = event && event.target;
+          if (target && target !== window) {
+            var src = target.src || target.href || "";
+            var host = "";
+            var path = "";
+            try {
+              var url = new URL(src, location.href);
+              host = url.hostname;
+              path = url.pathname;
+            } catch (_) {}
+            send("unlimitr_resource_error", {
+              resource_tag: String(target.tagName || "").toLowerCase(),
+              resource_host: host || undefined,
+              resource_path: path || undefined,
+            });
+            return;
+          }
+          send("unlimitr_javascript_error", {
+            error_message: String((event && event.message) || "Script error").slice(0, 160),
+            error_line: (event && event.lineno) || undefined,
+            error_column: (event && event.colno) || undefined,
+          });
+        },
+        true,
+      );
+
+      addEventListener("unhandledrejection", function (event) {
+        var reason = event && event.reason;
+        send("unlimitr_promise_rejection", {
+          error_message: String(
+            (reason && (reason.message || reason.name)) || "Unhandled promise rejection",
+          ).slice(0, 160),
+        });
+      });
+    })();
+  }
+
+  window.iplApplyRoutes = function () {
+    document.querySelectorAll("[data-ipl-route]").forEach(function (el) {
+      var key = el.getAttribute("data-ipl-route");
+      if (!key) return;
+      var href = window.iplRouteWithTracking(key);
+      if (href) el.setAttribute("href", href);
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", window.iplApplyRoutes);
+  } else {
+    window.iplApplyRoutes();
+  }
+})();
+    </script>
+
+    <!-- Break out of payment iframe after Razorpay redirect -->
+    <script>
+      (function () {
+        if (window.self !== window.top) {
+          window.top.location.replace(window.location.href);
+        }
+      })();
+    </script>
+
+    <!-- UTM / click IDs — same funnel key as Indian Price Lock index -->
+    <script>
+      (function () {
+        function resolveStorage() {
+          try {
+            var s = window.localStorage;
+            s.setItem("__unlimitr_test", "1");
+            s.removeItem("__unlimitr_test");
+            return s;
+          } catch (e) {
+            return window.sessionStorage;
+          }
+        }
+        var storage = resolveStorage();
+        window.UNLIMITR_STORAGE = storage;
+        var allowedKeys = [
+          "gclid",
+          "fbclid",
+          "msclkid",
+          "ttclid",
+          "wbraid",
+          "gbraid",
+          "li_fat_id",
+          "matchtype",
+          "network",
+          "device",
+          "campaign_id",
+          "adset_id",
+          "ad_id",
+          "placement",
+          "site_source_name",
+        ];
+        var params = new URLSearchParams(window.location.search);
+        var obj = {};
+        params.forEach(function (value, key) {
+          var k = key.toLowerCase();
+          if (k.indexOf("utm_") === 0 || allowedKeys.indexOf(k) !== -1)
+            obj[key] = value;
+        });
+        var isFirstPage = !storage.getItem("visited_indian_price_lock");
+        if (Object.keys(obj).length > 0) {
+          /* Merge, never replace: a mid-funnel URL carrying only a subset of
+             params must not wipe the attribution captured on the ad landing. */
+          var prevParams = {};
+          if (!isFirstPage) {
+            try {
+              prevParams = JSON.parse(storage.getItem("tracking_params") || "{}");
+            } catch (ePrev) {
+              prevParams = {};
+            }
+          }
+          storage.setItem(
+            "tracking_params",
+            JSON.stringify(Object.assign(prevParams, obj)),
+          );
+        } else if (isFirstPage) storage.removeItem("tracking_params");
+        storage.setItem("visited_indian_price_lock", "1");
+        var tracking = storage.getItem("tracking_params");
+        if (tracking) {
+          try {
+            var utmObj = JSON.parse(tracking);
+            var url = new URL(window.location.href);
+            var changed = false;
+            Object.keys(utmObj).forEach(function (key) {
+              if (!url.searchParams.has(key)) {
+                url.searchParams.set(key, utmObj[key]);
+                changed = true;
+              }
+            });
+            if (changed) window.history.replaceState({}, "", url.toString());
+          } catch (e) {}
+        }
+      })();
+    </script>
+
+    <!-- Meta Pixel stub + init — runs immediately/synchronously so fbq has a
+         registered pixel ID before any GTM tag (e.g. Meta Pixel || Page View || Tag)
+         can fire. This is a synchronous, in-memory operation and does not need
+         fbevents.js to have loaded yet. -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+      })(window, document, "script");
+      fbq("init", "343772743533423");
+      /* fbq("track", "PageView"); — still owned by GTM (Meta Pixel || Page View || Tag) */
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PCWCPZJS');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Clarity + Meta Pixel — deferred after load (GTM loads synchronously from <head> above) -->
+    <script>
+      function loadThirdPartyAfterLoad() {
+        var w = window,
+          d = document;
+        w.dataLayer = w.dataLayer || [];
+        /* GTM now loads synchronously from <head> (see Google Tag Manager snippet). */
+        (function (c, l, a, r, i, t, y) {
+          c[a] =
+            c[a] ||
+            function () {
+              (c[a].q = c[a].q || []).push(arguments);
+            };
+          t = l.createElement(r);
+          t.async = 1;
+          t.src = "https://www.clarity.ms/tag/" + i;
+          y = l.getElementsByTagName(r)[0];
+          y.parentNode.insertBefore(t, y);
+        })(w, d, "clarity", "script", "su0mrtxrtc");
+        /* fbq stub + init already ran synchronously in <head> — only load the
+           actual fbevents.js network script here, deferred for performance. */
+        var fbs = d.createElement("script");
+        fbs.async = true;
+        fbs.src = "https://connect.facebook.net/en_US/fbevents.js";
+        var fbf = d.getElementsByTagName("script")[0];
+        fbf.parentNode.insertBefore(fbs, fbf);
+      }
+      function scheduleThirdParty() {
+        if (window.requestIdleCallback) {
+          requestIdleCallback(loadThirdPartyAfterLoad, { timeout: 2000 });
+        } else {
+          setTimeout(loadThirdPartyAfterLoad, 500);
+        }
+      }
+      if (document.readyState === "complete") scheduleThirdParty();
+      else window.addEventListener("load", scheduleThirdParty);
+    </script>
+    <noscript
+      ><img
+        height="1"
+        width="1"
+        style="display: none"
+        alt=""
+        src="https://www.facebook.com/tr?id=343772743533423&amp;ev=PageView&amp;noscript=1"
+    /></noscript>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --green: #008944;
+        --green-d: #006432;
+        --green-rgb: 0, 137, 68;
+        --mint-1: #f6fcf8;
+        --mint-2: #e9f6ee;
+        --mint-3: #d7eee1;
+        --t1: #16251d;
+        --t2: #5f6f67;
+        --t3: #8b9a92;
+        --bd: rgba(16, 55, 35, 0.1);
+        --ff: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --sheet: 520px;
+        --btn: #008944;
+        --btn-rgb: 0, 137, 68;
+        --accent: #008944;
+        --lt-t1: #16251d;
+        --lt-t2: #5f6f67;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        overflow-x: clip;
+        max-width: 100%;
+      }
+      body {
+        font-family: var(--ff);
+        font-weight: 400;
+        background: var(--mint-1);
+        color: var(--t1);
+        overflow-x: clip;
+        max-width: 100%;
+        -webkit-font-smoothing: antialiased;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #app-root {
+        position: relative;
+        isolation: isolate;
+        overflow-x: clip;
+        max-width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .container:has(#app-root),
+      .container-fluid:has(#app-root),
+      .row:has(#app-root),
+      .c-row:has(#app-root),
+      [class^="col"]:has(#app-root),
+      [class*=" col-"]:has(#app-root),
+      .c-column:has(#app-root) {
+        max-width: none !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        flex: none !important;
+      }
+      #app-root .container,
+      #app-root .container-fluid {
+        max-width: none !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+      #app-root .row,
+      #app-root .c-row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        max-width: none !important;
+        width: 100% !important;
+      }
+      #app-root .col,
+      #app-root [class*="col-"],
+      #app-root .c-column {
+        flex: 0 0 auto !important;
+        max-width: none !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      .ic {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 auto;
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ic-fill {
+        fill: currentColor;
+        stroke: none;
+      }
+
+      .ty-shell {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: var(--sheet);
+        min-height: 100dvh;
+        margin: 0 auto;
+        background: #fff;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      .ty-nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--bd);
+      }
+      .ty-nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 60px;
+        padding: 10px 18px;
+        padding-top: max(10px, env(safe-area-inset-top));
+      }
+      .ty-nav-logo {
+        display: flex;
+        justify-content: center;
+        text-decoration: none;
+      }
+      .ty-nav-logo img {
+        height: 26px;
+        width: auto;
+        max-width: min(158px, 42vw);
+        object-fit: contain;
+        display: block;
+      }
+
+      .ty-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 28px 22px 22px;
+        text-align: center;
+        background:
+          radial-gradient(
+            90% 80% at 80% 0%,
+            rgba(var(--green-rgb), 0.16) 0%,
+            rgba(var(--green-rgb), 0) 58%
+          ),
+          linear-gradient(180deg, #f7fdf9 0%, #ffffff 72%);
+      }
+      .ty-confetti-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100dvh;
+        pointer-events: none;
+        z-index: 60;
+      }
+      .ty-hero-inner {
+        position: relative;
+        z-index: 1;
+      }
+      .ty-check {
+        width: 72px;
+        height: 72px;
+        margin: 8px auto 18px;
+        border-radius: 50%;
+        background: var(--green);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 14px 30px rgba(var(--green-rgb), 0.32);
+        position: relative;
+        z-index: 1;
+        animation: tyPop 0.62s cubic-bezier(0.18, 1.5, 0.42, 1) both;
+      }
+      .ty-check::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        border: 2px solid rgba(var(--green-rgb), 0.45);
+        animation: tyRing 1.1s ease-out 0.28s both;
+      }
+      .ty-check .ic {
+        width: 34px;
+        height: 34px;
+        stroke-width: 2.6;
+        stroke-dasharray: 30;
+        animation: tyTick 0.42s ease-out 0.34s both;
+      }
+      @keyframes tyPop {
+        0% {
+          transform: scale(0.3);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes tyRing {
+        0% {
+          transform: scale(0.85);
+          opacity: 0.9;
+        }
+        100% {
+          transform: scale(1.65);
+          opacity: 0;
+        }
+      }
+      @keyframes tyTick {
+        0% {
+          stroke-dashoffset: 30;
+        }
+        100% {
+          stroke-dashoffset: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ty-check,
+        .ty-check::after,
+        .ty-check .ic {
+          animation: none;
+        }
+      }
+      .ty-h1 {
+        font-size: clamp(28px, 8vw, 36px);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin-bottom: 8px;
+      }
+      .ty-lead {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--t1);
+        margin-bottom: 6px;
+      }
+      .ty-sub {
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: var(--t2);
+      }
+
+      .plan-card {
+        margin: 0 16px;
+        padding: 16px 15px 14px;
+        background: #fff;
+        border: 1px solid rgba(16, 55, 35, 0.05);
+        border-radius: 22px;
+        box-shadow: 0 16px 40px rgba(16, 55, 35, 0.09);
+        max-width: calc(100% - 32px);
+        min-width: 0;
+      }
+      .plan-head {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 13px;
+        align-items: start;
+        min-width: 0;
+      }
+      .plan-ico {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--mint-2);
+        color: var(--green);
+        display: grid;
+        place-items: center;
+      }
+      .plan-ico .ic {
+        width: 30px;
+        height: 30px;
+      }
+      .plan-meta {
+        min-width: 0;
+        overflow: hidden;
+      }
+      .plan-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        min-width: 0;
+      }
+      .plan-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--t3);
+        padding-top: 2px;
+      }
+      .plan-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 6px 10px;
+        border-radius: 14px;
+        background: var(--mint-2);
+        color: #12543a;
+      }
+      .plan-chip .ic {
+        width: 14px;
+        height: 14px;
+        color: var(--green);
+      }
+      .plan-chip b {
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .plan-name {
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+        margin-top: 2px;
+        overflow-wrap: anywhere;
+      }
+      .plan-tag {
+        font-size: 13px;
+        color: var(--t2);
+        line-height: 1.4;
+      }
+      .plan-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 15px;
+        padding-top: 14px;
+        border-top: 1px solid var(--bd);
+        min-width: 0;
+      }
+      .plan-stat {
+        text-align: center;
+        padding: 0 4px;
+        min-width: 0;
+      }
+      .plan-stat + .plan-stat {
+        border-left: 1px solid var(--bd);
+      }
+      .plan-stat .ic {
+        width: 19px;
+        height: 19px;
+        margin: 0 auto 7px;
+        color: var(--t2);
+      }
+      .plan-stat .s-lbl {
+        display: block;
+        font-size: 11.5px;
+        color: var(--t2);
+        margin-bottom: 3px;
+      }
+      .plan-stat .s-val {
+        display: block;
+        font-size: 15.5px;
+        font-weight: 700;
+      }
+      .plan-stat.accent .ic,
+      .plan-stat.accent .s-val {
+        color: var(--green);
+      }
+      .plan-stat.accent .s-val {
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .plan-gift {
+        display: grid;
+        grid-template-columns: 22px minmax(0, 1fr);
+        gap: 10px;
+        align-items: start;
+        margin-top: 14px;
+        padding: 12px 13px;
+        border-radius: 14px;
+        background: var(--mint-2);
+      }
+      .plan-gift .ic {
+        width: 20px;
+        height: 20px;
+        color: var(--green);
+        margin-top: 1px;
+      }
+      .plan-gift b {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .plan-gift span {
+        display: block;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--t2);
+        margin-top: 2px;
+      }
+
+      .next {
+        padding: 26px 20px 8px;
+      }
+      .next h2 {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 18px;
+      }
+      .next-step {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+        margin-bottom: 16px;
+      }
+      .next-num {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--mint-2);
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+      }
+      .next-step b {
+        display: block;
+        font-size: 14.5px;
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+      .next-step p {
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--t2);
+      }
+
+      .trust-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        margin: 8px 16px 28px;
+        padding: 14px 8px 16px;
+        padding-bottom: 16px;
+        margin-bottom: max(28px, env(safe-area-inset-bottom));
+        border-radius: 18px;
+        background: var(--mint-1);
+        min-width: 0;
+      }
+      .trust-item {
+        text-align: center;
+      }
+      .trust-ico {
+        width: 36px;
+        height: 36px;
+        margin: 0 auto 8px;
+        color: var(--green);
+        display: grid;
+        place-items: center;
+      }
+      .trust-ico .ic {
+        width: 22px;
+        height: 22px;
+      }
+      .trust-item span {
+        display: block;
+        font-size: 11px;
+        line-height: 1.3;
+        color: var(--t2);
+        font-weight: 600;
+      }
+
+
+      @media (min-width: 721px) and (max-width: 899px) {
+        body {
+          padding: 36px 16px;
+        }
+        .ty-shell {
+          min-height: 0;
+          border-radius: 30px;
+          box-shadow: 0 30px 70px rgba(16, 55, 35, 0.14);
+        }
+        .ty-nav {
+          position: static;
+          border-radius: 30px 30px 0 0;
+        }
+      }
+
+      /* ── Desktop: full-width page, celebration on top, plan + next steps side by side ── */
+      @media (min-width: 900px) {
+        body {
+          background: #fff;
+          padding: 0 !important;
+        }
+        .ty-shell {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          grid-template-areas:
+            "nav   nav"
+            "hero  hero"
+            "card  next"
+            "trust trust";
+          align-content: start;
+          column-gap: 34px;
+          row-gap: 24px;
+          width: 100%;
+          max-width: 1080px;
+          min-height: 0;
+          margin: 0 auto;
+          padding: 0 24px 56px;
+          background: #fff;
+          border-radius: 0;
+          box-shadow: none;
+          overflow-x: visible;
+        }
+        .ty-nav {
+          grid-area: nav;
+          position: sticky;
+          top: 0;
+          margin: 0 -24px;
+          padding: 0 24px;
+          border-radius: 0;
+        }
+        .ty-hero {
+          grid-area: hero;
+          padding: 44px 24px 38px;
+          border-radius: 0 0 28px 28px;
+        }
+        .ty-h1 {
+          font-size: 44px;
+        }
+        .plan-card {
+          grid-area: card;
+          margin: 0;
+          max-width: none;
+          padding: 22px 22px 20px;
+          align-self: start;
+        }
+        .next {
+          grid-area: next;
+          padding: 4px 2px 0;
+          align-self: start;
+        }
+        .next h2 {
+          font-size: 22px;
+        }
+        .trust-row {
+          grid-area: trust;
+          margin: 6px 0 0;
+          padding: 20px 12px;
+        }
+      }
+      @media (max-width: 400px) {
+        .ty-nav-logo img {
+          height: 24px;
+        }
+        .plan-stat .s-lbl {
+          font-size: 10.5px;
+        }
+        .plan-stat .s-val {
+          font-size: 13.5px;
+        }
+        .plan-stat.accent .s-val {
+          font-size: 15px;
+        }
+        .trust-item span {
+          font-size: 10px;
+        }
+        .plan-gift b {
+          font-size: 12.5px;
+        }
+      }
+          /* Set inline by the ancestor-clearing script; kept here so the styles
+         also apply if the inline pass is somehow skipped. */
+      .unlimitr-ghl-shell {
+        max-width: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        flex: 0 0 100% !important;
+      }
+</style>
+  </head>
+  <body class="thanks-page">
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-PCWCPZJS"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+        title="Google Tag Manager"
+      ></iframe
+    ></noscript>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="m5 12.2 4.4 4.4 9.6-9.8" />
+        </symbol>
+        <symbol id="i-leaf" viewBox="0 0 24 24" class="ic-fill">
+          <path
+            d="M12.6 21.4c-.5.2-1-.2-1-.7-.2-3.6.6-6.8 2.4-9.5 1.7-2.6 4.2-4.5 7.2-5.6.5-.2 1 .2 1 .8-.1 4-1.2 7.2-3.4 9.8-2.1 2.5-4.3 4.2-6.2 5.2Z"
+          />
+          <path
+            d="M11.2 21.2c-2.8-.9-4.9-2.6-6.4-5.1-1.5-2.4-2.2-5.4-2.3-8.9 0-.6.6-1 1.1-.7 2.7 1.4 4.8 3.4 6.2 5.9 1.3 2.4 2 5.2 2 8.2 0 .5-.3.8-.6.6Z"
+          />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24">
+          <rect x="4.5" y="10" width="15" height="10.5" rx="2.8" />
+          <path d="M8 10V7.6a4 4 0 0 1 8 0V10" />
+          <path d="M12 14v2.5" />
+        </symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24">
+          <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
+          <path d="M8 3v3.4M16 3v3.4M3.5 10h17" />
+        </symbol>
+        <symbol id="i-receipt" viewBox="0 0 24 24">
+          <rect x="5" y="3.2" width="14" height="17.6" rx="2.6" />
+          <path d="M8.6 8h6.8M8.6 12h6.8M8.6 16h4" />
+        </symbol>
+        <symbol id="i-card" viewBox="0 0 24 24">
+          <rect x="3" y="6" width="18" height="12.5" rx="2.4" />
+          <path d="M3 10.4h18" />
+        </symbol>
+        <symbol id="i-gift" viewBox="0 0 24 24">
+          <rect x="3.4" y="9.2" width="17.2" height="11.4" rx="2.4" />
+          <path d="M3.4 13.6h17.2M12 9.2v11.4" />
+          <path
+            d="M12 9.2S10.9 4.4 8.5 4.4a2.4 2.4 0 0 0 0 4.8H12Zm0 0s1.1-4.8 3.5-4.8a2.4 2.4 0 0 1 0 4.8H12Z"
+          />
+        </symbol>
+        <symbol id="i-headset" viewBox="0 0 24 24">
+          <path d="M4.8 13V11a7.2 7.2 0 0 1 14.4 0v2" />
+          <rect x="3.2" y="12.2" width="4.4" height="6.4" rx="1.8" />
+          <rect x="16.4" y="12.2" width="4.4" height="6.4" rx="1.8" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <path d="M12 2.6 19.4 5.4v5.9c0 4.5-3 7.9-7.4 9.5-4.4-1.6-7.4-5-7.4-9.5V5.4L12 2.6Z" />
+          <path d="m8.6 12 2.3 2.3 4.5-4.6" />
+        </symbol>
+        <symbol id="i-people" viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3.1" />
+          <path d="M3.8 19.2c.6-3.2 2.6-4.8 5.2-4.8s4.6 1.6 5.2 4.8" />
+          <circle cx="16.6" cy="8.4" r="2.4" />
+          <path d="M15.4 14.6c2 .3 3.6 1.6 4.2 4.2" />
+        </symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24">
+          <path
+            d="M12 20.2S3.6 14.4 3.6 8.8A4.4 4.4 0 0 1 12 6.6a4.4 4.4 0 0 1 8.4 2.2c0 5.6-8.4 11.4-8.4 11.4Z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div id="app-root">
+      <canvas class="ty-confetti-canvas" id="ty-confetti-canvas" aria-hidden="true"></canvas>
+      <div class="ty-shell">
+        <header class="ty-nav" role="banner">
+          <div class="ty-nav-inner">
+            <a
+              class="ty-nav-logo"
+              href="PHC-index.html"
+              data-ipl-route="index"
+              aria-label="Unlimitr — home"
+            >
+              <img
+                src="https://healthclickaway.com/new_cms/uploads/media_files/1767703992_695d05b8088f2.png"
+                alt="Unlimitr"
+                width="127"
+                height="32"
+                decoding="async"
+              />
+            </a>
+          </div>
+        </header>
+
+        <section class="ty-hero">
+          <div class="ty-hero-inner">
+          <div class="ty-check" aria-hidden="true">
+            <svg class="ic"><use href="#i-check" /></svg>
+          </div>
+          <h1 class="ty-h1">Thank you!</h1>
+          <p class="ty-lead">Your plan is successfully locked</p>
+          <p class="ty-sub">
+            We’ve received your payment of ₹499.<br />
+            Your plan is now reserved.
+          </p>
+          </div>
+        </section>
+
+        <section class="plan-card" aria-label="Your locked plan">
+          <div class="plan-head">
+            <div class="plan-ico">
+              <svg class="ic ic-fill" aria-hidden="true"><use href="#i-leaf" /></svg>
+            </div>
+            <div class="plan-meta">
+              <div class="plan-top">
+                <span class="plan-label">Your plan</span>
+                <span class="plan-chip">
+                  <svg class="ic" aria-hidden="true"><use href="#i-lock" /></svg>
+                  <b>Plan Locked</b>
+                </span>
+              </div>
+              <h2 class="plan-name" id="ty-plan-name">Your plan</h2>
+              <p class="plan-tag" id="ty-plan-tag">Personalised coaching program</p>
+            </div>
+          </div>
+          <div class="plan-stats">
+            <div class="plan-stat">
+              <svg class="ic" aria-hidden="true"><use href="#i-calendar" /></svg>
+              <span class="s-lbl">Duration</span>
+              <span class="s-val" id="ty-plan-duration">—</span>
+            </div>
+            <div class="plan-stat">
+              <svg class="ic" aria-hidden="true"><use href="#i-receipt" /></svg>
+              <span class="s-lbl">Plan value</span>
+              <span class="s-val" id="ty-plan-value">—</span>
+            </div>
+            <div class="plan-stat accent">
+              <svg class="ic" aria-hidden="true"><use href="#i-card" /></svg>
+              <span class="s-lbl">Amount paid</span>
+              <span class="s-val">₹499</span>
+            </div>
+          </div>
+          <div class="plan-gift">
+            <svg class="ic" aria-hidden="true"><use href="#i-gift" /></svg>
+            <div>
+              <b>This ₹499 will be adjusted in your final payment</b>
+              <span>You’ll pay the remaining amount after your free consultation.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="next">
+          <h2>What Happens Next?</h2>
+          <div class="next-step">
+            <span class="next-num">1</span>
+            <div>
+              <b>We’ll confirm your details</b>
+              <p>You’ll receive a confirmation on WhatsApp and email shortly.</p>
+            </div>
+          </div>
+          <div class="next-step">
+            <span class="next-num">2</span>
+            <div>
+              <b>Book your free consultation</b>
+              <p>Our care team will contact you within 24 hours to schedule your first call.</p>
+            </div>
+          </div>
+          <div class="next-step">
+            <span class="next-num">3</span>
+            <div>
+              <b>Start your journey</b>
+              <p>Complete your onboarding and meet your coach.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="trust-row">
+          <div class="trust-item">
+            <div class="trust-ico"><svg class="ic"><use href="#i-headset" /></svg></div>
+            <span>Expert care team</span>
+          </div>
+          <div class="trust-item">
+            <div class="trust-ico"><svg class="ic"><use href="#i-shield" /></svg></div>
+            <span>100% secure payments</span>
+          </div>
+          <div class="trust-item">
+            <div class="trust-ico"><svg class="ic"><use href="#i-people" /></svg></div>
+            <span>Personalised support</span>
+          </div>
+          <div class="trust-item">
+            <div class="trust-ico"><svg class="ic"><use href="#i-heart" /></svg></div>
+            <span>Real results, real people</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script>
+      (function () {
+        var SESSION_KEY = "ul_campaign_v1";
+        var DLB = { 3: "3 Months", 6: "6 Months", 12: "12 Months", 18: "18 Months" };
+        var PLANS = {
+          total: {
+            name: "FitStart – Total Wellness",
+            tag: "Fitness + nutrition coaching program",
+            value: { 3: 16200, 6: 30600, 12: 57600, 18: 75600 },
+          },
+          nutrition: {
+            name: "FitStart – Nutrition",
+            tag: "Diet & metabolic health program",
+            value: { 3: 6750, 6: 12750, 12: 24000, 18: 31500 },
+          },
+          fitness: {
+            name: "FitStart – Yoga/Fitness",
+            tag: "Movement & mobility program",
+            value: { 3: 10800, 6: 20400, 12: 38400, 18: 50400 },
+          },
+        };
+
+        function INR(n) {
+          return "₹" + Number(n).toLocaleString("en-IN");
+        }
+        function setText(id, value) {
+          var el = document.getElementById(id);
+          if (el && value) el.textContent = value;
+        }
+        function getQueryParam(name) {
+          var m = new RegExp("[?&]" + name + "=([^&]*)").exec(window.location.search);
+          return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+        }
+
+        /* Celebration sequence: two side cannons, an overhead burst, then a
+           slow drifting tail. Timings are staggered so it reads as a launch
+           rather than one dump of particles. */
+        function blastConfetti() {
+          var c = window.confetti;
+          var canvas = document.getElementById("ty-confetti-canvas");
+          if (typeof c !== "function" || !canvas) return;
+
+          var reduced =
+            window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (reduced) return;
+
+          var fire = c.create(canvas, { resize: true, useWorker: true });
+          var brand = ["#008944", "#62c496", "#23d2ff", "#ffc305", "#ffffff"];
+          var shapes = ["square", "circle"];
+
+          /* Left + right cannons angled inward from just below the fold. */
+          function cannons() {
+            fire({
+              particleCount: 60,
+              angle: 62,
+              spread: 58,
+              startVelocity: 58,
+              decay: 0.91,
+              scalar: 0.95,
+              origin: { x: 0, y: 0.72 },
+              colors: brand,
+              shapes: shapes,
+            });
+            fire({
+              particleCount: 60,
+              angle: 118,
+              spread: 58,
+              startVelocity: 58,
+              decay: 0.91,
+              scalar: 0.95,
+              origin: { x: 1, y: 0.72 },
+              colors: brand,
+              shapes: shapes,
+            });
+          }
+
+          /* Wide burst over the tick, with a touch of gravity hang. */
+          function overhead() {
+            fire({
+              particleCount: 120,
+              spread: 100,
+              startVelocity: 42,
+              decay: 0.9,
+              gravity: 0.9,
+              scalar: 1.05,
+              origin: { x: 0.5, y: 0.3 },
+              colors: brand,
+              shapes: shapes,
+            });
+          }
+
+          /* Light streamers that keep falling after the bangs. */
+          function drift() {
+            var end = Date.now() + 1400;
+            (function frame() {
+              fire({
+                particleCount: 4,
+                spread: 70,
+                startVelocity: 26,
+                gravity: 0.62,
+                decay: 0.94,
+                scalar: 0.9,
+                ticks: 260,
+                origin: { x: Math.random(), y: -0.05 },
+                colors: brand,
+                shapes: shapes,
+              });
+              if (Date.now() < end) requestAnimationFrame(frame);
+            })();
+          }
+
+          cannons();
+          setTimeout(overhead, 220);
+          setTimeout(cannons, 520);
+          setTimeout(drift, 640);
+        }
+
+        function fillPlan(session) {
+          var ch = (session && session.checkout) || {};
+          var type = ch.type || ch.planType || "total";
+          if (!PLANS[type]) type = "total";
+          var dur = parseInt(ch.dur || ch.durationMonths, 10) || 6;
+          var plan = PLANS[type];
+          var value = ch.planValue || ch.sell || plan.value[dur] || null;
+          setText("ty-plan-name", plan.name);
+          setText("ty-plan-tag", plan.tag);
+          setText("ty-plan-duration", DLB[dur] || dur + " Months");
+          setText("ty-plan-value", value ? INR(value) : "—");
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+          blastConfetti();
+
+          var paymentId =
+            getQueryParam("razorpay_payment_id") ||
+            getQueryParam("razorpay_payment_link_id") ||
+            getQueryParam("payment_id") ||
+            "";
+          var sessionSnap = null;
+          try {
+            var raw = sessionStorage.getItem(SESSION_KEY);
+            if (raw) sessionSnap = JSON.parse(raw);
+          } catch (_) {}
+
+          fillPlan(sessionSnap);
+
+          /* Conversion events require evidence of a real payment: either the
+             Razorpay id on the URL, or a session already flagged as paid.
+             A bare /thank-you hit still renders, but reports nothing. */
+          var paidSession = !!(sessionSnap && sessionSnap.payment_confirmed);
+          var isRealConversion = !!paymentId || paidSession;
+
+          if (paymentId && sessionSnap) {
+            try {
+              sessionSnap.payment_confirmed = true;
+              sessionSnap.payment_reference = paymentId;
+              sessionStorage.setItem(SESSION_KEY, JSON.stringify(sessionSnap));
+            } catch (_) {}
+          }
+
+          if (
+            isRealConversion &&
+            typeof window.iplPushThankYouDataLayer === "function"
+          ) {
+            window.iplPushThankYouDataLayer({
+              session: sessionSnap,
+              paymentId: paymentId,
+              lockAmount: 499,
+            });
+          }
+          if (typeof window.unlimitrFlushDataLayer === "function") {
+            window.unlimitrFlushDataLayer(900);
+          }
+        });
+      })();
+    </script>
+      <script>
+      /* GHL nests the embed in section > row > column > wrapper divs, several of
+         which carry side padding and a max-width. The CSS reset can only reach
+         the ones with known class names — GHL also uses unclassed divs and
+         renames containers between builder versions. So walk the real ancestor
+         chain and force the styles inline, which beats any stylesheet. */
+      (function () {
+        function clearGhlShells() {
+          var r = document.getElementById("app-root");
+          if (!r) return;
+          for (
+            var n = r.parentElement, d = 0;
+            n && n !== document.body && d < 12;
+            n = n.parentElement, d++
+          ) {
+            n.classList.add("unlimitr-ghl-shell");
+            n.style.setProperty("padding-left", "0", "important");
+            n.style.setProperty("padding-right", "0", "important");
+            n.style.setProperty("margin-left", "0", "important");
+            n.style.setProperty("margin-right", "0", "important");
+            n.style.setProperty("max-width", "none", "important");
+            n.style.setProperty("width", "100%", "important");
+          }
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", clearGhlShells);
+        else clearGhlShells();
+        window.addEventListener("load", clearGhlShells);
+        /* GHL re-renders on breakpoint changes, which restores its own styles. */
+        window.addEventListener("resize", clearGhlShells);
+        window.addEventListener("orientationchange", clearGhlShells);
+        setTimeout(clearGhlShells, 600);
+        setTimeout(clearGhlShells, 2000);
+      })();
+    </script>
+</body>
+</html>
